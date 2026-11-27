@@ -67,11 +67,12 @@ const turn = async ($: any, id = 't1') => {
   await $.turn.complete({ answer: 'a', durationMs: 1, isAborted: false, turnId: id, reason: 'answer' })
 }
 const look = async ($: any, surface: 'desktop' | 'mobile' | 'terminal' = 'desktop') => $.ui.mount(BAND(surface))
+// The toggle's state is spoken from the switch's alt text, just before the button.
 const label = async ($: any) => {
   const ui = await look($)
-  const b = await ui.find({ type: 'Button' })
+  const sw = (await ui.findAll({ type: 'Svg' })).find((x: any) => String(x.props.alt).startsWith('Keep warm'))
   await ui.unmount()
-  return b?.props.label
+  return sw?.props.alt
 }
 const hasText = async ($: any, text: string | RegExp, surface: 'desktop' | 'mobile' | 'terminal' = 'desktop') => {
   const ui = await look($, surface)
@@ -267,6 +268,13 @@ test('T8 · AC-05.8: state in the toggle label, sentence alt on rings, one-line 
   expect(await label($)).toBe('Keep warm, off')
   await pressToggle($)
   expect(await label($)).toBe('Keep warm, on, turns off in 60 minutes')
+  // The button shows "Keep warm" only; the state is never drawn as its visible text.
+  const bui = await look($)
+  expect((await bui.find({ type: 'Button' }))?.props.label).toBe('Keep warm')
+  // No strip of its own: the bar takes the band's colour.
+  const root = await bui.drawn()
+  expect(JSON.stringify(root)).not.toContain('#181613"')
+  await bui.unmount()
   const ui = await look($)
   const rings = await ui.findAll({ type: 'Svg' })
   expect(rings[0].props.alt).toBe('5-hour window 78% used, 14 points ahead of pace, resets in 1 hour 48 minutes')
