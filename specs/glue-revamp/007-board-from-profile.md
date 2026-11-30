@@ -1,7 +1,7 @@
 Glue quest: glue-007-board-from-profile
 # 007 · Board address from the profile
 
-Status: in-progress
+Status: done
 Route: feature
 Design: docs/designs/glue-revamp-plan/design.md (3.2, 3.3, 3.5, 7 step 1)
 Depends on: none
@@ -52,7 +52,7 @@ missed-updates.url: <Notion page link>   # only when missed-updates is set
 - Work: `board: none`, `folder: ~/glue/`, `repos:`, `missed-updates: none`. Old `type:`/`path:` lines and `## Core version` go.
 - **Profile missing** = any of: no `## Glue` in context and not exactly one `profile-*` skill listed; two profiles listed; no `board:` key.
 - `core/hooks/pull-core.sh` and `core/commands/update-harness.md` update `harness-core@harness`, `harness-work@harness` and `harness-personal@harness`; each fails silently when not installed.
-- `scripts/check-names.sh [path ...]` (new). Default path: `core/`. Literal check: exits 1 and prints `file:line: text` for each line containing `74ef3f29`, `FSVjt7tWMt8kusiq46Kv7y`, `41c69e9e` or `yousuf-mj/`; else prints `check-names: ok` and exits 0. `scripts/check-names.allow` lists exact `path:line-text` entries or exact file paths (one per line, no prefixes or globs) whose hits are ignored; it starts empty.
+- `scripts/check-names.sh [path ...]` (new). Default path: `core/`. Literal check: exits 1 and prints `file:line: text` for each line containing `74ef3f29`, `FSVjt7tWMt8kusiq46Kv7y`, `41c69e9e` or `yousuf-mj/`; else prints `check-names: ok` and exits 0. A path that doesn't exist prints `check-names: no such path: <path>` and exits 2 (build correction). `scripts/check-names.allow` lists exact `path:line-text` entries or exact file paths (one per line, no prefixes or globs) whose hits are ignored; it starts empty.
 
 ## Error and edge cases
 - Board write fails and `missed-updates` is set: park in Notion as today (0a); Notion fails: `glue-pending/` file as today.
