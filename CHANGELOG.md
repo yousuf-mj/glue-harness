@@ -62,3 +62,6 @@
 - journal, people and me read `folder:`
 - Update hook and `/update-harness` also update `harness-personal`
 - New `scripts/check-names.sh` (with `scripts/test_check-names.sh`) checks `core/` for board, Notion and personal repo names
+- One folder template for both profiles: titles drop "(work)", and it gains `owl/` and `backups/` (spec 009)
+- Profile hooks say how to create a missing `~/glue/`, or that standing rules weren't loaded when the folder has no `standing-rules.md`; they never write to disk (spec 009)
+- `docs/release/0.1.14.md`: the release checklist (spec 009)
