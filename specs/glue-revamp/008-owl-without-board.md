@@ -1,7 +1,7 @@
 Glue quest: glue-008-owl-without-board
 # 008 · Owl without a board
 
-Status: approved
+Status: done
 Route: feature
 Design: docs/designs/glue-revamp-plan/design.md (3.3 "Rules under board: none")
 Depends on: 007

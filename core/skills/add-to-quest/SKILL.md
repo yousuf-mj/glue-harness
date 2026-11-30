@@ -17,7 +17,7 @@ Every core skill that reads or writes the board, creates or moves quests, writes
    - Never fall back to any board or Notion database.
 3. **`board: none`.** Call no board or Notion tool. Check the folder can be reached (step 6) before writing. Append one line to `<folder>/inbox.md`, creating the file if it's missing:
    `- YYYY-MM-DD · <event>: <quest id or saga slug> · <links> (from add-to-quest)`
-   For example: `- 2026-12-02 · PR merged: glue-007 · https://github.com/<owner>/<repo>/pull/12 (from add-to-quest)`. Use the event names from section 2, `Idea` for a parked idea, and `none` when there is no key. Then skip to `## 6. Reply`: no owl hand-off without a board (spec 008 adapts owl).
+   For example: `- 2026-12-02 · PR merged: glue-007 · https://github.com/<owner>/<repo>/pull/12 (from add-to-quest)`. Use the event names from section 2, `Idea` for a parked idea, and `none` when there is no key. Then skip to `## 5. Hand to owl`.
    - **No quests without a board:** create no quest, move no quest, and write no `Glue quest:` or `glue:<id>` line. Leave existing lines alone.
 4. **`board: <slug>`.** Use that slug with the board tools (section 0). The board's link is `board.url`.
 5. **Repo guard.** With a board set, an event that names a repo (a PR, a spec, a deploy) reaches the board only if the repo is in `repos:`. An empty `repos:` guards every repo event. If the repo isn't listed:
@@ -76,7 +76,7 @@ Stage names on the trail: discover, shape, ux-design, ui-design (also for devex-
 With a board set only (board rule, step 3). For each spec file, link an existing quest in the saga or create one `{title, realmId, sagaId, state: 'planning', heroIds: [], due: null, size, desc, scrolls: [], readyFor: null, pending: false, createdAt, updatedAt}`, then write `Glue quest: <id>` on the spec's first lines. build-from-spec puts `glue:<id>` in the PR body.
 
 ## 5. Hand to owl
-With a board set only. After writing to the board, run the **owl** skill's hand-off check (its section 2) for the stage that just finished, plus its time check (section 3). If owl isn't available, say so in one line and carry on.
+After writing to the board, or the `inbox.md` line from the board rule's step 3, run the **owl** skill's hand-off check (its section 2) for the stage that just finished, plus its time check (section 3). Skip it for `Idea` events (parked ideas) and when owl's hand-off called this skill. If owl isn't available, say so in one line and carry on.
 
 ## 6. Reply
 One line: what changed on the board (saga or quest, from → to), the slip left for a founder to pick, or the line added to `inbox.md`. Add one more line if updates were parked in Notion (with the error) or caught up from it (how many).
