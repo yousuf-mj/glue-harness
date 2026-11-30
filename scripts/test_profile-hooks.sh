@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Tests for spec 009 (profile session-start hooks, folder template). Run: bash scripts/test_profile-hooks.sh
+set -u
+root="$(cd "$(dirname "$0")/.." && pwd)"
+fails=0
+check(){ if [ "$2" = "$3" ]; then echo "ok   - $1"; else echo "FAIL - $1 (want [$3] got [$2])"; fails=$((fails+1)); fi; }
+missing="Glue folder not found at ~/glue/. Create it from the glue-files template in the harness-core plugin."
+norules="Glue: ~/glue/standing-rules.md not found. Standing rules not loaded."
+
+for p in personal work; do
+  dir="$root/profiles/$p"
+  cmd="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["hooks"]["SessionStart"][0]["hooks"][0]["command"])' "$dir/hooks/hooks.json")"
+  run(){ HOME="$1" CLAUDE_PLUGIN_ROOT="$dir" bash -c "$cmd"; }
+  profile="$(cat "$dir/skills/profile-$p/SKILL.md")"
+
+  # T1 -> AC-09.2, AC-09.4: folder missing
+  h="$(mktemp -d)"
+  out="$(run "$h")"
+  check "T1 $p prints profile then missing-folder message" "$out" "$profile
+$missing"
+  check "T1 $p hook writes nothing" "$(ls -A "$h")" ""
+
+  # T2 -> AC-09.3, AC-09.4: folder without standing rules
+  mkdir "$h/glue"
+  out="$(run "$h")"
+  check "T2 $p prints profile then standing-rules message" "$out" "$profile
+$norules"
+  check "T2 $p hook writes nothing" "$(ls -A "$h/glue")" ""
+
+  # Folder present: profile and rules, as today
+  printf '# Standing rules\n\n- UK spelling\n' > "$h/glue/standing-rules.md"
+  out="$(run "$h")"
+  check "$p folder present prints profile and rules" "$out" "$profile
+# Standing rules
+
+- UK spelling"
+  rm -rf "$h"
+done
+
+# T3 -> AC-09.1: template contents
+t="$root/core/templates/glue-files"
+got="$(cd "$t" && find . -mindepth 1 -maxdepth 1 | sed 's|^\./||' | sort | tr '\n' ' ')"
+check "T3 template top level" "$got" "README.md archive areas backups inbox.md learnings.md owl projects resources standing-rules.md "
+check "T3 no (work) titles" "$(cd "$root" && git grep -n "(work)" core/templates/ | wc -l | tr -d ' ')" "0"
+check "T3 README title" "$(head -1 "$t/README.md")" "# Glue"
+check "T3 standing rules title and spelling" "$(head -1 "$t/standing-rules.md"):$(grep -c '^- UK spelling$' "$t/standing-rules.md")" "# Standing rules:1"
+
+[ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }
