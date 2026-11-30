@@ -19,6 +19,7 @@ Start it in a fresh session on the repo, e.g. "orchestrate the build for <repo>"
    - Will they be away during the run? Local or cloud builds (recommend local while they're around). Whenever the user later says they're leaving, shutting down or going out, offer at once to move the remaining builds to the cloud. Cloud sessions don't report back, so check their PRs.
    - Whether builders may push branches and open PRs without asking each time (merging always stays with the user)
    - Any priority order that overrides the tracker
+   - Cloud builds: before the first builder, check that `.claude/settings.json` on main allows `git push` for `build/*`. If it does not, tell the user that each builder will need a push approval in its own chat, and recommend they stay at hand or build locally.
 4. Create the run file `docs/builds/<YYYY-MM-DD>-run.md` (local until close-out). It holds the plan, wave status, and a log line per event, so a later session can pick it up.
 
 ## 1. Triage every spec on main
@@ -50,7 +51,7 @@ For each spec in the wave, spawn one builder agent in the background with an iso
 - The spec's path on main and the repo
 - This prompt:
 
-> Run the `build-from-spec` skill on `<spec path>`, on a fresh branch `build/<NN>-<slug>` from the latest main. Don't merge: the build manager merges. You cannot ask the user questions. If you hit anything that build-from-spec says to stop and ask about, stop and return `BLOCKED` with the exact question and your recommended answer. <Push and open the PR when done | Stop before pushing and return `READY_FOR_PR`>. Before finishing, add a `## Findings` section at the end of the spec in your branch: what was unclear or wrong in the spec, surprises in the code, decisions you made that the spec left open, and anything the next builder should know. Return a report: status (DONE / READY_FOR_PR / BLOCKED / FAILED), branch, PR link, commits, ACs covered and by which tests, spec changes made, review findings (FIX / CONTEST / ASK counts), time from first to last commit, and anything you're unsure of. Estimate each step up front, start every recap with `Step N of M: <step>, est <time>`, and end the report with a table: step | estimate | actual | why it differed. Review with a fresh-context reviewer, never your own. Never CONTEST a CLAUDE.md rule: follow it or ask.
+> Run the `build-from-spec` skill on `<spec path>`, on a fresh branch `build/<NN>-<slug>` from the latest main. Don't merge: the build manager merges. You cannot ask the user questions. If you hit anything that build-from-spec says to stop and ask about, stop and return `BLOCKED` with the exact question and your recommended answer. <Push and open the PR when done | Stop before pushing and return `READY_FOR_PR`>. Before finishing, add a `## Findings` section at the end of the spec in your branch: what was unclear or wrong in the spec, surprises in the code, decisions you made that the spec left open, and anything the next builder should know. Return a report: status (DONE / READY_FOR_PR / BLOCKED / FAILED), branch, PR link, commits, ACs covered and by which tests, spec changes made, review findings (FIX / CONTEST / ASK counts), time from first to last commit, and anything you're unsure of. Estimate each step up front, start every recap with `Step N of M: <step>, est <time>`, and end the report with a table: step | estimate | actual | why it differed. Review with a fresh-context reviewer, never your own. Never CONTEST a CLAUDE.md rule: follow it or ask. Fix every Critical and Required review finding, or put `OPEN REQUIRED` and your reason at the top of the report. If the push is refused, retry once, then report `PUSH REFUSED` at once and wait.
 
 Start each builder on the model and effort the spec's `build_model` / `build_effort` fields name; if they're missing, use the session default.
 
@@ -58,6 +59,8 @@ Don't pass conversation history or your view of the spec: the build should depen
 
 While builders run:
 - Don't poll. React when a builder reports back.
+- Ask the user in plain text, not only in a dialog.
+- `PUSH REFUSED`: tell the user at once, with a link to that builder's chat.
 - `BLOCKED`: if the question is a small detail the spec left open, answer it and continue that builder with SendMessage. If it changes behaviour or scope, take it to the user, with the builder's recommendation.
 - `READY_FOR_PR`: batch these and ask the user once for the set.
 - `FAILED`: read the report, decide retry (once), send back to `quick-spec`/`write-spec`, or park. Say which.

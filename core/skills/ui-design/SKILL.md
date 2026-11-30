@@ -1,6 +1,6 @@
 ---
 name: "ui-design"
-description: "Design a product's visual UI that looks good on laptop and phone: rough concepts, reference research, clearly different directions, then a colour, type and component system and screen visuals. Builds on ux-design when it exists."
+description: "Design a product's visual UI that looks good on laptop and phone: rough concepts, reference research, clearly different directions, then a colour, type and component system, screen visuals and the one wording table. Builds on ux-design when it exists."
 ---
 
 # UI Design
@@ -24,7 +24,7 @@ All output goes in `docs/designs/<slug>-ui/`.
 - **Small details are judgement calls.** Decide differences of a few pixels yourself, and don't take them to the user or a reviewer.
 
 ## 0. Start from what exists
-- If `docs/designs/<slug>-ux/` exists, read it fully. Take users, flows, screens, states and copy from it. Don't re-ask what it answers and don't redesign flows; if a flow looks wrong, raise it with the user and update the UX docs first.
+- If `docs/designs/<slug>-ux/` exists, read it fully. Take users, flows, screens and states from it (its labels are placeholders). Don't re-ask what it answers and don't redesign flows; if a flow looks wrong, raise it with the user and update the UX docs first.
 - If it doesn't exist and the change involves new flows, recommend running `ux-design` first. If the user declines, cover the basics in Round 1 below.
 - Read the repo for an existing design system, tokens, component library and brand files, plus any project preferences about design.
 - If no direction has been chosen yet, start with `quick-design` in pre-work mode: 5 rough PNGs, then 3. Use what the user liked and disliked as input to the intake and research.
@@ -98,6 +98,18 @@ Write `design-system.md` plus `tokens.json` and CSS variables (or the stack's fo
 
 ## 7. Screens
 Write `screens.md`: for every screen and state from the UX inventory (or your own if there's no UX doc), the visual layout at laptop and phone, components and tokens used. Refine the chosen prototype to cover the key screens and states.
+
+## 7b. Wording, once
+When the key screens have settled (the user has reacted to them and the layout is stable), make the one wording table: `docs/designs/<slug>-wording.md`, following `sign-off` step 3. List every word that carries the flow: navigation, titles, labels, buttons (verbs), empty states, errors (what happened, how to fix), confirmations, notifications and emails.
+- Show it once, in batches of 15, and get it signed off in one pass. Add rows later only for words that new screens need.
+- If `docs/review-packs/usability/` exists, every row passes its `checklist.md` and `house-rules.md`. Tone follows the moment: no playfulness in errors, payments or anything about harm.
+- Then apply the chosen words to every screen and say which screens changed.
+
+## 7c. Comments on the design
+Before acting on a comment on the canvas or a screen:
+- Re-read the whole thread and the current version of that screen (it may have changed since).
+- Make the change, then reply in the thread with exactly what changed and anything you didn't do, and why.
+- If the user says they left comments you can't see, ask them to paste them or send each to you. Never guess what they said.
 
 ## 8. Check
 - Render every key screen and look at screenshots of the actual pixels at laptop and phone widths.

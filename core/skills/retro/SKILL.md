@@ -24,12 +24,14 @@ Pipeline: discover -> ux-design -> ui-design / devex-design -> design review -> 
   - Run the repo's spec check script if it has one (such as `npm run specs:check`)
 
 ## 2. Ask the team
-Ask the user (and their partner, if they want to fill it in async):
-- What felt basic, missing or too small? Ask for one concrete example.
-- What took longer than it should have, and why?
-- Which reviews were valuable, and which were noise?
-- Was anything hard to find, or rebuilt because it was lost?
-- What would you do differently next time?
+Read the chat history first (re-read earlier turns if it was compacted). Ask one question at a time, each starting from the evidence with your own guess, so the team only confirms or corrects:
+1. **Thrown away:** here's what got designed or built and then dropped. Which should an earlier stage have caught, and which was fine to learn late?
+2. **Repeated or corrected:** where did you have to correct me, or tell me something twice?
+3. **Unused:** which docs or screens did you never open or rely on? (Records are kept either way; this is about where people look.)
+4. **Lost track:** where did you lose sight of where something lived, or what was waiting on you?
+5. **Too much for the deadline:** which stage or review would you cut or shrink next time?
+
+Also check, without asking: every stage's docs are in both the repo (`docs/designs/<slug>-<stage>/`) and the Project, each with a current `status.md`; and each stage ran in its own chat.
 
 Show the evidence with the questions, so the answers can correct it.
 

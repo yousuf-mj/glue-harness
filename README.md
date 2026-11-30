@@ -13,7 +13,7 @@ Restart Claude Code. Every session start checks for updates; new versions load n
 (If the marketplace folder path differs, copy `core/templates/glue-files/` from this repo instead.)
 
 ## Claude app (main route)
-Customize → Plugins → Personal plugins → + → Add marketplace → from a repository → `yousuf-mj/glue-harness`. Install `harness-core` and `harness-work`, and turn on **Sync automatically** so every push arrives on its own. Connect `~/glue/` as a folder. Plugins added here also sync to Claude Code, so you may not need the Claude Code install below.
+Customize → Plugins → Personal plugins → + → Add marketplace → from a repository → `yousuf-mj/glue-harness`. Install `harness-core` and one profile (`harness-work` at work, `harness-personal` at home), and turn on **Sync automatically** so every push arrives on its own. Connect `~/glue/` as a folder. Plugins added here also sync to Claude Code, so you may not need the Claude Code install below.
 
 The app doesn't run hooks, so core skills load `me` and `profile-work` as their first step. Chat requests are timed from the first to the last tool call (a lower bound), by `mark.py` installed into `~/glue/.harness/telemetry/`.
 
@@ -24,7 +24,7 @@ The app doesn't run hooks, so core skills load `me` and `profile-work` as their 
 - Core skills never name a mail or calendar provider or tool. They read `## Connectors` from the active profile.
 
 ## Profiles
-One core, many profiles. Each profile is `profiles/<name>/` with one skill, `profile-<name>`, plus a hook that loads it in Claude Code. Install core plus exactly one profile per setup. Personal profile: next round.
+One core, many profiles. Each profile is `profiles/<name>/` with one skill, `profile-<name>`, plus a hook that loads it in Claude Code. Install core plus exactly one profile per setup. On a personal laptop install `harness-personal` (`profiles/personal`) instead of `harness-work`.
 
 ### Connectors
 Each profile skill has a `## Connectors` section that names the mail and calendar tools for that setup. One `key: value` line per key; the value is the tool name, with any call notes in brackets.
