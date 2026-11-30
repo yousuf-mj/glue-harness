@@ -1,18 +1,18 @@
 Glue quest: glue-012-core-rename
 # 012 · Core rename to Glue (0.2.0)
 
-Status: draft
+Status: approved
 Route: feature
 Design: docs/designs/glue-revamp-plan/design.md (2, 3.4, 3.5, 6)
 Depends on: 007, 008
-Ships in: glue-core 0.2.0, glue-personal 0.2.0, glue-work 0.2.0, marketplace `glue`
+Ships in: glue-core 0.2.0, glue-personal 0.2.0, glue-work 0.2.0, marketplace `glue`. **The PR stays open and unmerged until spec 013 step 6.** Merging it is the release.
 
 ## Summary
 - Every skill uses Project / Epic / Ticket and the new statuses; no game words are left in core.
 - `add-to-quest` becomes `add-to-glue`; the plugins become `glue-core`, `glue-personal` and `glue-work`.
 - Specs already carrying `Glue quest:` still find their tickets.
 - A spec approval and a merged PR no longer share one status.
-- Status: waiting for your sign-off.
+- Status: signed off 2026-11-30.
 
 ## Scope
 Rewrite core skill text to the new names and statuses, rename the skill, the plugins and the marketplace, move script copies to `.glue/`, and extend the name check to whole words.
@@ -24,14 +24,18 @@ Rewrite core skill text to the new names and statuses, rename the skill, the plu
 ## Behaviour
 - **Names.** Every core skill says project/epic/ticket, `backlog`/`todo`/`in_progress`/`ready_to_release`/`done`/`wont_do`, `inbox`, `pullRequests`, `catchups`, `stageHistory`, `assigneeIds`, `docs`, and the collection names in the design's Appendix.
 - **add-to-glue.** The skill folder is `core/skills/add-to-glue/`, `name: "add-to-glue"`, triggers "add to glue" and "update Glue". Every "Tell Glue" section calls it.
-- **Statuses per skill.** As the design's table in section 2: spec approved → `todo` + `readyFor: build` (write-spec, quick-spec, roadmap); build gate → `in_progress` (build-from-spec); PR opened → `in_progress`; PR merged → `ready_to_release`; deploy → `done` from `ready_to_release` + merged; owl stale = `backlog`, or `todo` with no `readyFor`; owl Finish first = `todo` + `readyFor: build`, `in_progress`, `ready_to_release`.
-- **Keys.** write-spec, quick-spec and build-from-spec write `Glue ticket: <id>`. add-to-glue, build-from-spec and owl accept `Glue ticket:`, `Glue quest:` and `glue:<id>`.
-- **Folder users.** `me`, `journal`, `people` read `folder:` from `## Glue` and use `<folder>/.glue/`; `mark.py` and `telemetry_report.py` carry `glue-scripts-version`; `people`'s scripts carry `glue-people-version`. When `<folder>/.harness/` exists and `<folder>/.glue/` doesn't, the skill moves it once and says `Moved ~/glue/.harness/ to ~/glue/.glue/` (wording #25).
-- **Plugins.** Folders stay (`core/`, `profiles/personal/`, `profiles/work/`); `plugin.json` names become `glue-core`, `glue-personal`, `glue-work`, version 0.2.0; `.claude-plugin/marketplace.json` `name` becomes `glue`. `pull-core.sh` and the command (renamed `update-glue.md`) use `glue` and the new plugin names. Tag `v0.1.14` on the last 0.1.x commit before merging.
-- **Profiles.** Vocabulary lines go from both profiles.
+- **Statuses per skill.** As the design's table in section 2: spec approved → `todo` + `readyFor: build` (write-spec, quick-spec, roadmap); write-spec stage finished (and `add-to-glue`'s stage check) when every spec ticket has `readyFor: build` or is `in_progress`, `ready_to_release` or `done`; build gate → `in_progress` (build-from-spec); PR opened → `in_progress`; PR merged → `ready_to_release`; deploy → `done` from `ready_to_release` + merged; owl stale = `backlog`, or `todo` with no `readyFor`; owl Finish first = `todo` + `readyFor: build`, `in_progress`, `ready_to_release`.
+- **No board.** The `board: none` rules from spec 007 stay, in the new words: no ticket created or moved and no `Glue ticket:` or `glue:` line under `board: none`.
+- **Inbox line.** `add-to-glue`'s line ends `(from add-to-glue)` (wording #27).
+- **Old Owl files.** Owl reads `focus-*.md` files with either `questId`/`sagaId` or `ticketId`/`epicId`, and writes only the new names.
+- **Folder message.** Both profile hooks print `Glue folder not found at ~/glue/. Create it from the glue-files template in the glue-core plugin.` (wording #26).
+- **Keys.** write-spec, quick-spec and build-from-spec write `Glue ticket: <id>` (only when a board is set). add-to-glue, build-from-spec and owl accept `Glue ticket:`, `Glue quest:` and `glue:<id>`.
+- **Folder users.** `me`, `journal`, `people` read `folder:` from `## Glue` and use `<folder>/.glue/`; `mark.py` and `telemetry_report.py` carry `glue-scripts-version`; `people`'s scripts keep `people-scripts-version`. When `<folder>/.harness/` exists and `<folder>/.glue/` doesn't, the skill moves it once and says `Moved ~/glue/.harness/ to ~/glue/.glue/` (wording #25).
+- **Plugins.** Folders stay (`core/`, `profiles/personal/`, `profiles/work/`); `plugin.json` names become `glue-core`, `glue-personal`, `glue-work`, version 0.2.0; `.claude-plugin/marketplace.json` `name` becomes `glue`. `pull-core.sh` and the command (renamed `update-glue.md`) use `glue` and the new plugin names. The `v0.1.14` tag is made on release day (spec 013 step 6), not by this spec.
+- **Profiles.** Vocabulary lines go from both profiles; `writing`'s "Use the profile's vocabulary" becomes "Use Glue's words: project, epic, ticket".
 
 ## Contracts
-- `scripts/check-names.sh` adds a case-insensitive whole-word search of `core/` and `profiles/` for `realms?`, `sagas?`, `quests?`, `rumour`, `onquest`, `campfires?`, `dumps`, `scrolls`, `heroIds`, `heroName`, `forge`, `harness`; ignores `json.dumps`, lines matching `Glue quest:`, and paths in `scripts/check-names.allow` (`core/migrations/`).
+- `scripts/check-names.sh` gains a word check, on by default from 0.2.0 and alone with `--words`: a case-insensitive whole-word search of the given paths (default `core/` and `profiles/`; the literal check stays on `core/` only, because `profile-personal` holds the board slug) for `realms?`, `sagas?`, `quests?`, `rumour`, `onquest`, `campfires?`, `dumps`, `scrolls`, `heroIds`, `heroName`, `forge`. It ignores `json.dumps` and entries in `scripts/check-names.allow`: the `Glue quest:` reader lines (as `path:line-text`) and `core/migrations/2026-12-rename.md`, `2026-12-rename.py` and `test_2026_12_rename.py`. `harness` is not checked (it appears in `.harness/` and `glue-harness`). `journal`'s "If he dumps several things" becomes "If he lists several things".
 - `GLOSSARY.md`: Glue defined as the whole system (design 2); the work vocabulary section becomes the only vocabulary.
 
 ## Error and edge cases
@@ -41,10 +45,12 @@ Rewrite core skill text to the new names and statuses, rename the skill, the plu
 ## Acceptance criteria
 - AC-12.1 `bash scripts/check-names.sh` passes, including the whole-word search.
 - AC-12.2 `core/skills/add-to-glue/SKILL.md` exists with the name and triggers above; `core/skills/add-to-quest/` is gone; `git grep -n "add-to-quest" core/ profiles/` returns nothing.
-- AC-12.3 Every status rule in Behaviour appears in the named skill, and no skill sets `ready_to_release` except on a merged PR.
+- AC-12.3 Every status rule in Behaviour, including the stage check, appears in the named skill, and no skill sets `ready_to_release` except on a merged PR.
+- AC-12.8 The PR is not merged before spec 013 step 6.
+- AC-12.9 Wording #26 and #27 appear word for word; Owl reads old and new focus files.
 - AC-12.4 Key lines: writers write `Glue ticket:`; the three readers accept all three forms.
 - AC-12.5 `me`, `journal`, `people`, `mark.py`, `telemetry_report.py` use `folder:` and `.glue/`, with the one-time move and wording #25.
-- AC-12.6 Plugin names, versions and marketplace name are as above; tag `v0.1.14` exists.
+- AC-12.6 Plugin names, versions and marketplace name are as above.
 - AC-12.7 `GLOSSARY.md` and `README.md` use only the new names.
 
 ## Test cases
@@ -56,20 +62,19 @@ Rewrite core skill text to the new names and statuses, rename the skill, the plu
 
 - T1 → AC-12.1, AC-12.2, AC-12.7: run the check; `git grep` for `add-to-quest`.
 - T2 → AC-12.5: temp folder with `.harness/telemetry/mark.py`; run the `me` step; expect `.glue/` and wording #25.
-- T3 → AC-12.6: read the three `plugin.json` files and `marketplace.json`; `git tag -l v0.1.14`.
-- T4 → AC-12.3, AC-12.4: with a test spec carrying `Glue quest: t1`, run build-from-spec's gate on the test board copy; expect ticket `t1` at `in_progress`.
+- T3 → AC-12.6: read the three `plugin.json` files and `marketplace.json`.
+- T4 → AC-12.3, AC-12.4: load the skills from the branch with a temporary `## Glue` block whose `board:` is the test copy's slug (spec 010) and whose `repos:` holds a scratch repo; never the real board slug. With a test spec carrying `Glue quest: t1`, run build-from-spec's gate; expect ticket `t1` at `in_progress` on the test copy.
 
 ## Files likely to change
 - Every `core/skills/*/SKILL.md` that uses the old names (about 25), `core/skills/add-to-quest/` → `core/skills/add-to-glue/`
 - `core/hooks/mark.py`, `core/hooks/telemetry_report.py`, `core/hooks/pull-core.sh`, `core/commands/update-harness.md` → `update-glue.md`
 - `core/skills/people/*.sh`
-- `.claude-plugin/marketplace.json`, the three `plugin.json`, both profile skills
+- `.claude-plugin/marketplace.json`, the three `plugin.json`, both profile skills and both profile `hooks/hooks.json`
 - `scripts/check-names.sh`, `scripts/check-names.allow`, `GLOSSARY.md`, `README.md`, `CHANGELOG.md`
 
 ## Decisions
 - Full rename, stored data included; Project / Epic / Ticket (by you)
-- Plugin folders keep their paths; only names change (agent recommendation, not yet confirmed)
+- Plugin folders keep their paths; only names change (agent recommendation, confirmed by you at sign-off)
 
 ## Your actions
-- [ ] Choose wording row 25
-- [ ] Approve this spec (blocks build)
+Nothing to action. Approved 2026-11-30.

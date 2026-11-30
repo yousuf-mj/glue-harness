@@ -31,3 +31,18 @@ Corrections:
 Wording: rows 1–10 chosen (docs/designs/glue-revamp-wording.md)
 Reviews: goldfish doc review, 2 rounds (Comprehension, Critic, Readiness); round 1 3 blockers, round 2 4 blockers, all fixed
 Still open: none
+
+### 2026-11-30 · write-spec · approved
+Session: claude.ai chat in the Playground app Project
+Decisions:
+- Seven specs, 007–013; 008 (Owl) split from 007; release day as its own spec; round 2 doc rename is a Glue ticket (by you)
+- 0.1.14 ships from a `release/0.1.14` branch in one release PR; merging to main is releasing (by you, from review)
+- 012's PR stays open until release day step 6; 013's files merge first (by you, from review)
+- Backup and restore checked by a script, field by field; captures and backups never in git (by you, from review)
+- Rollback on claude.ai reverts 012 and bumps `harness-*` to 0.1.15 (by you, from review)
+- Personal release steps never touch the work claude.ai account (by you, from review)
+Corrections:
+- Agent proposed: keep the board address change and Owl in one slice. Final: split into 007 and 008. Why: size. Type: one-off
+Wording: rows 11–29 chosen, all option A (docs/designs/glue-revamp-wording.md)
+Reviews: goldfish doc review, 2 rounds (docs/reviews/2026-11-30-glue-revamp-specs.md)
+Still open: none

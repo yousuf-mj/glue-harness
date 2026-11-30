@@ -1,79 +1,89 @@
 Glue quest: glue-010-migration-runbook
 # 010 · Board migration runbook
 
-Status: draft
+Status: approved
 Route: feature
 Design: docs/designs/glue-revamp-plan/design.md (3.6, 3.8, Appendix)
 Depends on: 009 (`backups/` in the template)
-Ships in: repo only (run on release day, spec 013)
+Ships in: merges to main with the 0.1.14 release or later; run on release day (spec 013)
 
 ## Summary
 - A runbook any Claude session can follow to rename the board's data to Project / Epic / Ticket, safely.
-- It takes a checked backup first and refuses to run without one.
+- A script checks the backup's content, not just its counts, before anything is deleted.
 - `asks`, `owl` and `people` are updated in place and never deleted.
-- It is rehearsed end to end on a throwaway copy, including a stop halfway and a restore.
-- Status: waiting for your sign-off.
+- Restore puts the board back exactly, keeping any real work done after the migration.
+- Status: signed off 2026-11-30.
 
 ## Scope
-`core/migrations/2026-12-rename.md`: preconditions, backup, rename, update in place, verify, restore. Plus the captured page code and rules, and a rehearsal on a test copy.
+`core/migrations/2026-12-rename.md` (the runbook) and `core/migrations/2026-12-rename.py` (the map and checks), plus a rehearsal on a throwaway copy. Captured page code, rules, backups and rehearsal data stay in `~/glue/backups/`, never in git.
 
 ## Out of scope
 - Running it on the real board (spec 013)
 - The new page (spec 011)
 
 ## Behaviour
-- **Capture.** Before the first run, the session saves the board's `index.html` (via the artifact's `read_file`, in parts) to `core/migrations/2026-12-rename/page-before.html` and its database rules (`db_rules_get`) to `core/migrations/2026-12-rename/rules-before.json`.
-- **Declaration check.** Given the rules or the page's database declaration name collections, then the runbook says to publish a page version declaring old and new names before step 2, and stops until that's done.
-- **Backup.** Given no completed backup for the board slug, when step 1 runs, then it creates `~/glue/backups/` if missing, writes `board-<slug8>-before-rename-<YYYYMMDD-HHMM>.json.tmp`, re-reads it, compares per-collection counts and every document's `version` with a fresh read, and renames it to `.json`. On a mismatch it deletes the `.tmp` and stops with `Backup check failed: <collection> <expected> vs <found>. Nothing was renamed.` (wording #20).
-- **Refuse without backup.** Given no completed backup newer than the time the operator gives for clearing parked updates, step 2 stops with `No checked backup for this board. Run step 1 first.` (wording #21).
-- **Rename (moved collections).** For each document in `realms`, `sagas`, `quests`, `dumps`, `forge`, `campfires`: new collection lacks the id → write it with the Appendix map, then delete the old one. New collection has it and the old document's `version` equals the backup's → delete the old one. New collection has it and the old document changed → don't delete; collect it.
-- **Changed documents.** If any were collected, stop with `Stopped: <n> documents changed after the backup:` (wording #22) and a list of `collection/id`.
-- **Update in place.** For `asks`, `owl`, `people`: merge only the Appendix's field changes with `ifVersion`; on conflict re-read and retry once; skip documents already in the new form. Never delete.
-- **Verify.** Run every check in Contracts. Print `Verify passed` (wording #23) or `Verify failed: <check>` (wording #24) per failing check.
-- **Restore.** Export the current board as `board-<slug8>-before-restore-<…>.json`; list documents newer than or missing from the backup; delete documents in `projects`, `epics`, `tickets`, `inbox`, `pullRequests`, `catchups`; write each backup document back to its old collection; merge old field values back into `asks`, `owl`, `people`; reverse-map and write the newer documents.
-- **Rehearsal.** On a throwaway artifact that publishes `page-before.html`: load the real board's backup, run steps 1–4, stop the rename halfway once and re-run, then restore and confirm the copy matches the backup.
+- **Capture.** Before the first run, the session saves the board's `index.html` (artifact `read_file`, in parts) to `~/glue/backups/page-before-<YYYYMMDD>.html`, its database rules (`db_rules_get`) to `rules-before-<YYYYMMDD>.json`, and its declaration (`read_declaration`) to `declaration-before-<YYYYMMDD>.json`.
+- **Collections.** The runbook lists every collection with `db_usage` or by probing each name in the page's code. If any collection is not in the field map, it stops with `Stopped: collection <name> isn't in the field map.` (wording #28).
+- **Declaration check.** If the declaration or rules name collections, the runbook stops with `Stopped: the page declares collections. Publish the interim page first.` (wording #29). (Checked 2026-11-30: the declaration's `db` is `{}`. The rules are checked during this spec's rehearsal, and the result recorded in the rehearsal file. If either names collections, the interim page is added to spec 011 before 013 starts.)
+- **Start guard.** Step 1 refuses when any new collection (`projects`, `epics`, `tickets`, `inbox`, `pullRequests`, `catchups`) already has documents: a stopped run resumes from step 2 with its original backup instead.
+- **Backup.** Given no `before-rename` backup for this slug taken after the operator's parked-updates time (`--cleared-at`), step 1: creates `~/glue/backups/` if missing; reads every document; writes each document's `data` to the file exactly as the tool returned it (no retyping: the session saves the tool result to the file, or uses the board page's own export if it has one) and records each document's byte length; writes `board-<slug8>-before-rename-<YYYYMMDD-HHMM>.json.tmp`; re-reads the board into `…fresh.json.tmp`; runs `python3 2026-12-rename.py check-backup <tmp> <fresh>`, which compares every document's `id`, `version`, byte length and `data` field by field, and for every document with a text field over 500 characters, against a separate `db_get` of that one document; on success renames the backup to `.json` and deletes the fresh file. On a difference it deletes both and stops with `Backup check failed: <collection> <expected> vs <found>. Nothing was renamed.` (wording #20), where expected and found name the document id and field that differ.
+- **Refuse without backup.** `python3 2026-12-rename.py check-ready <backup-dir> <slug> --cleared-at <ISO time>` exits 0 or prints wording #21 and exits 1. Step 2 runs it first and accepts only a `before-rename` file for this slug whose `takenAt` is after `--cleared-at`; otherwise `No checked backup for this board. Run step 1 first.` (wording #21). `before-restore` files never count.
+- **Rename (moved collections).** The script computes `map(doc)` for each backup document. For each document in `realms`, `sagas`, `quests`, `dumps`, `forge`, `campfires`, first compare its current `data` with the backup's. If it differs (or isn't in the backup), collect it and neither write nor delete it. Otherwise: new collection lacks the id → write `map(backup doc)`, then delete the old one; new collection has it → delete the old one.
+- **Changed documents.** If any were collected: `Stopped: <n> documents changed after the backup:` (wording #22) and a list of `collection/id`.
+- **Update in place.** For `asks`, `owl`, `people`: merge only the mapped fields with `ifVersion`; on conflict re-read and retry once; skip documents already in the new form. Never delete.
+- **Verify.** Read the board again into a file and run `python3 2026-12-rename.py verify <backup> <after>`: every check in Contracts. Prints `Verify passed` (wording #23) or one `Verify failed: <check>` (wording #24) per failure.
+- **Restore plan.** Restore first builds a plan once, saved as `~/glue/backups/restore-plan-<slug8>-<…>.json`: per document id, its source (`backup` or `unmap(current)`) and target collection. Re-runs follow the saved plan. Each new-collection document is deleted only after its old-collection write is confirmed.
+- **Restore.** Export the board as `board-<slug8>-before-restore-<…>.json`. For each document id: if its current `data` equals `map(backup data)`, write the backup `data` back to the old collection; if it differs (real work after the migration) or is new, apply `unmap()` to its current data and write that. Delete the new-collection documents. For `asks`, `owl`, `people`, merge the unmapped fields back; never delete. Then `python3 2026-12-rename.py check-restore <backup> <after-restore>` compares `data` (not `version`) for every unchanged document.
+- **Which backup.** Verify and Restore always use the earliest `before-rename` backup taken after the last completed restore.
+- **Re-runs.** A stop during rename keeps the original backup and `--cleared-at`; re-run from step 2. A new `--cleared-at` and a new backup are needed only if the stop came before any write, or after a full Restore.
+- **Rehearsal.** On a throwaway artifact publishing `page-before-<date>.html`: load the real backup, run steps 1–4, stop the rename after 3 documents once and re-run, then restore. The outcome (counts, pass or fail per check, no board data) goes in `docs/migrations/2026-12-rename-rehearsal.md`.
 
 ## Contracts
-- Backup file: `{"slug": "<slug>", "takenAt": "<ISO>", "collections": {"<name>": [{"id", "data", "version"}]}}`.
-- Field map: the design's Appendix, copied into the runbook as a table, including: `ready` by `pr.state` (`merged` → `ready_to_release`, `open` → `in_progress`, none → `todo` + `readyFor: build`); `movedBy.from`/`to` by the status table; `asks.blocks.kind`; owl `focus-*` `questId`→`ticketId`, `sagaId`→`epicId`; `sweep-latest` `stale[].kind` and `finishFirst[].state`; `people.heroName`→`displayName`; `forge` `realmIds`→`projectIds` and `open[]`/`merged[]` `questId`→`ticketId`.
-- Verify checks: (1) the six moved collections are empty; (2) `asks`, `owl`, `people` counts equal the backup; (3) each new collection's count equals its old collection's backup count; (4) every id field listed in the Appendix resolves (null allowed); (5) no `state`, `kind`, `movedBy.from`, `movedBy.to`, `finishFirst[].state` value and no field name uses an old word.
+- Backup file: `{"slug", "takenAt", "collections": {"<name>": [{"id", "version", "data"}]}}`.
+- `map()` is the design's Appendix. Status map for `state`, `movedBy.from`, `movedBy.to`, `finishFirst[].state`: `rumour`→`backlog`, `planning`→`todo`, `onquest`→`in_progress`, `done`→`done`, `abandoned`→`wont_do`, and `ready` by the ticket's `pr.state`: `merged`→`ready_to_release`, `open`→`in_progress`, anything else or no PR→`todo` with `readyFor: build`. A `movedBy.from` or `movedBy.to` value of `ready` maps as `ready` would for this ticket, by its `pr.state`.
+- `unmap()` reverses it: `backlog`→`rumour`, `todo`→`planning` (or `ready` when `readyFor: build` and the backup had `ready`), `in_progress`→`onquest` (or `ready` when the backup had `ready`), `ready_to_release`→`ready`, `done`→`done`, `wont_do`→`abandoned`; field renames reversed. For documents not in the backup, ambiguous values use the first option.
+- `verify --after-release` runs only checks (1), (5) and (6), for use after the board is back in use.
+- Verify checks: (1) the six moved collections are empty; (2) `asks`, `owl`, `people` counts equal the backup; (3) each new collection's count equals its old collection's backup count; (4) every new document's `data` equals `map(backup data)`; (5) every Appendix id field resolves (null allowed); (6) no old word as a value of `state`, `kind`, `movedBy.*`, `finishFirst[].state`, nor as a field name.
 
 ## Error and edge cases
-- A write is refused by a database rule: stop, print the refusal, change nothing else.
-- The PC isn't linked (backup can't be written): stop before step 1 with `Glue folder not reachable` (wording #16).
-- A re-run after restore: step 1 takes a new backup (the old one is older than the parked-updates time).
+- A write is refused: stop, print the refusal, change nothing else.
+- PC not linked: stop before step 1 with `Glue folder not reachable` (wording #16).
+- Writes go in batches of at most 50 ops, 2 seconds apart.
 
 ## Acceptance criteria
-- AC-10.1 `core/migrations/2026-12-rename.md` exists with sections: Before the first run, 1 Backup, 2 Rename, 3 Update in place, 4 Verify, Restore, Rehearsal, Field map.
-- AC-10.2 `page-before.html` and `rules-before.json` are committed next to the runbook.
-- AC-10.3 The backup is written as `.tmp`, checked, then renamed; a mismatch deletes it and stops with wording #20.
-- AC-10.4 Step 2 refuses without a checked backup for this slug newer than the given time (wording #21).
-- AC-10.5 The three rename cases behave as in Behaviour; changed documents stop the run (wording #22) and are never deleted.
-- AC-10.6 `asks`, `owl`, `people` are never deleted by any step, including restore.
-- AC-10.7 Verify runs all five checks and reports each failure (wording #23, #24).
-- AC-10.8 The rehearsal ran on a test copy: halfway stop and re-run finished cleanly, verify passed, restore matched the backup. Results recorded in `core/migrations/2026-12-rename/rehearsal.md`.
+- AC-10.1 The runbook has: Before the first run, 1 Backup, 2 Rename, 3 Update in place, 4 Verify, Restore, Rehearsal, Field map; the script has subcommands `check-ready`, `check-backup`, `map`, `verify` (with `--after-release`), `unmap`, `check-restore`.
+- AC-10.2 Nothing under `core/migrations/` holds board data, a board slug, a Notion id or a personal repo name; `scripts/check-names.allow` lists only `core/migrations/2026-12-rename.md`, `core/migrations/2026-12-rename.py` and `core/migrations/test_2026_12_rename.py`.
+- AC-10.3 `check-backup` fails on any single changed field (unit tests), and the runbook stops with wording #20.
+- AC-10.4 Step 2 refuses without a qualifying `before-rename` backup (wording #21).
+- AC-10.5 The three rename cases behave as in Behaviour; changed documents are never deleted (wording #22).
+- AC-10.6 `asks`, `owl`, `people` are never deleted, including by restore.
+- AC-10.7 `verify` runs the six checks (unit tests per check), with wording #23, #24.
+- AC-10.8 `map()` and `unmap()` round-trip every status case in Contracts (unit tests).
+- AC-10.10 The rehearsal file records whether the declaration or the `db_rules_get` rules name collections.
+- AC-10.9 The rehearsal ran: halfway stop and re-run finished; verify passed; `check-restore` passed. Recorded in `docs/migrations/2026-12-rename-rehearsal.md`.
 
 ## Test cases
 | Layer | What | New tests |
 |---|---|---|
-| Rehearsal on test copy | the whole runbook | T1–T4 |
+| Unit (pytest, `core/migrations/test_2026_12_rename.py`) | map, unmap, checks on fixtures | U1–U5 |
+| Rehearsal on test copy | the runbook end to end | R1–R3 |
 
-- T1 → AC-10.3: corrupt the `.tmp` before the check (delete one document line). Expect wording #20 and no `.json`.
-- T2 → AC-10.4, AC-10.5: run step 2 with no backup (refused); then with a backup, stop after 3 documents, re-run (no duplicates); edit an old document, re-run (stopped, listed).
-- T3 → AC-10.6, AC-10.7: after a full run, verify passes and `asks`/`owl`/`people` counts are unchanged.
-- T4 → AC-10.8: restore, then compare the copy with the backup document by document.
+- U1 → AC-10.8: each status case maps and unmaps as in Contracts, including `ready` with `pr.state` `closed`.
+- U2 → AC-10.3: `check-backup` on two fixture files differing in one nested field fails and names it.
+- U3 → AC-10.7: `verify` on fixtures that break each check in turn.
+- U4 → AC-10.6: restore on fixtures leaves `asks`, `owl`, `people` present.
+- U5 → AC-10.2: `bash scripts/check-names.sh core/` passes.
+- R1 → AC-10.4, AC-10.5: step 2 with no backup (refused); with one, stop after 3 documents, re-run (no duplicates); edit an old document, re-run (stopped, listed).
+- R2 → AC-10.9: full run, verify passes, restore, `check-restore` passes.
+- R3 → AC-10.1: a fresh session follows the runbook from the file alone for R1.
 
 ## Files likely to change
-- `core/migrations/2026-12-rename.md`, `core/migrations/2026-12-rename/page-before.html`, `core/migrations/2026-12-rename/rules-before.json`, `core/migrations/2026-12-rename/rehearsal.md` (all new)
-- `scripts/check-names.allow` (allow `core/migrations/`)
-
-## Non-functional
-- Writes go in batches of at most 50 ops per call, waiting 2 seconds between calls (database tool limits).
+- `core/migrations/2026-12-rename.md`, `core/migrations/2026-12-rename.py`, `core/migrations/test_2026_12_rename.py` (new)
+- `docs/migrations/2026-12-rename-rehearsal.md` (new), `scripts/check-names.allow`
 
 ## Decisions
-- Rename in place with a checked backup; `asks`, `owl`, `people` never deleted (by you)
-- Runbook in `core/migrations/` so it ships with core (agent recommendation, not yet confirmed)
+- Rename in place with a content-checked backup; `asks`, `owl`, `people` never deleted (by you)
+- Captures and backups stay in `~/glue/backups/`, never in git (spec review, approved by you)
 
 ## Your actions
-- [ ] Choose wording rows 20–24
-- [ ] Approve this spec (blocks build)
+Nothing to action. Approved 2026-11-30.

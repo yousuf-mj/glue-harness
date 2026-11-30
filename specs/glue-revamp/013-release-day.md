@@ -1,52 +1,62 @@
 Glue quest: glue-013-release-day
 # 013 · Release day
 
-Status: draft
+Status: approved
 Route: feature
 Design: docs/designs/glue-revamp-plan/design.md (3.7, 7)
-Depends on: 010, 011, 012
+Depends on: 010, 011 (built, page not yet published), 012 (PR green, not merged)
 Ships in: the release itself
 
 ## Summary
-- One checklist takes the personal setup from the old names to the new ones in a single sitting, with the board frozen.
+- One checklist takes the personal setup from the old names to the new ones in one sitting, with the board frozen.
 - Both scheduled tasks are rewritten to the new names, so nothing brings the old ones back.
+- A rollback that works on claude.ai is written down before anything changes.
 - Checks the next morning and a week later confirm nothing slipped through.
-- Status: waiting for your sign-off.
+- Status: signed off 2026-11-30.
 
 ## Scope
-`docs/release/glue-revamp-round1.md`: the release-day checklist, the two rewritten task prompts, and the switch steps for the claude.ai account and the work PC. Then running it.
+`docs/release/glue-revamp-round1.md` (checklist and rollback), the current task prompts exported, the two rewritten prompts, then running it. Built before 012 merges: merging 012 is step 6 of the checklist.
 
 ## Out of scope
 - Building anything (specs 007–012)
-- Round 2
+- The 0.1.14 rollout (README "Releasing")
 
 ## Behaviour
-- **Checklist order** (each step ticked with its time in the file):
-  1. Tell Christine the board is frozen; pause "Glue catch-up" and "Owl weekly sweep"; close or reload every open board tab.
-  2. Apply every Notion Waiting row and `glue-pending/` file to the board; note the time.
-  3. Run the runbook (spec 010) steps 1–4 on the real board, giving it the time from step 2.
-  4. Publish the page from spec 011.
-  5. Merge spec 012 and publish `glue-*` 0.2.0.
-  6. On claude.ai: Check for updates on the `glue-harness` marketplace; install `glue-core` and `glue-personal`; remove `harness-core` and `harness-personal`. In Claude Code: `/reload-plugins`; `claude plugin list` shows only `glue-core@synced` and `glue-personal@synced`.
-  7. Run verify again; replace both task prompts with the files below; turn both tasks on; tell Christine the board is back.
-  8. Next morning and one week later: run verify; check the catch-up wrote only `pullRequests`, `tickets`, `epics`.
-- **Task prompts.** `docs/release/glue-catch-up.prompt.md` and `docs/release/owl-weekly-sweep.prompt.md` are today's prompts with every old collection, field and status replaced by the Appendix and status table; the catch-up matches `glue:<id>`, `ticket:<id>`, `quest:<id>`, `Glue ticket:` and `Glue quest:`.
-- **Work PC (when convenient).** `claude plugin marketplace update harness`; `claude plugin install glue-core@glue` and `glue-work@glue`; `claude plugin uninstall harness-core@harness` and `harness-work@harness`; restart; create `~/glue/owl/`. If the marketplace name doesn't resolve, `claude plugin marketplace add yousuf-mj/glue-harness` first.
-- **Stop.** If step 3 stops (backup check or changed documents), do not continue: unpause nothing, fix, and restart from step 3.
+- **Before the day.** Export the two current prompts from the scheduled-task list to `docs/release/glue-catch-up.before.md` and `docs/release/owl-weekly-sweep.before.md`. Write `glue-catch-up.prompt.md` and `owl-weekly-sweep.prompt.md`: the same instructions with every old collection, field and status replaced by the design's Appendix and status table; the catch-up matches `glue:<id>`, `ticket:<id>`, `quest:<id>`, `Glue ticket:` and `Glue quest:`.
+- **Checklist order** (each step ticked with its time and result in the file):
+  1. List every writer and stop it: tell Christine the board is frozen; pause "Glue catch-up" and "Owl weekly sweep"; close or reload every open board tab; close every other open Claude chat or session; note which **personal** claude.ai accounts have the skills (yours; Christine's if she has them). The work account is never part of this list.
+  2. Apply every Notion Waiting row and `glue-pending/` file to the board; note the time (`--cleared-at`).
+  3. In this operator session only, with no "Tell Glue" or "Park ideas" step run until step 8: run the runbook (spec 010) steps 1–4.
+  4. Publish the page from spec 011 with `publish_version`, passing `title: "Glue"` and the board's current `shared_live` value (from `get_artifact`).
+  5. In Notion "Glue missed updates", rename the `Event` option "New quest" to "New ticket".
+  6. Tag `v0.1.14` on main's current commit (the last before 0.2.0) and push the tag; then merge 012's PR.
+  7. On every personal claude.ai account from step 1 (never the work account): Check for updates on the `glue-harness` marketplace; install `glue-core` and `glue-personal`; remove `harness-core` and `harness-personal`. In Claude Code: `/reload-plugins`; `claude plugin list` shows only `glue-core@synced` and `glue-personal@synced`.
+  8. Run verify again; replace both task prompts with the `.prompt.md` files; turn both tasks on; tell Christine the board is back.
+  9. Next morning and one week later: run `verify --after-release`; check the catch-up wrote only `pullRequests`, `tickets`, `epics`.
+- **Work claude.ai account (when convenient).** Check for updates on the marketplace; install `glue-core` and `glue-work`; remove `harness-core` and `harness-work`; never install `glue-personal`.
+- **Work PC (when convenient).** `claude plugin marketplace update harness`; `claude plugin install glue-core@glue` and `glue-work@glue`; `claude plugin uninstall harness-core@harness` and `harness-work@harness`; restart; create `~/glue/owl/`. If `glue` doesn't resolve: `claude plugin marketplace add yousuf-mj/glue-harness` first.
+- **After release.** A failed `verify --after-release` at step 9 is not a rollback: run the runbook's step 2 for the listed documents, then find and switch off the writer (design 3.8).
+- **Stop rule.** If step 3 stops, unpause nothing and fix the cause. If any document was already written, keep the backup and `--cleared-at` and re-run the runbook from its step 2. Only if it stopped before any write, restart from step 2 of this checklist with a new `--cleared-at`.
+- **Rollback** (any check in steps 3–8 fails after step 3 changed data):
+  1. Pause both tasks.
+  2. Republish `~/glue/backups/page-before-<date>.html` with `publish_version`, passing `title: "Glue Side Quests"` and the current `shared_live` value.
+  3. Run the runbook's Restore.
+  4. On main, revert 012's merge and bump `harness-core`, `harness-personal`, `harness-work` to 0.1.15; on claude.ai, Check for updates, reinstall `harness-core` and `harness-personal`, remove `glue-*`.
+  5. Put back the `.before.md` prompts; rename the Notion option back; lift the freeze.
 
 ## Contracts
-- Prompts are complete standalone instructions (each scheduled run starts a fresh session).
-- The checklist file records, per step: time done, by whom, and the result line (for step 3, the verify output).
-
-## Error and edge cases
-- Any check in step 6 or 7 fails: run the rollback in the design (section 7): pause tasks, restore the page version, run the runbook's restore, reinstall `harness-*` from `v0.1.14`, put back the old prompts.
+- Prompts are complete standalone instructions (each scheduled run starts a fresh session) and each contains the personal `## Glue` block from spec 007 word for word.
+- Checklist file records per step: time, by whom, result line (verify output for steps 3, 8, 9).
 
 ## Acceptance criteria
-- AC-13.1 `docs/release/glue-revamp-round1.md` has the eight steps and the rollback, in that order.
-- AC-13.2 Both prompt files exist and contain none of the old names (`scripts/check-names.sh` run on `docs/release/` passes, allowing `quest:` and `Glue quest:` in the catch-up's matching rule).
-- AC-13.3 After step 6, `claude plugin list` on the personal PC shows `glue-core@synced` and `glue-personal@synced` and no `harness-*`.
-- AC-13.4 Verify passes at step 7, the next morning and one week later, recorded in the checklist file.
+- AC-13.1 `docs/release/glue-revamp-round1.md` has the nine steps, the stop rule, the work-PC steps and the five rollback steps, in that order.
+- AC-13.2 Both `.before.md` and both `.prompt.md` files exist; `bash scripts/check-names.sh --words docs/release/*.prompt.md` passes, with the catch-up's single matching-rule line listed in `scripts/check-names.allow`.
+- AC-13.8 Both `.prompt.md` files contain `board: 74ef3f29-ee4e-4a18-9987-c80792cc1b88` and the personal `repos:` line; the catch-up's first run after release writes at least one document or reports why it wrote none.
+- AC-13.3 After step 7, `claude plugin list` on the personal PC shows `glue-core@synced` and `glue-personal@synced` and no `harness-*`.
+- AC-13.4 `verify` passes at step 8, and `verify --after-release` the next morning and one week later, recorded in the checklist file.
 - AC-13.5 The catch-up's first run after release writes only to `pullRequests`, `tickets` and `epics`.
+- AC-13.7 Tag `v0.1.14` exists on the commit before 012's merge.
+- AC-13.6 The checklist file and both prompts are merged to main before 012's PR merges.
 
 ## Test cases
 | Layer | What | New tests |
@@ -54,15 +64,16 @@ Ships in: the release itself
 | Script | prompts free of old names | T1 |
 | Release run | steps and checks | T2 |
 
-- T1 → AC-13.2: run the name check on `docs/release/`.
-- T2 → AC-13.1, AC-13.3–13.5: run the checklist; each step's result is recorded in the file.
+- T1 → AC-13.2: the check above.
+- T2 → AC-13.1, AC-13.3–13.6: run the checklist; each result is recorded in the file.
 
 ## Files likely to change
-- `docs/release/glue-revamp-round1.md`, `docs/release/glue-catch-up.prompt.md`, `docs/release/owl-weekly-sweep.prompt.md` (new)
-- The two scheduled tasks (prompts replaced in step 7)
+- `docs/release/glue-revamp-round1.md`, `docs/release/*.before.md`, `docs/release/*.prompt.md` (new), `scripts/check-names.allow`
+- The two scheduled tasks (prompts replaced in step 8)
 
 ## Decisions
 - Freeze the board for the release; verify after the switch, next morning and after a week (by you)
+- Rollback reverts 012 and bumps to 0.1.15, because claude.ai can't install from a tag (spec review, approved by you)
 
 ## Your actions
-- [ ] Approve this spec (blocks build)
+Nothing to action. Approved 2026-11-30.
