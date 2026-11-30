@@ -6,7 +6,7 @@ description: "Private profiles of the people the user works with: one file per p
 # 🤝 People
 
 ## 0. Before anything
-Load the `me` skill and the active `profile-<name>` skill. The profile says where Glue lives. Set `G` to it, and `P` to the folder holding this skill's scripts:
+Load the `me` skill and the active `profile-<name>` skill. The profile's `## Glue` section names the Glue folder in `folder:`. Set `G` to it, and `P` to the folder holding this skill's scripts:
 - **Claude Code:** `P` is this skill's base directory.
 - **Claude app:** the skill's folder isn't on the user's computer, so the scripts live in Glue. Set `P="$G/.harness/people"`. If `$P/feed.sh` is missing, or its `people-scripts-version` line differs from this skill's copy, read `create.sh`, `feed.sh` and `template.md` from this skill's base directory and write them to `$P` with the device shell first.
 

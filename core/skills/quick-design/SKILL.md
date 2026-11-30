@@ -54,4 +54,5 @@ No goldfish review runs here. The user's reaction is the review.
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-quest` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
 
-- Event: a **Note** on the change's quest with what was chosen and a link to `chosen.png` on main. If there's no quest yet, create one in the repo's realm as `planning` with `readyFor: spec`.
+- Event: a **Note** on the change's quest with what was chosen and a link to `chosen.png` on main. If there's no quest yet and a board is set, create one in the repo's realm as `planning` with `readyFor: spec`.
+- **No board:** follow `add-to-quest`'s board rule. Under `board: none`, create, move and key nothing: no quest, no `Glue quest:` or `glue:<id>` line (existing lines stay). `add-to-quest` writes the event to `inbox.md` instead. With the profile missing, ask which profile applies, or unattended write nothing and report `Glue not updated: no profile`.

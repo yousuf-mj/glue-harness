@@ -88,5 +88,6 @@ Tell the user which specs are approved on main, with their paths and numbers, an
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-quest` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
 
-- After the drafts land on main: one quest per spec (create or link it in the saga), state `planning`, and write `Glue quest: <id>` on the spec's first lines before committing.
+- After the drafts land on main (with a board set): one quest per spec (create or link it in the saga), state `planning`, and write `Glue quest: <id>` on the spec's first lines before committing.
 - After the approval lands on main: each approved spec's quest moves to `ready`, `readyFor: build`, with the spec's path on main as a scroll. When every spec in the saga is ready, add the `write-spec` trail step.
+- **No board:** follow `add-to-quest`'s board rule. Under `board: none`, create, move and key nothing: no quest, no `Glue quest:` or `glue:<id>` line (existing lines stay). `add-to-quest` writes the event to `inbox.md` instead. With the profile missing, ask which profile applies, or unattended write nothing and report `Glue not updated: no profile`.

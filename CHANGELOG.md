@@ -53,3 +53,12 @@
 
 ## core 0.1.13 (2026-11-30)
 - The rest of the 28 Nov retro edit #1: elephant-plan's reuse check and goldfish-review's Critic search the code for what already exists
+
+## core 0.1.14 (unreleased; release PR bumps versions)
+- Board address from the profile (spec 007): both profiles get a structured `## Glue` section (`board`, `board.url`, `folder`, `repos`, `missed-updates`, `missed-updates.url`); `type:`, `path:` and `## Core version` go
+- `add-to-quest` holds the board rule: profile missing asks (or, unattended, writes nothing); `board: none` makes no board or Notion call and appends to `<folder>/inbox.md`; repo guard on `repos:`; Notion parking and catch-up only when `missed-updates` is set
+- write-spec, quick-spec, build-from-spec, quick-design, design-sync and roadmap create, move and key nothing without a board; sign-off parks ideas through the board rule
+- orchestrate-build passes the profile's `## Glue` block to builders and accepts the `inbox.md` merge line for archiving
+- journal, people and me read `folder:`
+- Update hook and `/update-harness` also update `harness-personal`
+- New `scripts/check-names.sh` (with `scripts/test_check-names.sh`) checks `core/` for board, Notion and personal repo names
