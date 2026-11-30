@@ -5,17 +5,16 @@ description: Work profile for the harness. Says where Glue lives, where docs are
 
 
 ## Glue
-type: files
-path: ~/glue/
+board: none
+folder: ~/glue/
+repos:
+missed-updates: none
 
 ## Publish
 Confluence (by hand)
 
 ## Sign-off
 me
-
-## Core version
->=0.1.0 <0.2.0
 
 ## Extra rules
 ~/glue/standing-rules.md

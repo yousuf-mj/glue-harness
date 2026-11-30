@@ -51,6 +51,8 @@ For each spec in the wave, spawn one builder agent in the background with an iso
 - The spec's path on main and the repo
 - This prompt:
 
+> <The active profile's whole `## Glue` block, copied as-is.>
+>
 > Run the `build-from-spec` skill on `<spec path>`, on a fresh branch `build/<NN>-<slug>` from the latest main. Don't merge: the build manager merges. You cannot ask the user questions. If you hit anything that build-from-spec says to stop and ask about, stop and return `BLOCKED` with the exact question and your recommended answer. <Push and open the PR when done | Stop before pushing and return `READY_FOR_PR`>. Before finishing, add a `## Findings` section at the end of the spec in your branch: what was unclear or wrong in the spec, surprises in the code, decisions you made that the spec left open, and anything the next builder should know. Return a report: status (DONE / READY_FOR_PR / BLOCKED / FAILED), branch, PR link, commits, ACs covered and by which tests, spec changes made, review findings (FIX / CONTEST / ASK counts), time from first to last commit, and anything you're unsure of. Estimate each step up front, start every recap with `Step N of M: <step>, est <time>`, and end the report with a table: step | estimate | actual | why it differed. Review with a fresh-context reviewer, never your own. Never CONTEST a CLAUDE.md rule: follow it or ask. Fix every Critical and Required review finding, or put `OPEN REQUIRED` and your reason at the top of the report. If the push is refused, retry once, then report `PUSH REFUSED` at once and wait.
 
 Start each builder on the model and effort the spec's `build_model` / `build_effort` fields name; if they're missing, use the session default.
@@ -80,7 +82,7 @@ Keep the user's view short: one line per event (started, blocked, PR ready, merg
    - What the agents did: steps that helped, steps that were wasted, anything done that wasn't asked for, review findings that were worth having vs noise
    - Usefulness: 1–5, with one sentence on why
    - Improvement candidates: each one line, tagged with the skill or file it would change (e.g. `[write-spec] require error codes in Contracts`, `[orchestrate-build] stagger schema specs`)
-3. **Archive the builder's chat**, only once all four are true: the PR is merged to main, the spec's Findings section is on main with it, the debrief is written, and Glue has the merge event. If any is missing, leave the chat open and say which one is missing.
+3. **Archive the builder's chat**, only once all four are true: the PR is merged to main, the spec's Findings section is on main with it, the debrief is written, and Glue has the merge event (under `board: none`, the `PR merged` line in `<folder>/inbox.md` counts). If any is missing, leave the chat open and say which one is missing.
    - If this session has a tool that can archive or close a chat or session, use it on that spec's builder chat. Archive only the builder chat for this spec, never the orchestrator's own chat or another spec's.
    - If there's no such tool, or it fails, post one line: "Safe to archive: <spec> builder chat" with a direct link to that chat, so the user can archive it.
    - Log it in the run file: archived, or handed to the user.
@@ -96,7 +98,7 @@ When the queue is empty, blocked, or the user stops:
 5. Recommend the next step: `retro` once a round has shipped, or the `write-spec` / `quick-spec` runs the drafts need.
 
 ## Tell Glue (last step, every time)
-When this skill finishes, before the final reply, run `add-to-quest` so Glue shows what happened. A finished run that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
+When this skill finishes, before the final reply, run `add-to-quest` so Glue shows what happened. A finished run that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on. Follow `add-to-quest`'s board rule: under `board: none` it writes to `inbox.md`, and with the profile missing it asks which profile applies.
 - Every spec closed in this run has had its PR events applied.
 - Add a **Note** to each saga the run touched, with the run file's path and the top improvement candidate.
 

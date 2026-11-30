@@ -5,6 +5,7 @@
   claude plugin marketplace update harness >/dev/null 2>&1 &&
   claude plugin update harness-core@harness >/dev/null 2>&1
   claude plugin update harness-work@harness >/dev/null 2>&1
+  claude plugin update harness-personal@harness >/dev/null 2>&1
 } || true
 echo "harness: checked for updates (new versions load next session)"
 exit 0

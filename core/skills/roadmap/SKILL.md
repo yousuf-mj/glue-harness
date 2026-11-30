@@ -59,4 +59,5 @@ If dates slip or scope changes, show the options (cut scope, move dates), let th
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-quest` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
 
-- After a plan or status sync: make each touched quest's state match its spec status (draft = planning, ready/approved = ready, in-progress = onquest, done = done), forward only, following add-to-quest's move rules.
+- After a plan or status sync: make each touched quest's state match its spec status (draft = planning, ready/approved = ready, in-progress = onquest, done = done), forward only, following add-to-quest's move rules. With a board set only.
+- **No board:** follow `add-to-quest`'s board rule. Under `board: none`, create, move and key nothing: no quest, no `Glue quest:` or `glue:<id>` line (existing lines stay). `add-to-quest` writes the event to `inbox.md` instead. With the profile missing, ask which profile applies, or unattended write nothing and report `Glue not updated: no profile`.

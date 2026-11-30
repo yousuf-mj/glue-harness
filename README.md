@@ -26,6 +26,20 @@ The app doesn't run hooks, so core skills load `me` and `profile-work` as their 
 ## Profiles
 One core, many profiles. Each profile is `profiles/<name>/` with one skill, `profile-<name>`, plus a hook that loads it in Claude Code. Install core plus exactly one profile per setup. On a personal laptop install `harness-personal` (`profiles/personal`) instead of `harness-work`.
 
+### Glue
+Each profile skill has a `## Glue` section that says where Glue lives. One `key: value` line per key; a missing key counts as unset. Core skills read these keys and never name a board, Notion database or repo themselves (`bash scripts/check-names.sh` checks `core/` for them).
+
+| Key | Value |
+|---|---|
+| `board` | The Glue board's artifact slug, or `none`. With `none`, no skill creates, moves or keys quests, and events go to `<folder>/inbox.md` |
+| `board.url` | The board's link (only when `board` is set) |
+| `folder` | The private Glue folder, for example `~/glue/` |
+| `repos` | Comma-separated `owner/name` repos whose events may reach the board; may be empty |
+| `missed-updates` | Notion data source for parked board updates, or `none` |
+| `missed-updates.url` | The Notion page link (only when `missed-updates` is set) |
+
+With no profile, or two, a skill asks which profile applies; unattended, it writes nothing and reports `Glue not updated: no profile`. The full rule is in `add-to-quest`.
+
 ### Connectors
 Each profile skill has a `## Connectors` section that names the mail and calendar tools for that setup. One `key: value` line per key; the value is the tool name, with any call notes in brackets.
 
