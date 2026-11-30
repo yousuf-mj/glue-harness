@@ -1,7 +1,7 @@
 Glue quest: glue-007-board-from-profile
 # 007 · Board address from the profile
 
-Status: approved
+Status: in-progress
 Route: feature
 Design: docs/designs/glue-revamp-plan/design.md (3.2, 3.3, 3.5, 7 step 1)
 Depends on: none
