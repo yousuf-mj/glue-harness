@@ -5,7 +5,7 @@ description: "Project manager for Yousuf's work: asks for one focus, challenges 
 
 # 🦉 Owl
 
-Owl keeps Yousuf (and Christine) on track. It watches Glue, the repo, the project docs and recent chats, and does four jobs:
+Owl keeps Yousuf (and Christine) on track. It watches Glue, the repos in the profile, the project docs and recent chats, and does four jobs:
 
 1. **Focus**: at the start of a working session, recommend what to work on and ask for one focus.
 2. **Hand-off check**: after every pipeline skill, check nothing was left un-updated.
@@ -100,9 +100,9 @@ Then add **⭐ Owl's pick**: one item and one line of why. Prefer, in order: any
 
 ## 2. Hand-off check (after every pipeline skill)
 
-add-to-quest calls this at its end. Run the checklist for the stage that just finished. Fix what can be fixed safely (Glue fields, notes). For anything else, list it for the user.
+add-to-quest calls this at its end. Run the checklist for the stage that just finished. Fix what can be fixed safely (Glue fields and quest notes, board only). For anything else, list it for the user.
 
-**Under `board: none`**, keep every row but skip, with no ❌, the parts that need the board: "saga in Glue with a trail step", "Glue trail step", "every idea in the doc is a rumour quest", "one Glue quest per spec, `Glue quest:` on the spec", "quest moved", "post-deploy steps written as a quest note", "or left as a quest", and fixing Glue fields. Post-deploy steps and retro leftovers go to `inbox.md` as lines through `add-to-quest` instead.
+**Under `board: none`**, keep every row but skip, with no ❌, the parts that need the board: "saga in Glue with a trail step", "Glue trail step", "every idea in the doc is a rumour quest", "one Glue quest per spec, `Glue quest:` on the spec", "quest moved", "post-deploy steps written as a quest note", "or left as a quest", and fixing Glue fields. Post-deploy steps and retro leftovers go to `inbox.md` instead: append each as the board rule's step 3 says, without running `add-to-quest` (so the hand-off doesn't run again).
 
 | Stage | Check |
 |---|---|
@@ -137,7 +137,7 @@ For each item, at most 8 per sweep, oldest first, ask for one choice:
 - 🅿️ **Park**: add a note "Parked <date>: <reason>". It returns in 4 weeks
 - 🗑️ **Drop**: move the quest to `abandoned` and set the doc's Status to "Dropped". Only with the user's explicit yes
 
-**Under `board: none`**, the sweep lists exactly: (a) lines in `<folder>/inbox.md` whose leading date is 14+ days ago and that aren't ticked (`- [x]`), and (b) files under `<folder>/projects/` last modified 14+ days ago whose `**Status:**` line says ideas, draft or paused. Pick up and Park work as above (a park note goes on the line or file); Drop ticks the inbox line or sets the doc's Status to "Dropped", only with the user's explicit yes.
+**Under `board: none`**, the sweep lists exactly: (a) lines in `<folder>/inbox.md` whose leading date is 14+ days ago and that aren't ticked (`- [x]`), and (b) files under `<folder>/projects/` last modified 14+ days ago whose `**Status:**` line says ideas, draft or paused. Pick up works as above. Park records `{id, choice: 'park', at}` in `sweep-latest`'s `decided` and changes neither the line nor the file; the sweep skips items parked less than 28 days ago. Drop rewrites the inbox line as `- [x] YYYY-MM-DD · …` or sets the doc's Status to "Dropped", only with the user's explicit yes.
 
 Write the result to `owl/sweep-latest` (`<folder>/owl/sweep-latest.md` under `board: none`). In an unattended run, don't decide anything: write the list to `sweep-latest` and stop. Owl shows it at the next focus.
 

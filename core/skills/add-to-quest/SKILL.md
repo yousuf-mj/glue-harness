@@ -76,7 +76,7 @@ Stage names on the trail: discover, shape, ux-design, ui-design (also for devex-
 With a board set only (board rule, step 3). For each spec file, link an existing quest in the saga or create one `{title, realmId, sagaId, state: 'planning', heroIds: [], due: null, size, desc, scrolls: [], readyFor: null, pending: false, createdAt, updatedAt}`, then write `Glue quest: <id>` on the spec's first lines. build-from-spec puts `glue:<id>` in the PR body.
 
 ## 5. Hand to owl
-After writing to Glue (the board, or `inbox.md` under `board: none`), run the **owl** skill's hand-off check (its section 2) for the stage that just finished, plus its time check (section 3). If owl isn't available, say so in one line and carry on.
+After writing to the board, or the `inbox.md` line from the board rule's step 3, and only for a finished stage or PR event: skip it for `Idea` and `Note` events and when owl's hand-off called this skill. run the **owl** skill's hand-off check (its section 2) for the stage that just finished, plus its time check (section 3). If owl isn't available, say so in one line and carry on.
 
 ## 6. Reply
 One line: what changed on the board (saga or quest, from → to), the slip left for a founder to pick, or the line added to `inbox.md`. Add one more line if updates were parked in Notion (with the error) or caught up from it (how many).
