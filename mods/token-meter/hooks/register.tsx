@@ -359,13 +359,13 @@ export const register: Register = on => {
       <Box key="warm" flexDirection="row" alignItems="center" gap={1}>
         <Svg
           source={switchSvg(w, !hasReading, isPhone)}
-          alt={w.mode === 'off' ? 'Switch off' : w.mode === 'paused' ? 'Switch on, paused' : 'Switch on'}
+          alt={labelOf(w, now)}
           width={isPhone ? 34 : 26}
           height={isPhone ? 20 : 15}
         />
-        <Button key="keep-warm" plain label={labelOf(w, now)} onPress={press}>
-          <Text color={w.mode === 'on' && hasReading ? T.text : T.muted}>Keep warm</Text>
-        </Button>
+        {/* The desktop app draws a plain Button's label, so the label is the visible text;
+            the state is in the switch's alt text just before it. */}
+        <Button key="keep-warm" plain label="Keep warm" onPress={press} />
         {status.text ? <Text color={status.isError ? T.danger : T.muted}>{status.text}</Text> : null}
       </Box>
     )
@@ -385,7 +385,7 @@ export const register: Register = on => {
               : ''
       const tight = aheadOf(five) !== null && aheadOf(week) !== null
       return (
-        <Box flexDirection="column" backgroundColor={T.bg} paddingX={1}>
+        <Box flexDirection="column" paddingX={1}>
           <Box flexDirection="row" justifyContent="space-between" alignItems="center">
             {gauge(five, '5h', false)}
             {gauge(week, 'Wk', tight)}
@@ -406,7 +406,7 @@ export const register: Register = on => {
     }
 
     return (
-      <Box flexDirection="row" alignItems="center" gap={2} backgroundColor={T.bg} paddingX={1}>
+      <Box flexDirection="row" alignItems="center" gap={2} paddingX={1}>
         {gauge(five, '5h', false)}
         {gauge(week, 'Week', false)}
         <Box flexGrow={1} />

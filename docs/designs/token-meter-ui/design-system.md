@@ -6,7 +6,7 @@ Direction chosen: **A · Menu-bar meters, with ring gauges and a pace tick** (20
 - Drawn by a `ui.render` hook on `AbovePrompt`. Elements: `Box`, `Text`, `Button`, `Svg` from `$.ui.resolve(e)`.
 - Rings are `Svg` (desktop, mobile, VS Code). The terminal has no `Svg`, so it gets the text fallback (see screens.md).
 - An `Svg` is drawn as an image and can't read the app's CSS, so every colour below is a fixed hex value. The bar is always dark, even when the app is in light mode. That is deliberate: the brief asks for a dark bar.
-- **Change from the directions:** the bar now has its own `bar-bg` strip (radius 8) so it stays dark on a light app. On the dark app it reads as a slightly deeper band.
+- **Change after use (2026-11-27):** the bar no longer draws its own `bar-bg` strip. It sat as a darker block inside the band's lighter frame, and a mod can't colour that frame, so the bar now takes the band's colour. `bar-bg` stays as the halo colour behind the pace tick and the knob colour. On a light app theme the light text would lose contrast; the app is used in dark mode.
 
 ## Colour tokens (dark only)
 Components use these semantic tokens only. Scales (50-950, OKLCH, even lightness steps) are in `tokens.json`.
