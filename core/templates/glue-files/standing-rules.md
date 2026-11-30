@@ -1,3 +1,3 @@
-# Standing rules (work)
+# Standing rules
 
 - UK spelling
