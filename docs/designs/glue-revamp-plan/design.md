@@ -120,7 +120,7 @@ repos: <owner/name>, ... (repos owl and add-to-glue may read)
 missed-updates: <Notion data source> | none
 ```
 
-- **glue-personal:** `board: 74ef3f29-ee4e-4a18-9987-c80792cc1b88`, `folder: ~/glue/`, `repos: yousuf-mj/playground-app`, `missed-updates: collection://41c69e9e-1be4-81b6-bb7a-000b29671d6d`.
+- **glue-personal:** `board: 74ef3f29-ee4e-4a18-9987-c80792cc1b88`, `folder: ~/glue/`, `repos: yousuf-mj/playground-app, yousuf-mj/glue-harness`, `missed-updates: collection://41c69e9e-1be4-81b6-bb7a-000b29671d6d`.
 - **glue-work:** `board: none`, `folder: ~/glue/`, `repos:` (empty for now), `missed-updates: none`.
 
 **Which profile is active.** In Claude Code, the profile plugin's session-start hook prints it, so it's in context. In the Claude app there's no hook, so a skill loads the one `profile-*` skill the session lists. If both `profile-personal` and `profile-work` are listed, or neither is, the profile counts as missing (3.3 step 2). Each machine and each claude.ai account installs exactly one profile plugin.
@@ -398,6 +398,15 @@ Built from the board's stored documents on 30 Nov. Document ids don't change. Fi
 | `people` | `people` | `heroName` → `displayName` | none |
 
 Verify checks these id fields: `projectId`, `epicId`, `ticketId`, `projectIds[]`, `pullRequests.open[].ticketId`, `pullRequests.merged[].ticketId`, `owl` focus `ticketId` and `epicId`, `asks.blocks.id`, and `inbox.chip.options[]`. Null is allowed.
+
+## Changes from spec review (2026-11-30, approved by you)
+- 0.1.14 ships from a `release/0.1.14` branch in one release PR, so profiles and core arrive together; merging to main is releasing.
+- Folder users (`journal`, `people`, `me`) read `folder:` from 0.1.14 (spec 007), not 0.2.0.
+- The personal `repos:` includes `yousuf-mj/glue-harness`.
+- Migration captures, backups and the built page stay in `~/glue/backups/`; only the runbook and its script are in `glue-core`.
+- The backup and restore are checked by a script, field by field; restore keeps work done after the migration.
+- Rollback on claude.ai reverts the 0.2.0 merge and bumps `harness-*` to 0.1.15 (claude.ai can't install from a tag); the page is rolled back by republishing the captured page.
+- `harness` is not in the word check.
 
 ## Decisions
 - Full rename of stored data to Project / Epic / Ticket: the same model works if work gets a board later; Christine knows Jira (by you)
