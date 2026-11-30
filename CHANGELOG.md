@@ -65,3 +65,6 @@
 - One folder template for both profiles: titles drop "(work)", and it gains `owl/` and `backups/` (spec 009)
 - Profile hooks say how to create a missing `~/glue/`, or that standing rules weren't loaded when the folder has no `standing-rules.md`; they never write to disk (spec 009)
 - `docs/release/0.1.14.md`: the release checklist (spec 009)
+- Owl reads the board, repos and Notion source from the profile's `## Glue` (spec 008). Under `board: none` it keeps focus and sweep records as files in `<folder>/owl/`, gathers from `inbox.md`, the journal and `owl/`, skips the board rows of the hand-off checklist, and sweeps stale `inbox.md` lines and `projects/` docs. Empty `repos:` gives `No repos set in the profile`
+- `add-to-quest` hands off to owl under `board: none` again, now that owl supports it
+- `bash scripts/check-names.sh` passes on `core/`
