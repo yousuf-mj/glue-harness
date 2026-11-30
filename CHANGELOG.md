@@ -45,3 +45,8 @@
 - Owl uses today's calendar: a `📅 Free:` line before the buckets, a budget capped at the next meeting minus 5, the next meeting on the time line, and "wrap up or park?" 10 minutes before it. It creates a focus block or a reminder only on an explicit yes, and stores only start, end and subject
 - People and journal read `calendar.search` from `## Connectors`
 - harness-work 0.1.5: `## Connectors` for Microsoft 365, working day 09:00–18:00
+
+## core 0.1.12 (2026-11-30)
+- Retro edits from 28 Nov (saved in the Claude app, now in the repo): sign-off checks the code and asks how it runs today, lands every stage in repo and Project with `status.md`, one chat per stage, listening rules; ux-design keeps to flows and wireframes; ui-design owns the one wording table and canvas comments; retro asks the five new questions
+- Retro edits approved 29 Nov: orchestrate-build push pre-flight, `OPEN REQUIRED` and `PUSH REFUSED`, plain-text asks; write-spec wording rows for every string and local/cloud effort
+- New personal profile, `harness-personal`: Glue on claude.ai, Gmail, Notion Calendar
