@@ -50,3 +50,6 @@
 - Retro edits from 28 Nov (saved in the Claude app, now in the repo): sign-off checks the code and asks how it runs today, lands every stage in repo and Project with `status.md`, one chat per stage, listening rules; ux-design keeps to flows and wireframes; ui-design owns the one wording table and canvas comments; retro asks the five new questions
 - Retro edits approved 29 Nov: orchestrate-build push pre-flight, `OPEN REQUIRED` and `PUSH REFUSED`, plain-text asks; write-spec wording rows for every string and local/cloud effort
 - New personal profile, `harness-personal`: Glue on claude.ai, Gmail, Notion Calendar
+
+## core 0.1.13 (2026-11-30)
+- The rest of the 28 Nov retro edit #1: elephant-plan's reuse check and goldfish-review's Critic search the code for what already exists

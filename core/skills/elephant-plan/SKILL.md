@@ -13,6 +13,7 @@ Skip the pipeline for one-line fixes or bugs you can fix in one shot. Say so and
 
 ## 1. Ground yourself
 - Read the code near the change, plus any existing `GLOSSARY.md`, `docs/adr/`, `docs/designs/` and `specs/`.
+- **Reuse check.** For every new table, status, token, job or flow the inputs propose, search the code for something that already does it (schema enums and statuses, services, existing claim, sign-in and reversal paths). Write a "Reused from the code" list in the design doc with file paths, and give each new mechanism one line on why the existing one doesn't fit.
 - Note the existing terms, module boundaries and conventions you must respect.
 
 ## 2. Grill the user
