@@ -19,8 +19,8 @@ The journal looks back. Owl looks forward. Don't plan, prioritise or challenge h
 
 ## Where the file lives
 
-- Glue folder: the `Glue` path in the active profile (work: `~/glue/`). Set `G` to it.
-  - Claude Code: read and write `~/glue/journal/` directly.
+- Glue folder: `folder:` in the active profile's `## Glue` section (for example `~/glue/`). Set `G` to it.
+  - Claude Code: read and write `$G/journal/` directly.
   - Claude app: use the device shell on the connected `glue` folder (`$HOME/mnt/glue/journal/`). If the folder isn't connected, say so in one line and ask him to connect it. Don't fall back to the artifact or Project docs: they are slow, and that's why this skill exists.
 - One file per day: `journal/YYYY-MM-DD.md` (London time). Create `journal/` and the day file if missing.
 - Journal files stay in Glue. Nothing in Glue goes to GitHub.

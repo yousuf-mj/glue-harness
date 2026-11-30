@@ -31,7 +31,7 @@ These rules apply to every stage that calls sign-off, from its first message to 
 - **Challenge once, before the decision, with evidence.** If the user adds scope, starts something new while work is unfinished, or picks against the recommendation, ask "why this, why now?" once, name what it pushes back and the evidence for your concern. Then accept the answer. Never re-open a decision already made in this stage or in the decision log. Criticise the plan, never the person. Never soften a real problem.
 - **Never ask twice.** Before any question or challenge, check the stage's decision list (`status.md`) and the decision log. If it's answered there, use it.
 - **No silent assumptions.** An unanswered question stays open: list it under Your actions and treat whatever depends on it as blocked. Never write "assumed" and carry on.
-- **Park ideas.** A new idea mid-stage goes to Glue `dumps` in one line. Then go back to the stage.
+- **Park ideas.** A new idea mid-stage goes to Glue in one line, through `add-to-quest`'s board rule: the board's `dumps`, or `inbox.md` under `board: none`. Then go back to the stage.
 - **Make time visible.** At sign-off, show agent time used against the estimate as numbers.
 - **No surprises.** Keep this layout every time. Flag any change to plan or format before making it.
 - **Easy to read.** Short chunks, clear headings, emoji markers, a light tone. At most 3 items per list in chat.

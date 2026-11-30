@@ -53,3 +53,18 @@
 
 ## core 0.1.13 (2026-11-30)
 - The rest of the 28 Nov retro edit #1: elephant-plan's reuse check and goldfish-review's Critic search the code for what already exists
+
+## core 0.1.14, harness-personal 0.1.1, harness-work 0.1.6 (2026-11-30)
+- Board address from the profile (spec 007): both profiles get a structured `## Glue` section (`board`, `board.url`, `folder`, `repos`, `missed-updates`, `missed-updates.url`); `type:`, `path:` and `## Core version` go
+- `add-to-quest` holds the board rule: profile missing asks (or, unattended, writes nothing); `board: none` makes no board or Notion call and appends to `<folder>/inbox.md`; repo guard on `repos:`; Notion parking and catch-up only when `missed-updates` is set
+- write-spec, quick-spec, build-from-spec, quick-design, design-sync and roadmap create, move and key nothing without a board; sign-off parks ideas through the board rule
+- orchestrate-build passes the profile's `## Glue` block to builders and accepts the `inbox.md` merge line for archiving
+- journal, people and me read `folder:`
+- Update hook and `/update-harness` also update `harness-personal`
+- New `scripts/check-names.sh` (with `scripts/test_check-names.sh`) checks `core/` for board, Notion and personal repo names
+- One folder template for both profiles: titles drop "(work)", and it gains `owl/` and `backups/` (spec 009)
+- Profile hooks say how to create a missing `~/glue/`, or that standing rules weren't loaded when the folder has no `standing-rules.md`; they never write to disk (spec 009)
+- `docs/release/0.1.14.md`: the release checklist (spec 009)
+- Owl reads the board, repos and Notion source from the profile's `## Glue` (spec 008). Under `board: none` it keeps focus and sweep records as files in `<folder>/owl/`, gathers from `inbox.md`, the journal and `owl/`, skips the board rows of the hand-off checklist, and sweeps stale `inbox.md` lines and `projects/` docs. Empty `repos:` gives `No repos set in the profile`
+- `add-to-quest` hands off to owl under `board: none` again, now that owl supports it
+- `bash scripts/check-names.sh` passes on `core/`

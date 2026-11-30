@@ -96,7 +96,8 @@ When it runs unattended, change statuses only. Never delete. End with the list w
 When this skill finishes, before the final reply, run `add-to-quest`. If Glue can't be reached, say so in one line and carry on.
 
 - Mode 1 and Mode 2: a **Note** on the change's quest, e.g. "Designs synced: 2 live, 1 outdated", with a link to the register on main.
-- Mode 3 and Mode 4: a **Note** on the design-upkeep quest in the repo's realm (create it as `planning` if there isn't one) with the counts and what is waiting for approval.
+- Mode 3 and Mode 4: a **Note** on the design-upkeep quest in the repo's realm (create it as `planning` if there isn't one and a board is set) with the counts and what is waiting for approval.
+- **No board:** follow `add-to-quest`'s board rule. Under `board: none`, create, move and key nothing: no quest, no `Glue quest:` or `glue:<id>` line (existing lines stay). `add-to-quest` writes the event to `inbox.md` instead. With the profile missing, ask which profile applies, or unattended write nothing and report `Glue not updated: no profile`.
 
 ## Reply
 Three parts, each short:

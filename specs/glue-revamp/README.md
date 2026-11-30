@@ -10,9 +10,9 @@ Design: [docs/designs/glue-revamp-plan/design.md](../../docs/designs/glue-revamp
 
 | ID | Title | Status | Depends on | Ships in |
 |---|---|---|---|---|
-| [007](007-board-from-profile.md) | Board address from the profile | approved | none | 0.1.14 |
-| [008](008-owl-without-board.md) | Owl without a board | approved | 007 | 0.1.14 |
-| [009](009-glue-folder.md) | Glue folder template | approved | none | 0.1.14 |
+| [007](007-board-from-profile.md) | Board address from the profile | done | none | 0.1.14 |
+| [008](008-owl-without-board.md) | Owl without a board | done | 007 | 0.1.14 |
+| [009](009-glue-folder.md) | Glue folder template | done | none | 0.1.14 |
 | [010](010-migration-runbook.md) | Board migration runbook | approved | 009 | release day |
 | [011](011-board-page.md) | Board page on the new names | approved | 010 | release day |
 | [012](012-core-rename.md) | Core rename to Glue (0.2.0) | approved | 007, 008 | 0.2.0 |

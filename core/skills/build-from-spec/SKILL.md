@@ -65,6 +65,7 @@ For `Route: feature` specs, the review is one round and replaces the usual triag
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-quest` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
 
-- At the gate: read `Glue quest: <id>` from the spec and move that quest to `onquest`. If the spec has no quest, create one in the repo's realm and add the line to the spec.
-- In the PR body: include `glue:<id>`.
+- At the gate (with a board set): read `Glue quest: <id>` from the spec and move that quest to `onquest`. If the spec has no quest, create one in the repo's realm and add the line to the spec.
+- In the PR body (with a board set): include `glue:<id>`.
 - When the PR opens: **PR opened** event. When it merges: **PR merged** event (quest to `ready`; it becomes `done` after a successful deploy).
+- **No board:** follow `add-to-quest`'s board rule. Under `board: none`, create, move and key nothing: no quest, no `Glue quest:` or `glue:<id>` line (existing lines stay). `add-to-quest` writes the event to `inbox.md` instead. With the profile missing, ask which profile applies, or unattended write nothing and report `Glue not updated: no profile`.
