@@ -1,6 +1,6 @@
 ---
 name: "ux-design"
-description: "Design how a product works for its users before any visuals: users and jobs, journeys, task flows with error paths, information architecture, wireframes, states and microcopy. Feeds ui-design."
+description: "Design how a product works for its users before any visuals: users and jobs, journeys, task flows with error paths, information architecture, wireframes and screen concepts with states. Wording is left to ui-design. Feeds ui-design."
 ---
 
 # UX Design
@@ -72,14 +72,11 @@ Save answers to `brief.md`. Mark anything not backed by the user or evidence as 
 - A state inventory for every screen: loading, empty first use, empty no results, partial data, error, offline, permission denied, success.
 - Interaction details: what gives feedback within 0.1s, what shows progress past 1s, what lets the user leave and come back for anything longer.
 
-## 6. Microcopy and wording table
-List every word that carries the flow: navigation, screen titles, labels, button text (verbs), placeholders, empty states, errors (what happened, why, how to fix), confirmations and notifications. Put each one in `docs/designs/<slug>-wording.md` following `sign-off` step 3: the industry standard (and which products use it), a plainer option, and a product-voice option, with one recommended. The user chooses. Wireframes show only chosen wording. `copy.md` lists the chosen wording and links the table.
-
-If `docs/review-packs/usability/` exists, write every row to pass its `checklist.md` (buttons, errors, empty states, confirmations, forms, AI labels) and follow its `house-rules.md`. For each element, check the five parts: what it is, why it is there, what happens when used, what feedback follows, and how to recover. Option C uses `docs/voice.md` when it exists. Tone follows the moment: no playfulness in errors, data loss, payments or anything about harm.
-
-**Where help goes.** Anything a user needs to finish the task goes on screen (label, hint or inline text), never only in a tooltip or article. Tooltips hold optional extras for one control. Troubleshooting, concepts and branching tasks go in a help article, written to `docs/review-packs/comprehension/checklist.md` (Microsoft Writing Style Guide base). List any article needed in `copy.md`.
-
-Do this before the wireframes are final, not after, so you don't redo screens.
+## 6. Keep it light: flows, wireframes, concepts
+UX is for understanding what the design needs, not for polishing it. The output is flow diagrams, greyscale wireframes and rough screen concepts the user can react to.
+- **Labels are placeholders.** Write plain working labels and mark them as placeholders. Don't make a wording table here: `ui-design` makes it once the screens settle.
+- **Where help goes.** Note on the wireframe anything a user needs on screen to finish the task (label, hint or inline text). Note any help article needed. The words come later.
+- Prefer one round of wireframes the user reacts to over long written specs of each screen.
 
 ## 7. Critique
 - Self-check against usability heuristics: visibility of status, match to the user's language, control and undo, consistency, error prevention, recognition over recall, minimal cognitive load, helpful errors. Also keyboard and screen-reader order.
@@ -89,7 +86,7 @@ Do this before the wireframes are final, not after, so you don't redo screens.
 - For full-size work, write a short usability test plan: 3-5 tasks to try with 3-5 real users.
 
 ## 8. Sign off and hand off
-Run `sign-off`: the summary, wording rows still open, decisions, and your actions. Then wait for an explicit approval and log the decisions and any corrections. Only then tell the user the UX is ready. `ui-design` takes the screens, states and copy from here and adds the visual design. `elephant-plan` links `docs/designs/<slug>-ux/` and the shape pitch.
+Run `sign-off`: the summary, decisions, and your actions. Then wait for an explicit approval and log the decisions and any corrections. Only then tell the user the UX is ready. `ui-design` takes the screens and states from here, adds the visual design, and makes the wording table. `elephant-plan` links `docs/designs/<slug>-ux/` and the shape pitch.
 
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-quest` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.

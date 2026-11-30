@@ -55,6 +55,7 @@ Any user-facing text in Behaviour, Contracts or acceptance criteria quotes the c
 Rules:
 - No "should probably", "etc.", "handle errors appropriately" or TBD. If you can't make it exact, it's an open question; ask the user.
 - Every behaviour in the design that falls in this slice appears as an AC. Nothing in the spec contradicts the design; if the design was wrong, fix the design first and say so.
+- Every string a person reads has a wording row, including error, review, offline and email text. Each wording row handed to a later spec appears in that spec's Behaviour. `effort:` holds the raw estimate and both results, local and cloud.
 - Keep each spec small enough to build in one session. Aim for under 300 lines, and split it if it's longer.
 - Be exact about behaviour and contracts between slices, and leave the rest to the builder. Name files, not line numbers. Don't name CSS classes, helpers or private types unless another slice depends on them.
 - For UI, the spec covers laptop and phone, and links the screens that show both. Linked screens, PNGs and briefs must be files in the repo, not chat attachments.

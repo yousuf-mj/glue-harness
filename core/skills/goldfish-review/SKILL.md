@@ -50,7 +50,7 @@ Consistency is a checklist for you, not a reviewer: every screen and state has a
 
 ## Mode: doc (design doc or spec)
 - **Comprehension**: "Read this and the files it references. In your own words, what is it trying to accomplish, and how? List anything ambiguous." A restatement that differs from the intent marks unclear text.
-- **Critic**: "As an expert technical reviewer, list everything this missed: faulty assumptions, unhandled edge cases and failure modes, and any simpler design that would do the job."
+- **Critic**: "As an expert technical reviewer, list everything this missed: faulty assumptions, unhandled edge cases and failure modes, and any simpler design that would do the job. Search the repo for anything that already does what this proposes (statuses, tables, services, flows), and flag every new mechanism the code already has, with file paths." Give the Critic the repo path whenever one exists.
 - **Readiness**: "You must implement this in one pass from these files alone. What information is missing that would stop you?" For specs, also: "Is every acceptance criterion binary and testable?" and an **assumption hunt**: "List every sentence that guesses, defers to the owner ('assumed', 'to confirm', 'probably'), or leaves a UI default unstated, and every other ready or in-flight spec or existing test this one could collide with. Each is a blocker until answered."
 
 With packs: when the doc is user help (an article, guide or troubleshooting page), the Comprehension reviewer uses the comprehension pack. On a shape pitch or design doc for new work, also run the Adoption reviewer.

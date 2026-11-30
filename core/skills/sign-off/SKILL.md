@@ -28,7 +28,9 @@ The slug is the saga slug: the doc folder prefix, e.g. `docs/designs/<slug>-ux/`
 These rules apply to every stage that calls sign-off, from its first message to its hand-off. They come from neurodiversity workplace research and Yousuf asked for them.
 - **Literal and direct.** Say exactly what you mean. Give instructions as statements ("Choose rows 4 and 7"), not soft questions. No sarcasm, idioms or hints.
 - **One thing at a time.** One question per message. Never ask about two stages at once.
-- **Challenge once.** If the user adds scope, starts something new while work is unfinished, or picks against the recommendation, ask "why this, why now?" once and name what it pushes back. Then accept the answer. Criticise the plan, never the person. Never soften a real problem.
+- **Challenge once, before the decision, with evidence.** If the user adds scope, starts something new while work is unfinished, or picks against the recommendation, ask "why this, why now?" once, name what it pushes back and the evidence for your concern. Then accept the answer. Never re-open a decision already made in this stage or in the decision log. Criticise the plan, never the person. Never soften a real problem.
+- **Never ask twice.** Before any question or challenge, check the stage's decision list (`status.md`) and the decision log. If it's answered there, use it.
+- **No silent assumptions.** An unanswered question stays open: list it under Your actions and treat whatever depends on it as blocked. Never write "assumed" and carry on.
 - **Park ideas.** A new idea mid-stage goes to Glue `dumps` in one line. Then go back to the stage.
 - **Make time visible.** At sign-off, show agent time used against the estimate as numbers.
 - **No surprises.** Keep this layout every time. Flag any change to plan or format before making it.
@@ -53,6 +55,10 @@ Before a stage asks its first question, read `docs/decisions/<slug>.md` if it ex
 - The latest entry: what was decided last and what is still open.
 
 Say in one line which standing rules you are applying ("Applying 3 standing rules: UK spelling, 'Sign in' not 'Log in', no modal confirmations"). Don't re-ask anything the log already answers.
+
+**Check the code before designing anything new.** In discover, shape, ux-design and elephant-plan, before proposing a new mechanism (a table, a status, a flow, a job, a token), search the repo for anything that already does it or most of it: statuses and enums in the schema, services, existing flows and their tests. List what can be reused, with file paths, in the stage's doc. A new mechanism needs one line saying why the existing one doesn't fit.
+
+**Ask how it runs today.** Before designing a process, walk one real occurrence with the user: how people pay, what gets counted, who does each step, what devices are used. Record the answers as facts in the stage's `status.md`.
 
 ## 2. Layout of every doc the user reads
 Every doc a stage writes for the user (brief, decision, pitch, flows, design system, devex contract, design doc, spec, spec index, retro) follows this layout. Put it after any header lines the skill requires, such as `Status:` and `Glue quest:`.
@@ -162,6 +168,12 @@ Rules:
 
 ## 6. Before showing anything
 Check each standing rule that applies to this stage was followed. If one wasn't, fix it first and don't show the slip. This is how a correction made once stays made.
+
+## 7. Hand-off: land everywhere, then a new chat
+Every stage, from discover onwards, ends the same way:
+1. **Repo and Project, both.** Write the stage's docs to `docs/designs/<slug>-<stage>/` on main (docs-only) and the same files to the Project (`research/<slug>-<stage>/`). Reviews, notes, options and raw concepts go too: history is kept, never trimmed.
+2. **`status.md` in the stage folder.** Where things stand: what's decided (one line each, who decided), what's open and who must answer, which copy is current (repo, Project, canvas), and the next stage. Update it at every sign-off.
+3. **New chat for the next stage.** Don't run the next stage in this chat. Start it in a new session from the stage's docs (a scheduled task is fine) and post the direct link to that session in this chat. Long chats get compacted and lose detail.
 
 ## What retro does with this
 `retro` reads every decision log for the round. It groups corrections by stage and by kind, asks why the agent got it wrong, and turns repeated corrections into edits to the skills themselves. A rule that holds across projects moves out of the logs and into the skill that kept getting it wrong. Retro also reviews the tiers: a kind of decision moves down a tier after a round with no corrections to it, and up a tier after two corrections.
