@@ -1,7 +1,7 @@
 Glue quest: glue-009-glue-folder
 # 009 · Glue folder template
 
-Status: in-progress
+Status: done
 Route: feature
 Design: docs/designs/glue-revamp-plan/design.md (3.1, 3.5, 7 step 2)
 Depends on: none
