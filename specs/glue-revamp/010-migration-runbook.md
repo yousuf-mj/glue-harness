@@ -1,7 +1,7 @@
 Glue quest: glue-010-migration-runbook
 # 010 · Board migration runbook
 
-Status: approved
+Status: in-progress
 Route: feature
 Design: docs/designs/glue-revamp-plan/design.md (3.6, 3.8, Appendix)
 Depends on: 009 (`backups/` in the template)
