@@ -1,6 +1,6 @@
 # 006 · Token meter: ping estimate and session cost
 
-Status: in-progress
+Status: done
 Route: feature
 Depends on: 005 (done)
 
@@ -53,3 +53,32 @@ No new design file. Same tokens and type as spec 005 (`docs/designs/token-meter-
 ## Docs and guides to update
 - `docs/designs/token-meter-ui/screens.md`: add the session cost after the Week gauge, and the "about $X per ping, est." state of the keep-warm text
 - `docs/designs/REGISTER.md`: token meter note → "Spec 006: ping estimate and session cost"; screenshot replaced after the build check
+
+## Findings
+Written by the builder, 2026-12-01.
+
+**Wrong or unclear in the spec**
+- *Price table keyed by family:* "Model family → price" can't work. Cache-read prices differ by version within a family (Opus 5.5 $0.20, Opus 5 to 4.5 $0.50; Sonnet 5.5 $0.10, Sonnet 5 $0.20, Sonnet 4.6 $0.30), and `claude-opus-5` is a prefix of `claude-opus-5-5`. The table has one row per version, and the longest prefix wins. AC-06.1 is corrected above.
+- *Haiku 5.5 has two prices:* it charges $0.01 up to 100,000 prompt tokens and $0.05 above. Its row carries both, and the estimate picks one by `context.tokens`.
+- *`usage` is not a list:* `turn.complete`'s `usage` is one `TurnUsage` object, already holding the last response's `model`, not a `usage[]` list. The Facts section is corrected.
+- *`readings` can't gain fields as it was:* the spec said `readings` "gains" two fields, but it was a plain `Reading[]`. It is now `{ limits, contextTokens, sessionUsd }`, declared `Shaped<Readings>` with `shape: 'readings-2'`, so a value from the 005 build is dropped, not misread. Commit e46bab3's message says the readings "migrate". They don't: they are dropped, and `session.start` clears them on a reload anyway. The Contracts note is correct.
+- *Two meanings of "reading":* "From the first reading" (AC-06.5) clashes with "first reading with a `cost`" (Default states). I built the second: the session cost shows whenever the last `session.measure` carried a `cost`, even with no rate-limit reading (for example, off a subscription).
+- *What "current" covers:* "Every current Opus, Sonnet and Haiku model" leaves out the retired models (Opus 4.1 and 4, Sonnet 4.5 and 4), Fable and Mythos. They get "price shown after first ping". Provider-prefixed ids such as Bedrock's `anthropic.claude-…` never match a row either.
+- *Hot-reload development:* the spec says to develop in the session's mods folder for hot reload. The build ran entirely in the repo worktree with `claude plugin test`, as instructed.
+
+**Surprises in the code and API**
+- *No screen-reader prop on Text:* `Text` and `Box` have no screen-reader text, so AC-06.6's text rides on a blank 1×1 `Svg`'s `alt` just before "Session $C est.", the same pattern the switch uses. A screen reader reads the cost twice: the alt, then the visible text.
+- *Event already carries the figures:* `session.measure`'s input already carries `context.tokens` and `cost.usd`, so the mod needs no `$.session.usage()` call.
+- *Test helper:* the test kit exposes a found Text's words as `.text`, not `props.children`.
+- *No type check here:* there is no `tsc`, `node` or `bun` on the build machine, so the mod was not type-checked. `claude plugin validate` passes, and it checks the `$.state` keys against the contract.
+
+**Decisions the spec left open**
+- *Desktop, on, before the first ping:* the estimate shows only in the normal state ("about $X per ping, est. · off in N min"). Pinging, failed and waiting keep their spec 005 text, as the measured cost does today.
+- *Phone cost line:* on with no ping, the estimate. Off and not idle-stopped, the estimate, or "$A per ping, est." after a ping. Paused with no ping, nothing. Idle-stopped keeps spec 005's text.
+- *Phone session cost:* it sits on row 2, at the right, after the status text.
+- *Stored model:* `lastModel` is the last main-loop turn's `usage.model`, kept when a turn reports no usage.
+
+**For the next builder**
+- *Price table upkeep:* when prices change or a model ships, update `CACHE_READ_PRICES` in `hooks/register.tsx` (the README says so). Row order doesn't matter; T9 relies on that.
+- *Width not checked:* nobody has checked the desktop row's width with the session cost and the estimate together (about 780px), or phone row 2 at 375px. The narrow drop order in `screens.md` doesn't place the session cost yet. Check it in the desktop and phone apps, then replace the REGISTER screenshot.
+- *Small amounts look free:* `usd()` shows "$0.000" for estimates under $0.0005 (for example, Haiku 5.5 on a short conversation), which reads as free. A later spec could change the format.
