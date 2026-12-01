@@ -25,6 +25,8 @@ Counts before: realms 1, sagas 1, quests 3, dumps 1, forge 1, campfires 1, asks 
 Counts after verify: old collections 0; projects 1, epics 1, tickets 3, inbox 1, pullRequests 1, catchups 1; asks 1, owl 2, people 1.
 Counts after restore: the same as before, data identical to the backup.
 
+This run used the restore code from before the code review. Review then changed Restore to hold documents edited between rounds and to reuse its plan; the unit tests cover that, and Run 2 is its first live run.
+
 ## Declaration and rules (AC-10.10)
 **Not checked yet.** Checked 2026-11-30: the declaration's `db` is `{}`. The rules (`db_rules_get`) have not been read: no session in this build could open the board, and Claude Code has no tool that reads an artifact's rules or declaration. Record the result here when "Before the first run" step 3 runs: `rules name collections: yes / no`, `declaration names collections: yes / no`.
 

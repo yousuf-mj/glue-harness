@@ -87,3 +87,30 @@ Ships in: merges to main with the 0.1.14 release or later; run on release day (s
 
 ## Your actions
 Nothing to action. Approved 2026-11-30.
+
+## Findings
+Build of 2026-12-01 (branch `build/010-migration-runbook`).
+
+**Still open (why the status stays `in-progress`)**
+- AC-10.9 and AC-10.10 are not met. The build session couldn't open the real board (no access from Claude Code, and reading it was refused), and Claude Code has no tool for `db_rules_get` or `read_declaration`. The rehearsal ran on a throwaway copy with made-up data instead (R1, R2, and R3 by a fresh session: all passed). Run the Rehearsal with the real backup, and record the rules check, from a claude.ai session before spec 013 starts.
+
+**Unclear or wrong in the spec**
+- The behaviour says "the session saves the tool result to the file", but the database tool's `out_dir` files hold only `data`: the `version` and byte count appear only in the tool's listing text. So a session copies those two numbers into an index file, and `assemble` checks each file's size against the listed bytes. That is how "records each document's byte length" is done.
+- AC-10.2 says the allow list "lists only" the three migration files. Nothing under `core/migrations/` needs an allow entry, so the list stays empty; the test checks that any entry names one of the three.
+- "The script computes `map(doc)`" left it open who compares documents and builds the writes. The script does it all (`rename-plan`, `restore-plan`, `restore-ops`), so the session never compares or retypes data. These and `assemble`, `check-declaration` and `check-backup --list-long` are subcommands beyond AC-10.1's list.
+- Restore: "deleted only after its old-collection write is confirmed" needs a fresh read between writing and deleting, so Restore runs in rounds (`restore-ops` until no writes). Review found that edits made between rounds could be lost; the plan now keeps a snapshot of each document, and anything changed since is held for a person (listed with wording #22) instead of overwritten. A person marks what they've settled in the plan's `resolved` list.
+- "Which backup: after the last completed restore" needed a record of a completed restore. Restore's last step writes `restore-done-<slug8>-<T>.json`, and `check-ready` reads it.
+- The start guard (new collections already have documents) has no wording number. The script prints `Stopped: <collection> already has documents. Resume from step 2 with the original backup and --cleared-at.`
+- Wording #22 reads `1 documents` for one document. Kept as approved.
+- The design's Appendix says `dumps` → `inbox` is "one document per item". The script copies documents one to one, assuming `dumps` already holds one item per document. If the real board keeps several slips in one `dumps` document, the field map needs a split step: check this in the real rehearsal.
+
+**Decisions the spec left open**
+- `finishFirst[].state` of `ready` maps by the entry's own `pr`, or else the ticket it names (`id`, `questId` or `ticketId`).
+- `asks.blocks` and `owl` `stale` may be a list or a single link; both work.
+- `check-declaration` stops if the declaration's `db` is non-empty or the rules mention any of the 15 collection names as a word. It errs towards stopping.
+- Unit tests use `unittest` (pytest also runs them): the machine has Python 3.9 and no pytest.
+- Extra tests beyond U1–U5 (rename cases, step 2 refusal, restore held documents, bad input): the real rehearsal couldn't run here, so these behaviours are proved at the unit layer.
+
+**For the next builder**
+- The rehearsal of the restore ran before the review's restore changes; the unit tests cover the new behaviour, but the real rehearsal is its first live run.
+- The throwaway test copy from this build is a private artifact holding only made-up data; delete it once the real rehearsal is done.
