@@ -625,6 +625,28 @@ def check_restore(backup, after, plan=None):
     return fails
 
 
+def externalise(groups_of_batches, out):
+    """Write each op's data to its own file next to out, so the session passes file_path
+    to the database tool and never retypes a document."""
+    folder = os.path.splitext(os.path.abspath(out))[0] + "-data"
+    n = 0
+    result = []
+    for batch in groups_of_batches:
+        new_batch = []
+        for op in batch:
+            op = dict(op)
+            if "data" in op:
+                os.makedirs(folder, exist_ok=True)
+                n += 1
+                path = os.path.join(folder, "%04d-%s-%s.json" % (n, op["collection"], op["doc_id"]))
+                with open(path, "w", encoding="utf-8") as f:
+                    json.dump(op.pop("data"), f, ensure_ascii=False)
+                op["file_path"] = path
+            new_batch.append(op)
+        result.append(new_batch)
+    return result
+
+
 # ---------- backups on disk ----------
 
 def check_ready(backup_dir, slug, cleared_at):
@@ -798,6 +820,9 @@ def main(argv=None):
                 print("Stopped: collection %s isn't in the field map." % name)
                 return 1
         plan = rename_plan(backup, current)
+        n = len(plan["rename"])
+        both = externalise(plan["rename"] + plan["inPlace"], a.out)
+        plan["rename"], plan["inPlace"] = both[:n], both[n:]
         save(a.out, plan)
         print("Plan %s: %d rename batches, %d in-place batches" % (
             a.out, len(plan["rename"]), len(plan["inPlace"])))
@@ -837,7 +862,7 @@ def main(argv=None):
             return 1
         return 0
     if a.cmd == "restore-ops":
-        ops = restore_ops(load(a.plan), load(a.current))
+        ops = externalise(restore_ops(load(a.plan), load(a.current)), a.out)
         save(a.out, {"batches": ops})
         print("Wrote %s: %d batches, %d writes" % (a.out, len(ops), sum(len(b) for b in ops)))
         return 0
