@@ -151,20 +151,21 @@ const offIn = (w: Warm, now: number) => Math.max(1, Math.ceil((w.lastPromptAt + 
 
 // AC-06.1 · Cache-read ("cache hits and refreshes") prices in US dollars per million tokens,
 // copied from https://platform.claude.com/docs/en/about-claude/pricing on 2026-12-01.
-// Current Opus, Sonnet and Haiku models; retired models, Fable and Mythos have no row.
+// Current Opus, Sonnet and Haiku models; retired models, Fable and Mythos have no row, and nor do
+// provider-prefixed ids such as Bedrock's "anthropic.claude-…" (the provider sets those prices).
 // Prices differ by model version, so each version has its own row. A model id matches a row
 // when it starts with the row's prefix; the longest matching prefix wins ("claude-opus-5-5"
-// before "claude-opus-5"). Haiku 5.5 costs more for prompts over 100,000 tokens.
-// Update this table when Anthropic's prices change.
+// over "claude-opus-5"), whatever the rows' order. Haiku 5.5 costs more for prompts over
+// 100,000 tokens. Update this table when Anthropic's prices change.
 export const CACHE_READ_PRICES: { prefix: string; usdPerMTok: number; over100kUsdPerMTok?: number }[] = [
-  { prefix: 'claude-opus-5-5', usdPerMTok: 0.2 },
   { prefix: 'claude-opus-5', usdPerMTok: 0.5 },
+  { prefix: 'claude-opus-5-5', usdPerMTok: 0.2 },
   { prefix: 'claude-opus-4-8', usdPerMTok: 0.5 },
   { prefix: 'claude-opus-4-7', usdPerMTok: 0.5 },
   { prefix: 'claude-opus-4-6', usdPerMTok: 0.5 },
   { prefix: 'claude-opus-4-5', usdPerMTok: 0.5 },
-  { prefix: 'claude-sonnet-5-5', usdPerMTok: 0.1 },
   { prefix: 'claude-sonnet-5', usdPerMTok: 0.2 },
+  { prefix: 'claude-sonnet-5-5', usdPerMTok: 0.1 },
   { prefix: 'claude-sonnet-4-6', usdPerMTok: 0.3 },
   { prefix: 'claude-haiku-5-5', usdPerMTok: 0.01, over100kUsdPerMTok: 0.05 },
   { prefix: 'claude-haiku-4-5', usdPerMTok: 0.1 },

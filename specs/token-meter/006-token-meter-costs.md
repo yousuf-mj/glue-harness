@@ -40,7 +40,7 @@ No new design file. Same tokens and type as spec 005 (`docs/designs/token-meter-
 ## Contracts
 `$.state['token-meter'].warm` gains `lastModel: string | null` (default `null`). `readings` gains `contextTokens: number | null` and `sessionUsd: number | null` (default `null`). No contract outside the mod.
 
-*(Made exact during the build: `readings` was a plain list of rate-limit readings, which can't carry fields, so it becomes `{ limits: Reading[]; contextTokens: number | null; sessionUsd: number | null }`. A list kept by the older build is read as `limits` after a hot reload.)*
+*(Made exact during the build: `readings` was a plain list of rate-limit readings, which can't carry fields, so it becomes `{ limits: Reading[]; contextTokens: number | null; sessionUsd: number | null }`. The atom is tagged `shape: 'readings-2'`, so a list kept by the older build is dropped, not migrated: it reads as the empty initial value. That loses nothing, because a reload runs `session.start` again, which already clears the readings and turns keep warm off; the bar fills again at the next `session.measure`.)*
 
 ## Default states
 - Session cost: hidden until the first reading with a `cost`.

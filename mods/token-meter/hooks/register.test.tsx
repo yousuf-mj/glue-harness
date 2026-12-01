@@ -311,6 +311,9 @@ test('T9 · AC-06.1, AC-06.2: before the first ping, the bar shows the estimate 
   await measure($, [reading('five_hour', 20, 10, clock.now())], { tokens: 200_000 })
   await turn($, 't2', 'claude-haiku-5-5')
   expect(await hasText($, 'about $0.01 per ping, est.')).toBeDefined()
+  // At exactly 100,000 tokens the lower price holds: 100,000 × 0.01 ÷ 1,000,000 = $0.001.
+  await measure($, [reading('five_hour', 20, 10, clock.now())], { tokens: 100_000 })
+  expect(await hasText($, 'about $0.001 per ping, est.')).toBeDefined()
 })
 
 test("T10 · AC-06.3: with keep warm off, the estimate shows before turning it on; then the last ping's cost", async ($, on) => {
@@ -319,7 +322,11 @@ test("T10 · AC-06.3: with keep warm off, the estimate shows before turning it o
   await measure($, [reading('five_hour', 20, 10, clock.now())], { tokens: 200_000 })
   await turn($, 't1', OPUS)
   expect(await label($)).toBe('Keep warm, off')
-  expect(await hasText($, 'about $0.04 per ping, est.')).toBeDefined()
+  // Desktop: on the right of the toggle, so it follows the "Keep warm" button in the row.
+  const ui = await look($)
+  const toggleRow = (await ui.findAll({ type: 'Box' })).find((b: any) => b.props.key === 'warm' || b.key === 'warm')
+  expect(JSON.stringify(toggleRow ?? {})).toMatch(/Keep warm.*about \$0\.04 per ping, est\./)
+  await ui.unmount()
   expect(await hasText($, 'about $0.04 per ping, est.', 'mobile')).toBeDefined()
   await pressToggle($)
   await clock.advance(4 * MIN + 30_000)
@@ -362,6 +369,9 @@ test('T12 · AC-06.5, AC-06.6: session cost on, off and paused, updates, hides w
   await measure($, limits(96), { tokens: 200_000, usd: 1.24 })
   expect(await label($)).toBe('Keep warm, paused at the 5-hour limit')
   await shows('Session $1.24 est.')
+  // AC-06.2 and AC-06.3 leave the paused state without an estimate.
+  expect(await hasText($, /per ping/)).toBeUndefined()
+  expect(await hasText($, /per ping/, 'mobile')).toBeUndefined()
 
   await measure($, limits(20), { tokens: 200_000, usd: 1.3 })
   await shows('Session $1.30 est.')

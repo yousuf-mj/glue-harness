@@ -7,6 +7,6 @@ A Claude app mod that draws one thin dark bar above the prompt.
 
 Load it with `claude --plugin-dir mods/token-meter`, or add the folder to `CLAUDE_CODE_PLUGIN_DIRS`.
 
-Spec: `specs/token-meter/005-token-meter.md`. Design: `docs/designs/token-meter-ui/`.
+Spec: `specs/token-meter/005-token-meter.md`, `specs/token-meter/006-token-meter-costs.md`. Design: `docs/designs/token-meter-ui/`.
 
 The ping estimate before the first ping (spec 006) uses the cache-read price table `CACHE_READ_PRICES` in `hooks/register.tsx`, copied from Anthropic's pricing page on 2026-12-01: update it when prices change or a new model ships.

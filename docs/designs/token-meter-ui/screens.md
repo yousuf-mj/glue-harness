@@ -18,7 +18,7 @@ One row, 28px, on a `bar-bg` strip (radius 8, 4px / 10px padding):
 Two rows on one `bar-bg` strip, 13px text:
 1. 28px: `[ring] 5h 78% ▲14 1h 48m` on the left, `[ring] Wk 34% Thu 09:00` on the right. Rings 24px.
 2. 44px, with a 1px divider above: `[toggle] Keep warm` on the left, the status ("off in 42 min", "5h at 95%", "retry in 1 min") and then "Session $1.24 est." on the right. The whole row toggles.
-3. 28px, with a 1px divider above: "$0.003 per ping · $0.04 so far, est." Visible whenever keep warm has run this session. Before the first answered ping, while on or off: "about $0.04 per ping, est." (or "price shown after first ping"); off after a ping: "$0.003 per ping, est.".
+3. 28px, with a 1px divider above: "$0.003 per ping · $0.04 so far, est." while on or paused after a ping. Hidden before the first reading, while paused with no ping, and after an idle stop with no ping (with pings, "$0.07 est. this session"). Before the first answered ping, while on or off: "about $0.04 per ping, est." (or "price shown after first ping"); off after a ping: "$0.003 per ping, est.".
 - Weekly reset shows "Thu 09:00". It shortens to "Thu" only when a ▲ makes the first row too long.
 
 ### Terminal (no Svg)
