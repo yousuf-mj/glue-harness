@@ -10,6 +10,7 @@ Board file (a backup, a fresh read, an "after" read):
 Subcommands (exit 0 = ok, 1 = stopped or failed, 2 = bad input):
     assemble <dump-dir> --index I --slug S --out F   build a board file from tool dumps
     check-backup <tmp> <fresh> [--singles D]  compare a backup with a fresh read
+    check-backup <tmp> <fresh> --list-long    list documents that need a single read
     check-ready <backup-dir> <slug> --cleared-at T   pick the backup step 2 uses
     check-declaration <declaration> <rules>   stop if the page declares collections
     map <board> [--out F]                     the board as it will look renamed
@@ -741,6 +742,7 @@ def main(argv=None):
     s.add_argument("--taken-at"); s.add_argument("--out", required=True)
     s = sub.add_parser("check-backup")
     s.add_argument("tmp"); s.add_argument("fresh"); s.add_argument("--singles")
+    s.add_argument("--list-long", action="store_true")
     s = sub.add_parser("check-ready")
     s.add_argument("backup_dir"); s.add_argument("slug"); s.add_argument("--cleared-at", required=True)
     s = sub.add_parser("check-declaration")
@@ -777,6 +779,12 @@ def main(argv=None):
                                                  for k, v in board["collections"].items())))
         return 0
     if a.cmd == "check-backup":
+        if a.list_long:
+            for name, items in sorted(load(a.tmp).get("collections", {}).items()):
+                for d in items:
+                    if has_long_text(d["data"]):
+                        print("%s/%s" % (name, d["id"]))
+            return 0
         msgs = check_backup(load(a.tmp), load(a.fresh), a.singles)
         print("\n".join(msgs) if msgs else "Backup check passed")
         return 1 if msgs else 0
