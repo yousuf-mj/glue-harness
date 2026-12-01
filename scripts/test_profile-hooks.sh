@@ -45,4 +45,9 @@ check "T3 no (work) titles" "$(cd "$root" && git grep -n "(work)" core/templates
 check "T3 README title" "$(head -1 "$t/README.md")" "# Glue"
 check "T3 standing rules title and spelling" "$(head -1 "$t/standing-rules.md"):$(grep -c '^- UK spelling$' "$t/standing-rules.md")" "# Standing rules:1"
 
+# T4 -> AC-14.1: work profile parks missed updates in its own Notion database
+w="$root/profiles/work/skills/profile-work/SKILL.md"
+glue="$(sed -n '/^## Glue$/,/^## /p' "$w" | grep -E '^(board|folder|repos|missed-updates|missed-updates\.url):' | tr '\n' '|')"
+check "T4 work ## Glue keys" "$glue" "board: none|folder: ~/glue/|repos:|missed-updates: collection://4294a75a-2adc-8142-9701-000bfe9fc089|missed-updates.url: https://app.notion.com/p/4294a75a2adc8117a209d24eb5afa4ef|"
+
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }
