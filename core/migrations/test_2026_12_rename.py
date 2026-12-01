@@ -296,6 +296,12 @@ class U3Verify(unittest.TestCase):
             self.assertEqual(rc, 1)
             self.assertIn("Verify failed: (1) quests is not empty: 1 documents\n", out)
 
+    def test_single_values_where_lists_are_expected(self):
+        after = copy.deepcopy(self.after)
+        r.by_id(after, "pullRequests")["r1"]["data"]["projectIds"] = "p1"
+        r.by_id(after, "inbox")["i1"]["data"]["chip"]["options"] = "t1"
+        self.assertFalse([f for f in r.verify(self.backup, after) if f.startswith("(5)")])
+
     def test_after_release_runs_only_1_5_6(self):
         after = copy.deepcopy(self.after)
         after["collections"]["people"].clear()          # (2) would fail
@@ -312,7 +318,8 @@ class U4Restore(unittest.TestCase):
         plan = r.restore_plan(backup, current)
         board = current
         for _ in range(5):
-            ops = r.restore_ops(plan, board)
+            ops, held = r.restore_ops(plan, board)
+            self.assertEqual(held, [])
             if not ops:
                 break
             for batch in ops:
@@ -349,15 +356,47 @@ class U4Restore(unittest.TestCase):
         current = migrate(backup)
         current["collections"]["realms"].append(doc("p1", {"name": "Written late"}))
         plan = r.restore_plan(backup, current)
-        self.assertEqual(plan["conflicts"], ["realms/p1"])
-        ops = [op for b in r.restore_ops(plan, current) for op in b]
-        self.assertFalse([op for op in ops if op["doc_id"] == "p1"])
+        batches, held = r.restore_ops(plan, current)
+        self.assertEqual(held, ["realms/p1"])
+        self.assertFalse([op for b in batches for op in b if op["doc_id"] == "p1"])
+        plan["resolved"] = ["realms/p1"]  # a person settled it by hand
+        self.assertEqual(r.restore_ops(plan, current)[1], [])
+
+    def test_edits_between_rounds_are_held_not_lost(self):
+        backup = fixture_board()
+        current = migrate(backup)
+        plan = r.restore_plan(backup, current)
+        board = run_all(current, r.restore_ops(plan, current)[0])
+        r.by_id(board, "tickets")["t1"]["data"]["title"] = "Retitled mid-restore"
+        r.by_id(board, "asks")["a1"]["data"]["answer"] = "typed mid-restore"
+        batches, held = r.restore_ops(plan, board)
+        self.assertEqual(held, ["tickets/t1", "asks/a1"])
+        self.assertFalse([op for b in batches for op in b if op["doc_id"] in ("t1", "a1")])
+        board2 = copy.deepcopy(current)
+        r.by_id(board2, "asks")["a1"]["data"]["answer"] = "typed before round 1"
+        self.assertEqual(r.restore_ops(plan, board2)[1], ["asks/a1"])
+
+    def test_restore_plan_is_reused_across_sessions(self):
+        backup = fixture_board()
+        current = migrate(backup)
+        with tempfile.TemporaryDirectory() as t:
+            b, c = os.path.join(t, "b.json"), os.path.join(t, "c.json")
+            r.save(b, backup)
+            r.save(c, current)
+            first = os.path.join(t, "restore-plan-%s-20261201-1000.json" % SLUG[:8])
+            second = os.path.join(t, "restore-plan-%s-20261201-1100.json" % SLUG[:8])
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                self.assertEqual(r.main(["restore-plan", b, c, "--out", first]), 0)
+                self.assertEqual(r.main(["restore-plan", b, c, "--out", second]), 0)
+            self.assertIn("Using the saved plan %s" % first, buf.getvalue())
+            self.assertFalse(os.path.exists(second))
 
     def test_new_document_deleted_only_after_old_write_is_read_back(self):
         backup = fixture_board()
         current = migrate(backup)
         plan = r.restore_plan(backup, current)
-        first = [op for b in r.restore_ops(plan, current) for op in b]
+        first = [op for b in r.restore_ops(plan, current)[0] for op in b]
         self.assertFalse([op for op in first if op["op"] == "delete"])
 
 
@@ -449,6 +488,26 @@ class RenamePlan(unittest.TestCase):
             self.assertEqual((out.returncode, out.stdout),
                              (1, "No checked backup for this board. Run step 1 first.\n"))
 
+    def test_bad_input_exits_2(self):
+        with tempfile.TemporaryDirectory() as t:
+            bad = os.path.join(t, "bad.json")
+            with open(bad, "w") as f:
+                f.write("{not json")
+            os.makedirs(os.path.join(t, "dump", "realms"))
+            with open(os.path.join(t, "dump", "realms", "p1.json"), "w") as f:
+                f.write("{}")
+            idx = os.path.join(t, "idx.json")
+            r.save(idx, {"realms": {"p1": {"version": 1, "bytes": "2"}}})
+            for args in (["verify", "--after-release", bad],
+                         ["assemble", os.path.join(t, "dump"), "--index", idx, "--slug", SLUG,
+                          "--out", os.path.join(t, "o.json")],
+                         ["check-ready", t, SLUG, "--cleared-at", "yesterday"]):
+                with self.subTest(args[0]):
+                    buf = io.StringIO()
+                    with redirect_stdout(buf):
+                        self.assertEqual(r.main(args), 2)
+                    self.assertTrue(buf.getvalue().startswith("Bad input: "))
+
     def test_check_declaration(self):
         self.assertFalse(r.check_declaration({"db": {}}, {}))
         self.assertTrue(r.check_declaration({"db": {"quests": {}}}, {}))
@@ -470,7 +529,7 @@ class U5Names(unittest.TestCase):
         with open(os.path.join(REPO, "scripts", "check-names.allow")) as f:
             for line in f:
                 line = line.strip()
-                if line and line.startswith("core/migrations/"):
+                if line:
                     self.assertIn(line.split(":")[0], allowed)
 
 

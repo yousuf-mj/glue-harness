@@ -441,6 +441,12 @@ def walk(v, path=""):
             yield from walk(x, "%s[%d]" % (path, i))
 
 
+def as_list(value):
+    if value is None:
+        return []
+    return value if isinstance(value, list) else [value]
+
+
 def refs(collection, data):
     """(field, target collection, id) for every Appendix id field in a document."""
     out = []
@@ -454,10 +460,10 @@ def refs(collection, data):
     if collection == "tickets":
         add("epicId", "epics", data.get("epicId"))
     if collection == "pullRequests":
-        for p in data.get("projectIds") or []:
+        for p in as_list(data.get("projectIds")):
             add("projectIds[]", "projects", p)
         for k in ("open", "merged"):
-            for e in data.get(k) or []:
+            for e in as_list(data.get(k)):
                 if isinstance(e, dict):
                     add("%s[].ticketId" % k, "tickets", e.get("ticketId"))
     if collection == "owl":
@@ -473,7 +479,7 @@ def refs(collection, data):
     if collection == "inbox":
         chip = data.get("chip")
         if isinstance(chip, dict):
-            for o in chip.get("options") or []:
+            for o in as_list(chip.get("options")):
                 add("chip.options[]", "tickets",
                     o.get("id", o.get("ticketId")) if isinstance(o, dict) else o)
     return out
@@ -539,12 +545,12 @@ def verify(backup, after, after_release=False):
 # ---------- restore ----------
 
 def restore_plan(backup, current):
-    """Per document: its source, target collection and the data to write. Built once."""
+    """Per document: its source, target collection, the data to write, and a snapshot of
+    the document as it was when the plan was built. Built once, then reused."""
     quests = by_id(backup, "quests")
-    entries, in_place, conflicts = [], [], []
+    entries, in_place = [], []
     for new, old in UNMOVED.items():
         saved = by_id(backup, old)
-        old_now = by_id(current, old)
         for d in docs(current, new):
             b = saved.get(d["id"])
             if b is not None and canon(map_doc(old, d["id"], b["data"], quests)[1]) == canon(d["data"]):
@@ -552,11 +558,8 @@ def restore_plan(backup, current):
             else:
                 source = "unmap(current)"
                 data = unmap_doc(new, d["id"], d["data"], b["data"] if b else None)[1]
-            o = old_now.get(d["id"])
-            if o is not None and canon(o["data"]) != canon(data):
-                conflicts.append("%s/%s" % (old, d["id"]))
-                continue
-            entries.append({"id": d["id"], "source": source, "from": new, "to": old, "data": data})
+            entries.append({"id": d["id"], "source": source, "from": new, "to": old,
+                            "data": data, "snapshot": d["data"]})
     for name in IN_PLACE:
         saved = by_id(backup, name)
         for d in docs(current, name):
@@ -566,40 +569,76 @@ def restore_plan(backup, current):
             else:
                 source = "unmap(current)"
                 data = unmap_doc(name, d["id"], d["data"], b["data"] if b else None)[1]
-            in_place.append({"id": d["id"], "source": source, "collection": name, "data": data})
+            in_place.append({"id": d["id"], "source": source, "collection": name,
+                             "data": data, "snapshot": d["data"]})
     return {"slug": backup.get("slug"), "backupTakenAt": backup.get("takenAt"),
-            "moved": entries, "inPlace": in_place, "conflicts": conflicts}
+            "moved": entries, "inPlace": in_place, "resolved": []}
 
 
 def restore_ops(plan, current):
-    """The next writes. A new-collection document is deleted only once a read shows its
-    old-collection copy in place. asks, owl and people are only ever updated."""
-    groups = []
+    """(batches, held). The next writes, from the saved plan and a fresh read.
+
+    A new-collection document is deleted only once a read shows its old-collection copy
+    in place, and only while it still equals the plan's snapshot. asks, owl and people are
+    only ever updated, and only from the snapshot. Anything else someone changed since the
+    plan was built is held for a person, never overwritten. A person lists what they have
+    settled by hand in the plan's "resolved" list, and it is skipped from then on."""
+    resolved = set(plan.get("resolved") or [])
+    groups, held = [], []
     for e in plan["moved"]:
+        if "%s/%s" % (e["to"], e["id"]) in resolved:
+            continue
         old_doc = by_id(current, e["to"]).get(e["id"])
         new_doc = by_id(current, e["from"]).get(e["id"])
-        if old_doc is None:
+        if new_doc is None:
+            if old_doc is None:
+                held.append("%s/%s" % (e["from"], e["id"]))
+            continue
+        if canon(new_doc["data"]) != canon(e["snapshot"]):
+            held.append("%s/%s" % (e["from"], e["id"]))
+        elif old_doc is None:
             groups.append([{"op": "set", "collection": e["to"], "doc_id": e["id"],
                             "data": e["data"]}])
         elif canon(old_doc["data"]) != canon(e["data"]):
-            groups.append([{"op": "set", "collection": e["to"], "doc_id": e["id"],
-                            "data": e["data"], "if_version": old_doc["version"]}])
-        elif new_doc is not None:
+            held.append("%s/%s" % (e["to"], e["id"]))
+        else:
             groups.append([{"op": "delete", "collection": e["from"], "doc_id": e["id"],
                             "if_version": new_doc["version"]}])
     for e in plan["inPlace"]:
+        key = "%s/%s" % (e["collection"], e["id"])
+        if key in resolved:
+            continue
         d = by_id(current, e["collection"]).get(e["id"])
-        if d is not None and canon(d["data"]) != canon(e["data"]):
+        if d is not None and canon(d["data"]) == canon(e["data"]):
+            continue
+        if d is not None and canon(d["data"]) == canon(e["snapshot"]):
             groups.append([{"op": "update", "collection": e["collection"], "doc_id": e["id"],
                             "data": merge_payload(d["data"], e["data"]),
                             "if_version": d["version"]}])
-    return batches(groups)
+        else:
+            held.append(key)
+    return batches(groups), held
+
+
+def find_restore_plan(folder, backup):
+    """An existing restore plan for this slug and backup, or None."""
+    slug = backup.get("slug") or ""
+    for path in sorted(glob.glob(os.path.join(folder, "restore-plan-%s-*.json" % slug[:8]))):
+        try:
+            plan = load(path)
+        except (OSError, ValueError):
+            continue
+        if plan.get("slug") == slug and plan.get("backupTakenAt") == backup.get("takenAt"):
+            return path
+    return None
 
 
 def check_restore(backup, after, plan=None):
     """Compares data (not version) for every unchanged document. Returns failures."""
     fails = []
     unmapped = set()
+    for key in (plan or {}).get("resolved", []):
+        unmapped.add(tuple(key.split("/", 1)))
     for e in (plan or {}).get("moved", []):
         if e["source"] != "backup":
             unmapped.add((e["to"], e["id"]))
@@ -708,12 +747,19 @@ def assemble(dump_dir, index, slug, taken_at=None):
         if not os.path.isdir(sub):
             continue
         items = []
+        if not isinstance(index.get(name, {}), dict):
+            raise ValueError("index entry %s must be an object of documents" % name)
         listed = dict(index.get(name, {}))
         for f in sorted(os.listdir(sub)):
             if not f.endswith(".json"):
                 continue
             doc_id, path = f[:-5], os.path.join(sub, f)
             meta = listed.pop(doc_id, None)
+            if meta is not None and not (isinstance(meta, dict)
+                                         and isinstance(meta.get("version"), int)
+                                         and isinstance(meta.get("bytes"), int)):
+                raise ValueError("index entry %s/%s must be {\"version\": <whole number>, "
+                                 "\"bytes\": <whole number>}" % (name, doc_id))
             if meta is None:
                 raise BadDump("%s/%s is not in the index" % (name, doc_id))
             size = os.path.getsize(path)
@@ -763,7 +809,14 @@ def main(argv=None):
     s = sub.add_parser("check-restore")
     s.add_argument("backup"); s.add_argument("after"); s.add_argument("--plan")
     a = p.parse_args(argv)
+    try:
+        return run(p, a)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError) as e:
+        print("Bad input: %s: %s" % (type(e).__name__, e))
+        return 2
 
+
+def run(p, a):
     if a.cmd == "assemble":
         try:
             board = assemble(a.dump_dir, load(a.index), a.slug, a.taken_at)
@@ -855,24 +908,26 @@ def main(argv=None):
             print("Verify passed")
         return 1 if fails else 0
     if a.cmd == "restore-plan":
-        if os.path.exists(a.out):
-            plan = load(a.out)
-            print("Using the saved plan %s" % a.out)
-        else:
-            plan = restore_plan(load(a.backup), load(a.current))
-            save(a.out, plan)
-            print("Wrote %s: %d moved, %d in place" % (a.out, len(plan["moved"]),
-                                                      len(plan["inPlace"])))
-        if plan["conflicts"]:
-            print("Stopped: %d documents changed after the backup:" % len(plan["conflicts"]))
-            for c in plan["conflicts"]:
-                print("- " + c)
-            return 1
+        backup = load(a.backup)
+        found = find_restore_plan(os.path.dirname(os.path.abspath(a.out)), backup)
+        if found:
+            print("Using the saved plan %s" % found)
+            return 0
+        plan = restore_plan(backup, load(a.current))
+        save(a.out, plan)
+        print("Wrote %s: %d moved, %d in place" % (a.out, len(plan["moved"]),
+                                                  len(plan["inPlace"])))
         return 0
     if a.cmd == "restore-ops":
-        ops = externalise(restore_ops(load(a.plan), load(a.current)), a.out)
-        save(a.out, {"batches": ops})
+        ops, held = restore_ops(load(a.plan), load(a.current))
+        ops = externalise(ops, a.out)
+        save(a.out, {"batches": ops, "held": held})
         print("Wrote %s: %d batches, %d writes" % (a.out, len(ops), sum(len(b) for b in ops)))
+        if held:
+            print("Stopped: %d documents changed after the backup:" % len(held))
+            for c in held:
+                print("- " + c)
+            return 1
         return 0
     if a.cmd == "check-restore":
         fails = check_restore(load(a.backup), load(a.after), load(a.plan) if a.plan else None)
