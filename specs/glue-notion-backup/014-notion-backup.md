@@ -1,6 +1,6 @@
 # 014: Notion backup for the work Glue folder
 
-Status: in-progress
+Status: done
 Route: feature
 
 ## Scope
