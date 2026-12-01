@@ -7,20 +7,22 @@ One surface: the token meter bar, drawn above the prompt. Visual reference: `scr
 ### Laptop (desktop app, chat column about 780px)
 One row, 28px, on a `bar-bg` strip (radius 8, 4px / 10px padding):
 
-`[ring] 5h 78% ▲14 1h 48m` · 16px · `[ring] Week 34% Thu 09:00` · flexible space · `[toggle] Keep warm $0.003 per ping · $0.04 so far, est.`
+`[ring] 5h 78% ▲14 1h 48m` · 16px · `[ring] Week 34% Thu 09:00` · 16px · `Session $1.24 est.` · flexible space · `[toggle] Keep warm $0.003 per ping · $0.04 so far, est.`
 
+- Session cost (spec 006): `text-muted`, body size, after the Week gauge whether keep warm is on, off or paused. Hidden when the host reports no session cost. Screen-reader text: "Session cost so far, about $1.24, estimate".
+- Before the first answered ping, the keep-warm text shows the estimate instead (spec 006): on, "about $0.04 per ping, est. · off in 60 min"; off, "about $0.04 per ping, est." on the right of the toggle. With no price for the model, or no conversation size yet, "price shown after first ping". Off after a ping: "$0.003 per ping, est.".
 - Rings 20px. Reset time: under 24 hours, a countdown ("1h 48m"); otherwise day and time ("Thu 09:00").
 - Narrow (below about 600px): drop the cost, then the weekly reset, then the 5-hour reset. Rings, % values and the toggle always stay.
 
 ### Phone (mobile app, 375px)
 Two rows on one `bar-bg` strip, 13px text:
 1. 28px: `[ring] 5h 78% ▲14 1h 48m` on the left, `[ring] Wk 34% Thu 09:00` on the right. Rings 24px.
-2. 44px, with a 1px divider above: `[toggle] Keep warm` on the left, the status ("off in 42 min", "5h at 95%", "retry in 1 min") on the right. The whole row toggles.
-3. 28px, with a 1px divider above: "$0.003 per ping · $0.04 so far, est." Visible whenever keep warm has run this session.
+2. 44px, with a 1px divider above: `[toggle] Keep warm` on the left, the status ("off in 42 min", "5h at 95%", "retry in 1 min") and then "Session $1.24 est." on the right. The whole row toggles.
+3. 28px, with a 1px divider above: "$0.003 per ping · $0.04 so far, est." Visible whenever keep warm has run this session. Before the first answered ping, while on or off: "about $0.04 per ping, est." (or "price shown after first ping"); off after a ping: "$0.003 per ping, est.".
 - Weekly reset shows "Thu 09:00". It shortens to "Thu" only when a ▲ makes the first row too long.
 
 ### Terminal (no Svg)
-One line of Text, no rings: `5h 78% ▲ 1h48m · wk 34% · warm on $0.04 est.`. The ▲ appears when usage is ahead of pace. % text uses the theme's `warning` / `error` keys at the same thresholds.
+One line of Text, no rings: `5h 78% ▲14 1h48m · wk 34% · warm on $0.04 est. · session $1.24 est.` (the session part only when the host reports a cost). The ▲ appears when usage is ahead of pace. % text uses the theme's `warning` / `error` keys at the same thresholds.
 
 ## States
 Each row below is drawn in `screens/states.png` for laptop. Phone draws S2, S3, S4, S5, S7 (reset), S6 and S9.
