@@ -8,7 +8,7 @@ Board file (a backup, a fresh read, an "after" read):
     {"slug", "takenAt", "collections": {"<name>": [{"id", "version", "data"}]}}
 
 Subcommands (exit 0 = ok, 1 = stopped or failed, 2 = bad input):
-    assemble <dump-dir> --slug S --out F      build a board file from tool dumps
+    assemble <dump-dir> --index I --slug S --out F   build a board file from tool dumps
     check-backup <tmp> <fresh> [--singles D]  compare a backup with a fresh read
     check-ready <backup-dir> <slug> --cleared-at T   pick the backup step 2 uses
     check-declaration <declaration> <rules>   stop if the page declares collections
@@ -101,11 +101,6 @@ def parse_time(s):
     return t
 
 
-def unwrap(raw, doc_id):
-    """A saved tool result is either {id?, version, data} or the bare data."""
-    if isinstance(raw, dict) and "data" in raw and "version" in raw:
-        return {"id": raw.get("id", doc_id), "version": raw["version"], "data": raw["data"]}
-    return {"id": doc_id, "version": None, "data": raw}
 
 
 # ---------- map and unmap ----------
@@ -367,8 +362,7 @@ def check_backup(tmp, fresh, singles=None):
                 if not singles or not os.path.exists(path):
                     return [backup_failed(name, "%s (long text)" % doc_id,
                                           "%s (no single read at %s)" % (doc_id, path))]
-                single = unwrap(load(path), doc_id)
-                d = first_diff(x["data"], single["data"])
+                d = first_diff(x["data"], load(path))
                 if d:
                     return [backup_failed(name, "%s.%s=%s" % (doc_id, d[0], show(d[1])),
                                           "%s.%s=%s (single read)" % (doc_id, d[0], show(d[2])))]
@@ -672,8 +666,16 @@ def check_declaration(declaration, rules):
     return any(re.search(r"\b%s\b" % n, text) for n in KNOWN)
 
 
-def assemble(dump_dir, slug, taken_at=None):
-    """Build a board file from <dump-dir>/<collection>/<id>.json tool dumps."""
+class BadDump(Exception):
+    pass
+
+
+def assemble(dump_dir, index, slug, taken_at=None):
+    """Build a board file from the database tool's out_dir dumps.
+
+    <dump-dir>/<collection>/<id>.json holds each document's data exactly as the tool saved
+    it. index is {"<collection>": {"<id>": {"version": n, "bytes": n}}}, copied from the
+    tool's listing; each file's size must equal its listed bytes."""
     board = {"slug": slug,
              "takenAt": taken_at or datetime.datetime.now(datetime.timezone.utc)
              .strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -683,10 +685,25 @@ def assemble(dump_dir, slug, taken_at=None):
         if not os.path.isdir(sub):
             continue
         items = []
+        listed = dict(index.get(name, {}))
         for f in sorted(os.listdir(sub)):
-            if f.endswith(".json"):
-                items.append(unwrap(load(os.path.join(sub, f)), f[:-5]))
+            if not f.endswith(".json"):
+                continue
+            doc_id, path = f[:-5], os.path.join(sub, f)
+            meta = listed.pop(doc_id, None)
+            if meta is None:
+                raise BadDump("%s/%s is not in the index" % (name, doc_id))
+            size = os.path.getsize(path)
+            if size != meta["bytes"]:
+                raise BadDump("%s/%s is %d bytes, the listing said %d"
+                              % (name, doc_id, size, meta["bytes"]))
+            items.append({"id": doc_id, "version": meta["version"], "data": load(path)})
+        if listed:
+            raise BadDump("%s/%s is in the index but has no file" % (name, sorted(listed)[0]))
         board["collections"][name] = items
+    for name in index:
+        if name not in board["collections"] and index[name]:
+            raise BadDump("%s is in the index but has no folder" % name)
     return board
 
 
@@ -697,7 +714,8 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
 
     s = sub.add_parser("assemble")
-    s.add_argument("dump_dir"); s.add_argument("--slug", required=True)
+    s.add_argument("dump_dir"); s.add_argument("--index", required=True)
+    s.add_argument("--slug", required=True)
     s.add_argument("--taken-at"); s.add_argument("--out", required=True)
     s = sub.add_parser("check-backup")
     s.add_argument("tmp"); s.add_argument("fresh"); s.add_argument("--singles")
@@ -723,7 +741,15 @@ def main(argv=None):
     a = p.parse_args(argv)
 
     if a.cmd == "assemble":
-        board = assemble(a.dump_dir, a.slug, a.taken_at)
+        try:
+            board = assemble(a.dump_dir, load(a.index), a.slug, a.taken_at)
+        except BadDump as e:
+            print("Backup check failed: %s. Nothing was renamed." % e)
+            return 1
+        for name in board["collections"]:
+            if name not in KNOWN:
+                print("Stopped: collection %s isn't in the field map." % name)
+                return 1
         save(a.out, board)
         print("Wrote %s: %s" % (a.out, ", ".join("%s %d" % (k, len(v))
                                                  for k, v in board["collections"].items())))

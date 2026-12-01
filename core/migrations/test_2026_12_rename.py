@@ -162,7 +162,7 @@ class U2CheckBackup(unittest.TestCase):
             os.makedirs(os.path.join(singles, "quests"))
             t3 = b["collections"]["quests"][2]
             with open(os.path.join(singles, "quests", "t3.json"), "w") as f:
-                json.dump(t3, f)
+                json.dump(t3["data"], f)
             self.assertEqual(r.check_backup(b, copy.deepcopy(b), singles), [])
 
     def test_one_nested_field_fails_and_is_named(self):
@@ -196,12 +196,30 @@ class U2CheckBackup(unittest.TestCase):
         self.assertIn("t3 (long text)", msgs[0])
         with tempfile.TemporaryDirectory() as singles:
             os.makedirs(os.path.join(singles, "quests"))
-            bad = copy.deepcopy(b["collections"]["quests"][2])
-            bad["data"]["notes"] = "n" * 599
+            bad = copy.deepcopy(b["collections"]["quests"][2]["data"])
+            bad["notes"] = "n" * 599
             with open(os.path.join(singles, "quests", "t3.json"), "w") as f:
                 json.dump(bad, f)
             msgs = r.check_backup(b, copy.deepcopy(b), singles)
             self.assertIn("(single read)", msgs[0])
+
+    def test_assemble_takes_data_as_saved_and_checks_listed_bytes(self):
+        b = fixture_board()
+        with tempfile.TemporaryDirectory() as t:
+            index = {}
+            for name, items in b["collections"].items():
+                os.makedirs(os.path.join(t, name))
+                for d in items:
+                    path = os.path.join(t, name, d["id"] + ".json")
+                    with open(path, "w") as f:
+                        json.dump(d["data"], f, indent=2)
+                    index.setdefault(name, {})[d["id"]] = {
+                        "version": d["version"], "bytes": os.path.getsize(path)}
+            got = r.assemble(t, index, SLUG, b["takenAt"])
+            self.assertEqual(got, b)
+            index["quests"]["t1"]["bytes"] += 1
+            with self.assertRaises(r.BadDump):
+                r.assemble(t, index, SLUG)
 
     def test_unknown_collection_and_start_guard_stop(self):
         b = fixture_board()
