@@ -22,7 +22,7 @@ The journal looks back. Owl looks forward. Don't plan, prioritise or challenge h
 - Glue folder: `folder:` in the active profile's `## Glue` section (for example `~/glue/`). Set `G` to it.
   - Claude Code: read and write `$G/journal/` directly.
   - Claude app: use the device shell on the connected `glue` folder (`$HOME/mnt/glue/journal/`). If the folder isn't connected, say so in one line and ask him to connect it. Don't fall back to the artifact or Project docs: they are slow, and that's why this skill exists.
-    Glue's script copies are in `$G/.glue/`. Start each shell call with this line (after a move it prints nothing), which moves an old `$G/.harness/` once and sets `D` (on a failed move it keeps `.harness/` for this run), and pass on the one line it prints, if any:
+    Glue's script copies are in `$G/.glue/`. Here `G` is the connected folder, `$HOME/mnt/glue` (never a literal `~`). Start each shell call with this line (after a move it prints nothing), which moves an old `$G/.harness/` once and sets `D` (on a failed move it keeps `.harness/` for this run), and pass on the one line it prints, if any:
     ```bash
     D="$G/.glue"; if [ -d "$G/.harness" ] && [ ! -e "$D" ]; then if mv "$G/.harness" "$D" 2>/dev/null; then echo "Moved ~/glue/.harness/ to ~/glue/.glue/"; else D="$G/.harness"; echo "Couldn't move ~/glue/.harness/ to ~/glue/.glue/: using .harness/ for now"; fi; fi
     ```

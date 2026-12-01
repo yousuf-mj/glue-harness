@@ -55,4 +55,14 @@ check "T3 pull-core.sh and update-glue.md use only glue names" "$(cd "$root" && 
 check "T3 pull-core.sh updates all three plugins" "$(grep -cE 'claude plugin update glue-(core|work|personal)@glue' "$root/core/hooks/pull-core.sh")" "3"
 check "T3 update-glue.md updates all three plugins" "$(grep -cE 'claude plugin update glue-(core|work|personal)@glue' "$root/core/commands/update-glue.md")" "3"
 
+# T1 -> AC-12.1, AC-12.2, AC-12.7: the real tree passes; add-to-glue replaces add-to-quest
+check "T1 check-names passes on the repo" "$(cd "$root" && bash scripts/check-names.sh)" "check-names: ok"
+check "T1 GLOSSARY and README use only the new names" "$(cd "$root" && bash scripts/check-names.sh --words GLOSSARY.md README.md)" "check-names: ok"
+a="$root/core/skills/add-to-glue/SKILL.md"
+check "T1 add-to-glue name" "$(sed -n 2p "$a")" 'name: "add-to-glue"'
+check "T1 add-to-glue triggers" "$(sed -n 3p "$a" | grep -c "Use on 'add to glue', 'update Glue'")" "1"
+check "T1 add-to-quest folder is gone" "$( [ ! -e "$root/core/skills/add-to-quest" ] && echo gone)" "gone"
+check "T1 add-to-quest appears only in the allow-listed catch-up line" "$(cd "$root" && grep -rln 'add-to-quest' core profiles)" "core/skills/add-to-glue/SKILL.md"
+check "T1 that line is in the allow list" "$(cd "$root" && grep -c '^core/skills/add-to-glue/SKILL.md:.*(from add-to-quest)' scripts/check-names.allow)" "1"
+
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

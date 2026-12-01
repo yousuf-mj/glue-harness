@@ -70,6 +70,7 @@ With a board, they are documents in the collection `owl`. Under `board: none`, t
 - `focus-<YYYY-MM-DD>-<n>`: `{date, focus, ticketId|null, epicId|null, budget (agent minutes), startedAt, checkedAt, status: 'active'|'done'|'parked'|'switched', outcome, by: 'yousuf'|'christine', nextMeeting: {start, end, subject}|null, meetingChoice: 'wrap'|'park'|null}`
 - `sweep-latest`: `{at, stale: [{kind: 'ticket'|'epic'|'doc', id, title, idleDays}], decided: [{id, choice, at}]}`. Under `board: none`, `kind` is `inbox` or `doc`; `id` is `inbox:<YYYY-MM-DD>:<first 40 characters of the line>` or the doc's path relative to `<folder>`; `idleDays` is whole days since the line's date or the file's last-modified time.
 
+- **Old statuses.** A ticket still carrying a status from before the rename goes in its bucket by add-to-glue's old-status rule (its section 3).
 - **Old records.** A focus written before the rename has `questId` and `sagaId` instead of `ticketId` and `epicId`; an old sweep may name the old kinds. Read either form as the new one. Write only the new names, and when you close an old focus, write `ticketId` and `epicId` in place of the old fields.
 
 Always write board documents with the document's version. A founder's change always wins.
