@@ -1,7 +1,7 @@
 Glue quest: glue-012-core-rename
 # 012 · Core rename to Glue (0.2.0)
 
-Status: approved
+Status: in-progress
 Route: feature
 Design: docs/designs/glue-revamp-plan/design.md (2, 3.4, 3.5, 6)
 Depends on: 007, 008
