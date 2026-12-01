@@ -13,7 +13,8 @@ out="$(cd "$t" && bash "$here/check-names.sh" core)"; rc=$?
 check "T1 seeded hit exits 1" "$rc" "1"
 check "T1 seeded hit prints file:line: text" "$out" "core/skills/x/SKILL.md:2: board is 74ef3f29-ee4e"
 
-for needle in FSVjt7tWMt8kusiq46Kv7y 41c69e9e yousuf-mj/; do
+# 4294a75a -> AC-14.7 (work missed-updates database)
+for needle in FSVjt7tWMt8kusiq46Kv7y 41c69e9e 4294a75a yousuf-mj/; do
   printf 'x %s y\n' "$needle" > "$t/core/skills/x/SKILL.md"
   (cd "$t" && bash "$here/check-names.sh" core >/dev/null); rc=$?
   check "T1 $needle is a hit" "$rc" "1"
