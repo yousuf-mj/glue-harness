@@ -27,6 +27,7 @@ Rewrite core skill text to the new names and statuses, rename the skill, the plu
 - **Statuses per skill.** As the design's table in section 2: spec approved → `todo` + `readyFor: build` (write-spec, quick-spec, roadmap); write-spec stage finished (and `add-to-glue`'s stage check) when every spec ticket has `readyFor: build` or is `in_progress`, `ready_to_release` or `done`; build gate → `in_progress` (build-from-spec); PR opened → `in_progress`; PR merged → `ready_to_release`; deploy → `done` from `ready_to_release` + merged; owl stale = `backlog`, or `todo` with no `readyFor`; owl Finish first = `todo` + `readyFor: build`, `in_progress`, `ready_to_release`.
 - **No board.** The `board: none` rules from spec 007 stay, in the new words: no ticket created or moved and no `Glue ticket:` or `glue:` line under `board: none`.
 - **Inbox line.** `add-to-glue`'s line ends `(from add-to-glue)` (wording #27).
+- **Notion backup (spec 014).** `add-to-glue` keeps spec 014's rules unchanged in the new words: under `board: none`, a folder that can't be reached parks the inbox line in the `missed-updates` database, and the catch-up appends Waiting rows to `inbox.md`. The catch-up also accepts rows whose line ends `(from add-to-quest)`, parked before the rename, and appends them as they are. That reader line goes in `scripts/check-names.allow` as `path:line-text`.
 - **Old Owl files.** Owl reads `focus-*.md` files with either `questId`/`sagaId` or `ticketId`/`epicId`, and writes only the new names.
 - **Folder message.** Both profile hooks print `Glue folder not found at ~/glue/. Create it from the glue-files template in the glue-core plugin.` (wording #26).
 - **Keys.** write-spec, quick-spec and build-from-spec write `Glue ticket: <id>` (only when a board is set). add-to-glue, build-from-spec and owl accept `Glue ticket:`, `Glue quest:` and `glue:<id>`.
@@ -52,18 +53,20 @@ Rewrite core skill text to the new names and statuses, rename the skill, the plu
 - AC-12.5 `me`, `journal`, `people`, `mark.py`, `telemetry_report.py` use `folder:` and `.glue/`, with the one-time move and wording #25.
 - AC-12.6 Plugin names, versions and marketplace name are as above.
 - AC-12.7 `GLOSSARY.md` and `README.md` use only the new names.
+- AC-12.10 `add-to-glue` has spec 014's parking and catch-up rules, and its catch-up accepts lines ending `(from add-to-quest)` or `(from add-to-glue)`.
 
 ## Test cases
 | Layer | What | New tests |
 |---|---|---|
 | Script | name check | T1 |
 | Shell | `.harness` move, versions | T2, T3 |
-| Hand check | statuses, keys | T4 |
+| Hand check | statuses, keys, Notion backup | T4, T5 |
 
 - T1 → AC-12.1, AC-12.2, AC-12.7: run the check; `git grep` for `add-to-quest`.
 - T2 → AC-12.5: temp folder with `.harness/telemetry/mark.py`; run the `me` step; expect `.glue/` and wording #25.
 - T3 → AC-12.6: read the three `plugin.json` files and `marketplace.json`.
 - T4 → AC-12.3, AC-12.4: load the skills from the branch with a temporary `## Glue` block whose `board:` is the test copy's slug (spec 010) and whose `repos:` holds a scratch repo; never the real board slug. With a test spec carrying `Glue quest: t1`, run build-from-spec's gate; expect ticket `t1` at `in_progress` on the test copy.
+- T5 → AC-12.10: read `add-to-glue`'s board rule and sections 0a and 0b against spec 014's AC-14.2 to AC-14.6, and check the catch-up names both line endings.
 
 ## Files likely to change
 - Every `core/skills/*/SKILL.md` that uses the old names (about 25), `core/skills/add-to-quest/` → `core/skills/add-to-glue/`
