@@ -20,7 +20,7 @@ Output goes in `docs/designs/<slug>-devex/`.
 ## Plan mode
 
 ### 1. Intake
-Ask in rounds, using the multiple-choice question tool when available (always allow a free answer; recommend an option first).
+Ask in rounds, using the multiple-choice question tool when available (following the `me` skill's question rule: 3–4 genuinely different options, multi-select when choices can combine, "or add anything else" at the end).
 - **Who:** internal teams, external developers, or other agents? Experience level, languages and frameworks
 - **Job:** what are they trying to build with this, and what's the first thing they'll try?
 - **Today:** how do they do it now, and what slows them down?

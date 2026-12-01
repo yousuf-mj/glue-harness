@@ -74,3 +74,7 @@
 - Work profile sets `missed-updates` to its private **Glue missed updates** database
 - `add-to-quest` loads Notion tools by keyword, so parking works in the Claude app as well as Claude Code
 - `scripts/check-names.sh` uses `grep --null` instead of `-Z`, which found nothing on macOS, and also flags the work database ID
+
+## core 0.1.16 (2026-12-01)
+- Question rule in `me`: one topic per message but never one answer. Offer 3–4 genuinely different options, use multi-select when choices can combine, and end with "or add anything else"
+- discover, ux-design, ui-design, devex-design, sign-off and owl point to that rule instead of "recommend an option first"
