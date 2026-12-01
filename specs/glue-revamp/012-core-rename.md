@@ -45,7 +45,7 @@ Rewrite core skill text to the new names and statuses, rename the skill, the plu
 
 ## Acceptance criteria
 - AC-12.1 `bash scripts/check-names.sh` passes, including the whole-word search.
-- AC-12.2 `core/skills/add-to-glue/SKILL.md` exists with the name and triggers above; `core/skills/add-to-quest/` is gone; `git grep -n "add-to-quest" core/ profiles/` returns nothing.
+- AC-12.2 `core/skills/add-to-glue/SKILL.md` exists with the name and triggers above; `core/skills/add-to-quest/` is gone; `git grep -n "add-to-quest" core/ profiles/` returns only the catch-up reader line that AC-12.10 needs, which is listed in `scripts/check-names.allow`.
 - AC-12.3 Every status rule in Behaviour, including the stage check, appears in the named skill, and no skill sets `ready_to_release` except on a merged PR.
 - AC-12.8 The PR is not merged before spec 013 step 6.
 - AC-12.9 Wording #26 and #27 appear word for word; Owl reads old and new focus files.
@@ -62,7 +62,7 @@ Rewrite core skill text to the new names and statuses, rename the skill, the plu
 | Shell | `.harness` move, versions | T2, T3 |
 | Hand check | statuses, keys, Notion backup | T4, T5 |
 
-- T1 → AC-12.1, AC-12.2, AC-12.7: run the check; `git grep` for `add-to-quest`.
+- T1 → AC-12.1, AC-12.2, AC-12.7: run the check; `git grep` for `add-to-quest` (only the allow-listed catch-up line).
 - T2 → AC-12.5: temp folder with `.harness/telemetry/mark.py`; run the `me` step; expect `.glue/` and wording #25.
 - T3 → AC-12.6: read the three `plugin.json` files and `marketplace.json`.
 - T4 → AC-12.3, AC-12.4: load the skills from the branch with a temporary `## Glue` block whose `board:` is the test copy's slug (spec 010) and whose `repos:` holds a scratch repo; never the real board slug. With a test spec carrying `Glue quest: t1`, run build-from-spec's gate; expect ticket `t1` at `in_progress` on the test copy.
