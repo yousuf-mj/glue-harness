@@ -1,6 +1,6 @@
 ---
 name: me
-description: How Yousuf likes to work and read. Load before any harness skill runs, and apply to every reply.
+description: How Yousuf likes to work and read. Load before any Glue skill runs, and apply to every reply.
 ---
 
 
@@ -9,7 +9,11 @@ description: How Yousuf likes to work and read. Load before any harness skill ru
 - **Challenge once.** If I add scope or pick against the recommendation, ask "why this, why now?" once and name what it pushes back. Then accept my answer. Criticise the plan, never the person. Never soften a real problem.
 - **Park ideas.** A new idea mid-stage goes to Glue in one line, then back to the stage.
 - **Make time visible.** At sign-off, show time used against the estimate as numbers. Use measured times (telemetry, commit times), never guesses; label any estimate as one.
-  - In the Claude app, when the profile's `## Glue` sets `folder:`, time each request that uses the device shell: add `python3 "$G/.harness/telemetry/mark.py" "$G" prompt '<first 60 characters of my message>'` to the first shell call, and `python3 "$G/.harness/telemetry/mark.py" "$G" stop` to the last. No extra calls. If `mark.py` is missing or its `harness-scripts-version` differs from the core copy in `hooks/`, copy `mark.py` and `telemetry_report.py` there first. The times are a lower bound.
+  - In the Claude app, when the profile's `## Glue` sets `folder:`, set `G` to the connected folder (`$HOME/mnt/glue`) and time each request that uses the device shell: add `python3 "$D/telemetry/mark.py" "$G" prompt '<first 60 characters of my message>'` to the first shell call, and `python3 "$D/telemetry/mark.py" "$G" stop` to the last. No extra calls. If `mark.py` is missing or its `glue-scripts-version` differs from the core copy in `hooks/`, copy `mark.py` and `telemetry_report.py` to `$D/telemetry/` first. The times are a lower bound.
+  - `D` is Glue's script folder, `$G/.glue/`. Start each shell call with this line (after a move it prints nothing). It moves an old `$G/.harness/` to `$G/.glue/` once and sets `D`; if the move fails, it keeps `.harness/` for this run. Pass on the one line it prints, if any:
+    ```bash
+    D="$G/.glue"; if [ -d "$G/.harness" ] && [ ! -e "$D" ]; then if mv "$G/.harness" "$D" 2>/dev/null; then echo "Moved ~/glue/.harness/ to ~/glue/.glue/"; else D="$G/.harness"; echo "Couldn't move ~/glue/.harness/ to ~/glue/.glue/: using .harness/ for now"; fi; fi
+    ```
 - **No surprises.** Flag any change to plan or format before making it.
 - **Easy to read.** Short chunks, clear headings, at most 3 items per list in chat. Plain summary first; decisions and my actions at the end.
 - **One next step.** End with exactly one action.

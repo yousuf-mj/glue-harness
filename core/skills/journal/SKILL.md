@@ -22,6 +22,10 @@ The journal looks back. Owl looks forward. Don't plan, prioritise or challenge h
 - Glue folder: `folder:` in the active profile's `## Glue` section (for example `~/glue/`). Set `G` to it.
   - Claude Code: read and write `$G/journal/` directly.
   - Claude app: use the device shell on the connected `glue` folder (`$HOME/mnt/glue/journal/`). If the folder isn't connected, say so in one line and ask him to connect it. Don't fall back to the artifact or Project docs: they are slow, and that's why this skill exists.
+    Glue's script copies are in `$G/.glue/`. Start each shell call with this line (after a move it prints nothing), which moves an old `$G/.harness/` once and sets `D` (on a failed move it keeps `.harness/` for this run), and pass on the one line it prints, if any:
+    ```bash
+    D="$G/.glue"; if [ -d "$G/.harness" ] && [ ! -e "$D" ]; then if mv "$G/.harness" "$D" 2>/dev/null; then echo "Moved ~/glue/.harness/ to ~/glue/.glue/"; else D="$G/.harness"; echo "Couldn't move ~/glue/.harness/ to ~/glue/.glue/: using .harness/ for now"; fi; fi
+    ```
 - One file per day: `journal/YYYY-MM-DD.md` (London time). Create `journal/` and the day file if missing.
 - Journal files stay in Glue. Nothing in Glue goes to GitHub.
 
@@ -47,11 +51,11 @@ Tags (pick one, don't ask him):
 
 Rules for the text:
 - His words, tidied, not rewritten. Keep names, ticket ids and links as he gave them.
-- One line. If he dumps several things, write several lines.
+- One line. If he lists several things, write several lines.
 - Use the time he says ("at 10 I met…"), otherwise now.
 - Don't log what he didn't say. No guessing at outcomes.
 
-For a `meet` entry, also feed it to people profiles, silently (set `P` as the `people` skill's step 0 says: its base directory in Claude Code, `$G/.harness/people` in the Claude app; skip this if `$P/feed.sh` doesn't exist):
+For a `meet` entry, also feed it to people profiles, silently (set `P` as the `people` skill's step 0 says: its base directory in Claude Code, `$D/people` in the Claude app; skip this if `$P/feed.sh` doesn't exist):
 
 ```bash
 bash "$P/feed.sh" "$G" "$(TZ=Europe/London date +%F)" - >/dev/null <<'TXT'
@@ -81,13 +85,13 @@ Only add what isn't already logged. Append them as one block at the end of `## L
 - 14:00 · meet · Platform sync (pulled)
 ```
 
-**b2. Speed review.** Run the report on today's telemetry log (written by the harness hooks):
+**b2. Speed review.** Run the report on today's telemetry log (written by the glue-core hooks):
 
 ```bash
 python3 "<this skill's base directory>/../../hooks/telemetry_report.py" "$G/telemetry/$(TZ=Europe/London date +%F).jsonl"
 ```
 
-In the Claude app, run `python3 "$G/.harness/telemetry/telemetry_report.py"` with the same argument instead (installed as the `me` skill says). Append its output to the day file as-is (it starts with `## Speed`). If it says there is no file, skip this step and say in one line that no requests were timed today (no Claude Code hooks ran, and no app request was marked).
+In the Claude app, run `python3 "$D/telemetry/telemetry_report.py"` with the same argument instead (installed as the `me` skill says). Append its output to the day file as-is (it starts with `## Speed`). If it says there is no file, skip this step and say in one line that no requests were timed today (no Claude Code hooks ran, and no app request was marked).
 
 Then write one `learn` line about speed, from the numbers only. For example: "Slowest request was 3m 10s, 80% model time: big rewrites cost more than tool calls." No blame, no scores.
 

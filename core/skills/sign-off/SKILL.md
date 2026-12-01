@@ -22,7 +22,7 @@ Who is asked at a stop: Yousuf for engineering calls and the two fixed gates; Ch
 
 Only `retro` moves a kind of decision between tiers: down a tier after a round with no corrections to it, up a tier after two corrections.
 
-The slug is the saga slug: the doc folder prefix, e.g. `docs/designs/<slug>-ux/` gives `<slug>`.
+The slug is the epic slug: the doc folder prefix, e.g. `docs/designs/<slug>-ux/` gives `<slug>`.
 
 ## 0. How every stage talks to Yousuf
 These rules apply to every stage that calls sign-off, from its first message to its hand-off. They come from neurodiversity workplace research and Yousuf asked for them.
@@ -31,7 +31,7 @@ These rules apply to every stage that calls sign-off, from its first message to 
 - **Challenge once, before the decision, with evidence.** If the user adds scope, starts something new while work is unfinished, or picks against the recommendation, ask "why this, why now?" once, name what it pushes back and the evidence for your concern. Then accept the answer. Never re-open a decision already made in this stage or in the decision log. Criticise the plan, never the person. Never soften a real problem.
 - **Never ask twice.** Before any question or challenge, check the stage's decision list (`status.md`) and the decision log. If it's answered there, use it.
 - **No silent assumptions.** An unanswered question stays open: list it under Your actions and treat whatever depends on it as blocked. Never write "assumed" and carry on.
-- **Park ideas.** A new idea mid-stage goes to Glue in one line, through `add-to-quest`'s board rule: the board's `dumps`, or `inbox.md` under `board: none`. Then go back to the stage.
+- **Park ideas.** A new idea mid-stage goes to Glue in one line, through `add-to-glue`'s board rule: the board's `inbox`, or `inbox.md` under `board: none`. Then go back to the stage.
 - **Make time visible.** At sign-off, show agent time used against the estimate as numbers.
 - **No surprises.** Keep this layout every time. Flag any change to plan or format before making it.
 - **Easy to read.** Short chunks, clear headings, emoji markers, a light tone. At most 3 items per list in chat.
@@ -61,7 +61,7 @@ Say in one line which standing rules you are applying ("Applying 3 standing rule
 **Ask how it runs today.** Before designing a process, walk one real occurrence with the user: how people pay, what gets counted, who does each step, what devices are used. Record the answers as facts in the stage's `status.md`.
 
 ## 2. Layout of every doc the user reads
-Every doc a stage writes for the user (brief, decision, pitch, flows, design system, devex contract, design doc, spec, spec index, retro) follows this layout. Put it after any header lines the skill requires, such as `Status:` and `Glue quest:`.
+Every doc a stage writes for the user (brief, decision, pitch, flows, design system, devex contract, design doc, spec, spec index, retro) follows this layout. Put it after any header lines the skill requires, such as `Status:` and `Glue ticket:`.
 
 **At the top: Summary**
 - At most 5 lines, plain language, no jargon.
@@ -138,7 +138,7 @@ Rules:
 Append to `docs/decisions/<slug>.md`. Never rewrite past entries. Create the file with this skeleton the first time:
 
 ```
-# Decision log: <saga title>
+# Decision log: <epic title>
 
 ## Standing rules
 - <rule> (from <stage>, YYYY-MM-DD)
