@@ -1,9 +1,10 @@
 import { atom, read, update } from 'claude-code'
 import type { Register } from 'claude-code'
 
-import type { Reading, Warm } from '../types'
+import type { Reading, Readings, Warm } from '../types'
 
-// Spec 005 · Token meter mod. Design: docs/designs/token-meter-ui/design-system.md
+// Spec 005 · Token meter mod; spec 006 · ping estimate and session cost.
+// Design: docs/designs/token-meter-ui/design-system.md
 
 const T = {
   bg: '#181613',
@@ -44,9 +45,11 @@ const FRESH: Warm = {
   isIdleStopped: false,
   isTurnRunning: false,
   pings: { count: 0, lastUsd: 0, totalUsd: 0 },
+  lastModel: null,
 }
+const NO_READINGS: Readings = { limits: [], contextTokens: null, sessionUsd: null }
 
-const readings = atom({ plugin: 'token-meter', key: 'readings' } as const, [] as Reading[])
+const readings = atom({ plugin: 'token-meter', key: 'readings' } as const, NO_READINGS, { shape: 'readings-2' })
 const warm = atom({ plugin: 'token-meter', key: 'warm' } as const, FRESH)
 const tick = atom({ plugin: 'token-meter', key: 'tick' } as const, 0)
 
@@ -146,13 +149,55 @@ export const switchSvg = (w: Warm, isDisabled: boolean, isPhone: boolean) => {
 export const usd = (x: number) => `$${x < 0.01 ? x.toFixed(3) : x.toFixed(2)}`
 const offIn = (w: Warm, now: number) => Math.max(1, Math.ceil((w.lastPromptAt + IDLE_STOP_MS - now) / MIN))
 
-export const warmText = (w: Warm, now: number, hasReading: boolean, isShort = false) => {
+// AC-06.1 · Cache-read ("cache hits and refreshes") prices in US dollars per million tokens,
+// copied from https://platform.claude.com/docs/en/about-claude/pricing on 2026-12-01.
+// Current Opus, Sonnet and Haiku models; retired models, Fable and Mythos have no row, and nor do
+// provider-prefixed ids such as Bedrock's "anthropic.claude-…" (the provider sets those prices).
+// Prices differ by model version, so each version has its own row. A model id matches a row
+// when it starts with the row's prefix; the longest matching prefix wins ("claude-opus-5-5"
+// over "claude-opus-5"), whatever the rows' order. Haiku 5.5 costs more for prompts over
+// 100,000 tokens. Update this table when Anthropic's prices change.
+export const CACHE_READ_PRICES: { prefix: string; usdPerMTok: number; over100kUsdPerMTok?: number }[] = [
+  { prefix: 'claude-opus-5', usdPerMTok: 0.5 },
+  { prefix: 'claude-opus-5-5', usdPerMTok: 0.2 },
+  { prefix: 'claude-opus-4-8', usdPerMTok: 0.5 },
+  { prefix: 'claude-opus-4-7', usdPerMTok: 0.5 },
+  { prefix: 'claude-opus-4-6', usdPerMTok: 0.5 },
+  { prefix: 'claude-opus-4-5', usdPerMTok: 0.5 },
+  { prefix: 'claude-sonnet-5', usdPerMTok: 0.2 },
+  { prefix: 'claude-sonnet-5-5', usdPerMTok: 0.1 },
+  { prefix: 'claude-sonnet-4-6', usdPerMTok: 0.3 },
+  { prefix: 'claude-haiku-5-5', usdPerMTok: 0.01, over100kUsdPerMTok: 0.05 },
+  { prefix: 'claude-haiku-4-5', usdPerMTok: 0.1 },
+]
+
+// AC-06.2 · What one ping should cost: the conversation read back from the cache.
+// null when the model has no row or the conversation size is not known yet (AC-06.4).
+export const pingEstimate = (model: string | null, tokens: number | null) => {
+  if (model === null || tokens === null) return null
+  const row = CACHE_READ_PRICES.filter(r => model.startsWith(r.prefix)).sort(
+    (a, b) => b.prefix.length - a.prefix.length,
+  )[0]
+  if (!row) return null
+  const price = tokens > 100_000 && row.over100kUsdPerMTok !== undefined ? row.over100kUsdPerMTok : row.usdPerMTok
+  return (tokens * price) / 1_000_000
+}
+
+// The cost text before any ping is answered (AC-06.2, AC-06.4), or, while off, the last
+// answered ping's (AC-06.3). While on with a ping answered, AC-05.7's text is used instead.
+export const costText = (w: Warm, rd: Readings) => {
+  if (w.pings.count > 0) return `${usd(w.pings.lastUsd)} per ping, est.`
+  const x = pingEstimate(w.lastModel ?? null, rd.contextTokens)
+  return x === null ? 'price shown after first ping' : `about ${usd(x)} per ping, est.`
+}
+
+export const warmText = (w: Warm, now: number, hasReading: boolean, rd: Readings, isShort = false) => {
   if (!hasReading) return { text: 'Starts after your first reply', isError: false }
   if (w.mode === 'paused') return { text: isShort ? 'Paused' : 'Paused at 5h limit (95%+)', isError: false }
   if (w.mode === 'off') {
     return w.isIdleStopped
       ? { text: `Turned off after 60 min idle · ${usd(w.pings.totalUsd)} est.`, isError: false }
-      : { text: '', isError: false }
+      : { text: isShort ? '' : costText(w, rd), isError: false }
   }
   const off = `off in ${offIn(w, now)} min`
   if (w.isPinging) return { text: isShort ? 'pinging…' : `pinging… · ${off}`, isError: false }
@@ -161,9 +206,27 @@ export const warmText = (w: Warm, now: number, hasReading: boolean, isShort = fa
     return { text: isShort ? 'Ping failed' : `Ping failed · ${more} · ${off}`, isError: true }
   }
   if (isCold(w, now)) return { text: isShort ? '' : `waiting for your next reply · ${off}`, isError: false }
-  if (isShort || w.pings.count === 0) return { text: isShort ? '' : off, isError: false }
+  if (isShort) return { text: '', isError: false }
+  if (w.pings.count === 0) return { text: `${costText(w, rd)} · ${off}`, isError: false }
   return { text: `${usd(w.pings.lastUsd)} per ping · ${usd(w.pings.totalUsd)} so far, est. · ${off}`, isError: false }
 }
+
+// The phone's cost line (AC-05.7, AC-06.2 to AC-06.4); '' draws no line.
+export const phoneCostText = (w: Warm, hasReading: boolean, rd: Readings) => {
+  if (!hasReading) return ''
+  if (w.mode === 'off') {
+    if (w.isIdleStopped) return w.pings.count > 0 ? `${usd(w.pings.totalUsd)} est. this session` : ''
+    return costText(w, rd)
+  }
+  if (w.pings.count > 0) return `${usd(w.pings.lastUsd)} per ping · ${usd(w.pings.totalUsd)} so far, est.`
+  return w.mode === 'on' ? costText(w, rd) : ''
+}
+
+// AC-06.5, AC-06.6 · The session's cost, or null when the host keeps no cost ledger.
+export const sessionText = (rd: Readings) => (rd.sessionUsd === null ? null : `Session ${usd(rd.sessionUsd)} est.`)
+export const sessionAlt = (c: number) => `Session cost so far, about ${usd(c)}, estimate`
+// Text has no screen-reader text of its own, so an empty Svg carries it, as the switch does.
+const BLANK_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1" viewBox="0 0 1 1"></svg>'
 
 export const labelOf = (w: Warm, now: number) =>
   w.mode === 'on'
@@ -229,7 +292,7 @@ async function check($: any) {
 }
 
 async function flipWarm($: any) {
-  const all = await read($, readings)
+  const all = (await read($, readings)).limits
   if (all.length === 0) return
   const t = await $.clock.now()
   await update($, warm, (x: Warm): Warm => {
@@ -249,7 +312,7 @@ export const register: Register = on => {
     timer?.cancel()
     timer = null
     await update($, warm, () => FRESH)
-    await update($, readings, () => [])
+    await update($, readings, () => NO_READINGS)
     ensureTimer($)
     return next(e)
   })
@@ -259,7 +322,11 @@ export const register: Register = on => {
       .filter(r => r.kind === 'five_hour' || r.kind === 'seven_day')
       .map(r => ({ kind: r.kind as Reading['kind'], percentUsed: r.percentUsed, resetsAt: r.resetsAt }))
     ensureTimer($)
-    await update($, readings, () => all)
+    await update($, readings, () => ({
+      limits: all,
+      contextTokens: e.context.tokens ?? null,
+      sessionUsd: e.cost?.usd ?? null,
+    }))
     const five = fiveHour(all)
     await update($, warm, (w: Warm): Warm =>
       w.mode === 'on' && five !== null && five >= PAUSE_AT
@@ -293,6 +360,8 @@ export const register: Register = on => {
         lastRequestAt: now,
         failedAt: null,
         retryAt: null,
+        // The model of the turn's last response, for the ping estimate (spec 006).
+        lastModel: e.usage?.model ?? w.lastModel ?? null,
       }))
     }
     return next(e)
@@ -302,10 +371,11 @@ export const register: Register = on => {
     if (e.props.hasSurvey) return next(e)
     await read($, tick)
     const now = await $.clock.now()
-    const all = await read($, readings)
+    const rd = await read($, readings)
     const w = await read($, warm)
-    const five = gaugeOf('five_hour', all, now)
-    const week = gaugeOf('seven_day', all, now)
+    const five = gaugeOf('five_hour', rd.limits, now)
+    const week = gaugeOf('seven_day', rd.limits, now)
+    const session = sessionText(rd)
     const hasReading = five.pct !== null || week.pct !== null
     const els = $.ui.resolve(e) as any
     const { Box, Text, Button } = els
@@ -322,9 +392,10 @@ export const register: Register = on => {
       }
       const warmPart =
         w.mode === 'on' ? `warm on ${usd(w.pings.totalUsd)} est.` : w.mode === 'paused' ? 'warm paused' : 'warm off'
+      const sessionPart = rd.sessionUsd === null ? '' : ` · session ${usd(rd.sessionUsd)} est.`
       return (
         <Box>
-          <Text>{`${part('5h', five)} · ${part('wk', week)} · ${warmPart}`}</Text>
+          <Text>{`${part('5h', five)} · ${part('wk', week)} · ${warmPart}${sessionPart}`}</Text>
           <Button key="keep-warm" label={labelOf(w, now)} onPress={press} />
         </Box>
       )
@@ -354,7 +425,17 @@ export const register: Register = on => {
       )
     }
 
-    const status = warmText(w, now, hasReading, isPhone)
+    const sessionCost =
+      session === null || rd.sessionUsd === null ? null : (
+        <Box key="session" flexDirection="row" alignItems="center">
+          <Svg source={BLANK_SVG} alt={sessionAlt(rd.sessionUsd)} width={1} height={1} />
+          <Text color={T.muted} tabular>
+            {session}
+          </Text>
+        </Box>
+      )
+
+    const status = warmText(w, now, hasReading, rd, isPhone)
     const toggle = (
       <Box key="warm" flexDirection="row" alignItems="center" gap={1}>
         <Svg
@@ -384,6 +465,7 @@ export const register: Register = on => {
               ? 'Off after 60 min idle'
               : ''
       const tight = aheadOf(five) !== null && aheadOf(week) !== null
+      const costLine = phoneCostText(w, hasReading, rd)
       return (
         <Box flexDirection="column" paddingX={1}>
           <Box flexDirection="row" justifyContent="space-between" alignItems="center">
@@ -392,15 +474,12 @@ export const register: Register = on => {
           </Box>
           <Box flexDirection="row" justifyContent="space-between" alignItems="center" minHeight={2}>
             {toggle}
-            {right ? <Text color={T.muted}>{right}</Text> : null}
+            <Box flexDirection="row" alignItems="center" gap={2}>
+              {right ? <Text color={T.muted}>{right}</Text> : null}
+              {sessionCost}
+            </Box>
           </Box>
-          {w.pings.count > 0 ? (
-            <Text color={T.muted}>
-              {w.isIdleStopped
-                ? `${usd(w.pings.totalUsd)} est. this session`
-                : `${usd(w.pings.lastUsd)} per ping · ${usd(w.pings.totalUsd)} so far, est.`}
-            </Text>
-          ) : null}
+          {costLine ? <Text color={T.muted}>{costLine}</Text> : null}
         </Box>
       )
     }
@@ -409,6 +488,7 @@ export const register: Register = on => {
       <Box flexDirection="row" alignItems="center" gap={2} paddingX={1}>
         {gauge(five, '5h', false)}
         {gauge(week, 'Week', false)}
+        {sessionCost}
         <Box flexGrow={1} />
         {toggle}
       </Box>

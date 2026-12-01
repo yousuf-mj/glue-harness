@@ -59,12 +59,18 @@ const reading = (kind: 'five_hour' | 'seven_day', used: number, elapsedPct: numb
 }
 
 const start = async ($: any) => $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
-const measure = async ($: any, rateLimits: unknown[]) =>
-  $.session.measure({ context: { window: 200000 }, rateLimits, changed: ['rateLimits'] })
-const turn = async ($: any, id = 't1') => {
+const measure = async ($: any, rateLimits: unknown[], more: { tokens?: number; usd?: number } = {}) =>
+  $.session.measure({
+    context: { window: 200000, ...(more.tokens === undefined ? {} : { tokens: more.tokens }) },
+    rateLimits,
+    ...(more.usd === undefined ? {} : { cost: { usd: more.usd } }),
+    changed: ['rateLimits'],
+  })
+const turn = async ($: any, id = 't1', model?: string) => {
   await $.prompt.submit({ text: 'hi', wait: false, origin: { kind: 'composer' } })
   await $.turn.start({ text: 'hi', turnId: id })
-  await $.turn.complete({ answer: 'a', durationMs: 1, isAborted: false, turnId: id, reason: 'answer' })
+  const usage = model ? { usage: { ...OK.usage, model } } : {}
+  await $.turn.complete({ answer: 'a', durationMs: 1, isAborted: false, turnId: id, reason: 'answer', ...usage })
 }
 const look = async ($: any, surface: 'desktop' | 'mobile' | 'terminal' = 'desktop') => $.ui.mount(BAND(surface))
 // The toggle's state is spoken from the switch's alt text, just before the button.
@@ -280,4 +286,108 @@ test('T8 · AC-05.8: state in the toggle label, sentence alt on rings, one-line 
   expect(rings[0].props.alt).toBe('5-hour window 78% used, 14 points ahead of pace, resets in 1 hour 48 minutes')
   await ui.unmount()
   expect(await hasText($, '5h 78% ▲14 1h48m · wk 34% · warm on $0.000 est.', 'terminal')).toBeDefined()
+})
+
+// Opus 5.5 reads its cache at $0.20 per million tokens: 200,000 × 0.20 ÷ 1,000,000 = $0.04.
+// (The Opus 5 row, also a prefix of this id, would give $0.10: the longest prefix must win.)
+const OPUS = 'claude-opus-5-5'
+
+test('T9 · AC-06.1, AC-06.2: before the first ping, the bar shows the estimate from the price table', async ($, on) => {
+  const { clock } = world($, on)
+  await start($)
+  await measure($, [reading('five_hour', 20, 10, clock.now())], { tokens: 200_000 })
+  await turn($, 't1', OPUS)
+  await pressToggle($)
+  expect(await hasText($, 'about $0.04 per ping, est. · off in 60 min')).toBeDefined()
+  expect(await hasText($, 'about $0.04 per ping, est.', 'mobile')).toBeDefined()
+  await clock.advance(4 * MIN + 30_000)
+  expect(await hasText($, /^\$0\.003 per ping · \$0\.003 so far, est\. · off in \d+ min$/)).toBeDefined()
+  expect(await hasText($, /about/)).toBeUndefined()
+  expect(await hasText($, '$0.003 per ping · $0.003 so far, est.', 'mobile')).toBeDefined()
+
+  // Haiku 5.5 reads its cache at $0.05 per million over 100,000 tokens ($0.01 below):
+  // 200,000 × 0.05 ÷ 1,000,000 = $0.01, not $0.002.
+  await start($)
+  await measure($, [reading('five_hour', 20, 10, clock.now())], { tokens: 200_000 })
+  await turn($, 't2', 'claude-haiku-5-5')
+  expect(await hasText($, 'about $0.01 per ping, est.')).toBeDefined()
+  // At exactly 100,000 tokens the lower price holds: 100,000 × 0.01 ÷ 1,000,000 = $0.001.
+  await measure($, [reading('five_hour', 20, 10, clock.now())], { tokens: 100_000 })
+  expect(await hasText($, 'about $0.001 per ping, est.')).toBeDefined()
+})
+
+test("T10 · AC-06.3: with keep warm off, the estimate shows before turning it on; then the last ping's cost", async ($, on) => {
+  const { clock } = world($, on)
+  await start($)
+  await measure($, [reading('five_hour', 20, 10, clock.now())], { tokens: 200_000 })
+  await turn($, 't1', OPUS)
+  expect(await label($)).toBe('Keep warm, off')
+  // Desktop: on the right of the toggle, so it follows the "Keep warm" button in the row.
+  const ui = await look($)
+  const toggleRow = (await ui.findAll({ type: 'Box' })).find((b: any) => b.props.key === 'warm' || b.key === 'warm')
+  expect(JSON.stringify(toggleRow ?? {})).toMatch(/Keep warm.*about \$0\.04 per ping, est\./)
+  await ui.unmount()
+  expect(await hasText($, 'about $0.04 per ping, est.', 'mobile')).toBeDefined()
+  await pressToggle($)
+  await clock.advance(4 * MIN + 30_000)
+  await pressToggle($)
+  expect(await label($)).toBe('Keep warm, off')
+  expect(await hasText($, '$0.003 per ping, est.')).toBeDefined()
+  expect(await hasText($, '$0.003 per ping, est.', 'mobile')).toBeDefined()
+  expect(await hasText($, /about/)).toBeUndefined()
+})
+
+test('T11 · AC-06.4: no price row, or no context size, shows "price shown after first ping"', async ($, on) => {
+  const { clock } = world($, on)
+  await start($)
+  await measure($, [reading('five_hour', 20, 10, clock.now())], { tokens: 200_000 })
+  await turn($, 't1', 'unknown-model-1')
+  expect(await hasText($, 'price shown after first ping')).toBeDefined()
+  await pressToggle($)
+  expect(await hasText($, 'price shown after first ping · off in 60 min')).toBeDefined()
+  expect(await hasText($, 'price shown after first ping', 'mobile')).toBeDefined()
+
+  await start($)
+  await measure($, [reading('five_hour', 20, 10, clock.now())])
+  await turn($, 't2', OPUS)
+  expect(await hasText($, 'price shown after first ping')).toBeDefined()
+})
+
+test('T12 · AC-06.5, AC-06.6: session cost on, off and paused, updates, hides without a cost, alt and terminal text', async ($, on) => {
+  const { clock } = world($, on)
+  await start($)
+  const limits = (used: number) => [reading('five_hour', used, 64, clock.now()), reading('seven_day', 34, 41, clock.now())]
+  await measure($, limits(20), { tokens: 200_000, usd: 1.24 })
+  await turn($, 't1', OPUS)
+  const shows = async (text: string) => {
+    expect(await hasText($, text)).toBeDefined()
+    expect(await hasText($, text, 'mobile')).toBeDefined()
+  }
+  await shows('Session $1.24 est.')
+  await pressToggle($)
+  await shows('Session $1.24 est.')
+  await measure($, limits(96), { tokens: 200_000, usd: 1.24 })
+  expect(await label($)).toBe('Keep warm, paused at the 5-hour limit')
+  await shows('Session $1.24 est.')
+  // AC-06.2 and AC-06.3 leave the paused state without an estimate.
+  expect(await hasText($, /per ping/)).toBeUndefined()
+  expect(await hasText($, /per ping/, 'mobile')).toBeUndefined()
+
+  await measure($, limits(20), { tokens: 200_000, usd: 1.3 })
+  await shows('Session $1.30 est.')
+  // On the desktop it sits after the Week gauge, before the keep-warm text.
+  const ui = await look($)
+  const texts: string[] = (await ui.findAll({ type: 'Text' })).map((t: any) => t.text)
+  const at = texts.indexOf('Session $1.30 est.')
+  expect(at).toBeGreaterThan(texts.indexOf('Week'))
+  expect(at).toBeLessThan(texts.findIndex(t => t.includes('per ping')))
+  const svgs = await ui.findAll({ type: 'Svg' })
+  expect(svgs.some((x: any) => x.props.alt === 'Session cost so far, about $1.30, estimate')).toBe(true)
+  await ui.unmount()
+  expect(await hasText($, /^5h 20% 1h48m · wk 34% · warm on \$0\.000 est\. · session \$1\.30 est\.$/, 'terminal')).toBeDefined()
+
+  await measure($, limits(20), { tokens: 200_000 })
+  expect(await hasText($, /^Session/)).toBeUndefined()
+  expect(await hasText($, /^Session/, 'mobile')).toBeUndefined()
+  expect(await hasText($, /session/, 'terminal')).toBeUndefined()
 })
