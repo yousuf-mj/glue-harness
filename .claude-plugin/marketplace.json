@@ -18,6 +18,11 @@
       "name": "harness-personal",
       "source": "./profiles/personal",
       "description": "Personal profile: Glue is the shared Glue artifact on claude.ai."
+    },
+    {
+      "name": "token-meter",
+      "source": "./mods/token-meter",
+      "description": "Mod: thin bar above the prompt with 5-hour and weekly usage rings and a keep-warm toggle."
     }
   ]
 }
