@@ -8,7 +8,8 @@ description: Work profile for the harness. Says where Glue lives, where docs are
 board: none
 folder: ~/glue/
 repos:
-missed-updates: none
+missed-updates: collection://4294a75a-2adc-8142-9701-000bfe9fc089
+missed-updates.url: https://app.notion.com/p/4294a75a2adc8117a209d24eb5afa4ef
 
 ## Publish
 Confluence (by hand)

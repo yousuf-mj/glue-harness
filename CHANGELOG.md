@@ -68,3 +68,9 @@
 - Owl reads the board, repos and Notion source from the profile's `## Glue` (spec 008). Under `board: none` it keeps focus and sweep records as files in `<folder>/owl/`, gathers from `inbox.md`, the journal and `owl/`, skips the board rows of the hand-off checklist, and sweeps stale `inbox.md` lines and `projects/` docs. Empty `repos:` gives `No repos set in the profile`
 - `add-to-quest` hands off to owl under `board: none` again, now that owl supports it
 - `bash scripts/check-names.sh` passes on `core/`
+
+## core 0.1.15, harness-work 0.1.7 (2026-12-01)
+- Notion backup for the work Glue folder (spec 014): under `board: none`, when the folder can't be reached and `missed-updates` is set, `add-to-quest` parks the `inbox.md` line in Notion; the next run that reaches the folder copies Waiting rows into `inbox.md`
+- Work profile sets `missed-updates` to its private **Glue missed updates** database
+- `add-to-quest` loads Notion tools by keyword, so parking works in the Claude app as well as Claude Code
+- `scripts/check-names.sh` uses `grep --null` instead of `-Z`, which found nothing on macOS, and also flags the work database ID

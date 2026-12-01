@@ -35,7 +35,7 @@ Each profile skill has a `## Glue` section that says where Glue lives. One `key:
 | `board.url` | The board's link (only when `board` is set) |
 | `folder` | The private Glue folder, for example `~/glue/` |
 | `repos` | Comma-separated `owner/name` repos whose events may reach the board; may be empty |
-| `missed-updates` | Notion data source for parked board updates, or `none` |
+| `missed-updates` | Notion data source for parked updates (board writes, or inbox lines when the folder can't be reached), or `none` |
 | `missed-updates.url` | The Notion page link (only when `missed-updates` is set) |
 
 With no profile, or two, a skill asks which profile applies; unattended, it writes nothing and reports `Glue not updated: no profile`. The full rule is in `add-to-quest`.
