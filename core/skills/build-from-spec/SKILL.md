@@ -65,7 +65,7 @@ For `Route: feature` specs, the review is one round and replaces the usual triag
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
 
-- At the gate (with a board set): read the spec's ticket key, `Glue ticket: <id>` or the older form below, and move that ticket to `in_progress`. If the spec has neither, create a ticket in the repo's project and write `Glue ticket: <id>` on the spec.
+- At the gate (with a board set): read the spec's ticket key, `Glue ticket: <id>` or the older form below (or `glue:<id>` in an existing PR for the spec), and move that ticket to `in_progress`. If the spec has neither, create a ticket in the repo's project and write `Glue ticket: <id>` on the spec.
   - `Glue quest: <id>` (the old form; read it, never write it)
 - In the PR body (with a board set): include `glue:<id>`.
 - When the PR opens: **PR opened** event. When it merges: **PR merged** event (ticket to `ready_to_release`; it becomes `done` after a successful deploy).
