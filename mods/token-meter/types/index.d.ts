@@ -18,6 +18,7 @@ export type Warm = {
 
 declare module 'claude-code' {
   interface PluginState {
-    'token-meter': { readings: Readings; warm: Warm; tick: number }
+    // Shaped: spec 005 kept a plain Reading[] here; a value under another shape reads as the initial one.
+    'token-meter': { readings: Shaped<Readings>; warm: Warm; tick: number }
   }
 }

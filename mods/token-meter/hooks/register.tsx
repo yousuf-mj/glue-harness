@@ -49,7 +49,7 @@ const FRESH: Warm = {
 }
 const NO_READINGS: Readings = { limits: [], contextTokens: null, sessionUsd: null }
 
-const readings = atom({ plugin: 'token-meter', key: 'readings' } as const, NO_READINGS)
+const readings = atom({ plugin: 'token-meter', key: 'readings' } as const, NO_READINGS, { shape: 'readings-2' })
 const warm = atom({ plugin: 'token-meter', key: 'warm' } as const, FRESH)
 const tick = atom({ plugin: 'token-meter', key: 'tick' } as const, 0)
 
@@ -227,9 +227,6 @@ export const sessionAlt = (c: number) => `Session cost so far, about ${usd(c)}, 
 // Text has no screen-reader text of its own, so an empty Svg carries it, as the switch does.
 const BLANK_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1" viewBox="0 0 1 1"></svg>'
 
-// A value an older build of the mod kept (a plain list of readings) survives a hot reload.
-const readingsOf = (x: Readings | Reading[]): Readings => (Array.isArray(x) ? { ...NO_READINGS, limits: x } : x)
-
 export const labelOf = (w: Warm, now: number) =>
   w.mode === 'on'
     ? `Keep warm, on, turns off in ${offIn(w, now)} minutes`
@@ -294,7 +291,7 @@ async function check($: any) {
 }
 
 async function flipWarm($: any) {
-  const all = readingsOf(await read($, readings)).limits
+  const all = (await read($, readings)).limits
   if (all.length === 0) return
   const t = await $.clock.now()
   await update($, warm, (x: Warm): Warm => {
@@ -373,7 +370,7 @@ export const register: Register = on => {
     if (e.props.hasSurvey) return next(e)
     await read($, tick)
     const now = await $.clock.now()
-    const rd = readingsOf(await read($, readings))
+    const rd = await read($, readings)
     const w = await read($, warm)
     const five = gaugeOf('five_hour', rd.limits, now)
     const week = gaugeOf('seven_day', rd.limits, now)

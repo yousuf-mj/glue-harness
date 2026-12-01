@@ -304,6 +304,13 @@ test('T9 · AC-06.1, AC-06.2: before the first ping, the bar shows the estimate 
   expect(await hasText($, /^\$0\.003 per ping · \$0\.003 so far, est\. · off in \d+ min$/)).toBeDefined()
   expect(await hasText($, /about/)).toBeUndefined()
   expect(await hasText($, '$0.003 per ping · $0.003 so far, est.', 'mobile')).toBeDefined()
+
+  // Haiku 5.5 reads its cache at $0.05 per million over 100,000 tokens ($0.01 below):
+  // 200,000 × 0.05 ÷ 1,000,000 = $0.01, not $0.002.
+  await start($)
+  await measure($, [reading('five_hour', 20, 10, clock.now())], { tokens: 200_000 })
+  await turn($, 't2', 'claude-haiku-5-5')
+  expect(await hasText($, 'about $0.01 per ping, est.')).toBeDefined()
 })
 
 test("T10 · AC-06.3: with keep warm off, the estimate shows before turning it on; then the last ping's cost", async ($, on) => {
