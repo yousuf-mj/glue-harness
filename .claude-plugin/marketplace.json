@@ -1,21 +1,21 @@
 {
-  "name": "harness",
+  "name": "glue",
   "owner": {
     "name": "Yousuf"
   },
   "plugins": [
     {
-      "name": "harness-core",
+      "name": "glue-core",
       "source": "./core",
       "description": "Shared skills: shaping, planning, reviews, docs, learning, owl."
     },
     {
-      "name": "harness-work",
+      "name": "glue-work",
       "source": "./profiles/work",
       "description": "Work profile: Glue is the local folder ~/glue/."
     },
     {
-      "name": "harness-personal",
+      "name": "glue-personal",
       "source": "./profiles/personal",
       "description": "Personal profile: Glue is the shared Glue artifact on claude.ai."
     }

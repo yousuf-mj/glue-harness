@@ -57,7 +57,7 @@ Base: Microsoft Writing Style Guide. Supplements fill its gaps. Each rule's sour
 - **Accessible** (MS-A11Y): never use left, right, above or below as the only clue to location. Link text says where it goes.
 - **Error recovery** inside instructions: "If you see X, do Y" at the step where it happens (MIN).
 - **Minimal:** the best instruction is one the reader doesn't need. If a tool or page already makes it clear, link to it instead of re-explaining (MS-PROC).
-- **Same word for the same thing** everywhere. Use the profile's vocabulary.
+- **Same word for the same thing** everywhere. Use Glue's words: project, epic, ticket.
 
 ## 4. Naming things: the wording table
 When the doc names something people will use (a process, a channel, a ticket type, a label, a button), give options instead of choosing alone:

@@ -1,14 +1,14 @@
 ---
-description: Pull the latest harness from GitHub and update the core and profile plugins
+description: Pull the latest Glue plugins from GitHub and update the core and profile plugins
 allowed-tools: Bash(claude plugin:*)
 ---
 
 Run these, one after another, and report each result in one line:
 
-1. `claude plugin marketplace update harness`
-2. `claude plugin update harness-core@harness`
-3. `claude plugin update harness-work@harness`
-4. `claude plugin update harness-personal@harness`
+1. `claude plugin marketplace update glue`
+2. `claude plugin update glue-core@glue`
+3. `claude plugin update glue-work@glue`
+4. `claude plugin update glue-personal@glue`
 
 A plugin that isn't installed fails: report it as "not installed" and carry on.
 
