@@ -175,19 +175,24 @@ class U2CheckBackup(unittest.TestCase):
 
     def test_each_kind_of_difference_fails(self):
         b = fixture_board()
+        del b["collections"]["quests"][2]["data"]["notes"]  # no long text: no single reads
+        self.assertEqual(r.check_backup(b, copy.deepcopy(b), None), [])
         cases = {
-            "version": lambda f: f["collections"]["people"][0].update(version=2),
-            "missing doc": lambda f: f["collections"]["realms"].clear(),
-            "extra field": lambda f: f["collections"]["asks"][0]["data"].update(x=1),
-            "type change": lambda f: f["collections"]["realms"][0]["data"].update(order="1"),
+            "u1.version=1 vs u1.version=2":
+                lambda f: f["collections"]["people"][0].update(version=2),
+            "p1 (present) vs p1 (missing)": lambda f: f["collections"]["realms"].clear(),
+            "a1.x=(missing) vs a1.x=1": lambda f: f["collections"]["asks"][0]["data"].update(x=1),
+            'p1.order=1 vs p1.order="1"':
+                lambda f: f["collections"]["realms"][0]["data"].update(order="1"),
         }
-        for label, change in cases.items():
-            with self.subTest(label):
+        for named, change in cases.items():
+            with self.subTest(named):
                 fresh = copy.deepcopy(b)
                 change(fresh)
                 msgs = r.check_backup(b, fresh, None)
                 self.assertEqual(len(msgs), 1)
                 self.assertTrue(msgs[0].startswith("Backup check failed: "), msgs)
+                self.assertIn(named, msgs[0])
                 self.assertTrue(msgs[0].endswith("Nothing was renamed."), msgs)
 
     def test_long_text_needs_a_matching_single_read(self):
@@ -339,6 +344,15 @@ class U4Restore(unittest.TestCase):
         self.assertEqual(r.check_restore(backup, after, plan), [])
         self.assertTrue(r.check_restore(backup, after, None))  # t1 differs without the plan
 
+    def test_old_name_write_after_migration_is_a_conflict_not_overwritten(self):
+        backup = fixture_board()
+        current = migrate(backup)
+        current["collections"]["realms"].append(doc("p1", {"name": "Written late"}))
+        plan = r.restore_plan(backup, current)
+        self.assertEqual(plan["conflicts"], ["realms/p1"])
+        ops = [op for b in r.restore_ops(plan, current) for op in b]
+        self.assertFalse([op for op in ops if op["doc_id"] == "p1"])
+
     def test_new_document_deleted_only_after_old_write_is_read_back(self):
         backup = fixture_board()
         current = migrate(backup)
@@ -381,6 +395,11 @@ class RenamePlan(unittest.TestCase):
         self.assertEqual(plan2["changed"], [])
         after = run_all(half, plan2["rename"] + plan2["inPlace"])
         self.assertEqual(r.verify(backup, after), [])
+
+    def test_documents_already_in_the_new_form_are_skipped(self):
+        backup = fixture_board()
+        plan = r.rename_plan(backup, migrate(backup))
+        self.assertEqual((plan["changed"], plan["rename"], plan["inPlace"]), ([], [], []))
 
     def test_batches_hold_at_most_50_and_keep_pairs(self):
         groups = [[{"n": i}, {"n": i}] for i in range(40)]
