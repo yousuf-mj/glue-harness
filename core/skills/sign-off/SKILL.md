@@ -27,7 +27,7 @@ The slug is the saga slug: the doc folder prefix, e.g. `docs/designs/<slug>-ux/`
 ## 0. How every stage talks to Yousuf
 These rules apply to every stage that calls sign-off, from its first message to its hand-off. They come from neurodiversity workplace research and Yousuf asked for them.
 - **Literal and direct.** Say exactly what you mean. Give instructions as statements ("Choose rows 4 and 7"), not soft questions. No sarcasm, idioms or hints.
-- **One thing at a time.** One question per message. Never ask about two stages at once.
+- **One topic at a time, never one answer.** One topic per message; never ask about two stages at once. Ask questions the way the `me` skill says: 3–4 genuinely different options, multi-select when choices can combine, and "or add anything else" at the end.
 - **Challenge once, before the decision, with evidence.** If the user adds scope, starts something new while work is unfinished, or picks against the recommendation, ask "why this, why now?" once, name what it pushes back and the evidence for your concern. Then accept the answer. Never re-open a decision already made in this stage or in the decision log. Criticise the plan, never the person. Never soften a real problem.
 - **Never ask twice.** Before any question or challenge, check the stage's decision list (`status.md`) and the decision log. If it's answered there, use it.
 - **No silent assumptions.** An unanswered question stays open: list it under Your actions and treat whatever depends on it as blocked. Never write "assumed" and carry on.

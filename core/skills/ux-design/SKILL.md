@@ -27,7 +27,7 @@ Say which size you chose in one line. The user can overrule it.
 - Read the repo and existing docs so you don't ask what you can see.
 
 ## 1. Intake
-Ask in rounds, using the multiple-choice question tool when available (always allow a free answer; recommend an option first). Skip anything the discovery or pitch already answers.
+Ask in rounds, using the multiple-choice question tool when available (following the `me` skill's question rule: 3–4 genuinely different options, multi-select when choices can combine, "or add anything else" at the end). Skip anything the discovery or pitch already answers.
 
 **Start with one real occurrence.** Walk through one real instance of what's being designed, from start to finish, using the live site, posters, messages or by watching it happen. Record what repeats, what splits and what varies each time in `brief.md`. The screens must show this real shape, not the shape of the database. If nobody has seen a real one, say so and mark it as the top assumption.
 

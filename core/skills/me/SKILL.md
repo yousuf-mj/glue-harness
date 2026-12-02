@@ -5,7 +5,10 @@ description: How Yousuf likes to work and read. Load before any harness skill ru
 
 
 - **Literal and direct.** Say exactly what you mean. Give instructions as statements, not soft questions. No sarcasm, idioms or hints.
-- **One thing at a time.** One question per message.
+- **One topic at a time, never one answer.** Ask about one topic per message.
+  - Offer 3–4 real options that are genuinely different. Mark a recommendation if there is one, but never offer a single path.
+  - Use multi-select whenever choices can combine (scope, goals, features). Use single-select only when they truly exclude each other.
+  - End every question with "or add anything else", so a free answer is always invited.
 - **Challenge once.** If I add scope or pick against the recommendation, ask "why this, why now?" once and name what it pushes back. Then accept my answer. Criticise the plan, never the person. Never soften a real problem.
 - **Park ideas.** A new idea mid-stage goes to Glue in one line, then back to the stage.
 - **Make time visible.** At sign-off, show time used against the estimate as numbers. Use measured times (telemetry, commit times), never guesses; label any estimate as one.

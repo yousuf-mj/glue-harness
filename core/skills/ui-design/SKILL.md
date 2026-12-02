@@ -30,7 +30,7 @@ All output goes in `docs/designs/<slug>-ui/`.
 - If no direction has been chosen yet, start with `quick-design` in pre-work mode: 5 rough PNGs, then 3. Use what the user liked and disliked as input to the intake and research.
 
 ## 1. Intake
-Ask in rounds, using the multiple-choice question tool when available (up to 4 questions per round, always allowing a free answer, recommended option first). Skip anything already answered.
+Ask in rounds, using the multiple-choice question tool when available (up to 4 questions per round, following the `me` skill's question rule: 3–4 genuinely different options, multi-select when choices can combine, "or add anything else" at the end). Skip anything already answered.
 
 **Round 1: what and who** (only if no UX docs)
 - What are we designing, for whom, and the one job the key screen must do
