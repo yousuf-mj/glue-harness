@@ -9,7 +9,7 @@ One row per screen. `current/` holds the one current design for each screen. Old
 
 | Screen | Area | File | Status | Spec / saga | Last checked | Note |
 |---|---|---|---|---|---|---|
-| Token meter bar (all states, laptop and phone) | Claude app (mod) | `current/claude-app/token-meter-bar.png` | 🟢 Live | spec 005 (`specs/token-meter/005-token-meter.md`) | 2026-11-27 | Built in `mods/token-meter/`. Checked in the desktop app by Yousuf. Since 2026-11-27 it draws no strip of its own (takes the band's colour) and the button reads "Keep warm". Copy changed from the design: "Ping failed · retrying" (was "retrying in 1 min") and a new "waiting for your next reply" state. Working folder: `token-meter-ui/` |
+| Token meter bar (all states, laptop and phone) | Claude app (mod) | `current/claude-app/token-meter-bar.png` | 🟢 Live | spec 005 (`specs/token-meter/005-token-meter.md`), spec 006 (`specs/token-meter/006-token-meter-costs.md`) | 2026-11-27 | Spec 006: ping estimate and session cost (built 2026-12-01; screenshot still shows spec 005 until it is checked in the desktop app). Built in `mods/token-meter/`. Checked in the desktop app by Yousuf. Since 2026-11-27 it draws no strip of its own (takes the band's colour) and the button reads "Keep warm". Copy changed from the design: "Ping failed · retrying" (was "retrying in 1 min") and a new "waiting for your next reply" state. Working folder: `token-meter-ui/` |
 
 ## Not screen designs (left out of the register)
 - `work-harness.md`: design doc for the harness

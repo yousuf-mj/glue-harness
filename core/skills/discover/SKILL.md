@@ -14,7 +14,7 @@ Skip it for changes to an existing, well-understood feature; say so and start at
 Output goes in `docs/designs/<slug>-discovery/`.
 
 ## 1. Frame
-Ask in rounds, using the multiple-choice question tool when available (always allow a free answer; recommend an option first):
+Ask in rounds, using the multiple-choice question tool when available (following the `me` skill's question rule: 3–4 genuinely different options, multi-select when choices can combine, "or add anything else" at the end):
 - The problem, in the user's words. Who has it, how often, how painful?
 - Evidence it's real: conversations, data, reviews, their own experience
 - Why now, and why us

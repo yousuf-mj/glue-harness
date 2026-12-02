@@ -49,7 +49,7 @@ check "T3 core plugin" "$(name_ver "$root/core/.claude-plugin/plugin.json")" "gl
 check "T3 personal plugin" "$(name_ver "$root/profiles/personal/.claude-plugin/plugin.json")" "glue-personal 0.2.0"
 check "T3 work plugin" "$(name_ver "$root/profiles/work/.claude-plugin/plugin.json")" "glue-work 0.2.0"
 market="$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d["name"]+": "+", ".join(p["name"]+"="+p["source"] for p in d["plugins"]))' "$root/.claude-plugin/marketplace.json")"
-check "T3 marketplace" "$market" "glue: glue-core=./core, glue-work=./profiles/work, glue-personal=./profiles/personal"
+check "T3 marketplace" "$market" "glue: glue-core=./core, glue-work=./profiles/work, glue-personal=./profiles/personal, token-meter=./mods/token-meter"
 check "T3 update command renamed" "$( [ -f "$root/core/commands/update-glue.md" ] && [ ! -e "$root/core/commands/update-harness.md" ] && echo yes)" "yes"
 check "T3 pull-core.sh and update-glue.md use only glue names" "$(cd "$root" && grep -n 'harness' core/hooks/pull-core.sh core/commands/update-glue.md | grep -c .)" "0"
 check "T3 pull-core.sh updates all three plugins" "$(grep -cE 'claude plugin update glue-(core|work|personal)@glue' "$root/core/hooks/pull-core.sh")" "3"

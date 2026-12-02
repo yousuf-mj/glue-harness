@@ -75,6 +75,10 @@
 - `add-to-quest` loads Notion tools by keyword, so parking works in the Claude app as well as Claude Code
 - `scripts/check-names.sh` uses `grep --null` instead of `-Z`, which found nothing on macOS, and also flags the work database ID
 
+## core 0.1.16 (2026-12-01)
+- Question rule in `me`: one topic per message but never one answer. Offer 3–4 genuinely different options, use multi-select when choices can combine, and end with "or add anything else"
+- discover, ux-design, ui-design, devex-design, sign-off and owl point to that rule instead of "recommend an option first"
+
 ## glue-core 0.2.0, glue-personal 0.2.0, glue-work 0.2.0 (release day)
 - Core rename to Glue (spec 012). Plugins `harness-core`, `harness-personal` and `harness-work` become `glue-core`, `glue-personal` and `glue-work`; the marketplace becomes `glue`; `/update-harness` becomes `/update-glue`. Each machine switches by hand once (spec 013)
 - `add-to-quest` becomes `add-to-glue` ("add to glue", "update Glue"); its `inbox.md` line ends `(from add-to-glue)`, and its Notion catch-up also accepts lines parked before the rename
