@@ -74,6 +74,7 @@ Ships in: the release itself
 ## Decisions
 - Freeze the board for the release; verify after the switch, next morning and after a week (by you)
 - Rollback reverts 012 and bumps to 0.1.15, because claude.ai can't install from a tag (spec review, approved by you)
+- The catch-up prompt converts an old status that a writer slipped onto the board through the runbook's status map, as add-to-glue does in spec 012, and writes only the new value (by you, 3 Dec 2026, after review).
 - Build correction (2 Dec 2026, Route: feature, in scope): #35 moved `harness-core` to 0.1.16, so a rollback to 0.1.15 would be a downgrade that Check for updates may not offer. The rollback now bumps each plugin one patch above its last `harness-*` version.
 
 ## Your actions

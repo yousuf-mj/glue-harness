@@ -40,7 +40,7 @@ Load tools with ToolSearch first: select:ArtifactData,mcp__claude-code-remote__a
 5. MOVE MATCHED TICKETS. For each matched ticket, build an event key: "open:<pr url>", "merged:<pr url>" or "deployed:<pr url>". Rules:
    - If the key is already in the ticket's `applied` list, change nothing for that event (repeats are ignored, and an Undo sticks).
    - Forward only. Order: backlog < todo < in_progress < ready_to_release < done. Never move a ticket backwards, and never touch a ticket that is wont_do.
-   - If a ticket's `state` is none of backlog, todo, in_progress, ready_to_release, done or wont_do, change nothing on it and name it in the final message.
+   - An old status on the board (a writer that slipped through the rename): if a ticket's `state` is none of backlog, todo, in_progress, ready_to_release, done or wont_do, read it through the "Status map" line in core/migrations/2026-12-rename.md on the default branch of yousuf-mj/glue-harness (gh api; a `ready` ticket goes by its `pr.state`: merged -> ready_to_release, open -> in_progress, no PR -> todo with readyFor "build"), then apply the rules above and write only the new value. If the map can't be read, change nothing on that ticket and name it in the final message.
    - Open PR: set `pr` {url, number, repo, state:"open", checks, at}. If the ticket is backlog or todo, move it to in_progress.
    - Merged PR: set `pr` state "merged". If the ticket is before ready_to_release, move it to ready_to_release.
    - Deploy: only when the repo's latest deploy succeeded and happened after the PR merged, and the ticket is ready_to_release with a merged PR: move it to done and set doneAt to the deploy time.
@@ -53,5 +53,5 @@ Load tools with ToolSearch first: select:ArtifactData,mcp__claude-code-remote__a
    - Set the epic's `stage` to the first of discover, shape, design, spec, build that is not finished (design is finished only when both ux-design and ui-design are done or skipped), and set caughtUpAt to now. Only change epics you added a step to, or whose caughtUpAt you are refreshing because one of its slug folders exists.
    - Steps already pushed from Project docs stay as they are. This run can't see Project docs, and that's fine.
 
-7. Finish with one short message: per repo, open PRs (and how many have failing checks), PRs merged since the last catch-up, tickets moved (title, from, to), stage history steps added, any ticket left alone because of its state, and any repo that couldn't be read. If you wrote no document, say why.
+7. Finish with one short message: per repo, open PRs (and how many have failing checks), PRs merged since the last catch-up, tickets moved (title, from, to), stage history steps added, any ticket whose old status was converted (title, old, new) or left alone, and any repo that couldn't be read. If you wrote no document, say why.
 ```
