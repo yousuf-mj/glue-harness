@@ -97,6 +97,6 @@ Keep my meaning. Don't add claims.
 Every finding must quote the exact text it's about and name the rule it breaks (a section 3 rule or a source key). A finding with no quote or no rule is dropped. Allow "not enough information to judge". Never rest a finding on "as an expert" (PERSONA).
 
 ## 8. Record
-- Any change I make to your wording or structure is a correction: record it in Glue as the profile says (a `correction` line in `learnings.md` at work). Before adding the line, look for one with the same skill and the same lesson (the same "what I wanted", even if the situation differs). If there is one, add 1 to its `count` and add today's date to its `seen:` list instead of adding a line. The Glue README has the line format.
+- Any change I make to your wording or structure is a correction: record it in Glue as the profile says (a `correction` line in `learnings.md` at work). Before adding the line, look for one with the same skill and the same lesson (the same "what I wanted", even if the situation differs). If there is one, add 1 to its `count` and add today's date to its `seen:` list instead of adding a line. If the line has no `seen:` yet, add `| seen: <leading date>, <today>` after `count`.
 - If I say "note that" or "learning:", record a `note` line.
 - When I edit a draft written in my voice, offer one line for `voice/yousuf.md` with the before and after. Change the voice file only with my yes.

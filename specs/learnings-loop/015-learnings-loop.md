@@ -1,6 +1,6 @@
 # 015: Learnings that improve the skills
 
-Status: in-progress
+Status: done
 Route: feature
 
 ## Scope

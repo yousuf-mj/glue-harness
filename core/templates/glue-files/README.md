@@ -15,7 +15,7 @@ Learning line:
 Estimates add `est: <time> actual: <time>`.
 
 - The leading date is the first time it happened.
-- Before adding a line, look for one with the same skill and the same lesson (the same "what I wanted", even if the situation differs). If there is one, add 1 to its `count` and add today's date to `seen:` instead of adding a line. The first repeat creates `seen: <leading date>, <today>`.
+- Before adding a correction, look for one with the same skill and the same lesson (the same "what I wanted", even if the situation differs). If there is one, add 1 to its `count` and add today's date to `seen:` instead of adding a line. The first repeat creates `seen: <leading date>, <today>`.
 - `promoted:` is the date retro turned the line into a skill edit you approved.
 
 Nothing in this folder goes to GitHub.
