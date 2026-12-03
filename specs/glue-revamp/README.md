@@ -16,7 +16,7 @@ Design: [docs/designs/glue-revamp-plan/design.md](../../docs/designs/glue-revamp
 | [010](010-migration-runbook.md) | Board migration runbook | in-progress | 009 | release day |
 | [011](011-board-page.md) | Board page on the new names | approved | 010 | release day |
 | [012](012-core-rename.md) | Core rename to Glue (0.2.0) | done (PR open until 013 step 6) | 007, 008 | 0.2.0 |
-| [013](013-release-day.md) | Release day | approved | 010, 011, 012 | release day |
+| [013](013-release-day.md) | Release day | in-progress | 010, 011, 012 | release day |
 
 ## Releasing
 For this round, **merging to main is releasing**: the personal setup syncs from main on claude.ai, and the work PC updates at session start.
