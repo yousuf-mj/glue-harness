@@ -8,7 +8,11 @@ description: "Private profiles of the people the user works with: one file per p
 ## 0. Before anything
 Load the `me` skill and the active `profile-<name>` skill. The profile's `## Glue` section names the Glue folder in `folder:`. Set `G` to it, and `P` to the folder holding this skill's scripts:
 - **Claude Code:** `P` is this skill's base directory.
-- **Claude app:** the skill's folder isn't on the user's computer, so the scripts live in Glue. Set `P="$G/.harness/people"`. If `$P/feed.sh` is missing, or its `people-scripts-version` line differs from this skill's copy, read `create.sh`, `feed.sh` and `template.md` from this skill's base directory and write them to `$P` with the device shell first.
+- **Claude app:** the skill's folder isn't on the user's computer, so the scripts live in Glue. Here `G` is the connected folder, `$HOME/mnt/glue` (never a literal `~`). Start each shell call with this line (after a move it prints nothing), which moves an old `$G/.harness/` to `$G/.glue/` once and sets `D` (on a failed move it keeps `.harness/` for this run), and pass on the one line it prints, if any:
+  ```bash
+  D="$G/.glue"; if [ -d "$G/.harness" ] && [ ! -e "$D" ]; then if mv "$G/.harness" "$D" 2>/dev/null; then echo "Moved ~/glue/.harness/ to ~/glue/.glue/"; else D="$G/.harness"; echo "Couldn't move ~/glue/.harness/ to ~/glue/.glue/: using .harness/ for now"; fi; fi
+  ```
+  Then set `P="$D/people"`. If `$P/feed.sh` is missing, or its `people-scripts-version` line differs from this skill's copy, read `create.sh`, `feed.sh` and `template.md` from this skill's base directory and write them to `$P` with the device shell first.
 
 One private file per person: `$G/resources/people/<slug>.md`, where `<slug>` is the name in lowercase with spaces as hyphens. **Reader: only the user.** It helps him remember who people are, how they like to work and how he can help them.
 

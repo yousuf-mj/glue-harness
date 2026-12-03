@@ -4,7 +4,7 @@ set -u
 root="$(cd "$(dirname "$0")/.." && pwd)"
 fails=0
 check(){ if [ "$2" = "$3" ]; then echo "ok   - $1"; else echo "FAIL - $1 (want [$3] got [$2])"; fails=$((fails+1)); fi; }
-missing="Glue folder not found at ~/glue/. Create it from the glue-files template in the harness-core plugin."
+missing="Glue folder not found at ~/glue/. Create it from the glue-files template in the glue-core plugin."
 norules="Glue: ~/glue/standing-rules.md not found. Standing rules not loaded."
 
 for p in personal work; do

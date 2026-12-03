@@ -15,7 +15,7 @@ Design: [docs/designs/glue-revamp-plan/design.md](../../docs/designs/glue-revamp
 | [009](009-glue-folder.md) | Glue folder template | done | none | 0.1.14 |
 | [010](010-migration-runbook.md) | Board migration runbook | in-progress | 009 | release day |
 | [011](011-board-page.md) | Board page on the new names | approved | 010 | release day |
-| [012](012-core-rename.md) | Core rename to Glue (0.2.0) | approved | 007, 008 | 0.2.0 |
+| [012](012-core-rename.md) | Core rename to Glue (0.2.0) | done (PR open until 013 step 6) | 007, 008 | 0.2.0 |
 | [013](013-release-day.md) | Release day | in-progress | 010, 011, 012 | release day |
 
 ## Releasing

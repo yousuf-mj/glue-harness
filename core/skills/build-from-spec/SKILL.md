@@ -63,9 +63,10 @@ For `Route: feature` specs, the review is one round and replaces the usual triag
 - Ask the user before pushing or opening the PR.
 
 ## Tell Glue (last step, every time)
-When this skill finishes, before the final reply, run `add-to-quest` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
+When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
 
-- At the gate (with a board set): read `Glue quest: <id>` from the spec and move that quest to `onquest`. If the spec has no quest, create one in the repo's realm and add the line to the spec.
+- At the gate (with a board set): read the spec's ticket key, `Glue ticket: <id>` or the older form below (or `glue:<id>` in an existing PR for the spec), and move that ticket to `in_progress` (an old status reads as add-to-glue's section 3 says). If the spec has none of these, create a ticket in the repo's project and write `Glue ticket: <id>` on the spec.
+  - `Glue quest: <id>` (the old form; read it, never write it)
 - In the PR body (with a board set): include `glue:<id>`.
-- When the PR opens: **PR opened** event. When it merges: **PR merged** event (quest to `ready`; it becomes `done` after a successful deploy).
-- **No board:** follow `add-to-quest`'s board rule. Under `board: none`, create, move and key nothing: no quest, no `Glue quest:` or `glue:<id>` line (existing lines stay). `add-to-quest` writes the event to `inbox.md` instead. With the profile missing, ask which profile applies, or unattended write nothing and report `Glue not updated: no profile`.
+- When the PR opens: **PR opened** event. When it merges: **PR merged** event (ticket to `ready_to_release`; it becomes `done` after a successful deploy).
+- **No board:** follow `add-to-glue`'s board rule. Under `board: none`, create, move and key nothing: no ticket, no `Glue ticket:` or `glue:<id>` line (existing lines stay). `add-to-glue` writes the event to `inbox.md` instead. With the profile missing, ask which profile applies, or unattended write nothing and report `Glue not updated: no profile`.

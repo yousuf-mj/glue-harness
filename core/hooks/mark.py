@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# harness-scripts-version: 0.1.8
+# glue-scripts-version: 0.2.0
 """Log a Claude app request's start or end to Glue telemetry (spec 002).
 
 Usage: mark.py <glue> prompt "<text>" | mark.py <glue> stop

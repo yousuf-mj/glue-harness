@@ -1,1 +1,8 @@
+core/migrations/2026-12-rename.md
+core/migrations/2026-12-rename.py
+core/migrations/test_2026_12_rename.py
+core/skills/add-to-glue/SKILL.md:  - `Glue quest: <id>` (written before the rename; read it, never write it)
+core/skills/add-to-glue/SKILL.md:- A line may end `(from add-to-glue)`, or `(from add-to-quest)` if it was parked before the rename: append either as it is.
+core/skills/owl/SKILL.md:  - `Glue quest: <id>` (the old form)
+core/skills/build-from-spec/SKILL.md:  - `Glue quest: <id>` (the old form; read it, never write it)
 docs/release/glue-catch-up.prompt.md:   - A PR belongs to ticket <id> when its body or branch contains "glue:<id>", "ticket:<id>" or "quest:<id>", or names a spec file in docs/specs/ whose first 20 lines contain "Glue ticket: <id>" or "Glue quest: <id>" (that line is the spec's ticket key; read the spec with gh api only when needed).

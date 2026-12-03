@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests for spec 007 (check-names.sh). Run: bash scripts/test_check-names.sh
+# Tests for specs 007, 014 and 012 (check-names.sh). Run: bash scripts/test_check-names.sh
 set -u
 here="$(cd "$(dirname "$0")" && pwd)"
 fails=0
@@ -58,6 +58,55 @@ rm "$t/core/we:ird.md"
 check "T1 missing path exits 2" "$rc" "2"
 (cd / && bash "$here/check-names.sh" >/dev/null 2>&1); rc=$?
 check "T1 default core/ missing (wrong folder) exits 2" "$rc" "2"
+
+# T1 -> AC-12.1 (spec 012): whole-word check, on by default, alone with --words
+: > "$t/scripts/check-names.allow"; printf "clean\n" > "$t/core/skills/x/SKILL.md"
+for w in realm realms saga sagas quest quests rumour onquest campfire campfires dumps scrolls heroIds heroName forge; do
+  printf 'a %s b\n' "$w" > "$t/core/skills/x/SKILL.md"
+  out="$(cd "$t" && bash "$here/check-names.sh")"; rc=$?
+  check "T1 word $w is a hit" "$rc:$out" "1:core/skills/x/SKILL.md:1: a $w b"
+done
+printf 'The SAGA and a Quest\n' > "$t/core/skills/x/SKILL.md"
+(cd "$t" && bash "$here/check-names.sh" >/dev/null); rc=$?
+check "T1 word check ignores case" "$rc" "1"
+printf 'questions, sagacious, forged, realmId, add-to-glue, harness, .harness/, glue-harness\n' > "$t/core/skills/x/SKILL.md"
+out="$(cd "$t" && bash "$here/check-names.sh")"; rc=$?
+check "T1 word check is whole-word only and skips harness" "$rc:$out" "0:check-names: ok"
+printf 'add-to-quest\n' > "$t/core/skills/x/SKILL.md"
+(cd "$t" && bash "$here/check-names.sh" >/dev/null); rc=$?
+check "T1 add-to-quest is a hit" "$rc" "1"
+printf 'print(json.dumps(x))\n' > "$t/core/skills/x/SKILL.md"
+out="$(cd "$t" && bash "$here/check-names.sh")"; rc=$?
+check "T1 json.dumps is ignored" "$rc:$out" "0:check-names: ok"
+printf 'print(json.dumps(dumps))\n' > "$t/core/skills/x/SKILL.md"
+(cd "$t" && bash "$here/check-names.sh" >/dev/null); rc=$?
+check "T1 other dumps on a json.dumps line is still a hit" "$rc" "1"
+printf 'Glue quest: <id>\nquest two\n' > "$t/core/skills/x/SKILL.md"
+printf 'core/skills/x/SKILL.md:Glue quest: <id>\n' > "$t/scripts/check-names.allow"
+out="$(cd "$t" && bash "$here/check-names.sh")"; rc=$?
+check "T1 allow list covers word hits" "$rc:$out" "1:core/skills/x/SKILL.md:2: quest two"
+: > "$t/scripts/check-names.allow"; printf "clean\n" > "$t/core/skills/x/SKILL.md"
+
+# Default: words in core/ and profiles/, literal names in core/ only
+mkdir -p "$t/profiles/p"
+printf 'board 74ef3f29 yousuf-mj/x\n' > "$t/profiles/p/SKILL.md"
+out="$(cd "$t" && bash "$here/check-names.sh")"; rc=$?
+check "T1 literal check skips profiles/" "$rc:$out" "0:check-names: ok"
+printf 'a realm\n' > "$t/profiles/p/SKILL.md"
+out="$(cd "$t" && bash "$here/check-names.sh")"; rc=$?
+check "T1 word check covers profiles/" "$rc:$out" "1:profiles/p/SKILL.md:1: a realm"
+rm -rf "$t/profiles"
+
+# --words runs only the word check (default core/ and profiles/), or on given paths
+printf 'x 74ef3f29\n' > "$t/core/skills/x/SKILL.md"
+out="$(cd "$t" && bash "$here/check-names.sh" --words)"; rc=$?
+check "T1 --words skips the literal check" "$rc:$out" "0:check-names: ok"
+printf 'x saga\n' > "$t/core/skills/x/SKILL.md"
+out="$(cd "$t" && bash "$here/check-names.sh" --words core/skills)"; rc=$?
+check "T1 --words with a path" "$rc:$out" "1:core/skills/x/SKILL.md:1: x saga"
+(cd "$t" && bash "$here/check-names.sh" --words nope >/dev/null 2>&1); rc=$?
+check "T1 --words missing path exits 2" "$rc" "2"
+printf 'clean\n' > "$t/core/skills/x/SKILL.md"
 
 rm -rf "$t"
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

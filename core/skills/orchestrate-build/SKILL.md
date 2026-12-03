@@ -74,7 +74,7 @@ While builders run:
 Keep the user's view short: one line per event (started, blocked, PR ready, merged), and the task list ticked as specs finish.
 
 ## 4. Close each spec (every time a spec's PR merges)
-1. **Glue**: run `add-to-quest` for the PR merged event (and PR opened, if not already told). Don't skip it.
+1. **Glue**: run `add-to-glue` for the PR merged event (and PR opened, if not already told). Don't skip it.
 2. **Debrief**: write `docs/builds/debriefs/<NN>-<slug>.md`, about 5 minutes of work, from evidence rather than impressions. Read the builder's report, the PR diff and description, the review log lines, and the spec's Findings section.
    - Outcome: done / done with changes / parked, and the PR link
    - Estimate vs actual time, and builder rounds (retries, SendMessage continuations)
@@ -98,9 +98,9 @@ When the queue is empty, blocked, or the user stops:
 5. Recommend the next step: `retro` once a round has shipped, or the `write-spec` / `quick-spec` runs the drafts need.
 
 ## Tell Glue (last step, every time)
-When this skill finishes, before the final reply, run `add-to-quest` so Glue shows what happened. A finished run that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on. Follow `add-to-quest`'s board rule: under `board: none` it writes to `inbox.md`, and with the profile missing it asks which profile applies.
+When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. A finished run that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on. Follow `add-to-glue`'s board rule: under `board: none` it writes to `inbox.md`, and with the profile missing it asks which profile applies.
 - Every spec closed in this run has had its PR events applied.
-- Add a **Note** to each saga the run touched, with the run file's path and the top improvement candidate.
+- Add a **Note** to each epic the run touched, with the run file's path and the top improvement candidate.
 
 ## Rules
 - Never build from a draft, a design doc or the conversation; that's build-from-spec's gate and the orchestrator doesn't bypass it.

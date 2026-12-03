@@ -76,8 +76,8 @@ If `.agents/tracker.md` exists, create one Notion ticket with Name, Status, Owne
 Then run `build-from-spec` on the spec's path on main. It can run in this session, on a fresh branch from main.
 
 ## Tell Glue (last step, every time)
-When this skill finishes, before the final reply, run `add-to-quest` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
+When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
 
-- When the draft lands on main (with a board set): create or link one quest for the spec, state `planning`, and write `Glue quest: <id>` on the spec's first lines.
-- When the approval lands on main (with a board set): move the quest to `ready`, `readyFor: build`, with the spec's path on main as a scroll. Do this before handing to `build-from-spec`.
-- **No board:** follow `add-to-quest`'s board rule. Under `board: none`, create, move and key nothing: no quest, no `Glue quest:` or `glue:<id>` line (existing lines stay). `add-to-quest` writes the event to `inbox.md` instead. With the profile missing, ask which profile applies, or unattended write nothing and report `Glue not updated: no profile`.
+- When the draft lands on main (with a board set): create or link one ticket for the spec, state `todo`, and write `Glue ticket: <id>` on the spec's first lines.
+- When the approval lands on main (with a board set): the ticket stays `todo` and gets `readyFor: build`, with the spec's path on main in its `docs`. Do this before handing to `build-from-spec`.
+- **No board:** follow `add-to-glue`'s board rule. Under `board: none`, create, move and key nothing: no ticket, no `Glue ticket:` or `glue:<id>` line (existing lines stay). `add-to-glue` writes the event to `inbox.md` instead. With the profile missing, ask which profile applies, or unattended write nothing and report `Glue not updated: no profile`.
