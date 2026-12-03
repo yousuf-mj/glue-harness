@@ -5,7 +5,7 @@
 - **Glue:** the place where state goes (projects, decisions, learnings). The name of a role, not a tool. Personal Glue is an artifact. Work Glue is the folder `~/glue/`.
 - **Learning:** one line in `learnings.md` recording a correction, a note or an estimate against its actual.
 - **Standing rule:** a learning that repeated and was approved. It applies to every future run of that setup.
-- **Promotion:** moving a learning up a level: learning → standing rule (local), or standing rule → core change (GitHub, needs its own approval and a scrub check).
+- **Promotion:** moving a learning up a level: learning → standing rule (local) or skill edit (through retro, in its PR), or standing rule → core change (GitHub, with a scrub check). Each needs the user's yes.
 - **Boundary rule:** something may go to GitHub only if it would make sense at any company.
 - **`me` (skill):** how I like to work and read, shared by every profile.
 

@@ -5,10 +5,19 @@ description: Write or review any document people will read (proposal, onboarding
 
 # Writing
 
-Version: 0.2.0
+Version: 0.3.0
 
 ## 0. Load first
 Load the `me` skill and the active `profile-<name>` skill. Apply every standing rule they list. Say in one line which ones you're applying.
+
+## 0b. Apply learnings
+Before drafting or reviewing anything:
+1. Read `learnings.md` in the Glue folder named by the active profile's `## Glue` (`folder:`).
+2. Take the 10 lines with skill `writing` that have the latest dates. A line's date is its last `seen:` date, or its leading date when it has no `seen:`.
+3. Apply each line that fits this piece. Skip lines that don't fit, such as a doc-only rule on a Slack message.
+4. Say in one line which ones you applied, by short label, and don't list the skipped ones: `📚 Applied 3 learnings: ask to rearrange, layout-only first draft, run step 1`. If none fit: `📚 No learnings applied`.
+
+If `learnings.md` is missing, has no `writing` lines, or the folder can't be reached, say `📚 Learnings not read: <reason>` in one line and carry on.
 
 ## 1. Before writing: settle four things
 Ask only what you can't find yourself. One question at a time.
@@ -88,6 +97,6 @@ Keep my meaning. Don't add claims.
 Every finding must quote the exact text it's about and name the rule it breaks (a section 3 rule or a source key). A finding with no quote or no rule is dropped. Allow "not enough information to judge". Never rest a finding on "as an expert" (PERSONA).
 
 ## 8. Record
-- Any change I make to your wording or structure is a correction: record it in Glue as the profile says (a `correction` line in `learnings.md` at work).
+- Any change I make to your wording or structure is a correction: record it in Glue as the profile says (a `correction` line in `learnings.md` at work). Before adding the line, look for one with the same skill and the same lesson (the same "what I wanted", even if the situation differs). If there is one, add 1 to its `count` and add today's date to its `seen:` list instead of adding a line. The Glue README has the line format.
 - If I say "note that" or "learning:", record a `note` line.
 - When I edit a draft written in my voice, offer one line for `voice/yousuf.md` with the before and after. Change the voice file only with my yes.

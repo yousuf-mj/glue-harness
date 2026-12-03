@@ -78,3 +78,8 @@
 ## core 0.1.16 (2026-12-01)
 - Question rule in `me`: one topic per message but never one answer. Offer 3–4 genuinely different options, use multi-select when choices can combine, and end with "or add anything else"
 - discover, ux-design, ui-design, devex-design, sign-off and owl point to that rule instead of "recommend an option first"
+
+## core 0.1.17 (2026-12-03)
+- writing 0.3.0 (spec 015): before drafting or reviewing, applies the 10 latest `writing` learnings that fit and names them in one 📚 line; a repeated correction bumps the existing line's `count` and `seen:` instead of adding a line
+- retro proposes each learning with `count` 2 or more as a skill edit, applies it only after a yes, and marks the line `promoted:`
+- Learning line gains optional `seen:` and `promoted:`; GLOSSARY Promotion includes skill edits
