@@ -52,7 +52,7 @@ Ships in: merges to main with the 0.1.14 release or later; run on release day (s
 
 ## Acceptance criteria
 - AC-10.1 The runbook has: Before the first run, 1 Backup, 2 Rename, 3 Update in place, 4 Verify, Restore, Rehearsal, Field map; the script has subcommands `check-ready`, `check-backup`, `map`, `verify` (with `--after-release`), `unmap`, `check-restore`.
-- AC-10.2 Nothing under `core/migrations/` holds board data, a board slug, a Notion id or a personal repo name; `scripts/check-names.allow` lists only `core/migrations/2026-12-rename.md`, `core/migrations/2026-12-rename.py` and `core/migrations/test_2026_12_rename.py`.
+- AC-10.2 Nothing under `core/migrations/` holds board data, a board slug, a Notion id or a personal repo name; `scripts/check-names.allow` names no whole file other than `core/migrations/2026-12-rename.md`, `core/migrations/2026-12-rename.py` and `core/migrations/test_2026_12_rename.py`; `path:line-text` entries (single lines, from specs 012 and 013) are allowed.
 - AC-10.3 `check-backup` fails on any single changed field (unit tests), and the runbook stops with wording #20.
 - AC-10.4 Step 2 refuses without a qualifying `before-rename` backup (wording #21).
 - AC-10.5 The three rename cases behave as in Behaviour; changed documents are never deleted (wording #22).
@@ -96,7 +96,8 @@ Build of 2026-12-01 (branch `build/010-migration-runbook`).
 
 **Unclear or wrong in the spec**
 - The behaviour says "the session saves the tool result to the file", but the database tool's `out_dir` files hold only `data`: the `version` and byte count appear only in the tool's listing text. So a session copies those two numbers into an index file, and `assemble` checks each file's size against the listed bytes. That is how "records each document's byte length" is done.
-- AC-10.2 says the allow list "lists only" the three migration files. Nothing under `core/migrations/` needs an allow entry, so the list stays empty; the test checks that any entry names one of the three.
+- AC-10.2 says the allow list "lists only" the three migration files. Nothing under `core/migrations/` needs an allow entry, so the list stays empty; the test checks that any whole-file entry names one of the three.
+- AC-10.2 changed on 2026-12-02 (owner): spec 012 allow-lists single reader lines in core skills as `path:line-text`, and spec 013 adds one for the catch-up prompt. Whole-file entries are still limited to the three migration files.
 - "The script computes `map(doc)`" left it open who compares documents and builds the writes. The script does it all (`rename-plan`, `restore-plan`, `restore-ops`), so the session never compares or retypes data. These and `assemble`, `check-declaration` and `check-backup --list-long` are subcommands beyond AC-10.1's list.
 - Restore: "deleted only after its old-collection write is confirmed" needs a fresh read between writing and deleting, so Restore runs in rounds (`restore-ops` until no writes). Review found that edits made between rounds could be lost; the plan now keeps a snapshot of each document, and anything changed since is held for a person (listed with wording #22) instead of overwritten. A person marks what they've settled in the plan's `resolved` list.
 - "Which backup: after the last completed restore" needed a record of a completed restore. Restore's last step writes `restore-done-<slug8>-<T>.json`, and `check-ready` reads it.

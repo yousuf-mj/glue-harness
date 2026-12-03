@@ -1,7 +1,7 @@
 Glue quest: glue-013-release-day
 # 013 · Release day
 
-Status: approved
+Status: in-progress
 Route: feature
 Design: docs/designs/glue-revamp-plan/design.md (3.7, 7)
 Depends on: 010, 011 (built, page not yet published), 012 (PR green, not merged)
@@ -41,7 +41,7 @@ Ships in: the release itself
   1. Pause both tasks.
   2. Republish `~/glue/backups/page-before-<date>.html` with `publish_version`, passing `title: "Glue Side Quests"` and the current `shared_live` value.
   3. Run the runbook's Restore.
-  4. On main, revert 012's merge and bump `harness-core`, `harness-personal`, `harness-work` to 0.1.15; on claude.ai, Check for updates, reinstall `harness-core` and `harness-personal`, remove `glue-*`.
+  4. On main, revert 012's merge and bump `harness-core`, `harness-personal`, `harness-work` each to one patch version above its last `harness-*` version (on 2 Dec: 0.1.17, 0.1.2, 0.1.8); on claude.ai, Check for updates, reinstall `harness-core` and `harness-personal`, remove `glue-*`.
   5. Put back the `.before.md` prompts; rename the Notion option back; lift the freeze.
 
 ## Contracts
@@ -74,6 +74,7 @@ Ships in: the release itself
 ## Decisions
 - Freeze the board for the release; verify after the switch, next morning and after a week (by you)
 - Rollback reverts 012 and bumps to 0.1.15, because claude.ai can't install from a tag (spec review, approved by you)
+- Build correction (2 Dec 2026, Route: feature, in scope): #35 moved `harness-core` to 0.1.16, so a rollback to 0.1.15 would be a downgrade that Check for updates may not offer. The rollback now bumps each plugin one patch above its last `harness-*` version.
 
 ## Your actions
 Nothing to action. Approved 2026-11-30.

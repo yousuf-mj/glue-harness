@@ -1,0 +1,1 @@
+docs/release/glue-catch-up.prompt.md:   - A PR belongs to ticket <id> when its body or branch contains "glue:<id>", "ticket:<id>" or "quest:<id>", or names a spec file in docs/specs/ whose first 20 lines contain "Glue ticket: <id>" or "Glue quest: <id>" (that line is the spec's ticket key; read the spec with gh api only when needed).

@@ -515,8 +515,9 @@ class RenamePlan(unittest.TestCase):
 
 
 class U5Names(unittest.TestCase):
-    """U5 -> AC-10.2: bash scripts/check-names.sh core/ passes; the allow list holds
-    nothing outside the three migration files."""
+    """U5 -> AC-10.2: bash scripts/check-names.sh core/ passes; every whole-file entry
+    in the allow list is one of the three migration files. `path:line-text` entries
+    (spec 012's reader lines, spec 013's matching rule) allow one line, not a file."""
 
     def test_check_names_passes(self):
         out = subprocess.run(["bash", "scripts/check-names.sh", "core/"], cwd=REPO,
@@ -529,8 +530,8 @@ class U5Names(unittest.TestCase):
         with open(os.path.join(REPO, "scripts", "check-names.allow")) as f:
             for line in f:
                 line = line.strip()
-                if line:
-                    self.assertIn(line.split(":")[0], allowed)
+                if line and ":" not in line:
+                    self.assertIn(line, allowed)
 
 
 if __name__ == "__main__":
