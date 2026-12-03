@@ -5,7 +5,7 @@ Replaces the task's prompt at release-day step 8 (spec 013). Paste everything in
 ```text
 Catch up Yousuf and Christine's board, Glue, with what is happening in their code: https://claude.ai/artifact/FSVjt7tWMt8kusiq46Kv7y
 
-Personal profile, for reference:
+Personal profile, for reference only (this run writes only what the steps below say):
 ## Glue
 board: 74ef3f29-ee4e-4a18-9987-c80792cc1b88
 board.url: https://claude.ai/artifact/FSVjt7tWMt8kusiq46Kv7y

@@ -12,12 +12,13 @@
 - [ ] `glue-catch-up.before.md` and `owl-weekly-sweep.before.md` hold the current task prompts. Check they still match the scheduled-task list; export them again if a prompt has changed.
 - [ ] `glue-catch-up.prompt.md` and `owl-weekly-sweep.prompt.md` are ready to paste at step 8.
 - [ ] This file and the four prompt files are merged to main, and #33 (spec 012) is still open.
+- [ ] Spec 010's real rehearsal is recorded in `docs/migrations/2026-12-rename-rehearsal.md` from a claude.ai session (AC-10.9), including whether the rules or the declaration name collections (AC-10.10).
 - [ ] Spec 011's page is built and saved as `~/glue/backups/page-after-<YYYYMMDD>.html`, and `~/glue/backups/page-before-<date>.html` exists for the rollback.
 
 ## Steps
 1. [ ] **Stop every writer.**
    - Tell Christine the board is frozen.
-   - Pause the scheduled tasks "Glue catch-up" and "Owl weekly sweep". The task list also has an older "Glue catch-up" copy, paused since 18 Nov: check it is still paused.
+   - Pause the scheduled tasks "Glue catch-up" and "Owl weekly sweep". The task list also has an older "Glue catch-up" copy, paused since 18 Nov, that still holds the old prompt: delete it.
    - Close or reload every open board tab.
    - Close every other open Claude chat or session.
    - Write down which **personal** claude.ai accounts have the skills: yours, and Christine's if she has them. The work account is never part of this list.
@@ -28,7 +29,7 @@
 
    Time: · By: · `<cleared-at>`: · Result:
 
-3. [ ] **Migrate.** In this operator session only, run the runbook's steps 1 to 4. Run no "Tell Glue" or "Park ideas" step until step 8.
+3. [ ] **Migrate.** In this operator session only, run the runbook's "Before the first run" (including `check-declaration`), then its steps 1 to 4. Run no "Tell Glue" or "Park ideas" step until step 8.
 
    Time: · By: · Verify output:
 
@@ -41,8 +42,8 @@
    Time: · By: · Result:
 
 6. [ ] **Release 0.2.0.**
-   - Tag `v0.1.14` on main's current commit, the last one before 0.2.0, and push the tag: `git tag v0.1.14 origin/main && git push origin v0.1.14`.
-   - Merge main into #33's branch. If `scripts/check-names.allow` conflicts, keep both sets of lines. Run its tests again.
+   - Tag `v0.1.14` on main's current commit, the last one before 0.2.0, and push the tag: `git fetch origin main && git tag v0.1.14 origin/main && git push origin v0.1.14`. If the tag already exists, stop and check which commit it names.
+   - Merge main into #33's branch. If `scripts/check-names.allow` conflicts, keep both sets of lines; if `specs/glue-revamp/README.md` conflicts, keep 012's row from #33 and 013's row from main. Run its tests again. If any fails, don't merge #33: use the rollback.
    - Merge #33.
 
    Time: · By: · Tagged commit: · Result:
@@ -56,14 +57,14 @@
    Time: · By: · `claude plugin list` output:
 
 8. [ ] **Turn the writers back on.**
-   - Run `<script> verify <backup> <B>/after-<T>.json` again.
+   - Read the board into a new `after-<T>` (runbook, "Reading the board"), then run `<script> verify <backup> <B>/after-<T>.json`.
    - Replace the "Glue catch-up" prompt with `glue-catch-up.prompt.md`, and the "Owl weekly sweep" prompt with `owl-weekly-sweep.prompt.md`.
    - Turn both tasks on.
    - Tell Christine the board is back.
 
    Time: · By: · Verify output:
 
-9. [ ] **Check after release.** Next morning, and again one week later, run `<script> verify --after-release <B>/after-<T>.json`. Check the catch-up wrote only to `pullRequests`, `tickets` and `epics`, and that its first run wrote at least one document or said why it wrote none.
+9. [ ] **Check after release.** Next morning, and again one week later, read the board into a new `after-<T>`, then run `<script> verify --after-release <B>/after-<T>.json` on that file. Check the catch-up wrote only to `pullRequests`, `tickets` and `epics`, and that its first run wrote at least one document or said why it wrote none.
 
    Next morning. Time: · By: · Verify output: · Catch-up wrote:
 
@@ -94,7 +95,7 @@ Use this when any check in steps 3 to 8 fails after step 3 changed data.
 1. Pause both tasks.
 2. Republish `~/glue/backups/page-before-<date>.html` with `publish_version`, passing `title: "Glue Side Quests"` and the current `shared_live` value.
 3. Run the runbook's Restore.
-4. On main, revert #33's merge, and bump `harness-core`, `harness-personal` and `harness-work` each to one patch version above its last `harness-*` version (on 2 Dec: 0.1.17, 0.1.2 and 0.1.8). On claude.ai, **Check for updates**, reinstall `harness-core` and `harness-personal`, and remove the `glue-*` plugins.
-5. Put back the `.before.md` prompts, rename the Notion option back to "New quest", and lift the freeze.
+4. If #33 is merged: on main, revert its merge, and bump `harness-core`, `harness-personal` and `harness-work` each to one patch version above its last `harness-*` version (on 2 Dec: 0.1.17, 0.1.2 and 0.1.8). On claude.ai, **Check for updates**, reinstall `harness-core` and `harness-personal`, and remove the `glue-*` plugins.
+5. Put back the `.before.md` prompts and turn both tasks on, rename the Notion option back to "New quest" (if step 5 ran), and lift the freeze.
 
    Time: · By: · Result:
