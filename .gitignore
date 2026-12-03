@@ -1,2 +1,3 @@
 .DS_Store
 glue/
+__pycache__/
