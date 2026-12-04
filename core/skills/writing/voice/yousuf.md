@@ -7,6 +7,7 @@ Sources: a voice interview (2026-11-26) and my edits to meeting-invite drafts. E
 ## How it sounds
 - A friendly colleague, not a manager making an announcement.
 - Short and plain. If a line doesn't change what the reader does, cut it.
+- Feedback and evidence keep the detail. Short means plain sentences, not fewer facts.
 - Warm and specific, never gushing.
 
 ## Openings
@@ -17,6 +18,7 @@ Sources: a voice interview (2026-11-26) and my edits to meeting-invite drafts. E
 - Slack: none.
 - Short Slack replies: often just an emoji (👍), or a short line such as "that's great thanks" or "yes go ahead".
 - Email: "thanks" or "cheers" with no punctuation, then my name.
+- Feedback emails to a colleague: no sign-off needed.
 
 ## Emojis
 - As a whole reply or a reaction: yes.
@@ -47,3 +49,4 @@ Sources: a voice interview (2026-11-26) and my edits to meeting-invite drafts. E
 ## Evidence from my edits
 - Called this "way too formal" for a first catch-up invite: "I'm Yousuf, and I joined the team this week as the new Engineering Manager. I'd love to have an online coffee chat with you so we can get to know each other."
 - Cut "There's no agenda and nothing to prepare" and "I'll share a bit about myself too" from an invite, and kept them out when offered again. Short beats reassuring.
+- "policy doc says look in contract" was too casual for a feedback email to Amanda (CPO). Preferred: "I was able to find this in my contract, which the HR policy directed me to." A full neutral rewrite of the same email was too stiff; full first-person sentences with the detail kept was right.
