@@ -88,3 +88,8 @@
 - me, journal and people keep script copies in `~/glue/.glue/`, moving an old `~/glue/.harness/` once; `mark.py` and `telemetry_report.py` carry `glue-scripts-version`
 - Profiles drop the vocabulary line; profile hooks name the glue-core plugin when the folder is missing
 - `scripts/check-names.sh` adds a whole-word check for old game words in `core/` and `profiles/` (`--words` runs it alone)
+
+## glue-core 0.2.1 (2026-12-04)
+- writing 0.3.0 (spec 015): before drafting or reviewing, applies the 10 latest `writing` learnings that fit and names them in one 📚 line; a repeated correction bumps the existing line's `count` and `seen:` instead of adding a line
+- retro proposes each learning with `count` 2 or more as a skill edit, applies it only after a yes, and marks the line `promoted:`
+- Learning line gains optional `seen:` and `promoted:`; GLOSSARY Promotion includes skill edits

@@ -7,7 +7,7 @@
 - **Profile:** a small plugin (`glue-personal` or `glue-work`) whose skill `profile-<name>` tells the core where the board and folder are, where docs are published and who signs off. One per setup.
 - **Learning:** one line in `learnings.md` recording a correction, a note or an estimate against its actual.
 - **Standing rule:** a learning that repeated and was approved. It applies to every future run of that setup.
-- **Promotion:** moving a learning up a level: learning → standing rule (local), or standing rule → core change (GitHub, needs its own approval and a scrub check).
+- **Promotion:** moving a learning up a level: learning → standing rule (local) or skill edit (through retro, in its PR), or standing rule → core change (GitHub, with a scrub check). Each needs the user's yes.
 - **Boundary rule:** something may go to GitHub only if it would make sense at any company.
 - **`me` (skill):** how I like to work and read, shared by every profile.
 

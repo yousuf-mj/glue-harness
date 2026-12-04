@@ -1,6 +1,6 @@
 # 015: Learnings that improve the skills
 
-Status: approved
+Status: done
 Route: feature
 
 ## Scope
@@ -52,3 +52,6 @@ Learning line gains optional `seen:` and `promoted:` fields (format above). Exis
 ## Docs and guides to update
 - `GLOSSARY.md` Promotion line, as in AC-15.7
 - `core/templates/glue-files/README.md` learning line, as in the format above
+
+## Build corrections
+- 4 Dec 2026 (Route: feature, in scope): main merged the Glue rename (spec 012) first, so this ships as glue-core 0.2.1, not core 0.1.17. `scripts/test_core-rename.sh` T3 now accepts glue-core 0.2.0 or later, so later version bumps pass.

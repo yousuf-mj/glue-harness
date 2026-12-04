@@ -45,7 +45,9 @@ check "T2 folder users read folder: from ## Glue" "$(cd "$root" && grep -l 'fold
 
 # T3 -> AC-12.6: plugin names, versions and the marketplace name
 name_ver(){ python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d["name"]+" "+d["version"])' "$1"; }
-check "T3 core plugin" "$(name_ver "$root/core/.claude-plugin/plugin.json")" "glue-core 0.2.0"
+core_nv="$(name_ver "$root/core/.claude-plugin/plugin.json")"
+# 0.2.0 or later: later specs bump glue-core past the rename release
+check "T3 core plugin (glue-core, 0.2.0 or later)" "$(echo "$core_nv" | awk '{split($2,v,"."); print ($1=="glue-core" && (v[1]>0 || v[2]>=2)) ? "ok" : $0}')" "ok"
 check "T3 personal plugin" "$(name_ver "$root/profiles/personal/.claude-plugin/plugin.json")" "glue-personal 0.2.0"
 check "T3 work plugin" "$(name_ver "$root/profiles/work/.claude-plugin/plugin.json")" "glue-work 0.2.0"
 market="$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d["name"]+": "+", ".join(p["name"]+"="+p["source"] for p in d["plugins"]))' "$root/.claude-plugin/marketplace.json")"
