@@ -93,3 +93,6 @@
 - writing 0.3.0 (spec 015): before drafting or reviewing, applies the 10 latest `writing` learnings that fit and names them in one 📚 line; a repeated correction bumps the existing line's `count` and `seen:` instead of adding a line
 - retro proposes each learning with `count` 2 or more as a skill edit, applies it only after a yes, and marks the line `promoted:`
 - Learning line gains optional `seen:` and `promoted:`; GLOSSARY Promotion includes skill edits
+
+## glue-core 0.2.2 (2026-12-04)
+- glue-core 0.2.2: republish so claude.ai chat picks up the people description fix; quote the writing skill description.
