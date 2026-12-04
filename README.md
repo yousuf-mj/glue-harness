@@ -5,17 +5,17 @@ My shared AI skills: shaping, planning, fresh-context reviews, docs, learning lo
 ## Claude Code (only if the app sync doesn't cover it)
 ```
 claude plugin marketplace add yousuf-mj/glue-harness
-claude plugin install harness-core@harness
-claude plugin install harness-work@harness
-mkdir -p ~/glue && cp -rn ~/.claude/plugins/marketplaces/harness/core/templates/glue-files/. ~/glue/
+claude plugin install glue-core@glue
+claude plugin install glue-work@glue
+mkdir -p ~/glue && cp -rn ~/.claude/plugins/marketplaces/glue/core/templates/glue-files/. ~/glue/
 ```
-Restart Claude Code. Every session start checks for updates; new versions load next session. To update by hand, run `/update-harness`.
+Restart Claude Code. Every session start checks for updates; new versions load next session. To update by hand, run `/update-glue`.
 (If the marketplace folder path differs, copy `core/templates/glue-files/` from this repo instead.)
 
 ## Claude app (main route)
-Customize → Plugins → Personal plugins → + → Add marketplace → from a repository → `yousuf-mj/glue-harness`. Install `harness-core` and one profile (`harness-work` at work, `harness-personal` at home), and turn on **Sync automatically** so every push arrives on its own. Connect `~/glue/` as a folder. Plugins added here also sync to Claude Code, so you may not need the Claude Code install below.
+Customize → Plugins → Personal plugins → + → Add marketplace → from a repository → `yousuf-mj/glue-harness`. Install `glue-core` and one profile (`glue-work` at work, `glue-personal` at home), and turn on **Sync automatically** so every push arrives on its own. Connect `~/glue/` as a folder. Plugins added here also sync to Claude Code, so you may not need the Claude Code install below.
 
-The app doesn't run hooks, so core skills load `me` and `profile-work` as their first step. Chat requests are timed from the first to the last tool call (a lower bound), by `mark.py` installed into `~/glue/.harness/telemetry/`.
+The app doesn't run hooks, so core skills load `me` and `profile-work` as their first step. Chat requests are timed from the first to the last tool call (a lower bound), by `mark.py` installed into `~/glue/.glue/telemetry/`.
 
 ## Rules
 - Nothing naming a company, person, system or customer goes in this repo (see docs/adr/0001).
@@ -24,21 +24,21 @@ The app doesn't run hooks, so core skills load `me` and `profile-work` as their 
 - Core skills never name a mail or calendar provider or tool. They read `## Connectors` from the active profile.
 
 ## Profiles
-One core, many profiles. Each profile is `profiles/<name>/` with one skill, `profile-<name>`, plus a hook that loads it in Claude Code. Install core plus exactly one profile per setup. On a personal laptop install `harness-personal` (`profiles/personal`) instead of `harness-work`.
+One core, many profiles. Each profile is `profiles/<name>/` with one skill, `profile-<name>`, plus a hook that loads it in Claude Code. Install core plus exactly one profile per setup. On a personal laptop install `glue-personal` (`profiles/personal`) instead of `glue-work`.
 
 ### Glue
-Each profile skill has a `## Glue` section that says where Glue lives. One `key: value` line per key; a missing key counts as unset. Core skills read these keys and never name a board, Notion database or repo themselves (`bash scripts/check-names.sh` checks `core/` for them).
+Each profile skill has a `## Glue` section that says where Glue lives. One `key: value` line per key; a missing key counts as unset. Core skills read these keys and never name a board, Notion database or repo themselves (`bash scripts/check-names.sh` checks `core/` for them, and `core/` and `profiles/` for old game words).
 
 | Key | Value |
 |---|---|
-| `board` | The Glue board's artifact slug, or `none`. With `none`, no skill creates, moves or keys quests, and events go to `<folder>/inbox.md` |
+| `board` | The Glue board's artifact slug, or `none`. With `none`, no skill creates, moves or keys tickets, and events go to `<folder>/inbox.md` |
 | `board.url` | The board's link (only when `board` is set) |
 | `folder` | The private Glue folder, for example `~/glue/` |
 | `repos` | Comma-separated `owner/name` repos whose events may reach the board; may be empty |
 | `missed-updates` | Notion data source for parked updates (board writes, or inbox lines when the folder can't be reached), or `none` |
 | `missed-updates.url` | The Notion page link (only when `missed-updates` is set) |
 
-With no profile, or two, a skill asks which profile applies; unattended, it writes nothing and reports `Glue not updated: no profile`. The full rule is in `add-to-quest`.
+With no profile, or two, a skill asks which profile applies; unattended, it writes nothing and reports `Glue not updated: no profile`. The full rule is in `add-to-glue`.
 
 ### Connectors
 Each profile skill has a `## Connectors` section that names the mail and calendar tools for that setup. One `key: value` line per key; the value is the tool name, with any call notes in brackets.

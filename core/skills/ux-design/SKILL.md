@@ -89,6 +89,6 @@ UX is for understanding what the design needs, not for polishing it. The output 
 Run `sign-off`: the summary, decisions, and your actions. Then wait for an explicit approval and log the decisions and any corrections. Only then tell the user the UX is ready. `ui-design` takes the screens and states from here, adds the visual design, and makes the wording table. `elephant-plan` links `docs/designs/<slug>-ux/` and the shape pitch.
 
 ## Tell Glue (last step, every time)
-When this skill finishes, before the final reply, run `add-to-quest` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
+When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
 
-- Event: **Stage finished** for the saga, stage `ux-design`, linking `flows.md` and the folder, once its review has passed.
+- Event: **Stage finished** for the epic, stage `ux-design`, linking `flows.md` and the folder, once its review has passed.

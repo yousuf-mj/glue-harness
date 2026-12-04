@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# harness-scripts-version: 0.1.8
+# glue-scripts-version: 0.2.0
 """Turn a day's telemetry log into a short speed review (markdown).
 
 Usage: telemetry_report.py <path to YYYY-MM-DD.jsonl>

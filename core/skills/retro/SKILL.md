@@ -57,6 +57,6 @@ Never edit a skill from learnings automatically. Apply a learning edit only afte
 Append a short summary to `docs/retros/<YYYY-MM-DD>-<round>.md`: what went well, gaps, root causes, and the changes applied. Land it on main in one PR, with any approved learning edits.
 
 ## Tell Glue (last step, every time)
-When this skill finishes, before the final reply, run `add-to-quest` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
+When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
 
-- Event: a **Note** on each saga the round covered, with the retro file's path and the changes applied. Quests that shipped and deployed move to `done`.
+- Event: a **Note** on each epic the round covered, with the retro file's path and the changes applied. Tickets that shipped and deployed move to `done` (from `ready_to_release` only, as add-to-glue's deploy event says).

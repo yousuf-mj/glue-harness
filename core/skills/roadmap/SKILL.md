@@ -57,7 +57,7 @@ Use the mirror, or one filtered query. Summarise in plain, non-technical languag
 If dates slip or scope changes, show the options (cut scope, move dates), let the user choose, then update only the affected rows. Recompute the calibration factor from done rows (actual / estimated) and save it.
 
 ## Tell Glue (last step, every time)
-When this skill finishes, before the final reply, run `add-to-quest` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
+When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
 
-- After a plan or status sync: make each touched quest's state match its spec status (draft = planning, ready/approved = ready, in-progress = onquest, done = done), forward only, following add-to-quest's move rules. With a board set only.
-- **No board:** follow `add-to-quest`'s board rule. Under `board: none`, create, move and key nothing: no quest, no `Glue quest:` or `glue:<id>` line (existing lines stay). `add-to-quest` writes the event to `inbox.md` instead. With the profile missing, ask which profile applies, or unattended write nothing and report `Glue not updated: no profile`.
+- After a plan or status sync: make each touched ticket's state match its spec status (draft = `todo`, ready/approved = `todo` with `readyFor: build`, in-progress = `in_progress`, done = `done`), forward only, following add-to-glue's move rules. With a board set only.
+- **No board:** follow `add-to-glue`'s board rule. Under `board: none`, create, move and key nothing: no ticket, no `Glue ticket:` or `glue:<id>` line (existing lines stay). `add-to-glue` writes the event to `inbox.md` instead. With the profile missing, ask which profile applies, or unattended write nothing and report `Glue not updated: no profile`.

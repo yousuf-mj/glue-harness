@@ -21,12 +21,12 @@ docs/designs/
 - `current/` holds finished designs only: one file per screen, named `<screen>.png` (or `.html`), with phone and laptop in the same file when both are in scope.
 - Working folders hold the process: concepts, notes, the chosen direction. They are tidied once the work ships (see Mode 2).
 - Old versions are deleted, not archived. Git history is the archive.
-- Never rename or remove a `<slug>-<stage>/` folder while its saga is still in progress, because other skills find the slug from the folder name.
+- Never rename or remove a `<slug>-<stage>/` folder while its epic is still in progress, because other skills find the slug from the folder name.
 
 ## The register
 `docs/designs/REGISTER.md`, one row per screen:
 
-| Screen | Area | File | Status | Spec / saga | Last checked | Note |
+| Screen | Area | File | Status | Spec / epic | Last checked | Note |
 |---|---|---|---|---|---|---|
 
 Status is one of:
@@ -51,7 +51,7 @@ If there is no register, run Mode 4 first, whatever was asked.
 ## Mode 1: Land an approved design
 1. Work out which screens the approved design covers. If that isn't clear, ask.
 2. For each screen, write the design to `current/<area>/<screen>.<ext>`, replacing the file that is there. Replace, never add a second version beside it.
-3. Update the register row: status 🟡, the spec or saga, today's date. Add a row if the screen is new.
+3. Update the register row: status 🟡, the spec or epic, today's date. Add a row if the screen is new.
 4. Land it on main in a docs-only PR straight away, so a design made in chat isn't left on a branch. If the stage already has a docs-only PR, add to that one.
 5. If you are in a chat with no repo access, don't pretend it landed. Write the files as outputs, list exactly what goes where, and say it needs one run from Claude Code.
 
@@ -61,7 +61,7 @@ If there is no register, run Mode 4 first, whatever was asked.
    - **Matches:** set 🟢 and today's date.
    - **Differs and a capture is possible:** screenshot the built screen (phone and laptop when both apply), replace the file in `current/`, set 🟢. The app is the truth.
    - **Differs and no capture is possible:** set 🔴 with a note saying what changed and the PR. A recorded 🔴 is fine. A silent mismatch is not.
-3. If this build ships the last spec of a saga, tidy that saga's working folders: keep the chosen design and `notes.md`, list the rough concepts and rejected options for deletion, and remove them once the user says yes.
+3. If this build ships the last spec of an epic, tidy that epic's working folders: keep the chosen design and `notes.md`, list the rough concepts and rejected options for deletion, and remove them once the user says yes.
 4. Put the register and design changes in the same PR as the build.
 5. The build doesn't count as handed off until every touched screen is 🟢 or 🔴 in the register.
 
@@ -80,7 +80,7 @@ When it runs unattended, change statuses only. Never delete. End with the list w
 
 ## Mode 4: First sweep
 1. List everything under `docs/designs/`.
-2. For each design, compare it with the app as built and propose one of: **keep as current** (move into `current/`), **keep as working** (saga still in progress), or **delete** (superseded, rejected, or for something that no longer exists).
+2. For each design, compare it with the app as built and propose one of: **keep as current** (move into `current/`), **keep as working** (epic still in progress), or **delete** (superseded, rejected, or for something that no longer exists).
 3. Show the list in batches of up to 15, grouped by area, with the proposal and a one-line reason for each. The user can answer in one line, e.g. "all as proposed except 4 = keep".
 4. After approval, move, delete, and write the first `REGISTER.md`. Do it in one PR titled "Design sweep".
 5. List screens in the app that have no design at all. Don't make designs for them; just list them.
@@ -93,11 +93,11 @@ When it runs unattended, change statuses only. Never delete. End with the list w
 - Keep reports short: a few lines per group, the count first.
 
 ## Tell Glue (last step, every time)
-When this skill finishes, before the final reply, run `add-to-quest`. If Glue can't be reached, say so in one line and carry on.
+When this skill finishes, before the final reply, run `add-to-glue`. If Glue can't be reached, say so in one line and carry on.
 
-- Mode 1 and Mode 2: a **Note** on the change's quest, e.g. "Designs synced: 2 live, 1 outdated", with a link to the register on main.
-- Mode 3 and Mode 4: a **Note** on the design-upkeep quest in the repo's realm (create it as `planning` if there isn't one and a board is set) with the counts and what is waiting for approval.
-- **No board:** follow `add-to-quest`'s board rule. Under `board: none`, create, move and key nothing: no quest, no `Glue quest:` or `glue:<id>` line (existing lines stay). `add-to-quest` writes the event to `inbox.md` instead. With the profile missing, ask which profile applies, or unattended write nothing and report `Glue not updated: no profile`.
+- Mode 1 and Mode 2: a **Note** on the change's ticket, e.g. "Designs synced: 2 live, 1 outdated", with a link to the register on main.
+- Mode 3 and Mode 4: a **Note** on the design-upkeep ticket in the repo's project (create it as `todo` if there isn't one and a board is set) with the counts and what is waiting for approval.
+- **No board:** follow `add-to-glue`'s board rule. Under `board: none`, create, move and key nothing: no ticket, no `Glue ticket:` or `glue:<id>` line (existing lines stay). `add-to-glue` writes the event to `inbox.md` instead. With the profile missing, ask which profile applies, or unattended write nothing and report `Glue not updated: no profile`.
 
 ## Reply
 Three parts, each short:

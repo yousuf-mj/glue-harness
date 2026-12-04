@@ -86,8 +86,8 @@ The spec is approved only once main says so. If landing fails, say so; don't han
 Tell the user which specs are approved on main, with their paths and numbers, and that `build-from-spec` builds them in dependency order from main. If `.agents/tracker.md` exists, run `roadmap` plan mode next.
 
 ## Tell Glue (last step, every time)
-When this skill finishes, before the final reply, run `add-to-quest` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
+When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
 
-- After the drafts land on main (with a board set): one quest per spec (create or link it in the saga), state `planning`, and write `Glue quest: <id>` on the spec's first lines before committing.
-- After the approval lands on main (with a board set): each approved spec's quest moves to `ready`, `readyFor: build`, with the spec's path on main as a scroll. When every spec in the saga is ready, add the `write-spec` trail step.
-- **No board:** follow `add-to-quest`'s board rule. Under `board: none`, create, move and key nothing: no quest, no `Glue quest:` or `glue:<id>` line (existing lines stay). `add-to-quest` writes the event to `inbox.md` instead. With the profile missing, ask which profile applies, or unattended write nothing and report `Glue not updated: no profile`.
+- After the drafts land on main (with a board set): one ticket per spec (create or link it in the epic), state `todo`, and write `Glue ticket: <id>` on the spec's first lines before committing.
+- After the approval lands on main (with a board set): each approved spec's ticket stays `todo` and gets `readyFor: build`, with the spec's path on main in its `docs`. When every spec ticket in the epic has `readyFor: build`, or is `in_progress`, `ready_to_release` or `done`, add the `write-spec` stage step.
+- **No board:** follow `add-to-glue`'s board rule. Under `board: none`, create, move and key nothing: no ticket, no `Glue ticket:` or `glue:<id>` line (existing lines stay). `add-to-glue` writes the event to `inbox.md` instead. With the profile missing, ask which profile applies, or unattended write nothing and report `Glue not updated: no profile`.

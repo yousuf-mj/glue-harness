@@ -79,7 +79,17 @@
 - Question rule in `me`: one topic per message but never one answer. Offer 3–4 genuinely different options, use multi-select when choices can combine, and end with "or add anything else"
 - discover, ux-design, ui-design, devex-design, sign-off and owl point to that rule instead of "recommend an option first"
 
-## core 0.1.17 (2026-12-03)
+## glue-core 0.2.0, glue-personal 0.2.0, glue-work 0.2.0 (release day)
+- Core rename to Glue (spec 012). Plugins `harness-core`, `harness-personal` and `harness-work` become `glue-core`, `glue-personal` and `glue-work`; the marketplace becomes `glue`; `/update-harness` becomes `/update-glue`. Each machine switches by hand once (spec 013)
+- `add-to-quest` becomes `add-to-glue` ("add to glue", "update Glue"); its `inbox.md` line ends `(from add-to-glue)`, and its Notion catch-up also accepts lines parked before the rename
+- Every core skill uses projects, epics and tickets, and the statuses `backlog`, `todo`, `in_progress`, `ready_to_release`, `done` and `wont_do`. A spec approval sets `todo` with `readyFor: build`; only a merged PR sets `ready_to_release`
+- write-spec, quick-spec and build-from-spec write `Glue ticket: <id>`; add-to-glue, build-from-spec and owl also read the old key form and `glue:<id>`
+- Owl reads focus files with old or new id fields and writes only the new ones
+- me, journal and people keep script copies in `~/glue/.glue/`, moving an old `~/glue/.harness/` once; `mark.py` and `telemetry_report.py` carry `glue-scripts-version`
+- Profiles drop the vocabulary line; profile hooks name the glue-core plugin when the folder is missing
+- `scripts/check-names.sh` adds a whole-word check for old game words in `core/` and `profiles/` (`--words` runs it alone)
+
+## glue-core 0.2.1 (2026-12-04)
 - writing 0.3.0 (spec 015): before drafting or reviewing, applies the 10 latest `writing` learnings that fit and names them in one 📚 line; a repeated correction bumps the existing line's `count` and `seen:` instead of adding a line
 - retro proposes each learning with `count` 2 or more as a skill edit, applies it only after a yes, and marks the line `promoted:`
 - Learning line gains optional `seen:` and `promoted:`; GLOSSARY Promotion includes skill edits

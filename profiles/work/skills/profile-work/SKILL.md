@@ -1,6 +1,6 @@
 ---
 name: profile-work
-description: Work profile for the harness. Says where Glue lives, where docs are published, who signs off and which vocabulary to use. Load before any harness skill runs at work.
+description: Work profile for Glue. Says where Glue lives, where docs are published and who signs off. Load before any Glue skill runs at work.
 ---
 
 
@@ -28,9 +28,6 @@ calendar.times: wall-clock in "GMT Standard Time"; show as-is
 calendar.day: 09:00–18:00
 mail.search: outlook_email_search
 mail.draft: outlook_create_draft
-
-## Vocabulary
-project (was realm) · epic (was saga) · ticket (was quest)
 
 ## Standing rules
 Before the first step, read `~/glue/standing-rules.md` and apply every rule. If the folder is not reachable (Claude app without the folder connected), request access to `~/glue` once, before the first step, with the reason "log telemetry, corrections and journal entries". If I decline or the request fails, say so in one line, carry on without recording, and don't ask again in that chat.
