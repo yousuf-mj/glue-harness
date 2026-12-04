@@ -1,6 +1,6 @@
 ---
 name: "people"
-description: "Private profiles of the people the user works with: one file per person in Glue resources/people/. Use on 'add <name>', 'profile <name>', 'who is <name>', 'what does <name> work on', after a 1:1 or coffee chat he wants remembered, or whenever he refers to a colleague and their profile would help."
+description: "Private profiles of the people the user works with: one file per person in Glue resources/people/. Use on 'add [name]', 'profile [name]', 'who is [name]', 'what does [name] work on', after a 1:1 or coffee chat he wants remembered, or whenever he refers to a colleague and their profile would help."
 ---
 
 # 🤝 People
