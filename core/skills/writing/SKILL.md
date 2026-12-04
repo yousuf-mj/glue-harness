@@ -1,6 +1,6 @@
 ---
 name: writing
-description: Write or review any document people will read (proposal, onboarding guide, how-to, runbook, decision doc, update, email): pick the doc type, voice and tone, apply the Microsoft-based style rules with UK spelling, use the summary-first layout, offer wording options when naming things, check it against the reader, and run a humanizer pass. Use for drafting, editing or reviewing prose.
+description: "Write or review any document people will read (proposal, onboarding guide, how-to, runbook, decision doc, update, email): pick the doc type, voice and tone, apply the Microsoft-based style rules with UK spelling, use the summary-first layout, offer wording options when naming things, check it against the reader, and run a humanizer pass. Use for drafting, editing or reviewing prose."
 ---
 
 # Writing
