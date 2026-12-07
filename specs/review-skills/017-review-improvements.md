@@ -1,6 +1,6 @@
 # 017 · Review improvements: proof, plumbing and lenses
 
-Status: approved
+Status: in-progress
 Route: feature
 Depends on: 016
 Ships in: glue-core 0.3.1
