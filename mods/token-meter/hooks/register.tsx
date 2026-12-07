@@ -190,7 +190,7 @@ export const pingEstimate = (model: string | null, tokens: number | null) => {
 export const costText = (w: Warm, rd: Readings) => {
   if (w.pings.count > 0) return `${usd(w.pings.lastUsd)} per ping, est.`
   const x = pingEstimate(w.lastModel ?? null, rd.contextTokens)
-  return x === null ? 'price shown after first ping' : `about ${usd(x)} per ping, est.`
+  return x === null ? 'price shown after first ping' : `~${usd(x)} ping`
 }
 
 export const warmText = (w: Warm, now: number, hasReading: boolean, rd: Readings, isShort = false) => {
@@ -225,7 +225,7 @@ export const phoneCostText = (w: Warm, hasReading: boolean, rd: Readings) => {
 }
 
 // AC-06.5, AC-06.6 · The session's cost, or null when the host keeps no cost ledger.
-export const sessionText = (rd: Readings) => (rd.sessionUsd === null ? null : `Session ${usd(rd.sessionUsd)} est.`)
+export const sessionText = (rd: Readings) => (rd.sessionUsd === null ? null : `Sesh ${usd(rd.sessionUsd)}`)
 export const sessionAlt = (c: number) => `Session cost so far, about ${usd(c)}, estimate`
 // Text has no screen-reader text of its own, so an empty Svg carries it, as the switch does.
 const BLANK_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1" viewBox="0 0 1 1"></svg>'
