@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Glue pre-commit: blocks a commit that would break skill frontmatter, plugin JSON
+# or the name rules. Turn on once per clone: git config core.hooksPath .githooks
+# Skip once (not recommended): git commit --no-verify
+set -u
+root="$(git rev-parse --show-toplevel)" || exit 1
+cd "$root" || exit 1
+rc=0
+python3 scripts/check-frontmatter.py || rc=1
+names="$(bash scripts/check-names.sh)" || { echo "$names"; rc=1; }
+if [ "$rc" -ne 0 ]; then
+  echo "pre-commit: fix the lines above, then commit again." >&2
+fi
+exit "$rc"
