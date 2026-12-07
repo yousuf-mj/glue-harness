@@ -37,6 +37,8 @@ Ask only what you can't find yourself. One question at a time.
 
 An onboarding doc is usually a short tutorial for day one plus a reference page, not one long document.
 
+A first draft is layout only: headings, the named reader and the job, with no assumed content. Fill each section only after its facts are settled, so a draft never looks ready before it is.
+
 4. **Voice and tone.** Voice is who is speaking: it stays the same everywhere. Tone is how formal the piece is: it changes with the situation (MC-VT, NNG-TONE). Say in one line which voice and tone you're using.
    - **Voice:** `voice/yousuf.md` for anything sent in my name. If it's in someone else's name or the company's, ask.
    - **Tone:** use the default for the type, then let the reader override it. A how-to for customers is formal; a proposal to my own team can be neutral.

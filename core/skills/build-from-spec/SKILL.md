@@ -59,7 +59,7 @@ For `Route: feature` specs, the review is one round and replaces the usual triag
   - **Evidence**: test output, screenshots, or a log of the real run
   - **Risk**: one-way door or two-way door, the blast radius, and how to roll back
   - **Review notes** (`Route: feature` only): remaining majors and any spec corrections made during the build
-  - **Steps**: a table of step | estimate | actual | why it differed (agent time)
+  - **Steps**: a table of step | estimate | actual | why it differed (agent time). Above it, one line: `Spec estimate <time> · actual <time> (approval to merge, from commit times)`, using the spec's `Estimate:` line, or `no estimate in the spec` if it has none
 - Ask the user before pushing or opening the PR.
 
 ## Tell Glue (last step, every time)

@@ -41,7 +41,7 @@ If you still can't make the behaviour exact after that round, it isn't a Feature
 ## 3. Write the spec
 Use the repo's spec folder and numbering, taking the next free number from the latest main (fetch it first). Otherwise write `specs/<slug>/001-<slug>.md`. If the spec folder's README sets its own rule for how specs reach main, follow it.
 
-1. Header: `Status: draft`, `Route: feature`
+1. Header: `Status: draft`, `Route: feature`, `Estimate: <time from approval to merged PR>` (labelled as an estimate)
 2. Scope: what this delivers, in one or two sentences
 3. Out of scope: what it deliberately doesn't do
 4. Design: link to the chosen PNG, if there is one
