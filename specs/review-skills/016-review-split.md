@@ -20,7 +20,7 @@ Move `goldfish-review` into three skills, `review-doc`, `review-design` and `rev
 - **review-code** gets code mode (Standards, Spec, Security), bug mode unchanged, and the code loop.
 - **Shared block.** The text that all three skills need sits between `<!-- shared:review -->` and `<!-- /shared:review -->`, identical in each skill. It covers fresh context, the finding format, triage and the log. The reference packs text sits between `<!-- shared:review-packs -->` and `<!-- /shared:review-packs -->`, in review-doc and review-design only.
 - **Words.** "Goldfish" becomes "fresh reviewer". "Elephant" becomes "you" in the skills and "lead agent" in `GLOSSARY.md`. Text that is not part of a name keeps its meaning.
-- **Callers.** Every live reference points at the new skill. `goldfish-review (design)` becomes `review-design`, `goldfish-review (spec)` or doc mode becomes `review-doc`, and code mode becomes `review-code`. `elephant-plan` becomes `plan` everywhere.
+- **Callers.** Every live reference points at the new skill. `goldfish-review (design)` becomes `review-design` where it means the design phase (stage or design mode), and `review-doc (design)` where it means the design doc (the plan -> write-spec pipeline line). `goldfish-review (spec)` or doc mode becomes `review-doc`, and code mode becomes `review-code`. `elephant-plan` becomes `plan` everywhere. (Corrected during the build: doc mode reviews the design doc.)
 
 ## Contracts
 - **Folders.** `core/skills/review-doc/`, `review-design/`, `review-code/` and `plan/`. `goldfish-review/` and `elephant-plan/` are deleted.
