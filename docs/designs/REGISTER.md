@@ -13,4 +13,5 @@ One row per screen. `current/` holds the one current design for each screen. Old
 
 ## Not screen designs (left out of the register)
 - `work-harness.md`: design doc for the harness
+- `make-verify.md`: design doc for the make-verify generator (draft)
 - `work-harness-shape/pitch.md`: shape pitch
