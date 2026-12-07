@@ -117,7 +117,9 @@ export const ringSvg = (g: Gauge, size: number) => {
     const len = (c * Math.min(g.pct, 100)) / 100
     s += `<circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${colourOf(g.pct)}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${len.toFixed(2)} ${c.toFixed(2)}" transform="rotate(-90 ${cx} ${cx})"/>`
   }
-  const pace = g.pace
+  // Whole percent only: an exact tick moves on every 5 s redraw, and each change hands the
+  // Keep warm button a new press handle, so a desktop click on the drawing it holds is ignored.
+  const pace = g.pace === null ? null : Math.round(g.pace)
   if (pace !== null) {
     const a = ((pace * 3.6 - 90) * Math.PI) / 180
     const p = (d: number) => [(cx + (r + d) * Math.cos(a)).toFixed(2), (cx + (r + d) * Math.sin(a)).toFixed(2)]

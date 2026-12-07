@@ -391,3 +391,27 @@ test('T12 · AC-06.5, AC-06.6: session cost on, off and paused, updates, hides w
   expect(await hasText($, /^Session/, 'mobile')).toBeUndefined()
   expect(await hasText($, /session/, 'terminal')).toBeUndefined()
 })
+
+// The desktop app presses a Button by the handle of the drawing it last received, and every
+// change to the tree hands out new handles. If the bar changes on each 5 s tick, a click names
+// a handle the engine has already dropped and does nothing, so the drawing must hold still.
+test('T13 · AC-05.4: the desktop bar holds still between ticks, so the Keep warm handle stays valid', async ($, on) => {
+  const { clock } = world($, on)
+  await start($)
+  await measure($, [reading('five_hour', 42, 50, clock.now()), reading('seven_day', 10, 50, clock.now())])
+  await turn($)
+  const drawing = async () => {
+    const ui = await look($)
+    const svgs = (await ui.findAll({ type: 'Svg' })).map((x: any) => x.props.source)
+    const texts = (await ui.findAll({ type: 'Text' })).map((x: any) => JSON.stringify(x.props))
+    await ui.unmount()
+    return JSON.stringify([svgs, texts])
+  }
+  const first = await drawing()
+  for (let i = 0; i < 5; i++) {
+    await clock.advance(5_000)
+    expect(await drawing()).toBe(first)
+  }
+  await pressToggle($)
+  expect(await label($)).toBe('Keep warm, on, turns off in 60 minutes')
+})
