@@ -19,16 +19,16 @@ Stop builders reaching green by loosening the bar, give out-of-scope finds a pla
 ## Behaviour
 **No cheap green (build-from-spec §1)**
 - The builder never makes a test pass by: editing a test or its expected value to match the code, skipping or deleting a test, removing an assertion, silencing a checker, or lowering a threshold. The one exception is a change the spec names.
-- Needing one of these is a spec change: stop and follow §2, on every route.
+- Needing one of these is a spec change that always needs the user's approval, on every route: stop and propose it (§2). An unattended builder returns `BLOCKED`.
 - Expected values come from the spec's examples or another known-good literal, never recomputed the way the code computes them.
 
 **Noticed, not touching (build-from-spec §1 and §5)**
 - Anything out of scope the builder notices (a bug, a smell, a missing test elsewhere) is not fixed in this diff. It goes in a `Noticed, not touching` list.
 - The PR body has a `Noticed, not touching` section with that list, or `None`.
-- When the list isn't empty, the Tell Glue step adds one inbox line pointing to the PR: `Noticed during <spec>: <n> items → <PR link>`.
+- When the list isn't empty, the Tell Glue step sends one add-to-glue **Note** event, `Noticed during <spec>: <n> items`, with the PR link. Under `board: none` that becomes one inbox line. orchestrate-build carries the count in the builder's report, so it can send the Note if the builder didn't open the PR.
 
 **One majors rule (build-from-spec §4 feature route, orchestrate-build builder prompt)**
-- When the builder triages without the user: fix every blocker and every major the verifier reproduced. Majors marked `reasoned, not run` go in the PR's Review notes. Nits are dropped.
+- When the builder triages without the user: fix every blocker and every major the verifier reproduced. Majors no verifier reproduced (marked `reasoned, not run`, or from a repo review with no verifier) go in the PR's Review notes. Nits are dropped.
 - The PR's Review notes section applies to feature-route builds and builds run by orchestrate-build.
 - orchestrate-build's builder prompt says the same, and `OPEN BLOCKER` still covers blockers left unfixed.
 

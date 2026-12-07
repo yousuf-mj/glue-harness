@@ -29,14 +29,14 @@ Work through the spec's test cases in order. Write only the tests the spec lists
 5. Refactor while green. Use the names from `GLOSSARY.md` and the exact contracts from the spec.
 6. Commit, naming the spec and the ACs covered.
 
-**No cheap green.** Never make a test pass by editing a test or its expected value to match the code, skipping or deleting a test, removing an assertion, silencing a checker, or lowering a threshold, unless the spec names that change. Needing one is a spec change: stop and follow §2, on every route. Expected values come from the spec's examples or another known-good literal, never recomputed the way the code computes them.
+**No cheap green.** Never make a test pass by editing a test or its expected value to match the code, skipping or deleting a test, removing an assertion, silencing a checker, or lowering a threshold, unless the spec names that change. Needing one is a spec change that always needs the user's approval, on every route: stop and propose it (§2). An unattended builder returns `BLOCKED`. Expected values come from the spec's examples or another known-good literal, never recomputed the way the code computes them.
 
 **Noticed, not touching.** Don't fix anything out of scope that you notice (a bug, a smell, a missing test elsewhere). Add it to a `Noticed, not touching` list for the PR.
 
 ## 2. Spec changes during the build
 If the spec turns out wrong or incomplete, stop coding. Propose the change to the user. Once they approve, update the spec first (and the design doc if the change affects it), then continue. Never let code silently diverge from the spec. Small choices the spec left open don't need a stop: make them and list only those that change behaviour.
 
-For `Route: feature` specs, a correction that stays within the agreed scope doesn't need a stop: update the spec, carry on, and note the change in the PR. Stop and ask if scope changes. If the work turns out to touch anything on the Project list in `quick-spec`, or no longer fits one slice, stop and recommend the full pipeline.
+For `Route: feature` specs, a correction that stays within the agreed scope doesn't need a stop: update the spec, carry on, and note the change in the PR. A §1 cheap-green change always needs a stop. Stop and ask if scope changes. If the work turns out to touch anything on the Project list in `quick-spec`, or no longer fits one slice, stop and recommend the full pipeline.
 
 ## 3. Verify for real
 - Merge the latest main into the branch first, so you test what will actually land.
@@ -52,7 +52,7 @@ Run the repo's code review if it names one, otherwise `review-code` against the 
 For `Route: feature` specs, and builds run by `orchestrate-build`, the review is one round and replaces the usual triage with the user:
 - Triage the findings yourself. Fix every valid blocker and every major the verifier reproduced, then re-verify. Don't re-run the reviewers.
 - If a blocker is a security issue, or the fix would change the spec's scope, stop and show the user.
-- Majors marked `reasoned, not run` go in the PR's Review notes. Drop nits.
+- Majors no verifier reproduced (marked `reasoned, not run`, or from a repo review with no verifier) go in the PR's Review notes. Drop nits.
 
 ## 5. Close out
 - Set the spec to `Status: done` and update the index if there is one.
@@ -73,5 +73,5 @@ When this skill finishes, before the final reply, run `add-to-glue` so Glue show
 - At the gate (with a board set): read the spec's ticket key, `Glue ticket: <id>` or the older form below (or `glue:<id>` in an existing PR for the spec), and move that ticket to `in_progress` (an old status reads as add-to-glue's section 3 says). If the spec has none of these, create a ticket in the repo's project and write `Glue ticket: <id>` on the spec.
   - `Glue quest: <id>` (the old form; read it, never write it)
 - In the PR body (with a board set): include `glue:<id>`.
-- When the PR opens: **PR opened** event. If the `Noticed, not touching` list isn't empty, add one inbox line: `Noticed during <spec>: <n> items → <PR link>`. Add nothing when it's empty. When it merges: **PR merged** event (ticket to `ready_to_release`; it becomes `done` after a successful deploy).
+- When the PR opens: **PR opened** event. If the `Noticed, not touching` list isn't empty, also send a **Note** event with the text `Noticed during <spec>: <n> items` and the PR link. Send nothing when it's empty. A builder that stops before the PR opens puts the count in its report instead. When it merges: **PR merged** event (ticket to `ready_to_release`; it becomes `done` after a successful deploy).
 - **No board:** follow `add-to-glue`'s board rule. Under `board: none`, create, move and key nothing: no ticket, no `Glue ticket:` or `glue:<id>` line (existing lines stay). `add-to-glue` writes the event to `inbox.md` instead. With the profile missing, ask which profile applies, or unattended write nothing and report `Glue not updated: no profile`.
