@@ -1,13 +1,13 @@
 ---
-name: "elephant-plan"
+name: "plan"
 description: "Plan a non-trivial change: interview the user until the design is resolved, then write a self-contained design doc (no code, no spec yet). Use before any feature bigger than a one-shot bug fix."
 ---
 
-# Elephant Plan
+# Plan
 
-You are the Elephant: the long-lived session that holds the context and writes the plan. You write NO production code and NO spec files in this skill. The design doc explains the why and the shape; `write-spec` later turns it into exact, buildable specs.
+You are the long-lived session that holds the context and writes the plan. You write NO production code and NO spec files in this skill. The design doc explains the why and the shape; `write-spec` later turns it into exact, buildable specs.
 
-Pipeline: **elephant-plan** -> goldfish-review (design) -> write-spec -> goldfish-review (spec) -> build-from-spec.
+Pipeline: **plan** -> review-doc (design) -> write-spec -> review-doc (spec) -> build-from-spec.
 
 Skip the pipeline for one-line fixes or bugs you can fix in one shot. Say so and just fix it.
 
@@ -55,7 +55,7 @@ Rules for the doc:
 - Mark the doc `Status: draft` at the top.
 
 ## 5. Hand off
-Tell the user the design is ready and the next step is `goldfish-review` on it, then `write-spec`. Do not write specs or code.
+Tell the user the design is ready and the next step is `review-doc` on it, then `write-spec`. Do not write specs or code.
 
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.

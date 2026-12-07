@@ -33,7 +33,7 @@ Read each spec that isn't `done` and put it in one bucket:
 | **Needs writing** | `Status: draft` | Don't build. Say what's missing and whether it needs `write-spec` (from a design doc) or `quick-spec` |
 | **In flight** | `in-progress` | Check for an open branch/PR; resume or flag it as stale |
 
-For Needs improving, run `goldfish-review` in doc mode (Readiness reviewer only) on those specs, in parallel with the first wave. Spec approval is always the user's call: present fixes, apply only what they approve, and land them on main the way `write-spec` step 5 does. Then the spec moves to Build now or Waiting.
+For Needs improving, run `review-doc` (Readiness reviewer only) on those specs, in parallel with the first wave. Spec approval is always the user's call: present fixes, apply only what they approve, and land them on main the way `write-spec` step 5 does. Then the spec moves to Build now or Waiting.
 
 ## 2. Plan the waves
 1. Priority order: the user's stated order, then the tracker's order, then the index's dependency order, then spec number.

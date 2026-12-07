@@ -7,7 +7,7 @@ description: "Between discover and design: grill the idea adversarially (value, 
 
 Discover decided *which* idea is worth pursuing. Shape decides whether it's truly worth building, how it could fail, and *how it should work* at the level of a rough sketch, before anyone spends time on detailed design.
 
-Pipeline: discover -> **shape** -> ux-design -> ui-design / devex-design -> goldfish-review (design) -> elephant-plan -> write-spec -> roadmap -> build-from-spec -> retro.
+Pipeline: discover -> **shape** -> ux-design -> ui-design / devex-design -> review-design -> plan -> write-spec -> roadmap -> build-from-spec -> retro.
 
 Stay at the right altitude: concrete enough to see how it works, rough enough that design still has room. No colours, no pixel layouts, no code. Write in plain language so a non-technical teammate can lead this stage; bring in engineering only for feasibility.
 
@@ -96,7 +96,7 @@ Write `docs/designs/<slug>-shape/pitch.md`:
 10. Verdict and open questions
 
 ## 10. Review and hand off
-- Run `goldfish-review` in doc mode on `pitch.md`. Ask the Critic: "What failure mode is missing, is there a simpler option, and is the value case honest?"
+- Run `review-doc` on `pitch.md`. Ask the Critic: "What failure mode is missing, is there a simpler option, and is the value case honest?"
 - Triage with the user.
 - On go or go smaller, hand off to `ux-design`, which designs the detailed flows for the chosen option only.
 

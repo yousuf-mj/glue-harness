@@ -7,7 +7,7 @@ description: "After a round of work ships, compare plan vs reality (estimates, r
 
 Closes the loop. Each round should make the next one go better, by changing the skills themselves rather than just noting lessons. Run it after every round, not only after a big launch, and aim for about 20 minutes. A retro covering one round is far cheaper than one covering everything.
 
-Pipeline: discover -> ux-design -> ui-design / devex-design -> design review -> elephant-plan -> write-spec -> roadmap -> build-from-spec -> **retro**.
+Pipeline: discover -> ux-design -> ui-design / devex-design -> design review -> plan -> write-spec -> roadmap -> build-from-spec -> **retro**.
 
 ## 1. Gather evidence (read, don't ask yet)
 - `docs/reviews/` for this round, plus `docs/reviews/code-review-log.md` if it exists

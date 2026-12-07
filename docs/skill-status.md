@@ -5,8 +5,10 @@ Every skill is in `core/skills/` and loads as-is. Port each one in turn: add a s
 | Skill | Wave | Status | Notes |
 |---|---|---|---|
 | shape | 1 | copied | |
-| elephant-plan | 1 | copied | |
-| goldfish-review | 1 | copied | |
+| plan | 1 | copied | Renamed in spec 016 |
+| review-doc | 1 | copied | Spec 016: doc mode |
+| review-design | 1 | copied | Spec 016: stage and design modes |
+| review-code | 1 | copied | Spec 016: code and bug modes |
 | sign-off | 1 | copied | Split: reading rules now in the `me` skill; Christine/Playground parts move to personal profile |
 | owl | 1 | copied | Glue checks need the files adapter; uses the calendar from `## Connectors` (spec 004) |
 | me | 1 | done | Replaces core/me.md so the Claude app gets it too |

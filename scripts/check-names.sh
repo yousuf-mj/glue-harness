@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Check that core holds no personal board, Notion or repo names (specs 007, 014),
-# and that core and profiles hold no old game words (spec 012).
+# and that core and profiles hold no old game words (spec 012) or the retired
+# goldfish and elephant metaphor (spec 016).
 # Usage, from the repo root:
 #   bash scripts/check-names.sh [path ...]          both checks on the paths
 #                                                   (default: literal names in core/, words in core/ and profiles/)
@@ -11,7 +12,7 @@
 # The word check is case-insensitive and whole-word, and ignores json.dumps. "harness" is not checked.
 set -u
 allow="scripts/check-names.allow"
-words='realms?|sagas?|quests?|rumour|onquest|campfires?|dumps|scrolls|heroIds|heroName|forge'
+words='realms?|sagas?|quests?|rumour|onquest|campfires?|dumps|scrolls|heroIds|heroName|forge|goldfish|elephant'
 
 literal=1
 if [ "${1:-}" = "--words" ]; then literal=0; shift; fi

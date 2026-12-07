@@ -61,7 +61,7 @@ check "missing path exits 2" "$rc:$out" "2:check-frontmatter: no such path: nope
 repo="$(mktemp -d)"
 (cd "$repo" && git init -q && git config user.email t@example.com && git config user.name t \
   && mkdir -p scripts .githooks core/skills/demo \
-  && cp "$here/check-frontmatter.py" "$here/check-names.sh" scripts/ \
+  && cp "$here/check-frontmatter.py" "$here/check-names.sh" "$here/check-shared.py" scripts/ \
   && cp "$here/../.githooks/pre-commit" .githooks/ && git config core.hooksPath .githooks)
 printf -- '---\nname: demo\ndescription: Bad: value\n---\n' > "$repo/core/skills/demo/SKILL.md"
 (cd "$repo" && git add -A && git commit -qm bad >/dev/null 2>&1); rc=$?

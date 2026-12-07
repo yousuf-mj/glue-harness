@@ -7,7 +7,7 @@ description: "Design how a product works for its users before any visuals: users
 
 UX decides how the product behaves across a user's whole task; UI decides how it looks. This skill does the first and stops before colour, type or polish. Wireframes stay greyscale.
 
-Pipeline: discover -> shape -> **ux-design** -> ui-design (if there's a UI) / devex-design (if there's a developer surface) -> goldfish-review (design) -> elephant-plan -> write-spec -> roadmap -> build-from-spec -> retro.
+Pipeline: discover -> shape -> **ux-design** -> ui-design (if there's a UI) / devex-design (if there's a developer surface) -> review-design -> plan -> write-spec -> roadmap -> build-from-spec -> retro.
 
 Skip it when the change reuses an existing flow unchanged; say so.
 
@@ -81,12 +81,12 @@ UX is for understanding what the design needs, not for polishing it. The output 
 ## 7. Critique
 - Self-check against usability heuristics: visibility of status, match to the user's language, control and undo, consistency, error prevention, recognition over recall, minimal cognitive load, helpful errors. Also keyboard and screen-reader order.
 - Check the design still fits the pitch's appetite and no-gos.
-- Run `goldfish-review` on this folder (stage mode): a fresh reviewer walks each task as a first-time user and says where they'd get stuck.
+- Run `review-design` on this folder (stage mode): a fresh reviewer walks each task as a first-time user and says where they'd get stuck.
 - Triage with the user and apply approved fixes.
 - For full-size work, write a short usability test plan: 3-5 tasks to try with 3-5 real users.
 
 ## 8. Sign off and hand off
-Run `sign-off`: the summary, decisions, and your actions. Then wait for an explicit approval and log the decisions and any corrections. Only then tell the user the UX is ready. `ui-design` takes the screens and states from here, adds the visual design, and makes the wording table. `elephant-plan` links `docs/designs/<slug>-ux/` and the shape pitch.
+Run `sign-off`: the summary, decisions, and your actions. Then wait for an explicit approval and log the decisions and any corrections. Only then tell the user the UX is ready. `ui-design` takes the screens and states from here, adds the visual design, and makes the wording table. `plan` links `docs/designs/<slug>-ux/` and the shape pitch.
 
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
