@@ -80,7 +80,7 @@ Then these H2 sections, with these exact headings:
 **Redaction.** `scripts/redact-evidence.py .verify-evidence` rewrites every `.txt` file in place, then re-scans; it exits 1 if anything still matches, and the evidence commit is not made. It removes:
 - `Authorization`, `Cookie` and `Set-Cookie` header values
 - values of JSON keys and URL parameters whose name contains, ignoring case, `token`, `secret`, `password`, `passwd`, `apikey`, `api_key`, `auth`, `session`, `cookie` or `jwt`
-- anything shaped like a JWT (`eyJ…​.…​.…`) or a bearer token
+- anything shaped like a JWT (three dot-separated base64 parts starting `eyJ`) or a bearer token
 - the values of env vars named in Cloud setup, when the value is 8 characters or longer
 Screenshots aren't scanned, so they show seed data only, never a real account. Evidence stays in the PR's history for good, so anything not redacted is published for good.
 
