@@ -25,14 +25,15 @@ No new design file. Same tokens and type as spec 005 (`docs/designs/token-meter-
 
 ## Acceptance criteria
 - **AC-06.1** The mod has a price table: model id prefix → cache-read price in US dollars per million tokens. It covers every current Opus, Sonnet and Haiku model, with prices copied from Anthropic's pricing page on the build day; the build records the page and date in a comment above the table. A model id matches a row when it starts with that row's prefix; when several rows match, the longest prefix wins. *(Corrected during the build: prices differ by model version within a family, for example Opus 5.5 $0.20 and Opus 5 $0.50, so each version has its own row, and `claude-opus-5` is a prefix of `claude-opus-5-5`. Haiku 5.5's row carries its higher price for prompts over 100,000 tokens.)*
-- **AC-06.2** Ping estimate = `context.tokens` × the matched cache-read price ÷ 1,000,000. While keep warm is on and no ping has been answered yet this session, the bar shows "~$X ping" where the per-ping cost goes today (desktop: before "off in N min"; phone: on the cost line). `$X` uses the existing `usd()` format.
-- **AC-06.3** While keep warm is off (not idle-stopped, not paused) and there is a reading, the bar shows "~$X ping" on the right of the toggle (desktop) or on the cost line (phone), so the cost is visible before turning it on. Once a ping has been answered, the off state shows "$A per ping, est." from the last answered ping instead.
+- **AC-06.2** Warm-up estimate = `context.tokens` × the matched cache-read price × 12.5 ÷ 1,000,000: the cost of writing the conversation into the 5-minute cache (1.25× base input, where a cache read is 0.1×; changed 2026-12-07 after use). While keep warm is on and no ping has been answered yet this session, the bar shows "~$X to warm up" where the per-ping cost goes today (desktop: before "off in N min"; phone: on the cost line). `$X` uses the existing `usd()` format.
+- **AC-06.3** While keep warm is off (not idle-stopped, not paused) and there is a reading, the bar shows "~$X to warm up" on the right of the toggle (desktop) or on the cost line (phone), so the cost is visible before turning it on. Once a ping has been answered, the off state shows "$A per ping, est." from the last answered ping instead.
 - **AC-06.4** When the model has no row in the table, or `context.tokens` is absent, the estimate text is "price shown after first ping". Once a ping is answered, the measured "$A per ping · $B so far, est." text from AC-05.7 replaces any estimate.
 - **AC-06.5** From the first reading, the bar shows "Sesh $C" on the desktop after the Week gauge and on the phone's second line, whether keep warm is on, off or paused. `$C` is `cost.usd` in `usd()` format, and updates on every `session.measure` that reports a cost change. When `cost` is absent, nothing is shown in its place.
 - **AC-06.6** The session cost has a screen-reader text: "Session cost so far, about $C, estimate". The terminal line gains "· session $C est." at its end: `5h 78% ▲14 1h48m · wk 34% · warm on $0.04 est. · session $1.24 est.`
+- **AC-06.7** *(added 2026-12-07 after use)* From the first `session.measure` that carries `promptCache.expiresAt`, the bar shows when the main conversation's cache goes cold: "Cold in 52m" ("1h 00m" from an hour), then "Cache cold" once it has passed. It counts from the app's own figure, so it follows the cache lifetime in use (1 hour on a subscription, 5 minutes on API credits). Desktop: after the session cost; phone: on the second line, before it; terminal: "· cold in 52m". Its `alt` reads "Prompt cache warm, goes cold in 52 minutes, 1-hour cache". The switch is now text inside the Keep warm button, so a click on it toggles too.
 
 ## Tests (`claude plugin test mods/token-meter`, through the hooks module, fake clock, seeded `session.measure` and `turn.complete`)
-- T9 → AC-06.1, AC-06.2: a turn on an Opus model with 200,000 context tokens, keep warm on → "~$X ping" with X from the table row; a ping answered → the measured text replaces it
+- T9 → AC-06.1, AC-06.2: a turn on an Opus model with 200,000 context tokens, keep warm on → "~$X to warm up" with X from the table row; a ping answered → the measured text replaces it
 - T10 → AC-06.3: keep warm off with a reading → estimate on the right; after one answered ping and turning off → "$A per ping, est."
 - T11 → AC-06.4: model `unknown-model-1` → "price shown after first ping"; no `context.tokens` → the same text
 - T12 → AC-06.5, AC-06.6: `cost.usd` 1.24 → "Sesh $1.24" with keep warm off, on and paused; cost 1.30 on the next measure → "$1.30"; no `cost` → no session text; terminal line ends "· session $1.30 est."; alt text present
@@ -51,7 +52,7 @@ No new design file. Same tokens and type as spec 005 (`docs/designs/token-meter-
 - Developed in the session's mods folder so it hot-reloads, then copied to `mods/token-meter/`
 
 ## Docs and guides to update
-- `docs/designs/token-meter-ui/screens.md`: add the session cost after the Week gauge, and the "~$X ping" state of the keep-warm text
+- `docs/designs/token-meter-ui/screens.md`: add the session cost after the Week gauge, and the "~$X to warm up" state of the keep-warm text
 - `docs/designs/REGISTER.md`: token meter note → "Spec 006: ping estimate and session cost"; screenshot replaced after the build check
 
 ## Findings
