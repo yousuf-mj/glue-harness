@@ -122,3 +122,9 @@
 ## glue-core 0.3.3 (2026-12-07)
 - build-from-spec: no cheap green (never loosen a test, checker or threshold to pass; expected values from the spec), and a `Noticed, not touching` PR list with one Glue line (spec 018)
 - build-from-spec and orchestrate-build: one majors rule. Fix reproduced majors; `reasoned, not run` majors go in Review notes (spec 018)
+
+## token-meter 0.1.2 (2026-12-07)
+- Estimate shows the cost to warm the cache ("~$X to warm up", a 5-minute cache write), not a cache read
+- The switch is text inside the Keep warm button, so clicking the switch toggles too
+- New "Cold in Xm" countdown from the app's cache expiry
+- Keep warm times pings from the reported cache lifetime (1 hour on a subscription, 5 minutes on API credits), not a fixed 5 minutes

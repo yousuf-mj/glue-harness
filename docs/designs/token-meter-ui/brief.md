@@ -15,7 +15,7 @@
 - `$.session.usage().rateLimits`: `five_hour` and `seven_day` readings from the last API response. Empty off a subscription.
 - `$.session.usage().cost.usd`: session cost estimate (no charge inside a subscription plan).
 - `$.model.complete(...)` returns `usage` (incl. `cache_read_input_tokens`), so each ping's cost is measurable.
-- Surface: `ui.render` on `AbovePrompt`, drawn on `desktop`, `terminal`, `vscode` and `mobile`. Elements are `Box`, `Text`, `Button` from `$.ui.resolve(e)`, plus `Svg` on desktop, mobile and VS Code (not the terminal). `Svg` takes `source` and a required `alt`. The API says not to use `Progress` for usage against a limit, so the rings are `Svg`, with a Text fallback in the terminal. (Corrected 2026-11-27: an earlier line here said there was no Svg.)
+- Surface: `ui.render` on `AbovePrompt`, drawn on `desktop`, `terminal`, `vscode` and `mobile`. Elements are `Box`, `Text`, `Button` from `$.ui.resolve(e)`, plus `Svg` on desktop, mobile and VS Code (not the terminal). `Svg` takes `source` and a required `alt`. The API says not to use `Progress` for usage against a limit, so the rings are `Svg`, with a Text fallback in the terminal. (Corrected 2026-11-27: an earlier line here said there was no Svg.) An `Svg` can't be pressed, and a `Button` holds only strings and `Text`, so anything clickable must be text inside a `Button` (learnt 2026-12-07). `session.measure` reports the main conversation's cache as `promptCache` (`expiresAt`, `ttl` of `5m` or `1h`): read the lifetime from there, never assume 5 minutes (learnt 2026-12-07; a subscription's cache lives 1 hour).
 
 ## Taste
 - Lean: macOS menu-bar meters (iStat Menus, Stats). Tiny dense meters, number beside each, quiet until something runs high.
