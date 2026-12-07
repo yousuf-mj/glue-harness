@@ -93,5 +93,11 @@ With a board set only (board rule, step 3). For each spec file, link an existing
 ## 5. Hand to owl
 After writing to the board, or the `inbox.md` line from the board rule's step 3, run the **owl** skill's hand-off check (its section 2) for the stage that just finished, plus its time check (section 3). Skip it for `Idea` events (parked ideas) and when owl's hand-off called this skill. If owl isn't available, say so in one line and carry on.
 
-## 6. Reply
-One line: what changed on the board (epic or ticket, from → to), the inbox item left for a founder to pick, or the line added to `inbox.md`. Add one more line if updates were parked in Notion (with the error) or caught up from it (how many, and any rows left Waiting, by name). Under `board: none` with the folder unreachable, the reply is only the one line from section 0a.
+## 6. Handover docs are thrown away once picked up
+A handover (`handover-*.md`, in the claude.ai Project or the repo) only carries work to the next session. Once that work is on `main` and in Glue, it is a stale copy that search will still find.
+- **Writing one:** put `Delete when: <the stage or spec> lands on main and in Glue` on its second line.
+- **Picking one up:** when this run records the stage or PR the handover was for (Stage finished or PR merged), delete the handover in the same run: `project_delete` in the Claude app, `git rm` in the work's PR in Claude Code. Its decisions already live in the repo docs and the Glue ticket; copy any line that doesn't into the ticket's `notes` first.
+- Unattended or unsure the work has landed: leave it and say so in the reply.
+
+## 7. Reply
+One line: what changed on the board (epic or ticket, from → to), the inbox item left for a founder to pick, or the line added to `inbox.md`. Add one more line if updates were parked in Notion (with the error) or caught up from it (how many, and any rows left Waiting, by name). Under `board: none` with the folder unreachable, the reply is only the one line from section 0a. Add a line naming any handover deleted (section 6).

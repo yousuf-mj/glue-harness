@@ -119,6 +119,9 @@
 - quick-spec: spec header gains `Estimate:`; build-from-spec's PR report shows spec estimate vs actual from commit times (retro 2026-12-07)
 - writing: a first draft is layout only (promoted learning, seen twice)
 
+## glue-core 0.3.4 (2026-12-07)
+- add-to-glue: handover docs carry a `Delete when:` line and are deleted by the session that lands their work (new section 6; Reply is now section 7)
+
 ## glue-core 0.3.3 (2026-12-07)
 - build-from-spec: no cheap green (never loosen a test, checker or threshold to pass; expected values from the spec), and a `Noticed, not touching` PR list with one Glue line (spec 018)
 - build-from-spec and orchestrate-build: one majors rule. Fix reproduced majors; `reasoned, not run` majors go in Review notes (spec 018)
