@@ -1,6 +1,6 @@
 # 018 · Build guardrails: no cheap green, noticed list, one majors rule
 
-Status: approved
+Status: in-progress
 Route: feature
 Estimate: 45 min agent time, approval to merged PR (estimate)
 Depends on: 017
