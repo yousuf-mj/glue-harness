@@ -37,6 +37,8 @@ With packs, also record each finding's rule ID and outcome: accepted, false posi
 Reviewers read and reason; they don't prove the product works. Tests, a real run and real users still have to do that.
 <!-- /shared:review -->
 
+Reference packs don't apply to code or bug mode: skip the "With packs" rules in triage and log.
+
 ## Mode: code (a diff)
 Default base: the branch's merge-base with main. Code reviewers may explore the repo and run tests, type checks and lint, but must not edit files.
 - **Standards**: repo conventions, names from `GLOSSARY.md`, error handling, tests through public interfaces, code smells.

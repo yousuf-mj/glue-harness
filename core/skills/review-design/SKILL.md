@@ -45,6 +45,7 @@ If the repo has `docs/review-packs/`, reviewers judge against it instead of thei
 - Give each reviewer the artefact paths plus `docs/review-packs/README.md`, `docs/review-packs/references.md`, and its lens folder: usability (ux stage, usability lens), comprehension (comprehension lens), accessibility (accessibility lens, ui stage), adoption (adoption lens). Tell it to follow that folder's `LENS.md`.
 - Every finding uses the format in `README.md`: `where` (a verbatim quote or locator) and `rule` (a check ID from the lens's `checklist.md`, or `decision:<slug>#rule`) are required, plus basis R1 to R4, confidence and fix. R4 (opinion) is always minor and never blocks. Each lens ends with "Declined to judge".
 - **Verify before triage.** Spawn one fresh verifier per lens with `docs/review-packs/verifier.md`, the artefact, the lens folder and the findings. Triage only what it marks keep or downgrade.
+- **Adoption** (when the work is new or changes someone's routine; needs `docs/review-packs/adoption/`): will the people it is for start using it, keep using it and be better off, and who carries the effort? Any ETH finding goes to a person at sign-off.
 - Without packs, run the lenses as written below.
 <!-- /shared:review-packs -->
 
@@ -60,7 +61,7 @@ Give every reviewer all design folders for the feature, plus laptop and phone sc
 - **Usability**: walk every task flow end to end as a first-time user of each segment, including error and recovery paths.
 - **Accessibility**: WCAG 2.2 AA failures that would stop someone using the product: contrast, keyboard path, screen-reader order, touch targets, colour-only meaning.
 - **DevEx** (if a devex folder exists): complete each usage task from the docs and contracts alone.
-- **Adoption** (when the work is new or changes someone's routine; needs `docs/review-packs/adoption/`): will the people it is for start using it, keep using it and be better off, and who carries the effort? Any ETH finding goes to a person at sign-off.
+- **Adoption**: the lens in Reference packs above.
 
 Consistency is a checklist for you, not a reviewer: every screen and state has a design, and every action that changes data has an API. Fix gaps without raising them as findings.
 

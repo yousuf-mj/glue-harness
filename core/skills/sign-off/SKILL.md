@@ -11,7 +11,7 @@ Every pipeline stage ends here before it hands off. It does four things:
 3. Waits for an explicit approval before the next stage starts.
 4. Records what was decided and what the user corrected, so later stages and retros learn from it.
 
-Called by: discover, shape, ux-design, ui-design, devex-design, quick-design, plan, write-spec, quick-spec, roadmap (plan), review-doc, review-design and review-code (triage), build-from-spec (spec changes), orchestrate-build (answers to blocked builders), retro.
+Called by: discover, shape, ux-design, ui-design, devex-design, quick-design, `plan`, write-spec, quick-spec, roadmap (plan mode), review-doc, review-design and review-code (triage), build-from-spec (spec changes), orchestrate-build (answers to blocked builders), retro.
 
 **Approval tiers.** Most decisions don't need a person. Sort every decision and finding into one tier:
 - **Stop and ask (high).** Two fixed gates: the shape verdict, and spec approval before build. Also stop for: an ETH finding; a Required WCAG blocker; a destructive or irreversible action; payment, pricing, consent or legal text; AI disclosure on Code of Conduct or safeguarding content; breaking a standing rule; a new conflict between sources; a change to appetite or scope.

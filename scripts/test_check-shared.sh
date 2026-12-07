@@ -29,6 +29,14 @@ printf 'C\n<!-- shared:review-packs -->\nQ\n<!-- /shared:review-packs -->\n' > "
 out="$(cd "$t" && python3 "$here/check-shared.py")"; rc=$?
 check "T1 each marker name is compared separately" "$rc:$out" "1:core/skills/c/SKILL.md: shared:review-packs differs from core/skills/b/SKILL.md"
 
+# Extra case (reason: the docstring promises it, and the Standards review found an
+# unclosed first copy blamed the healthy files): an unclosed block is named directly.
+printf 'A intro\n<!-- shared:review -->\nSame text.\n' > "$t/core/skills/a/SKILL.md"
+printf 'B intro\n%s\n' "$block" > "$t/core/skills/b/SKILL.md"
+printf 'No markers here.\n' > "$t/core/skills/c/SKILL.md"
+out="$(cd "$t" && python3 "$here/check-shared.py")"; rc=$?
+check "T1 unclosed block is named, healthy copy is not blamed" "$rc:$out" "1:core/skills/a/SKILL.md: shared:review has no closing marker"
+
 rm -rf "$t"
 echo
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

@@ -9,8 +9,9 @@ Usage, from the repo root:
   python3 scripts/check-shared.py
 Prints "file: shared:<name> differs from <first file>" for each mismatch and
 exits 1, or prints "check-shared: ok" and exits 0. Files are read in sorted path
-order; the first file holding a block is the one the others are compared with.
-An opening marker with no closing marker counts as a mismatch.
+order; the first file holding a closed block is the one the others are compared
+with. An opening marker with no closing marker prints
+"file: shared:<name> has no closing marker" and exits 1.
 """
 import os
 import re
@@ -40,9 +41,12 @@ def main():
         with open(path, encoding="utf-8") as fh:
             text = fh.read()
         for name, body in blocks(text).items():
-            if name not in first:
+            if body is None:
+                print(f"{path}: shared:{name} has no closing marker")
+                fail = True
+            elif name not in first:
                 first[name] = (path, body)
-            elif body is None or body != first[name][1]:
+            elif body != first[name][1]:
                 print(f"{path}: shared:{name} differs from {first[name][0]}")
                 fail = True
     if fail:

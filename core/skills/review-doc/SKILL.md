@@ -42,6 +42,7 @@ If the repo has `docs/review-packs/`, reviewers judge against it instead of thei
 - Give each reviewer the artefact paths plus `docs/review-packs/README.md`, `docs/review-packs/references.md`, and its lens folder: usability (ux stage, usability lens), comprehension (comprehension lens), accessibility (accessibility lens, ui stage), adoption (adoption lens). Tell it to follow that folder's `LENS.md`.
 - Every finding uses the format in `README.md`: `where` (a verbatim quote or locator) and `rule` (a check ID from the lens's `checklist.md`, or `decision:<slug>#rule`) are required, plus basis R1 to R4, confidence and fix. R4 (opinion) is always minor and never blocks. Each lens ends with "Declined to judge".
 - **Verify before triage.** Spawn one fresh verifier per lens with `docs/review-packs/verifier.md`, the artefact, the lens folder and the findings. Triage only what it marks keep or downgrade.
+- **Adoption** (when the work is new or changes someone's routine; needs `docs/review-packs/adoption/`): will the people it is for start using it, keep using it and be better off, and who carries the effort? Any ETH finding goes to a person at sign-off.
 - Without packs, run the lenses as written below.
 <!-- /shared:review-packs -->
 
