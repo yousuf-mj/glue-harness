@@ -1,6 +1,6 @@
 # 017 · Review improvements: proof, plumbing and lenses
 
-Status: in-progress
+Status: done
 Route: feature
 Depends on: 016
 Ships in: glue-core 0.3.1
@@ -62,3 +62,4 @@ Make review-code findings provable and add four lenses. Tighten the shared triag
 - `GLOSSARY.md` had no triage entry, so Triage and Severity entries were added.
 - One severity scale: "R4 is always minor" in the packs block and "minor fixes" and "Required WCAG blocker" in sign-off now use nit and blocker.
 - Open: build-from-spec (`Route: feature`) puts remaining majors in the PR as notes, while orchestrate-build's builder prompt now says to fix every blocker and major. The two should agree in a later spec.
+- The T2 dry run showed a stand-in command (Python standing in for missing node) passed as proof until the verifier dropped it, and the verifier invented a "minor" label. review-code now says a `command` must run the code at the location, a missing tool means `reasoned, not run`, and the verifier only keeps or drops.

@@ -49,12 +49,12 @@ Default base: the branch's merge-base with main. Code reviewers may explore the 
 **Clean checkout.** Commit before each round, and put that commit in every reviewer and verifier prompt as the reviewed commit. Before running anything, each reviewer runs `git status --short` and `git rev-parse HEAD`. The status must be empty and HEAD must match the reviewed commit. Start the report with `Reviewed commit: <sha>`. If either check fails, stop, run nothing else and report `DIRTY CHECKOUT` with the output. Reviewers never check out, stash or reset. On `DIRTY CHECKOUT`, the lead commits or cleans the tree and reruns that reviewer once; if it fails again, stop and tell the user.
 
 **Proof.** Every code finding also has:
-- `command`: what the reviewer ran to show the problem (a test, a script, a grep)
+- `command`: what the reviewer ran to show the problem (a test, a script, a grep). It must run the code at the finding's location; a stand-in does not count
 - `output`: the lines that show the problem, with secrets redacted
 - `expected`: what the spec or intent requires instead
 - `new` if this change introduced it, or `pre-existing` if it is already on the base. Decide this from the diff, from `git show <base>:<path>`, or in a separate `git worktree add` at the base. A pre-existing finding is capped at major and never blocks this change.
 
-A finding the reviewer could not run is marked `reasoned, not run`, with no `command` or `output`, and is capped at major.
+A finding the reviewer could not run (a missing tool counts) is marked `reasoned, not run`, with no `command` or `output`, and is capped at major.
 
 Lenses:
 - **Standards**: repo conventions, names from `GLOSSARY.md`, error handling, tests through public interfaces.
@@ -80,7 +80,7 @@ Lenses:
   - tool permissions are scoped, and destructive actions need confirmation
 - **Performance** (when the diff touches queries, loops over collections, rendering, caching or network calls, or the spec has a performance AC): N+1 queries, repeated work inside loops, unbounded results, needless re-renders, stale or missing cache invalidation, and network calls in series that could run together. Without measured data, every finding says `potential impact`, and no figure is stated as measured.
 
-**Verify before triage.** Spawn one fresh verifier with the reviewed commit and the findings. It runs the clean-checkout check, reruns each `command`, and keeps a finding only if the output still shows the problem. Findings marked `reasoned, not run` skip this step. Triage only what it keeps.
+**Verify before triage.** Spawn one fresh verifier with the reviewed commit and the findings. It runs the clean-checkout check, reruns each `command`, and keeps a finding only if the output still shows the problem. It keeps or drops; it never adds labels or changes severity. Findings marked `reasoned, not run` skip this step. Triage only what it keeps.
 
 ## Mode: bug
 1. Before spawning, write your own root-cause hypothesis to a scratch note. Don't share it.

@@ -9,7 +9,7 @@
 | ID | Title | Status | Depends on | Ships in |
 |---|---|---|---|---|
 | [016](016-review-split.md) | Split the review skill in three and retire the metaphor | done | none | glue-core 0.3.0 |
-| [017](017-review-improvements.md) | Review improvements: proof, plumbing and lenses | in-progress | 016 | glue-core 0.3.1 |
+| [017](017-review-improvements.md) | Review improvements: proof, plumbing and lenses | done | 016 | glue-core 0.3.1 |
 
 Build order: 016, then 017.
 
