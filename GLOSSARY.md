@@ -15,6 +15,7 @@
 - **Review skills:** `review-doc` (design docs, specs, shape pitches and plans), `review-design` (one design stage or the whole design) and `review-code` (a code diff or a stubborn bug). Each runs fresh reviewers, then triages with the user.
 - **Triage:** the lead agent sorts each review finding into MISREAD (wrong only because the input was unclear: fix the input, drop the finding; checked first), FIX, CONTEST or ASK.
 - **Severity:** blocker, major or nit. Glue uses no other labels.
+- **Noticed, not touching:** out-of-scope things a builder spots during a build. They go in a PR list, not the diff.
 
 ## Vocabulary
 Plain, Jira-style names, in skills, chat and stored data. No playful or themed wording.

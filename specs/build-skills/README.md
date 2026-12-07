@@ -7,7 +7,7 @@
 
 | ID | Title | Status | Depends on | Ships in |
 |---|---|---|---|---|
-| [018](018-build-guardrails.md) | Build guardrails: no cheap green, noticed list, one majors rule | approved | 017 | glue-core 0.3.3 |
+| [018](018-build-guardrails.md) | Build guardrails: no cheap green, noticed list, one majors rule | done | 017 | glue-core 0.3.3 |
 
 ## Decisions
 - In: no cheap green, noticed list, majors rule. Out: red evidence per AC, proof ladder in Risk (by you)
