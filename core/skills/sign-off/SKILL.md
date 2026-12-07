@@ -14,9 +14,9 @@ Every pipeline stage ends here before it hands off. It does four things:
 Called by: discover, shape, ux-design, ui-design, devex-design, quick-design, `plan`, write-spec, quick-spec, roadmap (plan mode), review-doc, review-design and review-code (triage), build-from-spec (spec changes), orchestrate-build (answers to blocked builders), retro.
 
 **Approval tiers.** Most decisions don't need a person. Sort every decision and finding into one tier:
-- **Stop and ask (high).** Two fixed gates: the shape verdict, and spec approval before build. Also stop for: an ETH finding; a Required WCAG blocker; a destructive or irreversible action; payment, pricing, consent or legal text; AI disclosure on Code of Conduct or safeguarding content; breaking a standing rule; a new conflict between sources; a change to appetite or scope.
+- **Stop and ask (high).** Two fixed gates: the shape verdict, and spec approval before build. Also stop for: an ETH finding; a WCAG blocker; a destructive or irreversible action; payment, pricing, consent or legal text; AI disclosure on Code of Conduct or safeguarding content; breaking a standing rule; a new conflict between sources; a change to appetite or scope.
 - **Decide and flag (medium).** Pick the recommended option, carry on, and list it under "Decided for you" in the end-of-stage summary. Wording rows with no standing rule, choices between design options, triage of majors.
-- **Decide and log (low).** Wording that follows a standing rule or a cited check, minor fixes, R4 opinions. Log it; don't show it unless asked.
+- **Decide and log (low).** Wording that follows a standing rule or a cited check, nits and R4 opinions. Log it; don't show it unless asked.
 
 Who is asked at a stop: Yousuf for engineering calls and the two fixed gates; Christine for go / no-go on new products, product voice, high-stakes copy, ETH and adoption calls. Either can answer for the other when the other is away; log who answered.
 

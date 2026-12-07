@@ -105,3 +105,12 @@
 - New `scripts/check-shared.py`, run by the pre-commit hook, fails when one copy of a shared block differs
 - `scripts/check-names.sh` adds `goldfish` and `elephant` to its whole-word list
 - GLOSSARY: "fresh reviewer", "lead agent" and the three review skills
+
+## glue-core 0.3.1 (2026-12-07)
+- review-code findings carry proof (spec 017): `command`, `output`, `expected` and `new` or `pre-existing`. A finding marked `reasoned, not run` is capped at major, and a pre-existing finding never blocks
+- review-code checks for a clean checkout first (`DIRTY CHECKOUT`), and a fresh verifier reruns each command before triage
+- review-code lenses: a quality-bar guard and Fowler's 12 smells in Standards, STRIDE and LLM checks in Security, and a new Performance lens that says `potential impact` without measured data
+- All three review skills: severity is blocker, major or nit only; MISREAD triage class, checked first; the second model runs only on request, read-only with the prompt on stdin, and says `Second model not run: <reason>` when it fails; `Not ready:` line after the last round
+- review-code loop stops after 2 rounds, like the other review skills
+- orchestrate-build: builders fix every blocker and major finding, or report `OPEN BLOCKER`
+- GLOSSARY: Triage and Severity entries
