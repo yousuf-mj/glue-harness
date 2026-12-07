@@ -117,7 +117,9 @@ export const ringSvg = (g: Gauge, size: number) => {
     const len = (c * Math.min(g.pct, 100)) / 100
     s += `<circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${colourOf(g.pct)}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${len.toFixed(2)} ${c.toFixed(2)}" transform="rotate(-90 ${cx} ${cx})"/>`
   }
-  const pace = g.pace
+  // Whole percent only: an exact tick moves on every 5 s redraw, and each change hands the
+  // Keep warm button a new press handle, so a desktop click on the drawing it holds is ignored.
+  const pace = g.pace === null ? null : Math.round(g.pace)
   if (pace !== null) {
     const a = ((pace * 3.6 - 90) * Math.PI) / 180
     const p = (d: number) => [(cx + (r + d) * Math.cos(a)).toFixed(2), (cx + (r + d) * Math.sin(a)).toFixed(2)]
@@ -188,7 +190,7 @@ export const pingEstimate = (model: string | null, tokens: number | null) => {
 export const costText = (w: Warm, rd: Readings) => {
   if (w.pings.count > 0) return `${usd(w.pings.lastUsd)} per ping, est.`
   const x = pingEstimate(w.lastModel ?? null, rd.contextTokens)
-  return x === null ? 'price shown after first ping' : `about ${usd(x)} per ping, est.`
+  return x === null ? 'price shown after first ping' : `~${usd(x)} ping`
 }
 
 export const warmText = (w: Warm, now: number, hasReading: boolean, rd: Readings, isShort = false) => {
@@ -223,7 +225,7 @@ export const phoneCostText = (w: Warm, hasReading: boolean, rd: Readings) => {
 }
 
 // AC-06.5, AC-06.6 · The session's cost, or null when the host keeps no cost ledger.
-export const sessionText = (rd: Readings) => (rd.sessionUsd === null ? null : `Session ${usd(rd.sessionUsd)} est.`)
+export const sessionText = (rd: Readings) => (rd.sessionUsd === null ? null : `Sesh ${usd(rd.sessionUsd)}`)
 export const sessionAlt = (c: number) => `Session cost so far, about ${usd(c)}, estimate`
 // Text has no screen-reader text of its own, so an empty Svg carries it, as the switch does.
 const BLANK_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1" viewBox="0 0 1 1"></svg>'
