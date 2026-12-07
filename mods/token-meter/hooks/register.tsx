@@ -17,7 +17,6 @@ const T = {
   tick: '#f9f8f6',
   toggleOn: '#c1bdb8',
   toggleOff: '#44423f',
-  toggleOffBorder: '#898581',
   togglePaused: '#78746f',
   knobOn: '#181613',
   knobOff: '#ffffff',
@@ -25,7 +24,8 @@ const T = {
 
 const MIN = 60_000
 const WINDOW_MS = { five_hour: 300 * MIN, seven_day: 7 * 24 * 60 * MIN }
-const CACHE_MS = 5 * MIN // the main loop reports no cache lifetime; spec 005 fallback
+const CACHE_MS = 5 * MIN // used until the app reports the cache's lifetime (spec 005 fallback)
+const CACHE_1H_MS = 60 * MIN
 const PING_LEAD_MS = 30_000
 const IDLE_STOP_MS = 60 * MIN
 const RETRY_MS = 15_000 // inside the 30 s lead, so a retry still finds the cache warm
@@ -47,9 +47,9 @@ const FRESH: Warm = {
   pings: { count: 0, lastUsd: 0, totalUsd: 0 },
   lastModel: null,
 }
-const NO_READINGS: Readings = { limits: [], contextTokens: null, sessionUsd: null }
+const NO_READINGS: Readings = { limits: [], contextTokens: null, sessionUsd: null, cacheExpiresAt: null, cacheTtl: null }
 
-const readings = atom({ plugin: 'token-meter', key: 'readings' } as const, NO_READINGS, { shape: 'readings-2' })
+const readings = atom({ plugin: 'token-meter', key: 'readings' } as const, NO_READINGS, { shape: 'readings-3' })
 const warm = atom({ plugin: 'token-meter', key: 'warm' } as const, FRESH)
 const tick = atom({ plugin: 'token-meter', key: 'tick' } as const, 0)
 
@@ -132,20 +132,18 @@ export const ringSvg = (g: Gauge, size: number) => {
   return s + '</svg>'
 }
 
-export const switchSvg = (w: Warm, isDisabled: boolean, isPhone: boolean) => {
-  const [wd, ht] = isPhone ? [34, 20] : [26, 15]
-  const k = ht - 4
+// The switch is text inside the Keep warm Button, so a click on it toggles too: a Button holds
+// only text, never an Svg. A coloured track with the knob on the left (off) or right (on, paused).
+export const switchText = (w: Warm, isDisabled: boolean) => {
   const isOn = w.mode !== 'off'
   const track = w.mode === 'on' ? T.toggleOn : w.mode === 'paused' ? T.togglePaused : T.toggleOff
-  const border = isOn ? '' : ` stroke="${T.toggleOffBorder}" stroke-width="1"`
-  const kx = isOn ? wd - 2 - k : 2
-  const opacity = isDisabled ? ' opacity="0.4"' : ''
-  const knobOpacity = w.isPinging ? ' fill-opacity="0.6"' : ''
-  return (
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${wd}" height="${ht}" viewBox="0 0 ${wd} ${ht}"${opacity}>` +
-    `<rect x="0.5" y="0.5" width="${wd - 1}" height="${ht - 1}" rx="${(ht - 1) / 2}" fill="${track}"${border}/>` +
-    `<circle cx="${kx + k / 2}" cy="${ht / 2}" r="${k / 2}" fill="${isOn ? T.knobOn : T.knobOff}"${knobOpacity}/></svg>`
-  )
+  const knob = isOn ? T.knobOn : T.knobOff
+  return {
+    text: isOn ? ' \u25CF' : '\u25CF ',
+    color: knob,
+    backgroundColor: track,
+    dimColor: isDisabled || w.isPinging,
+  }
 }
 
 export const usd = (x: number) => `$${x < 0.01 ? x.toFixed(3) : x.toFixed(2)}`
@@ -173,24 +171,29 @@ export const CACHE_READ_PRICES: { prefix: string; usdPerMTok: number; over100kUs
   { prefix: 'claude-haiku-4-5', usdPerMTok: 0.1 },
 ]
 
-// AC-06.2 · What one ping should cost: the conversation read back from the cache.
+// What warming the cache costs: writing the whole conversation into the 5-minute cache.
+// Anthropic prices a 5-minute cache write at 1.25× base input and a cache read at 0.1×,
+// so a write is 12.5× the cache-read price in the table above.
+const CACHE_WRITE_PER_READ = 12.5
+
+// AC-06.2 · The warm-up estimate: the conversation written into the cache.
 // null when the model has no row or the conversation size is not known yet (AC-06.4).
-export const pingEstimate = (model: string | null, tokens: number | null) => {
+export const warmUpEstimate = (model: string | null, tokens: number | null) => {
   if (model === null || tokens === null) return null
   const row = CACHE_READ_PRICES.filter(r => model.startsWith(r.prefix)).sort(
     (a, b) => b.prefix.length - a.prefix.length,
   )[0]
   if (!row) return null
   const price = tokens > 100_000 && row.over100kUsdPerMTok !== undefined ? row.over100kUsdPerMTok : row.usdPerMTok
-  return (tokens * price) / 1_000_000
+  return (tokens * price * CACHE_WRITE_PER_READ) / 1_000_000
 }
 
 // The cost text before any ping is answered (AC-06.2, AC-06.4), or, while off, the last
 // answered ping's (AC-06.3). While on with a ping answered, AC-05.7's text is used instead.
 export const costText = (w: Warm, rd: Readings) => {
   if (w.pings.count > 0) return `${usd(w.pings.lastUsd)} per ping, est.`
-  const x = pingEstimate(w.lastModel ?? null, rd.contextTokens)
-  return x === null ? 'price shown after first ping' : `~${usd(x)} ping`
+  const x = warmUpEstimate(w.lastModel ?? null, rd.contextTokens)
+  return x === null ? 'price shown after first ping' : `~${usd(x)} to warm up`
 }
 
 export const warmText = (w: Warm, now: number, hasReading: boolean, rd: Readings, isShort = false) => {
@@ -207,7 +210,7 @@ export const warmText = (w: Warm, now: number, hasReading: boolean, rd: Readings
     const more = w.retryAt !== null ? 'retrying' : 'waiting for your next reply'
     return { text: isShort ? 'Ping failed' : `Ping failed · ${more} · ${off}`, isError: true }
   }
-  if (isCold(w, now)) return { text: isShort ? '' : `waiting for your next reply · ${off}`, isError: false }
+  if (isCold(w, rd, now)) return { text: isShort ? '' : `waiting for your next reply · ${off}`, isError: false }
   if (isShort) return { text: '', isError: false }
   if (w.pings.count === 0) return { text: `${costText(w, rd)} · ${off}`, isError: false }
   return { text: `${usd(w.pings.lastUsd)} per ping · ${usd(w.pings.totalUsd)} so far, est. · ${off}`, isError: false }
@@ -227,8 +230,20 @@ export const phoneCostText = (w: Warm, hasReading: boolean, rd: Readings) => {
 // AC-06.5, AC-06.6 · The session's cost, or null when the host keeps no cost ledger.
 export const sessionText = (rd: Readings) => (rd.sessionUsd === null ? null : `Sesh ${usd(rd.sessionUsd)}`)
 export const sessionAlt = (c: number) => `Session cost so far, about ${usd(c)}, estimate`
-// Text has no screen-reader text of its own, so an empty Svg carries it, as the switch does.
+// Text has no screen-reader text of its own, so an empty Svg carries it (the session cost, the switch).
 const BLANK_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1" viewBox="0 0 1 1"></svg>'
+
+// When the main conversation's cache goes cold, from the app's own figure: 1 hour on a
+// subscription, 5 minutes on API credits. null before anything is cached.
+export const coldText = (w: Warm, rd: Readings, now: number) => {
+  if (rd.cacheExpiresAt === null) return null
+  const left = Math.max(rd.cacheExpiresAt, expiryOf(w, rd)) - now
+  if (left <= 0) return { text: 'Cache cold', alt: 'Prompt cache cold: the next message rewrites it' }
+  const m = Math.ceil(left / MIN)
+  const short = m >= 60 ? `${Math.floor(m / 60)}h ${pad(m % 60)}m` : `${m}m`
+  const life = rd.cacheTtl === '1h' ? ', 1-hour cache' : rd.cacheTtl === '5m' ? ', 5-minute cache' : ''
+  return { text: `Cold in ${short}`, alt: `Prompt cache warm, goes cold in ${spoken(left)}${life}` }
+}
 
 export const labelOf = (w: Warm, now: number) =>
   w.mode === 'on'
@@ -239,7 +254,16 @@ export const labelOf = (w: Warm, now: number) =>
 
 // The cache is cold once its lifetime has passed, or when there is nothing to keep warm yet.
 // Pinging a cold cache rewrites the whole conversation, so the mod waits for the next reply instead.
-export const isCold = (w: Warm, now: number) => w.lastRequestAt === 0 || now >= w.lastRequestAt + CACHE_MS
+// When the cache goes cold: the later of the app's own figure and the last request (turn or
+// ping) plus the reported lifetime (1 hour on a subscription, 5 minutes on API credits; 5 minutes
+// until the app says). The app's figure may not count a ping yet, so the ping's own time counts too.
+// 0 when there is nothing to keep warm yet.
+export const expiryOf = (w: Warm, rd: Readings) => {
+  if (w.lastRequestAt === 0) return 0
+  const ttl = rd.cacheTtl === '1h' ? CACHE_1H_MS : CACHE_MS
+  return Math.max(w.lastRequestAt + ttl, rd.cacheExpiresAt ?? 0)
+}
+export const isCold = (w: Warm, rd: Readings, now: number) => now >= expiryOf(w, rd)
 
 const fiveHour = (all: Reading[]) => all.find(r => r.kind === 'five_hour')?.percentUsed ?? null
 
@@ -288,9 +312,10 @@ async function check($: any) {
     await update($, warm, (x: Warm): Warm => ({ ...x, mode: 'off', isIdleStopped: true, failedAt: null, retryAt: null }))
     return
   }
-  if (w.mode !== 'on' || w.isTurnRunning || isCold(w, now)) return
+  const rd = await read($, readings)
+  if (w.mode !== 'on' || w.isTurnRunning || isCold(w, rd, now)) return
   if (w.retryAt !== null) return now >= w.retryAt ? ping($, true) : undefined
-  if (w.failedAt === null && now >= w.lastRequestAt + CACHE_MS - PING_LEAD_MS) return ping($, false)
+  if (w.failedAt === null && now >= expiryOf(w, rd) - PING_LEAD_MS) return ping($, false)
 }
 
 async function flipWarm($: any) {
@@ -328,6 +353,8 @@ export const register: Register = on => {
       limits: all,
       contextTokens: e.context.tokens ?? null,
       sessionUsd: e.cost?.usd ?? null,
+      cacheExpiresAt: e.promptCache?.expiresAt ?? null,
+      cacheTtl: e.promptCache?.ttl ?? null,
     }))
     const five = fiveHour(all)
     await update($, warm, (w: Warm): Warm =>
@@ -395,9 +422,11 @@ export const register: Register = on => {
       const warmPart =
         w.mode === 'on' ? `warm on ${usd(w.pings.totalUsd)} est.` : w.mode === 'paused' ? 'warm paused' : 'warm off'
       const sessionPart = rd.sessionUsd === null ? '' : ` · session ${usd(rd.sessionUsd)} est.`
+      const c = coldText(w, rd, now)
+      const coldPart = c === null ? '' : ` · ${c.text.toLowerCase()}`
       return (
         <Box>
-          <Text>{`${part('5h', five)} · ${part('wk', week)} · ${warmPart}${sessionPart}`}</Text>
+          <Text>{`${part('5h', five)} · ${part('wk', week)} · ${warmPart}${sessionPart}${coldPart}`}</Text>
           <Button key="keep-warm" label={labelOf(w, now)} onPress={press} />
         </Box>
       )
@@ -437,18 +466,29 @@ export const register: Register = on => {
         </Box>
       )
 
+    const coldNow = coldText(w, rd, now)
+    const cold =
+      coldNow === null ? null : (
+        <Box key="cold" flexDirection="row" alignItems="center">
+          <Svg source={BLANK_SVG} alt={coldNow.alt} width={1} height={1} />
+          <Text color={T.muted} tabular>
+            {coldNow.text}
+          </Text>
+        </Box>
+      )
+
     const status = warmText(w, now, hasReading, rd, isPhone)
+    const sw = switchText(w, !hasReading)
     const toggle = (
       <Box key="warm" flexDirection="row" alignItems="center" gap={1}>
-        <Svg
-          source={switchSvg(w, !hasReading, isPhone)}
-          alt={labelOf(w, now)}
-          width={isPhone ? 34 : 26}
-          height={isPhone ? 20 : 15}
-        />
-        {/* The desktop app draws a plain Button's label, so the label is the visible text;
-            the state is in the switch's alt text just before it. */}
-        <Button key="keep-warm" plain label="Keep warm" onPress={press} />
+        {/* The state is spoken from this alt text, just before the button. */}
+        <Svg source={BLANK_SVG} alt={labelOf(w, now)} width={1} height={1} />
+        <Button key="keep-warm" plain label="Keep warm" onPress={press}>
+          <Text mono color={sw.color} backgroundColor={sw.backgroundColor} dimColor={sw.dimColor}>
+            {sw.text}
+          </Text>
+          <Text>{' Keep warm'}</Text>
+        </Button>
         {status.text ? <Text color={status.isError ? T.danger : T.muted}>{status.text}</Text> : null}
       </Box>
     )
@@ -478,6 +518,7 @@ export const register: Register = on => {
             {toggle}
             <Box flexDirection="row" alignItems="center" gap={2}>
               {right ? <Text color={T.muted}>{right}</Text> : null}
+              {cold}
               {sessionCost}
             </Box>
           </Box>
@@ -491,6 +532,7 @@ export const register: Register = on => {
         {gauge(five, '5h', false)}
         {gauge(week, 'Week', false)}
         {sessionCost}
+        {cold}
         <Box flexGrow={1} />
         {toggle}
       </Box>

@@ -59,11 +59,16 @@ const reading = (kind: 'five_hour' | 'seven_day', used: number, elapsedPct: numb
 }
 
 const start = async ($: any) => $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
-const measure = async ($: any, rateLimits: unknown[], more: { tokens?: number; usd?: number } = {}) =>
+const measure = async (
+  $: any,
+  rateLimits: unknown[],
+  more: { tokens?: number; usd?: number; cache?: { expiresAt: number; ttl: '5m' | '1h' } } = {},
+) =>
   $.session.measure({
     context: { window: 200000, ...(more.tokens === undefined ? {} : { tokens: more.tokens }) },
     rateLimits,
     ...(more.usd === undefined ? {} : { cost: { usd: more.usd } }),
+    ...(more.cache === undefined ? {} : { promptCache: { isWarm: true, ...more.cache } }),
     changed: ['rateLimits'],
   })
 const turn = async ($: any, id = 't1', model?: string) => {
@@ -277,9 +282,13 @@ test('T8 · AC-05.8: state in the toggle label, sentence alt on rings, one-line 
   // The button shows "Keep warm" only; the state is never drawn as its visible text.
   const bui = await look($)
   expect((await bui.find({ type: 'Button' }))?.props.label).toBe('Keep warm')
+  // The switch is drawn inside the button, so a click on it toggles too.
+  expect(JSON.stringify(await bui.find({ type: 'Button' }))).toContain('\u25CF')
   // No strip of its own: the bar takes the band's colour.
   const root = await bui.drawn()
-  expect(JSON.stringify(root)).not.toContain('#181613"')
+  // (The on-state knob is drawn in that colour as text, so only backgrounds are checked.)
+  expect(JSON.stringify(root)).toContain('"backgroundColor"')
+  expect(JSON.stringify(root)).not.toMatch(/"backgroundColor":"#181613"/)
   await bui.unmount()
   const ui = await look($)
   const rings = await ui.findAll({ type: 'Svg' })
@@ -288,8 +297,9 @@ test('T8 · AC-05.8: state in the toggle label, sentence alt on rings, one-line 
   expect(await hasText($, '5h 78% ▲14 1h48m · wk 34% · warm on $0.000 est.', 'terminal')).toBeDefined()
 })
 
-// Opus 5.5 reads its cache at $0.20 per million tokens: 200,000 × 0.20 ÷ 1,000,000 = $0.04.
-// (The Opus 5 row, also a prefix of this id, would give $0.10: the longest prefix must win.)
+// Opus 5.5 reads its cache at $0.20 per million tokens, so a 5-minute write is 12.5× that, $2.50:
+// 200,000 × 2.50 ÷ 1,000,000 = $0.50. (The Opus 5 row, also a prefix of this id, would give
+// $1.25: the longest prefix must win.)
 const OPUS = 'claude-opus-5-5'
 
 test('T9 · AC-06.1, AC-06.2: before the first ping, the bar shows the estimate from the price table', async ($, on) => {
@@ -298,22 +308,22 @@ test('T9 · AC-06.1, AC-06.2: before the first ping, the bar shows the estimate 
   await measure($, [reading('five_hour', 20, 10, clock.now())], { tokens: 200_000 })
   await turn($, 't1', OPUS)
   await pressToggle($)
-  expect(await hasText($, '~$0.04 ping · off in 60 min')).toBeDefined()
-  expect(await hasText($, '~$0.04 ping', 'mobile')).toBeDefined()
+  expect(await hasText($, '~$0.50 to warm up · off in 60 min')).toBeDefined()
+  expect(await hasText($, '~$0.50 to warm up', 'mobile')).toBeDefined()
   await clock.advance(4 * MIN + 30_000)
   expect(await hasText($, /^\$0\.003 per ping · \$0\.003 so far, est\. · off in \d+ min$/)).toBeDefined()
   expect(await hasText($, /about/)).toBeUndefined()
   expect(await hasText($, '$0.003 per ping · $0.003 so far, est.', 'mobile')).toBeDefined()
 
   // Haiku 5.5 reads its cache at $0.05 per million over 100,000 tokens ($0.01 below):
-  // 200,000 × 0.05 ÷ 1,000,000 = $0.01, not $0.002.
+  // 200,000 × 0.05 × 12.5 ÷ 1,000,000 = $0.125, shown $0.13, not $0.03.
   await start($)
   await measure($, [reading('five_hour', 20, 10, clock.now())], { tokens: 200_000 })
   await turn($, 't2', 'claude-haiku-5-5')
-  expect(await hasText($, '~$0.01 ping')).toBeDefined()
-  // At exactly 100,000 tokens the lower price holds: 100,000 × 0.01 ÷ 1,000,000 = $0.001.
+  expect(await hasText($, '~$0.13 to warm up')).toBeDefined()
+  // At exactly 100,000 tokens the lower price holds: 100,000 × 0.01 × 12.5 ÷ 1,000,000 = $0.0125.
   await measure($, [reading('five_hour', 20, 10, clock.now())], { tokens: 100_000 })
-  expect(await hasText($, '~$0.001 ping')).toBeDefined()
+  expect(await hasText($, '~$0.01 to warm up')).toBeDefined()
 })
 
 test("T10 · AC-06.3: with keep warm off, the estimate shows before turning it on; then the last ping's cost", async ($, on) => {
@@ -325,9 +335,9 @@ test("T10 · AC-06.3: with keep warm off, the estimate shows before turning it o
   // Desktop: on the right of the toggle, so it follows the "Keep warm" button in the row.
   const ui = await look($)
   const toggleRow = (await ui.findAll({ type: 'Box' })).find((b: any) => b.props.key === 'warm' || b.key === 'warm')
-  expect(JSON.stringify(toggleRow ?? {})).toMatch(/Keep warm.*~\$0\.04 ping/)
+  expect(JSON.stringify(toggleRow ?? {})).toMatch(/Keep warm.*~\$0\.50 to warm up/)
   await ui.unmount()
-  expect(await hasText($, '~$0.04 ping', 'mobile')).toBeDefined()
+  expect(await hasText($, '~$0.50 to warm up', 'mobile')).toBeDefined()
   await pressToggle($)
   await clock.advance(4 * MIN + 30_000)
   await pressToggle($)
@@ -370,8 +380,8 @@ test('T12 · AC-06.5, AC-06.6: session cost on, off and paused, updates, hides w
   expect(await label($)).toBe('Keep warm, paused at the 5-hour limit')
   await shows('Sesh $1.24')
   // AC-06.2 and AC-06.3 leave the paused state without an estimate.
-  expect(await hasText($, / ping/)).toBeUndefined()
-  expect(await hasText($, / ping/, 'mobile')).toBeUndefined()
+  expect(await hasText($, / ping|warm up/)).toBeUndefined()
+  expect(await hasText($, / ping|warm up/, 'mobile')).toBeUndefined()
 
   await measure($, limits(20), { tokens: 200_000, usd: 1.3 })
   await shows('Sesh $1.30')
@@ -380,7 +390,7 @@ test('T12 · AC-06.5, AC-06.6: session cost on, off and paused, updates, hides w
   const texts: string[] = (await ui.findAll({ type: 'Text' })).map((t: any) => t.text)
   const at = texts.indexOf('Sesh $1.30')
   expect(at).toBeGreaterThan(texts.indexOf('Week'))
-  expect(at).toBeLessThan(texts.findIndex(t => / ping/.test(t)))
+  expect(at).toBeLessThan(texts.findIndex(t => /warm up/.test(t)))
   const svgs = await ui.findAll({ type: 'Svg' })
   expect(svgs.some((x: any) => x.props.alt === 'Session cost so far, about $1.30, estimate')).toBe(true)
   await ui.unmount()
@@ -414,4 +424,50 @@ test('T13 · AC-05.4: the desktop bar holds still between ticks, so the Keep war
   }
   await pressToggle($)
   expect(await label($)).toBe('Keep warm, on, turns off in 60 minutes')
+})
+
+test('Cache cold countdown: from the app\'s expiry, 1-hour and 5-minute caches, then cold', async ($, on) => {
+  const { clock } = world($, on)
+  await start($)
+  const limits = [reading('five_hour', 20, 10, clock.now())]
+  await measure($, limits)
+  // Nothing cached yet: no countdown.
+  expect(await hasText($, /^Cold in|^Cache cold/)).toBeUndefined()
+
+  await measure($, limits, { cache: { expiresAt: clock.now() + 60 * MIN, ttl: '1h' } })
+  expect(await hasText($, 'Cold in 1h 00m')).toBeDefined()
+  expect(await hasText($, 'Cold in 1h 00m', 'mobile')).toBeDefined()
+  const ui = await look($)
+  const svgs = await ui.findAll({ type: 'Svg' })
+  expect(svgs.some((x: any) => x.props.alt === 'Prompt cache warm, goes cold in 1 hour, 1-hour cache')).toBe(true)
+  await ui.unmount()
+  await clock.advance(8 * MIN)
+  expect(await hasText($, 'Cold in 52m')).toBeDefined()
+  expect(await hasText($, /· cold in 52m$/, 'terminal')).toBeDefined()
+
+  await measure($, limits, { cache: { expiresAt: clock.now() + 5 * MIN, ttl: '5m' } })
+  expect(await hasText($, 'Cold in 5m')).toBeDefined()
+  await clock.advance(5 * MIN)
+  expect(await hasText($, 'Cache cold')).toBeDefined()
+})
+
+test('Keep warm on a 1-hour cache: no ping at 5 minutes, one 30 s before the hour, countdown moves on', async ($, on) => {
+  const { clock, forks } = world($, on)
+  await start($)
+  const limits = [reading('five_hour', 20, 10, clock.now())]
+  await measure($, limits)
+  await turn($)
+  await measure($, limits, { cache: { expiresAt: clock.now() + 60 * MIN, ttl: '1h' } })
+  await pressToggle($)
+  await clock.advance(10 * MIN)
+  expect(forks.length).toBe(0)
+  expect(await hasText($, /waiting for your next reply/)).toBeUndefined()
+  expect(await hasText($, 'Cold in 50m')).toBeDefined()
+  await clock.advance(49 * MIN + 30_000)
+  expect(forks.length).toBe(1)
+  expect(forks[0]).toBe(T0 + 59 * MIN + 30_000)
+  // The ping refreshed the cache for another hour, even before the app's next figure.
+  expect(await hasText($, 'Cold in 1h 00m')).toBeDefined()
+  await clock.advance(10 * MIN)
+  expect(forks.length).toBe(1)
 })
