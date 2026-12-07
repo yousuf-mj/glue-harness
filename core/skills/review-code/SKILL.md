@@ -46,13 +46,13 @@ Reference packs don't apply to code or bug mode: skip the "With packs" rules in 
 ## Mode: code (a diff)
 Default base: the branch's merge-base with main. Code reviewers may explore the repo and run tests, type checks and lint, but must not edit files.
 
-**Clean checkout.** Before running anything, each reviewer runs `git status --short` and `git rev-parse HEAD`. The status must be empty and HEAD must match the reviewed commit. Name that commit at the top of the report. If either check fails, stop, run nothing else and report `DIRTY CHECKOUT` with the output.
+**Clean checkout.** Commit before each round, and put that commit in every reviewer and verifier prompt as the reviewed commit. Before running anything, each reviewer runs `git status --short` and `git rev-parse HEAD`. The status must be empty and HEAD must match the reviewed commit. Start the report with `Reviewed commit: <sha>`. If either check fails, stop, run nothing else and report `DIRTY CHECKOUT` with the output. Reviewers never check out, stash or reset. On `DIRTY CHECKOUT`, the lead commits or cleans the tree and reruns that reviewer once; if it fails again, stop and tell the user.
 
 **Proof.** Every code finding also has:
 - `command`: what the reviewer ran to show the problem (a test, a script, a grep)
 - `output`: the lines that show the problem, with secrets redacted
 - `expected`: what the spec or intent requires instead
-- `new` if this change introduced it, or `pre-existing` if it is already on the base. A pre-existing finding never blocks this change.
+- `new` if this change introduced it, or `pre-existing` if it is already on the base. Decide this from the diff, from `git show <base>:<path>`, or in a separate `git worktree add` at the base. A pre-existing finding is capped at major and never blocks this change.
 
 A finding the reviewer could not run is marked `reasoned, not run`, with no `command` or `output`, and is capped at major.
 

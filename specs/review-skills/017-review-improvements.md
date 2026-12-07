@@ -54,3 +54,11 @@ Make review-code findings provable and add four lenses. Tighten the shared triag
 ## Docs and guides to update
 - `GLOSSARY.md`: add MISREAD to the triage entry.
 - `docs/reviews/code-review-log.md`: no format change. New entries may add `pre-existing` counts.
+
+## Findings
+- review-code's loop had no round limit, so "after the last round" had no meaning there. It now stops after 2 rounds, like review-doc and review-design.
+- A pre-existing finding is capped at major, so that no blocker count (`Not ready:`, `OPEN BLOCKER`) includes it.
+- The fresh review and the T3 dry run found the clean-checkout check had no lead step. review-code now says: commit before each round, pass the reviewed commit to every reviewer and verifier, start the report with `Reviewed commit: <sha>`, never check out or stash in the shared tree, and on `DIRTY CHECKOUT` commit or clean and rerun once.
+- `GLOSSARY.md` had no triage entry, so Triage and Severity entries were added.
+- One severity scale: "R4 is always minor" in the packs block and "minor fixes" and "Required WCAG blocker" in sign-off now use nit and blocker.
+- Open: build-from-spec (`Route: feature`) puts remaining majors in the PR as notes, while orchestrate-build's builder prompt now says to fix every blocker and major. The two should agree in a later spec.
