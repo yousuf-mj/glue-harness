@@ -114,3 +114,7 @@
 - review-code loop stops after 2 rounds, like the other review skills
 - orchestrate-build: builders fix every blocker and major finding, or report `OPEN BLOCKER`
 - GLOSSARY: Triage and Severity entries
+
+## glue-core 0.3.2 (2026-12-07)
+- quick-spec: spec header gains `Estimate:`; build-from-spec's PR report shows spec estimate vs actual from commit times (retro 2026-12-07)
+- writing: a first draft is layout only (promoted learning, seen twice)
