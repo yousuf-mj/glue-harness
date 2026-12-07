@@ -4,4 +4,4 @@
 
 **Decision.** A verify skill is committed in its target repo at `.claude/skills/verify-<app>/`, landed by PR. Its evidence goes in an evidence commit on each PR's branch, removed in the next commit, and those PRs are squash-merged, so evidence never reaches main.
 
-**Consequences.** Teammates and cloud sessions get the skill with a clone, and Claude Code's `run` skill finds it. Glue core holds only the generator. Evidence lives in PR history for good, so redaction matters. Repos using verify skills squash-merge PRs that carry evidence. v1 covers GitHub repos only.
+**Consequences.** Teammates and cloud sessions get the skill with a clone, and Claude Code's `run` skill finds it. Glue core holds only the generator. Evidence lives in PR history for good, so redaction matters. Repos using verify skills squash-merge PRs that carry evidence, and make-verify offers to make them squash-only. v1 covers GitHub repos only.
