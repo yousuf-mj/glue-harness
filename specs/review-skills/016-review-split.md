@@ -1,6 +1,6 @@
 # 016 · Split the review skill in three and retire the metaphor
 
-Status: approved
+Status: in-progress
 Route: feature
 Ships in: glue-core 0.3.0
 Source: docs/reviews/2026-12-07-external-skill-packs.md, and the decisions in this spec's chat (2026-12-07)
