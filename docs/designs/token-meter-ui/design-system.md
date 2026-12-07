@@ -90,6 +90,8 @@ Weights: regular for labels and times; medium for % values; semibold for % value
 | Focus | not focusable (read-only). The full sentence is the `Svg` `alt`, e.g. "5-hour window 78% used, 14 points ahead of pace, resets in 1 hour 48 minutes" |
 
 ### Keep-warm toggle
+*(Changed 2026-12-07 after use.)* The switch is a short coloured text run (a track colour behind a ● knob) inside the Keep warm `Button`, not an `Svg`. A click on the old drawn switch did nothing: a `Button` holds only strings and `Text`, and an `Svg` can't take a press. The track and knob colours below still apply; the `toggle-off-border` outline and the hover lightening no longer draw.
+
 | State | Look |
 | --- | --- |
 | Off | `toggle-off` track, knob left, "Keep warm" in `text-muted`, no cost |
@@ -102,8 +104,11 @@ Weights: regular for labels and times; medium for % values; semibold for % value
 | Focus-visible | 2px `focus-ring` outline, 2px offset, around the toggle and label together |
 | Disabled (no reading yet) | 40% opacity, hover text "Starts after your first reply" |
 
+### Cache cold countdown
+*(Added 2026-12-07.)* "Cold in 52m" ("1h 00m" from an hour), then "Cache cold", in `text-muted`. It counts from the app's own cache expiry, so it shows 1 hour on a subscription and 5 minutes on API credits. Screen-reader text: "Prompt cache warm, goes cold in 52 minutes, 1-hour cache".
+
 ## Screen reader
-- The mod's `Button` has no pressed or switch property, so the state goes in the toggle's `label`: "Keep warm, on, turns off in 42 minutes", "Keep warm, off", "Keep warm, paused at the 5-hour limit".
+- The mod's `Button` has no pressed or switch property, so the state is spoken from an empty `Svg`'s `alt` just before the button: "Keep warm, on, turns off in 42 minutes", "Keep warm, off", "Keep warm, paused at the 5-hour limit".
 - Changes to "Ping failed", "Paused" and "Turned off after 60 min idle" are also sent as a `$.ui.toast`, so they're announced even when focus is elsewhere.
 
 ## Rules

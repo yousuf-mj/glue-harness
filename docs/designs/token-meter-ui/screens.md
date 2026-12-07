@@ -7,10 +7,10 @@ One surface: the token meter bar, drawn above the prompt. Visual reference: `scr
 ### Laptop (desktop app, chat column about 780px)
 One row, 28px, on a `bar-bg` strip (radius 8, 4px / 10px padding):
 
-`[ring] 5h 78% ▲14 1h 48m` · 16px · `[ring] Week 34% Thu 09:00` · 16px · `Sesh $1.24` · flexible space · `[toggle] Keep warm $0.003 per ping · $0.04 so far, est.`
+`[ring] 5h 78% ▲14 1h 48m` · 16px · `[ring] Week 34% Thu 09:00` · 16px · `Sesh $1.24` · `Cold in 52m` · flexible space · `[toggle] Keep warm $0.003 per ping · $0.04 so far, est.`
 
 - Session cost (spec 006): `text-muted`, body size, after the Week gauge whether keep warm is on, off or paused. Hidden when the host reports no session cost. Screen-reader text: "Session cost so far, about $1.24, estimate".
-- Before the first answered ping, the keep-warm text shows the estimate instead (spec 006): on, "~$0.04 ping · off in 60 min"; off, "~$0.04 ping" on the right of the toggle. With no price for the model, or no conversation size yet, "price shown after first ping". Off after a ping: "$0.003 per ping, est.".
+- Before the first answered ping, the keep-warm text shows the warm-up estimate instead (spec 006): on, "~$0.50 to warm up · off in 60 min"; off, "~$0.50 to warm up" on the right of the toggle. It is the cost of writing the conversation into the cache (12.5× the cache-read price), not of one ping: changed 2026-12-07, because the read-price figure looked far too low next to what warming really costs. With no price for the model, or no conversation size yet, "price shown after first ping". Off after a ping: "$0.003 per ping, est.".
 - Rings 20px. Reset time: under 24 hours, a countdown ("1h 48m"); otherwise day and time ("Thu 09:00").
 - Narrow (below about 600px): drop the cost, then the weekly reset, then the 5-hour reset. Rings, % values and the toggle always stay.
 
