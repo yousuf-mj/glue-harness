@@ -96,3 +96,12 @@
 
 ## glue-core 0.2.2 (2026-12-04)
 - glue-core 0.2.2: republish so claude.ai chat picks up the people description fix; quote the writing skill description.
+
+## glue-core 0.3.0 (2026-12-07)
+- Review skill split in three and the Goldfish and Elephant names retired (spec 016). The old skill names are gone:
+  - `goldfish-review` → `review-doc` (doc mode), `review-design` (stage and design modes) and `review-code` (code and bug modes)
+  - `elephant-plan` → `plan`
+- No review rule changes. Text all three review skills share sits in a `shared:review` block, and the reference packs text in a `shared:review-packs` block
+- New `scripts/check-shared.py`, run by the pre-commit hook, fails when one copy of a shared block differs
+- `scripts/check-names.sh` adds `goldfish` and `elephant` to its whole-word list
+- GLOSSARY: "fresh reviewer", "lead agent" and the three review skills

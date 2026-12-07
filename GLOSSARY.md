@@ -10,6 +10,9 @@
 - **Promotion:** moving a learning up a level: learning → standing rule (local) or skill edit (through retro, in its PR), or standing rule → core change (GitHub, with a scrub check). Each needs the user's yes.
 - **Boundary rule:** something may go to GitHub only if it would make sense at any company.
 - **`me` (skill):** how I like to work and read, shared by every profile.
+- **Fresh reviewer:** a reviewer subagent with no memory of the conversation. It sees only the files it is given, so it doesn't share the lead agent's blind spots.
+- **Lead agent:** the long-lived session that holds the context, plans the work and triages review findings.
+- **Review skills:** `review-doc` (design docs, specs, shape pitches and plans), `review-design` (one design stage or the whole design) and `review-code` (a code diff or a stubborn bug). Each runs fresh reviewers, then triages with the user.
 
 ## Vocabulary
 Plain, Jira-style names, in skills, chat and stored data. No playful or themed wording.

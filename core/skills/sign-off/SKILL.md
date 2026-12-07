@@ -11,7 +11,7 @@ Every pipeline stage ends here before it hands off. It does four things:
 3. Waits for an explicit approval before the next stage starts.
 4. Records what was decided and what the user corrected, so later stages and retros learn from it.
 
-Called by: discover, shape, ux-design, ui-design, devex-design, quick-design, elephant-plan, write-spec, quick-spec, roadmap (plan), goldfish-review (triage), build-from-spec (spec changes), orchestrate-build (answers to blocked builders), retro.
+Called by: discover, shape, ux-design, ui-design, devex-design, quick-design, `plan`, write-spec, quick-spec, roadmap (plan mode), review-doc, review-design and review-code (triage), build-from-spec (spec changes), orchestrate-build (answers to blocked builders), retro.
 
 **Approval tiers.** Most decisions don't need a person. Sort every decision and finding into one tier:
 - **Stop and ask (high).** Two fixed gates: the shape verdict, and spec approval before build. Also stop for: an ETH finding; a Required WCAG blocker; a destructive or irreversible action; payment, pricing, consent or legal text; AI disclosure on Code of Conduct or safeguarding content; breaking a standing rule; a new conflict between sources; a change to appetite or scope.
@@ -56,7 +56,7 @@ Before a stage asks its first question, read `docs/decisions/<slug>.md` if it ex
 
 Say in one line which standing rules you are applying ("Applying 3 standing rules: UK spelling, 'Sign in' not 'Log in', no modal confirmations"). Don't re-ask anything the log already answers.
 
-**Check the code before designing anything new.** In discover, shape, ux-design and elephant-plan, before proposing a new mechanism (a table, a status, a flow, a job, a token), search the repo for anything that already does it or most of it: statuses and enums in the schema, services, existing flows and their tests. List what can be reused, with file paths, in the stage's doc. A new mechanism needs one line saying why the existing one doesn't fit.
+**Check the code before designing anything new.** In discover, shape, ux-design and plan, before proposing a new mechanism (a table, a status, a flow, a job, a token), search the repo for anything that already does it or most of it: statuses and enums in the schema, services, existing flows and their tests. List what can be reused, with file paths, in the stage's doc. A new mechanism needs one line saying why the existing one doesn't fit.
 
 **Ask how it runs today.** Before designing a process, walk one real occurrence with the user: how people pay, what gets counted, who does each step, what devices are used. Record the answers as facts in the stage's `status.md`.
 

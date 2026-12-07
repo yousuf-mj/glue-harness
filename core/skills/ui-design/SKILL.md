@@ -9,7 +9,7 @@ One skill for the visual design stage: research, explore, decide, systematise, c
 
 The goal is a product people think looks good. A correct screen that reads as plain forms and lists has not met the bar.
 
-Pipeline: discover -> ux-design -> **ui-design** -> goldfish-review (design) -> elephant-plan -> write-spec -> roadmap -> build-from-spec -> retro.
+Pipeline: discover -> ux-design -> **ui-design** -> review-design -> plan -> write-spec -> roadmap -> build-from-spec -> retro.
 
 Skip it for a change that reuses existing screens and the existing design system with no new visual decisions; say so. For a new feature in an existing product, reuse the design system and only add new components and states.
 
@@ -116,10 +116,10 @@ Before acting on a comment on the canvas or a screen:
 - Check each screen against "The bar for every screen". Fix anything that looks plain before showing it.
 - Check the basics: one clear primary action per screen, contrast table passes, every state designed, long content tested, generic AI tells avoided (default purple gradients, everything in centred cards, emoji as icons, identical stat tiles, decorative blobs).
 - Show the user the screenshots. Their reaction comes first.
-- Run `goldfish-review` on this folder (stage mode), with the screenshots. Triage and apply fixes.
+- Run `review-design` on this folder (stage mode), with the screenshots. Triage and apply fixes.
 
 ## 9. Hand off
-When all design stages are done, run `goldfish-review` in design mode across all design folders. Then `elephant-plan` links `docs/designs/<slug>-ui/` (and `-ux/`), and `write-spec` turns each screen state into Given/When/Then scenarios and acceptance criteria, including contrast and focus requirements.
+When all design stages are done, run `review-design` in design mode across all design folders. Then `plan` links `docs/designs/<slug>-ui/` (and `-ux/`), and `write-spec` turns each screen state into Given/When/Then scenarios and acceptance criteria, including contrast and focus requirements.
 
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.

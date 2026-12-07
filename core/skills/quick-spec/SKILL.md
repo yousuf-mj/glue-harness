@@ -1,6 +1,6 @@
 ---
 name: "quick-spec"
-description: "Write a one-page spec for a small, reversible change that fits in one slice, then hand it to build-from-spec. Use instead of elephant-plan and write-spec for adjustments and small features."
+description: "Write a one-page spec for a small, reversible change that fits in one slice, then hand it to build-from-spec. Use instead of plan and write-spec for adjustments and small features."
 ---
 
 # Quick Spec

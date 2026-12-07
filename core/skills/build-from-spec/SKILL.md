@@ -1,13 +1,13 @@
 ---
 name: "build-from-spec"
-description: "Build one approved spec file test-first, tracing every test to its acceptance criteria, verify it for real, run a goldfish code review against the spec, and write the PR. Refuses to build without an approved spec."
+description: "Build one approved spec file test-first, tracing every test to its acceptance criteria, verify it for real, run review-code against the spec, and write the PR. Refuses to build without an approved spec."
 ---
 
 # Build From Spec
 
 The spec is the only source of truth. Build exactly what it says: nothing missing, nothing extra. For full-pipeline specs, run in a fresh session given only the spec path, so the build depends on the spec and not on planning chatter. Specs marked `Route: feature` can be built in the same session.
 
-Pipeline: elephant-plan -> goldfish-review (design) -> write-spec -> goldfish-review (spec) -> **build-from-spec**.
+Pipeline: plan -> review-doc (design) -> write-spec -> review-doc (spec) -> **build-from-spec**.
 
 Short route: quick-spec -> **build-from-spec**.
 
@@ -43,7 +43,7 @@ For `Route: feature` specs, a correction that stays within the agreed scope does
 - If it's a service: run it locally and exercise the happy path and the spec's error cases.
 
 ## 4. Review
-Run the repo's code review if it names one, otherwise `goldfish-review` in code mode against the diff, passing the spec file as the spec (not the design doc). **The reviewer is always fresh-context** (a subagent or session that never saw the build); never review your own build inline. Fix approved blockers, then re-verify. Never CONTEST a rule written in the repo's CLAUDE.md or spec rules: follow it, or ASK.
+Run the repo's code review if it names one, otherwise `review-code` against the diff, passing the spec file as the spec (not the design doc). **The reviewer is always fresh-context** (a subagent or session that never saw the build); never review your own build inline. Fix approved blockers, then re-verify. Never CONTEST a rule written in the repo's CLAUDE.md or spec rules: follow it, or ASK.
 
 For `Route: feature` specs, the review is one round and replaces the usual triage with the user:
 - Triage the findings yourself, then fix valid blockers and re-verify. Don't re-run the reviewers.

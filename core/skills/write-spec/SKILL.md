@@ -1,6 +1,6 @@
 ---
 name: "write-spec"
-description: "Turn an approved design doc into exact, testable spec files (one per vertical slice) that are the only thing code may be built from. Use after the design has passed goldfish-review."
+description: "Turn an approved design doc into exact, testable spec files (one per vertical slice) that are the only thing code may be built from. Use after the design has passed review-doc."
 ---
 
 # Write Spec
@@ -9,7 +9,7 @@ Specs are the contract for building. Code is written only from an approved spec,
 
 Specs live on main. Main's spec folder is the queue of work: every draft and every approved spec that isn't done is there, so nothing waits on a branch or in a chat where it can be lost.
 
-Pipeline: elephant-plan -> goldfish-review (design) -> **write-spec** -> goldfish-review (spec) -> build-from-spec.
+Pipeline: plan -> review-doc (design) -> **write-spec** -> review-doc (spec) -> build-from-spec.
 
 ## 0. Preconditions
 - Input: a design doc path. Read it, the files it links to, `GLOSSARY.md` and relevant ADRs.
@@ -69,7 +69,7 @@ As soon as the specs are numbered, before review:
 5. Delete the branch after merge.
 
 ## 4. Review and approve
-- Run `goldfish-review` in doc mode on each spec (the Readiness reviewer matters most here: could a fresh session build it in one pass?).
+- Run `review-doc` on each spec (the Readiness reviewer matters most here: could a fresh session build it in one pass?).
 - Triage with the user and apply approved fixes.
 - Run `sign-off` across the specs: one summary of the whole set, wording rows still open, decisions, and your actions. Ask for approval for each spec or for the whole set. Never mark a spec approved without an explicit yes.
 - The user's approval of a spec also approves landing it on main.

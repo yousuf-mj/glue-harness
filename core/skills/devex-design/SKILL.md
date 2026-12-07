@@ -13,7 +13,7 @@ Two modes:
 - **plan**: design the experience before building
 - **audit**: test the real thing as a newcomer and compare against the plan
 
-Pipeline: discover -> ux-design -> **devex-design** -> goldfish-review (design) -> elephant-plan -> write-spec -> roadmap -> build-from-spec -> devex-design audit -> retro.
+Pipeline: discover -> ux-design -> **devex-design** -> review-design -> plan -> write-spec -> roadmap -> build-from-spec -> devex-design audit -> retro.
 
 Output goes in `docs/designs/<slug>-devex/`.
 
@@ -53,7 +53,7 @@ Draft machine-readable contracts where they fit (OpenAPI, AsyncAPI, JSON Schema)
 List the docs needed: quickstart, task guides, reference generated from contracts, error reference, changelog. The quickstart in `usage.md` becomes the real one.
 
 ### 6. Review
-Run `goldfish-review` on this folder (stage mode): a fresh reviewer tries each usage task from the docs and contracts alone. Triage with the user.
+Run `review-design` on this folder (stage mode): a fresh reviewer tries each usage task from the docs and contracts alone. Triage with the user.
 
 ## Audit mode
 Run after the build, against the real thing.

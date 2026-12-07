@@ -83,7 +83,7 @@ Before showing a draft, walk it as the least experienced reader from step 1:
 - Anything that assumes knowledge only the author has? (COK)
 - Does it match the voice file and the tone file? Check the greeting, the sign-off and the "never use" list.
 
-For anything longer than one page, or going to more than a few people, run `goldfish-review` in doc mode with the Comprehension and Readiness lenses.
+For anything longer than one page, or going to more than a few people, run `review-doc` with the Comprehension and Readiness lenses.
 
 ## 6. Humanizer pass
 Before showing prose meant for other people, remove AI tells. If the humanizer skill is installed, run it. Otherwise check for:

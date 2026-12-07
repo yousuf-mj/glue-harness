@@ -49,7 +49,7 @@ Save `chosen.png` and a `notes.md` of up to 10 lines: what was chosen, why, and 
 - **Small piece:** hand off to `quick-spec`, which links `chosen.png`. If this is a new kind of flow rather than a visual choice, say so, because it belongs in `ux-design`.
 - **Pre-work:** hand off to `ui-design`, which takes the chosen concept as its direction.
 
-No goldfish review runs here. The user's reaction is the review.
+No `review-design` runs here. The user's reaction is the review.
 
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
