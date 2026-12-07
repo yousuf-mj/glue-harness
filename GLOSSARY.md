@@ -13,7 +13,7 @@
 - **Verify skill:** a repo's own skill at `.claude/skills/verify-<app>/`, written by `make-verify`, that says how to launch, health-check, drive and tear down the app and what counts as proof.
 - **Feature map:** the `features/` folder of a verify skill: one file per user-facing feature, saying how to reach it, how to drive it and what proves it works.
 - **Doctor:** a verify skill's read-only check that a running instance is worth driving.
-- **Evidence branch:** the orphan `verify-evidence` branch where verify runs push screenshots and logs; PRs embed them from there.
+- **Evidence commit:** a commit on a PR's branch holding only `.verify-evidence/`, removed by the next commit. The PR embeds its files by SHA, and the PR is squash-merged so they never reach main.
 - **Fresh reviewer:** a reviewer subagent with no memory of the conversation. It sees only the files it is given, so it doesn't share the lead agent's blind spots.
 - **Lead agent:** the long-lived session that holds the context, plans the work and triages review findings.
 - **Review skills:** `review-doc` (design docs, specs, shape pitches and plans), `review-design` (one design stage or the whole design) and `review-code` (a code diff or a stubborn bug). Each runs fresh reviewers, then triages with the user.
