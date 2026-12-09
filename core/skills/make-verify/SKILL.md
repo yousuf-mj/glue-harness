@@ -15,7 +15,7 @@ Scripts live in this skill's `scripts/`: `parse-origin.py`, `check-verify-skill.
 
 ## 1. Host and settings
 - Run `git config --get remote.origin.url` (the raw URL) and `python3 scripts/parse-origin.py "[url]"`.
-- Output `[host] [owner] [repo]`: the host decides. If the profile's `code.git` names a different host, print #2 once.
+- Output `[host] [owner] [repo]`: the host decides. If the profile's `code.git` names a different host, print #2 once (not for `dryrun`, which has no host).
 - Host `github.com`: run `gh api repos/[owner]/[repo]` and read `default_branch`. If `gh` is missing or the call fails, print #1 and stop.
 - Any other host: make no `gh` call.
 - Output `dryrun` (local path or `file://`): owner and repo are `test/test`, no host call, default branch `main`, and step 9 follows the non-GitHub path.
@@ -60,7 +60,7 @@ In a fresh shell follow the new skill's own steps once: Launch (clears `.verify-
 - Write `Proven in: laptop (cloud setup unproven)`, then run `python3 scripts/check-verify-skill.py .claude/skills/verify-[app]`. If it still fails after one fix attempt, print #27 and commit nothing.
 
 ## 9. Land it
-- Create branch `chore/verify-[app]` (or `-refresh`). Add `.verify-evidence/` to `.gitignore`. Commit the skill and `.gitignore`. Never commit evidence.
+- Create branch `chore/verify-[app]` (or `-refresh`). Add `.verify-evidence/` and `.claude/skills/verify-[app]/scripts/node_modules/` to `.gitignore`. Commit the skill and `.gitignore`. Never commit evidence.
 - Write `.git/make-verify-pr.md`: line 1 `Verify skill: [app]` (or `Verify skill refresh: [app]`), line 2 blank, then `## Summary` (one line), `## Evidence` (the table from `summary.md`, after redaction) and `Screenshots are in .verify-evidence/ on the laptop and are not committed.`
 - Ask #9 on a GitHub host, or #20 on any other host or a dry run. Nothing reaches the remote before a yes. On a no, push nothing, keep the commit and the PR text, and print #19.
 - On a yes, push. If refused, retry once; if still refused, print #28 and stop.
