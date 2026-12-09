@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check that core holds no personal board, Notion or repo names (specs 007, 014),
+# Check that core holds no personal board, Notion or repo names (specs 007, 014, 022),
 # and that core and profiles hold no old game words (spec 012) or the retired
 # goldfish and elephant metaphor (spec 016).
 # Usage, from the repo root:
@@ -54,7 +54,7 @@ report(){
 }
 
 if [ "$literal" -eq 1 ]; then
-  report literal < <(grep -rnIH --null -F -e '74ef3f29' -e 'FSVjt7tWMt8kusiq46Kv7y' -e '41c69e9e' -e '4294a75a' -e 'yousuf-mj/' -- "${lit_paths[@]}")
+  report literal < <(grep -rnIH --null -F -e '74ef3f29' -e 'FSVjt7tWMt8kusiq46Kv7y' -e '41c69e9e' -e '4294a75a' -e '43169e9e' -e 'yousuf-mj/' -- "${lit_paths[@]}")
 fi
 report words < <(grep -rnIH --null -iwE -e "$words" -- "${word_paths[@]}")
 

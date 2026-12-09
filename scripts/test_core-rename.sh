@@ -48,7 +48,9 @@ name_ver(){ python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d
 core_nv="$(name_ver "$root/core/.claude-plugin/plugin.json")"
 # 0.2.0 or later: later specs bump glue-core past the rename release
 check "T3 core plugin (glue-core, 0.2.0 or later)" "$(echo "$core_nv" | awk '{split($2,v,"."); print ($1=="glue-core" && (v[1]>0 || v[2]>=2)) ? "ok" : $0}')" "ok"
-check "T3 personal plugin" "$(name_ver "$root/profiles/personal/.claude-plugin/plugin.json")" "glue-personal 0.2.0"
+# 0.2.0 or later: spec 022 bumps glue-personal past the rename release (owner, 9 Dec 2026)
+personal_nv="$(name_ver "$root/profiles/personal/.claude-plugin/plugin.json")"
+check "T3 personal plugin (glue-personal, 0.2.0 or later)" "$(echo "$personal_nv" | awk '{split($2,v,"."); print ($1=="glue-personal" && (v[1]>0 || v[2]>=2)) ? "ok" : $0}')" "ok"
 check "T3 work plugin" "$(name_ver "$root/profiles/work/.claude-plugin/plugin.json")" "glue-work 0.2.0"
 market="$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d["name"]+": "+", ".join(p["name"]+"="+p["source"] for p in d["plugins"]))' "$root/.claude-plugin/marketplace.json")"
 check "T3 marketplace" "$market" "glue: glue-core=./core, glue-work=./profiles/work, glue-personal=./profiles/personal, token-meter=./mods/token-meter"

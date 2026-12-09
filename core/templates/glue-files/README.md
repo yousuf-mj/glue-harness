@@ -1,5 +1,7 @@
 # Glue
 
+Used by profiles without `notes: notion`.
+
 - `inbox.md`: quick captures not filed yet
 - `learnings.md`: one line per learning (see below)
 - `standing-rules.md`: approved company rules, loaded every session
