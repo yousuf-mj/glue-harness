@@ -5,7 +5,7 @@ description: "Write a repo's own verify skill for a web UI app: how to launch it
 
 # Make Verify
 
-Reads one web app's repo once and writes `.claude/skills/verify-[app]/`, then lands it as a branch. Calls: `make-verify` and `make-verify refresh`. Wording texts are in `references/wording.md`; refer to them by row number (`#5`) and print the text there, filling placeholders (`web` for the supported surfaces).
+Reads one web app's repo once and writes `.claude/skills/verify-[app]/`, then lands it as a branch. Calls: `make-verify` and `make-verify refresh`. Wording texts are in `references/wording.md`; refer to them by row number (`#5`) and print the text there, filling placeholders (`web` for the supported surfaces, folder paths for lists, the real command or error for the rest).
 
 Load `me` and the profile skill first. From the profile read `## Git` (`glue.git`, `code.git`) and `## Verify` (`where`, `evidence`). A missing section or key means `where: laptop`, `evidence: local`. The host never comes from the profile.
 
@@ -22,7 +22,7 @@ Scripts live in this skill's `scripts/`: `parse-origin.py`, `check-verify-skill.
 - Exit 2 from the parser: treat as a non-GitHub host, no `gh` call, and say so in the final report.
 
 ## 2. Pick one app
-If several folders each have a `package.json` with a `dev` or `start` script, or the root `package.json` lists `workspaces`, ask #22. With no choice, print #23 and generate nothing. `[app]` is the root `package.json` `name` without `@scope/` (or the repo folder name) for one app, or the chosen folder's name for several. Always kebab case.
+If several folders each have a `package.json` with a `dev` or `start` script, or the root `package.json` lists `workspaces`, ask #22 (fill the list with the app folder paths, in backticks). With no choice, print #23 and generate nothing. `[app]` is the root `package.json` `name` without `@scope/` (or the repo folder name) for one app, or the chosen folder's name for several. Always kebab case.
 
 ## 3. Existing skill
 If `.claude/skills/verify-[app]/` exists and the call has no `refresh`, print #5 and stop. With `refresh`: rerun steps 4 to 6 to rewrite every section of `SKILL.md`, keep the feature files, drive every feature file in step 8 (fix a failing feature if the cause is a stale selector or command, otherwise report it), then continue at step 9 on branch `chore/verify-[app]-refresh`.
@@ -32,7 +32,7 @@ Read package scripts, Makefile, README, docker-compose, any Playwright or test s
 - Surface is not `web` (service, API or both): print #6 with what you found, and stop.
 
 ## 5. Try to start it
-- Missing env var, stopped dependency or unrun setup step: print #7 with the Cloud setup checklist and stop. Generate nothing.
+- Missing env var, stopped dependency or unrun setup step: print #7 with the Cloud setup checklist (env var names with a one-line meaning, setup-script lines, a one-time checklist) and stop. Generate nothing. If the start error names a variable, service or setup step the app needs, that is #7; a failure in the app's own code or command is #8.
 - Fails to build or start: print #8 and stop.
 - Port in use: use a free port if the app accepts one, otherwise print #24 and stop. Never stop the holder.
 
