@@ -14,6 +14,14 @@ missed-updates.url: https://app.notion.com/p/4294a75a2adc8117a209d24eb5afa4ef
 ## Publish
 Confluence (by hand)
 
+## Git
+glue.git: github
+code.git: gitlab
+
+## Verify
+where: laptop
+evidence: local
+
 ## Sign-off
 me
 

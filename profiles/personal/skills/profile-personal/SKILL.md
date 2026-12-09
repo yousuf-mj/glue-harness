@@ -14,6 +14,14 @@ missed-updates.url: https://app.notion.com/p/41c69e9e1be48178a0ecdcb040bbda1b
 ## Publish
 Repo docs and the claude.ai Project
 
+## Git
+glue.git: github
+code.git: github
+
+## Verify
+where: laptop+cloud
+evidence: pr-commit
+
 ## Sign-off
 me, plus my partner for the product calls `sign-off` names
 
