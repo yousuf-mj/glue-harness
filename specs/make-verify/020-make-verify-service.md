@@ -6,6 +6,7 @@ Estimate: 2 h agent time, approval to merged PR (estimate)
 Depends on: 019
 Ships in: glue-core, next minor release (version set at release)
 Design: [docs/designs/make-verify.md](../../docs/designs/make-verify.md) (sections 3.1, 3.2); wording: [docs/designs/make-verify-wording.md](../../docs/designs/make-verify-wording.md)
+Design impact: none. Section 3.2 of the design already covers `Surface: service` and `web+service`.
 
 ## Summary
 - After this slice, `make-verify` also handles apps that are an HTTP service or API, and apps with both a web page and an API.
@@ -99,6 +100,11 @@ Service and both-surface support in make-verify, a helper script for saving requ
 
 ## Files likely to change
 `core/skills/make-verify/SKILL.md`; `core/skills/make-verify/references/wording.md` (adds #30); `scripts/test_make-verify-wording.sh` (now covers #30); `core/skills/make-verify/scripts/check-verify-skill.py`; new `core/skills/make-verify/scripts/save-exchange.sh`; `tests/fixtures/sample-web/server.js`; `tests/fixtures/verify-skills/`; `scripts/test_check-verify-skill.sh`; `scripts/test_sample-web.sh`; new `scripts/test_save-exchange.sh`; `CHANGELOG.md`; `core/.claude-plugin/plugin.json`; `specs/make-verify/README.md`.
+
+## Docs and guides to update
+- `CHANGELOG.md`: one entry for service and API support and `save-exchange.sh`.
+- `README.md`: none.
+- `GLOSSARY.md`: none.
 
 ## Non-functional requirements
 `save-exchange.sh` needs only `bash` and `curl`, uses a fixed 30-second `--max-time`, and never echoes bodies or headers to the terminal.

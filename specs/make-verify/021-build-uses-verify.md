@@ -6,6 +6,7 @@ Estimate: 4 h agent time, approval to merged PR (estimate)
 Depends on: 019, 020
 Ships in: glue-core, next minor release (version set at release)
 Design: [docs/designs/make-verify.md](../../docs/designs/make-verify.md) (section 3.5); wording: [docs/designs/make-verify-wording.md](../../docs/designs/make-verify-wording.md)
+Design impact: none. Section 3.5 of the design already describes this behaviour, including the timestamp lock updated on 2026-12-09. When 019 to 021 are all done, set the design's `Status:` to `implemented`.
 
 ## Summary
 - After this slice, a build in a repo that has a verify skill proves its change the same way every time: launch, doctor, walk every acceptance scenario, a short regression pass, clean up.
@@ -130,6 +131,11 @@ Changes to build-from-spec's "Verify for real" step and its PR Evidence line, on
 
 ## Files likely to change
 `core/skills/build-from-spec/SKILL.md`; new `core/skills/build-from-spec/references/verify-skill.md`; new `core/skills/build-from-spec/scripts/verify-lock.sh`; `core/skills/orchestrate-build/SKILL.md`; `core/skills/make-verify/scripts/check-verify-skill.py`; `tests/fixtures/sample-web/specs/` and `tests/fixtures/sample-web/.claude/skills/verify-sample-web/` (new); `scripts/test_check-verify-skill.sh`; `scripts/test_make-verify-wording.sh`; new `scripts/test_verify-lock.sh`; new `scripts/test_build-verify.sh`; `CHANGELOG.md`; `core/.claude-plugin/plugin.json`; `specs/make-verify/README.md`.
+
+## Docs and guides to update
+- `CHANGELOG.md`: one entry for build-from-spec's use of verify skills, the lock script and `--match`.
+- `docs/designs/make-verify.md`: set `Status: implemented` when 019 to 021 are done.
+- `README.md` and `GLOSSARY.md`: none.
 
 ## Non-functional requirements
 - No single shell call in the lock procedure runs longer than 60 seconds.

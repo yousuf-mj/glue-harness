@@ -6,6 +6,7 @@ Estimate: 4 h agent time, approval to merged PR (estimate)
 Depends on: none
 Ships in: glue-core, next minor release (version set at release)
 Design: [docs/designs/make-verify.md](../../docs/designs/make-verify.md) (sections 3.1 to 3.3, 3.7); wording: [docs/designs/make-verify-wording.md](../../docs/designs/make-verify-wording.md)
+Design impact: none. The design already describes this slice and was updated on 2026-12-09 (profile settings, laptop-first slicing, lock text).
 
 ## Summary
 - After this slice, `make-verify` reads a web app's repo once and writes that repo's own verify skill: how to launch it, check it is healthy, drive it, and what counts as proof.
@@ -176,6 +177,11 @@ Tests use the repo's `check` helper style (see `scripts/test_profile-hooks.sh`).
 ## Files likely to change
 New: `core/skills/make-verify/SKILL.md`, `core/skills/make-verify/scripts/check-verify-skill.py`, `core/skills/make-verify/scripts/redact-evidence.py`, `core/skills/make-verify/scripts/parse-origin.py`, `core/skills/make-verify/references/` (including `wording.md`), `tests/fixtures/sample-web/`, `tests/fixtures/verify-skills/`, `scripts/test_check-verify-skill.sh`, `scripts/test_redact-evidence.sh`, `scripts/test_parse-origin.sh`, `scripts/test_make-verify-wording.sh`, `scripts/test_sample-web.sh`.
 Changed: `README.md` (skill list and count), `CHANGELOG.md`, `core/.claude-plugin/plugin.json` (0.4.0), `specs/make-verify/README.md`.
+
+## Docs and guides to update
+- `README.md`: add `make-verify` to the skill list and update the skill count.
+- `CHANGELOG.md`: one entry for the new skill, its scripts and the sample app.
+- `GLOSSARY.md`: none (verify skill, feature map, doctor and evidence commit are already defined).
 
 ## Non-functional requirements
 - All three scripts run on Python 3.9 or later with the standard library only and make no network calls.
