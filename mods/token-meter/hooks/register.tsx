@@ -132,16 +132,18 @@ export const ringSvg = (g: Gauge, size: number) => {
   return s + '</svg>'
 }
 
-// The switch is text inside the Keep warm Button, so a click on it toggles too: a Button holds
-// only text, never an Svg. A coloured track with the knob on the left (off) or right (on, paused).
+// The switch is a text pill inside the Keep warm Button, so a click on it toggles too: a Button
+// holds only text, never an Svg. Rounded caps in the track colour, four cells of track holding
+// the knob on the left (off) or right (on, paused).
 export const switchText = (w: Warm, isDisabled: boolean) => {
   const isOn = w.mode !== 'off'
   const track = w.mode === 'on' ? T.toggleOn : w.mode === 'paused' ? T.togglePaused : T.toggleOff
   const knob = isOn ? T.knobOn : T.knobOff
   return {
-    text: isOn ? ' \u25CF' : '\u25CF ',
+    text: isOn ? '   \u25CF' : '\u25CF   ',
     color: knob,
     backgroundColor: track,
+    capColor: track,
     dimColor: isDisabled || w.isPinging,
   }
 }
@@ -238,11 +240,28 @@ const BLANK_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1" 
 export const coldText = (w: Warm, rd: Readings, now: number) => {
   if (rd.cacheExpiresAt === null) return null
   const left = Math.max(rd.cacheExpiresAt, expiryOf(w, rd)) - now
-  if (left <= 0) return { text: 'Cache cold', alt: 'Prompt cache cold: the next message rewrites it' }
+  if (left <= 0) return { text: 'Cache cold', alt: 'Prompt cache cold: the next message rewrites it', pct: 0 }
   const m = Math.ceil(left / MIN)
   const short = m >= 60 ? `${Math.floor(m / 60)}h ${pad(m % 60)}m` : `${m}m`
   const life = rd.cacheTtl === '1h' ? ', 1-hour cache' : rd.cacheTtl === '5m' ? ', 5-minute cache' : ''
-  return { text: `Cold in ${short}`, alt: `Prompt cache warm, goes cold in ${spoken(left)}${life}` }
+  const pct = Math.round(Math.min(1, left / (rd.cacheTtl === '1h' ? CACHE_1H_MS : CACHE_MS)) * 100)
+  return { text: `Cold in ${short}`, alt: `Prompt cache warm, goes cold in ${spoken(left)}${life}`, pct }
+}
+
+// AC-06.9 · A ring that drains with the cache's remaining life: green above 50%, amber from 10%, red below.
+export const coldRingSvg = (pct: number, size: number) => {
+  const sw = 3
+  const r = (size - sw) / 2
+  const c = 2 * Math.PI * r
+  const cx = size / 2
+  const col = pct > 50 ? T.normal : pct >= 10 ? T.warning : T.danger
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">`
+  s += `<circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${T.track}" stroke-width="${sw}"/>`
+  if (pct > 0) {
+    const len = (c * pct) / 100
+    s += `<circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${len.toFixed(2)} ${c.toFixed(2)}" transform="rotate(-90 ${cx} ${cx})"/>`
+  }
+  return s + '</svg>'
 }
 
 export const labelOf = (w: Warm, now: number) =>
@@ -470,9 +489,9 @@ export const register: Register = on => {
     const cold =
       coldNow === null ? null : (
         <Box key="cold" flexDirection="row" alignItems="center">
-          <Svg source={BLANK_SVG} alt={coldNow.alt} width={1} height={1} />
+          <Svg source={coldRingSvg(coldNow.pct, 16)} alt={coldNow.alt} width={16} height={16} />
           <Text color={T.muted} tabular>
-            {coldNow.text}
+            {' ' + coldNow.text}
           </Text>
         </Box>
       )
@@ -484,8 +503,14 @@ export const register: Register = on => {
         {/* The state is spoken from this alt text, just before the button. */}
         <Svg source={BLANK_SVG} alt={labelOf(w, now)} width={1} height={1} />
         <Button key="keep-warm" plain label="Keep warm" onPress={press}>
+          <Text mono color={sw.capColor} dimColor={sw.dimColor}>
+            {'\u25D6'}
+          </Text>
           <Text mono color={sw.color} backgroundColor={sw.backgroundColor} dimColor={sw.dimColor}>
             {sw.text}
+          </Text>
+          <Text mono color={sw.capColor} dimColor={sw.dimColor}>
+            {'\u25D7'}
           </Text>
           <Text>{' Keep warm'}</Text>
         </Button>

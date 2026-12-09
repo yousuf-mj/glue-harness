@@ -471,3 +471,53 @@ test('Keep warm on a 1-hour cache: no ping at 5 minutes, one 30 s before the hou
   await clock.advance(10 * MIN)
   expect(forks.length).toBe(1)
 })
+
+test('T14 · AC-06.8: the switch is a text pill with end caps and the knob at the left or right', async ($, on) => {
+  const { clock } = world($, on)
+  await start($)
+  await measure($, [reading('five_hour', 20, 10, clock.now())])
+  await turn($)
+  const pill = async () => {
+    const ui = await look($)
+    const json = JSON.stringify(await ui.find({ type: 'Button' }))
+    await ui.unmount()
+    return json
+  }
+  const off = await pill()
+  expect(off).toContain('\u25D6')
+  expect(off).toContain('\u25D7')
+  expect(off).toContain('\u25CF   ')
+  await pressToggle($)
+  const onJson = await pill()
+  expect(onJson).toContain('   \u25CF')
+  expect(onJson).not.toContain('\u25CF   ')
+})
+
+test('T15 · AC-06.9: the cold time has a drain ring: green, amber, red, then empty and grey', async ($, on) => {
+  const { clock } = world($, on)
+  await start($)
+  const limits = [reading('five_hour', 20, 10, clock.now())]
+  const ring = async (surface: 'desktop' | 'mobile' = 'desktop') => {
+    const ui = await look($, surface)
+    const svgs = await ui.findAll({ type: 'Svg' })
+    await ui.unmount()
+    return svgs.find((x: any) => /cache/i.test(String(x.props.alt)))
+  }
+  await measure($, limits, { cache: { expiresAt: clock.now() + 52 * MIN, ttl: '1h' } })
+  const green = await ring()
+  expect(green.props.source).toContain(GREEN)
+  expect(green.props.source).toMatch(/stroke-dasharray="\d+\.\d+ \d+\.\d+"/)
+  expect(await ring('mobile')).toBeDefined()
+  await measure($, limits, { cache: { expiresAt: clock.now() + 30 * MIN, ttl: '1h' } })
+  expect((await ring()).props.source).toContain(AMBER)
+  await measure($, limits, { cache: { expiresAt: clock.now() + 5 * MIN, ttl: '1h' } })
+  expect((await ring()).props.source).toContain(RED)
+  // A 5-minute cache with 4 of 5 minutes left is 80%: green.
+  await measure($, limits, { cache: { expiresAt: clock.now() + 4 * MIN, ttl: '5m' } })
+  expect((await ring()).props.source).toContain(GREEN)
+  await clock.advance(5 * MIN)
+  const cold = await ring()
+  expect(cold.props.source).not.toContain(GREEN)
+  expect(cold.props.source).not.toContain('stroke-dasharray')
+  expect(cold.props.alt).toBe('Prompt cache cold: the next message rewrites it')
+})
