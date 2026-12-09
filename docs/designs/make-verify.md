@@ -1,18 +1,18 @@
 # make-verify: a verify skill for each repo
 
-Status: draft (review-doc rounds 1 and 2 applied)
+Status: draft (review-doc rounds 1 and 2 applied; profile setting added 2026-12-09, round 3 not yet triaged)
 Date: 2026-12-07
 Source: pstack `create-verification-skill` and `maintain-verification-skill` (MIT, Lauren Tan), cloned 2026-12-07; [external skill-pack comparison](../reviews/2026-12-07-external-skill-packs.md). Cloud-session facts from code.claude.com/docs (cloud environments, Claude Code on the web), read 2026-12-07; the ones marked *(spike)* are confirmed in slice 0.
 
 ## 1. Problem and goal
 build-from-spec's **Verify for real** step (section 3 of its skill file) says "open it in a browser" or "run it locally" but not how. Every build works out from scratch how to start the app, sign in, reach the screen and capture proof. The result changes from build to build, steps get skipped, and in a cloud session the proof is lost when the sandbox ends.
 
-Yousuf mostly works from his phone, steering **Claude Code cloud sessions**, and sometimes at the laptop. So verification must run headless in a cloud sandbox, the same steps must work on the laptop, and the proof must be readable on a phone, in the PR.
+Yousuf works in two ways, set per Glue profile (3.7). On the work profile he works only at the laptop. On the personal profile he mostly works from his phone, steering **Claude Code cloud sessions**, and sometimes at the laptop. So the same verify steps must run headless in a cloud sandbox and at the laptop. Only the personal profile needs the proof to be readable on a phone, in the PR.
 
 **Goal:** a new core skill, `make-verify`, that reads a repo once and writes that repo's own **verify skill**: how to launch, health-check, drive and tear down the app, what counts as proof, and a **feature map**. build-from-spec's Verify for real step then uses the verify skill instead of improvising.
 
 **Non-goals (this design):**
-- Repos not on GitHub, including work repos on GitLab. Cloud sessions only work with GitHub repos. A later design can add GitLab (evidence through its upload API, at the laptop).
+- Opening GitLab merge requests for the user, and cloud runs on GitLab repos. Cloud sessions only work with GitHub repos. GitLab repos are supported at the laptop only (3.7); a later design can add merge-request creation and evidence uploads through GitLab's API.
 - An upkeep skill like pstack's `maintain-verification-skill`. build-from-spec keeps the map current, and `make-verify refresh` rebuilds a broken skill.
 - Other skills using the verify skill. design-sync's Build check also captures screens; sharing one capture is a later change.
 - CLI/TUI, iOS, Android and desktop apps (iOS and desktop can't run in a cloud sandbox).
@@ -33,7 +33,7 @@ New in [GLOSSARY.md](../../GLOSSARY.md): **verify skill**, **feature map**, **do
 ### 3.1 make-verify (the generator)
 Input: a GitHub repo checkout, in Claude Code (local or cloud). Output: a PR in that repo adding `.claude/skills/verify-<app>/`.
 
-1. **Find owner, repo and settings.** Take `<owner>/<repo>` from the last two path parts of `origin` (this works for github.com and the cloud proxy). Run `gh api repos/<owner>/<repo>`. If it fails, say "GitHub repos only in v1" and stop. From its answer read `visibility`, `allow_squash_merge`, `allow_merge_commit` and `allow_rebase_merge`.
+1. **Find the git host, owner, repo and settings.** Read `code.git` from the profile's `## Git` section (3.7) and the host in `origin`. If they disagree, trust `origin` and say so in one line. On `gitlab`, skip the rest of this step and the GitHub-only parts of step 9 (3.7). On `github`: take `<owner>/<repo>` from the last two path parts of `origin` (this works for github.com and the cloud proxy). Run `gh api repos/<owner>/<repo>`. If it fails, say the repo can't be reached through GitHub and stop. From its answer read `visibility`, `allow_squash_merge`, `allow_merge_commit` and `allow_rebase_merge`.
    - Squash merging off: stop and say evidence PRs need squash merging.
    - Merge commits or rebase merging on: offer once to make the repo squash-only (`gh api -X PATCH repos/<owner>/<repo> -F allow_merge_commit=false -F allow_rebase_merge=false`). This is a settings change: do it only on a yes. On a no, carry on; every evidence PR then says `Merge: squash` (3.4).
 2. **Pick one app.** If the repo holds several apps (several `package.json` with a dev script, or a workspace list), list them and ask which one. One app per run. `<app>` is the repo name in kebab case for a single-app repo, otherwise the app's folder name in kebab case.
@@ -134,6 +134,37 @@ No step pushes on its own: the pair goes up with the push the user already appro
 | Redaction still finds a match | Stop before the evidence commit; name the file and line, not the value |
 | Push refused at step 9 | Retry once, then stop and report; `summary.md` goes in the report |
 
+### 3.7 Profile setting: where verification runs
+The Glue profile gets two sections (already added to both profiles):
+
+```
+## Git
+glue.git: github
+code.git: github | gitlab
+
+## Verify
+where: laptop | laptop+cloud
+evidence: local | pr-commit
+```
+
+- `glue.git` is where Glue's own repo and updates live. It is `github` on both profiles.
+- `code.git` is where the profile's other code repos live. Work is `gitlab`, personal is `github`.
+- make-verify and build-from-spec use `code.git` for the repo they work in, and always cross-check it against the host in `origin` (3.1 step 1). `origin` wins on a mismatch, so a GitHub repo opened on the work profile still works.
+
+| Profile | `code.git` | `where` | `evidence` | What applies |
+|---|---|---|---|---|
+| work | `gitlab` | `laptop` | `local` | Sections 3.1 to 3.3 and 3.5, minus the GitHub-only steps below. Not used: the cloud facts (3.0), evidence commits (3.4), the squash-only settings change, slice 0 |
+| personal | `github` | `laptop+cloud` | `pr-commit` | Everything in this design |
+
+**On `gitlab`** (laptop only, `evidence: local`): skip the `gh api` host and settings checks and the squash-only offer. Step 9 commits on the branch and pushes after the user's yes, but opens no merge request. It writes the merge request title and body to `.git/make-verify-pr.md` and tells the user to open it by hand. The same applies to build-from-spec's close-out. The squash rules in 3.4 and 3.5 don't apply, because there is no evidence commit.
+
+- **`where` is a default, not a lock.** The verify skill is the same in both cases and runs in either place. `where` only says which place the profile plans for, so make-verify knows whether to prove the skill in the cloud and write `Proven in: cloud`.
+- **`evidence: local`** keeps `.verify-evidence/` on the laptop (git-ignored, never committed). The PR body carries the `summary.md` table as text. Screenshots are attached by hand if the reviewer needs them. Redaction still runs on every `.txt` file.
+- **`evidence: pr-commit`** is the evidence commit pair in 3.4.
+- **No `## Verify` section:** treat as `laptop` and `local`.
+- **`where: laptop+cloud` with `code.git: gitlab`, or an `origin` that isn't GitHub:** fall back to `laptop` and `local` and say so in one line. Cloud sessions only support GitHub (3.0).
+- make-verify and build-from-spec read the section the same way they read `## Glue`: from the loaded profile.
+
 ## 4. Modules affected
 - New: `core/skills/make-verify/SKILL.md`; `core/skills/make-verify/scripts/check-verify-skill.py` and `core/skills/make-verify/scripts/redact-evidence.py` (shipped in the plugin, so they run in any repo); `core/skills/make-verify/references/` holding pstack's MIT `LICENSE` and an adapted feature-map example, credited in the skill
 - [core/skills/build-from-spec/SKILL.md](../../core/skills/build-from-spec/SKILL.md): section 3 (Verify for real) and section 5 (Evidence, REST PR actions, `Merge: squash`)
@@ -181,11 +212,12 @@ No step pushes on its own: the pair goes up with the push the user already appro
 - Rollback: revert the Verify for real change. Generated verify skills stay harmless (they're plain skills). Evidence lives only in PR history, so there is nothing to delete. A repo made squash-only can be switched back in its GitHub settings.
 
 ## 8. Proposed slicing
-0. **Cloud spike** (a run with Yousuf, not a spec; before write-spec). In a cloud session on `playground-app`: record `git remote -v`; confirm `gh pr list` fails and `gh api repos/<owner>/<repo>/pulls` works; push a branch with one evidence pair, open a PR through REST, and Yousuf opens it in the GitHub mobile app. Record the results in this design's section 3.0 and 3.4, then close the PR. Depends on: none.
+0. **Cloud spike** (a run with Yousuf, not a spec; before write-spec; needed only for the `laptop+cloud` personal profile, and the work profile does not wait for it). In a cloud session on `playground-app`: record `git remote -v`; confirm `gh pr list` fails and `gh api repos/<owner>/<repo>/pulls` works; push a branch with one evidence pair, open a PR through REST, and Yousuf opens it in the GitHub mobile app. Record the results in this design's section 3.0 and 3.4, then close the PR. Depends on: none.
 1. **make-verify for web UI**, the sample app (web page), `check-verify-skill.py`, `redact-evidence.py` and their tests, the evidence pair, and Seam 3. Depends on: 0.
 2. **Service/API surface** in make-verify and the sample app's API. Depends on: 1.
 3. **build-from-spec Verify for real integration**, the lock, the fixture specs and Seam 4, plus orchestrate-build's squash merge through REST. Depends on: 1, 2.
 4. **Acceptance run** on `playground-app` in a cloud session from the phone. A run, not a spec; findings feed `retro`. Depends on: 1–3.
 
 ## 9. Open questions
-None. Slice 0 confirms the facts marked *(spike)*, and both rendering outcomes are defined in 3.4.
+1. **Should a later version open GitLab merge requests** (through `glab` or the GitLab API) instead of leaving them to the user? Not needed for v1; decide after the first work-repo use.
+2. Slice 0 confirms the facts marked *(spike)*, and both rendering outcomes are defined in 3.4.
