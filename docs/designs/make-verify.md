@@ -56,7 +56,8 @@ Input: a repo checkout, in Claude Code (local or cloud). Output: a PR in that re
 **Dry-run detection.** An env var doesn't persist across shell calls, so a dry run is detected from the repo: when `origin` is a local path or a `file://` URL, make-verify and build-from-spec treat the run as a dry run. Step 1 then uses `test/test` as owner and repo and skips the host checks and `gh api` calls, and step 9 writes the PR body to `.git/make-verify-pr.md` instead of opening a PR (the same as the GitLab behaviour in 3.7). Only the dry runs in section 6 have such an `origin`.
 
 ### 3.2 The verify skill (what make-verify writes)
-`.claude/skills/verify-<app>/SKILL.md`. Frontmatter: `name: verify-<app>`, and a description naming the app, its surfaces and "use to launch, drive and prove behaviour", so Claude Code's built-in `run` skill also finds it. Below the H1, three required lines:
+`.claude/skills/verify-<app>/SKILL.md`. Frontmatter: `name: verify-<app>`, and a description naming the app, its surfaces and "use to launch, drive and prove behaviour", so Claude Code's built-in `run` skill also finds it. Below the H1, four required lines:
+- `Surface: web`, `Surface: service` or `Surface: web+service`
 - `Covers: <glob>, <glob>`: repo-root-relative globs, including the paths of any workspace packages the app depends on, matched with Python `fnmatch.fnmatch` against repo-relative paths (so `*` also crosses folders: `apps/web/*` covers everything under `apps/web/`)
 - `Parallel runs: yes` or `Parallel runs: no (<reason>)`
 - `Proven in: cloud` or `Proven in: laptop (cloud setup unproven)`
@@ -184,7 +185,7 @@ evidence: local | pr-commit
 - **New mechanisms and why:** the evidence commit pair (cloud sandboxes are wiped and `gh` can't attach images to a PR body); the structural checker (the generator's output is agent-written text, so a script is the only repeatable test of its shape); the redaction script (an agent applying a rule by hand is not a backstop); the verify lock (orchestrate-build runs builders side by side on one machine).
 
 ## 5. Success criteria
-- On the sample app, with a local bare repo as `origin`, make-verify produces a verify skill that passes `check-verify-skill.py`, an evidence commit pair on `chore/verify-sample-web`, and a PR body file whose image links use that pair's SHA.
+- On the sample app, with a local bare repo as `origin`, make-verify produces a verify skill that passes `check-verify-skill.py`, local evidence in `.verify-evidence/`, and a PR body file. (After slice 022, also an evidence commit pair whose SHA the image links use.)
 - In slice 0, on `playground-app` (private), evidence images from a REST-opened PR render in the GitHub mobile app, or the text-and-links fallback is chosen and recorded.
 - On `playground-app`, in a cloud session started from the phone, make-verify lands a verify skill PR with `Proven in: cloud`, and the next build-from-spec run uses it, with evidence visible in the PR on the phone, and the PR squash-merged.
 - A build in a repo with no verify skill behaves as today, plus one Noticed line.
@@ -213,11 +214,13 @@ evidence: local | pr-commit
 - Rollback: revert the Verify for real change. Generated verify skills stay harmless (they're plain skills). Evidence lives only in PR history, so there is nothing to delete. A repo made squash-only can be switched back in its GitHub settings.
 
 ## 8. Proposed slicing
-0. **Cloud spike** (a run with Yousuf, not a spec; before write-spec; needed only for the `laptop+cloud` personal profile, and the work profile does not wait for it). In a cloud session on `playground-app`: record `git remote -v`; confirm `gh pr list` fails and `gh api repos/<owner>/<repo>/pulls` works; push a branch with one evidence pair, open a PR through REST, and Yousuf opens it in the GitHub mobile app. Record the results in this design's section 3.0 and 3.4, then close the PR. Depends on: none.
-1. **make-verify for web UI**, the sample app (web page), `check-verify-skill.py`, `redact-evidence.py` and their tests, the evidence pair, and Seam 3. Depends on: 0.
-2. **Service/API surface** in make-verify and the sample app's API. Depends on: 1.
-3. **build-from-spec Verify for real integration**, the lock, the fixture specs and Seam 4, plus orchestrate-build's squash merge through REST. Depends on: 1, 2.
-4. **Acceptance run** on `playground-app` in a cloud session from the phone. A run, not a spec; findings feed `retro`. Depends on: 1–3.
+The work profile (laptop, local evidence) needs no cloud facts, so the laptop path is built first and the personal cloud path is split out.
+0. **Cloud spike** (a run with Yousuf, not a spec; only for the personal `laptop+cloud` path). In a cloud session on `playground-app`: record `git remote -v`; confirm `gh pr list` fails and `gh api repos/<owner>/<repo>/pulls` works; name the cloud-session signal; confirm the squash-only settings change works through the proxy; check whether glue-core loads and its script paths resolve; push a branch with one evidence pair, open a PR through REST, and open it in the GitHub mobile app. Record the results in 3.0 and 3.4, settle the deferred round 3 items (review log), then close the PR. Depends on: none.
+1. **019 make-verify for web UI at the laptop:** the sample app (web page), `check-verify-skill.py`, `redact-evidence.py` and their tests, the profile `## Git` and `## Verify` reading, local evidence, the GitLab behaviour, and Seam 3 without the evidence pair. Depends on: none.
+2. **020 Service/API surface** in make-verify and the sample app's API. Depends on: 019.
+3. **021 build-from-spec Verify for real integration at the laptop:** the lock, the regression pass, failure handling, `check-verify-skill.py --match`, the fixture specs and Seam 4. Depends on: 019, 020.
+4. **022 Personal cloud path:** the evidence commit pair, REST PR actions, the squash-only offer, `Merge: squash`, orchestrate-build's REST squash merge, and `Proven in: cloud`. Not written until slice 0 has run, because it depends on what the cloud allows. Depends on: 0, 019 to 021.
+5. **Acceptance run:** at the laptop on a real work repo (after 021), and in a cloud session from the phone on `playground-app` (after 022). Runs, not specs; findings feed `retro`.
 
 ## 9. Open questions
 1. **Should a later version open GitLab merge requests** (through `glab` or the GitLab API) instead of leaving them to the user? Not needed for v1; decide after the first work-repo use.
