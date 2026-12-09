@@ -138,7 +138,11 @@
 - journal, people, retro, writing, owl, sign-off and me point to the Notes rule; the work profile is unchanged
 - The personal session-start hook prints only the profile; `check-names.sh` also catches the Notion notes IDs in `core/`
 
+## glue-core 0.4.1 (2026-12-09)
+- ui-design: new `standards.md` beside the skill with dated default numbers (targets, text, contrast, focus), rules with evidence and the sources to fetch; every rule carries a label (standard, convention, research, opinion)
+- ui-design: new step 2b, a standards check before directions are drawn; rules cite their strength and WCAG level; real size defaults replace "sensible"; a build-or-borrow rule (hand-built, native, headless) per component; dark mode follows the device and sets `color-scheme`; the check catches outline main buttons, missing loading states and patterns the research is against; tokens default to the Design Tokens 2025.10 format
+- review-design: the accessibility lens adds WCAG 2.2 focus-not-obscured and dragging, reads `standards.md`, and never blocks on AAA, conventions or opinions; quick-design keeps 44px targets and 16px inputs in rough concepts
+
 ## glue-core 0.4.2 (2026-12-09)
-- 0.4.1 is the ui-design standards change (PR #67)
 - Spec 023: new `open-pr` skill. It names the branch `<prefix>/<summary>` (`feat/`, `fix/`, `hotfix/`, `docs/`, `chore/`) from the request, starting with the spec number when there is one, pushes it and opens the PR to main. It never pushes to main and never merges
 - orchestrate-build and build-from-spec name builder branches `feat/<NN>-<slug>` or `fix/<NN>-<slug>` in place of `build/<NN>-<slug>`
