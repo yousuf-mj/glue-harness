@@ -131,3 +131,9 @@
 - The switch is text inside the Keep warm button, so clicking the switch toggles too
 - New "Cold in Xm" countdown from the app's cache expiry
 - Keep warm times pings from the reported cache lifetime (1 hour on a subscription, 5 minutes on API credits), not a fixed 5 minutes
+
+## glue-core 0.4.0, glue-personal 0.3.0 (2026-12-09)
+- Spec 022: on the personal profile, standing rules, inbox, journal, learnings and people live in a private Notion page (`notes: notion` and five `notes.*` keys), so skills can write them from the phone
+- add-to-glue: new Notes rule. Every Notion write is read back and answered with its link; when Notion is down the line parks on the board inbox and moves over on the next write
+- journal, people, retro, writing, owl, sign-off and me point to the Notes rule; the work profile is unchanged
+- The personal session-start hook prints only the profile; `check-names.sh` also catches the Notion notes IDs in `core/`
