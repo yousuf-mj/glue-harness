@@ -1,7 +1,7 @@
 # 022: Glue notes live in Notion (personal profile)
 
 Glue ticket: glue-022-glue-on-notion
-Status: approved
+Status: in-progress
 Approved: 2026-12-09 (owner, in chat)
 Route: feature (owner overruled the route rule on people profiles, 9 Dec 2026)
 Estimate: 60 minutes of agent time from approval to merged PR (estimate)
