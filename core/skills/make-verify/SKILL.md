@@ -25,7 +25,7 @@ Scripts live in this skill's `scripts/`: `parse-origin.py`, `check-verify-skill.
 If several folders each have a `package.json` with a `dev` or `start` script, or the root `package.json` lists `workspaces`, ask #22 (fill the list with the app folder paths, in backticks). With no choice, print #23 and generate nothing. `[app]` is the root `package.json` `name` without `@scope/` (or the repo folder name) for one app, or the chosen folder's name for several. Always kebab case.
 
 ## 3. Existing skill
-If `.claude/skills/verify-[app]/` exists and the call has no `refresh`, print #5 and stop. With `refresh`: rerun steps 4 to 6 to rewrite every section of `SKILL.md`, keep the feature files, drive every feature file in step 8 (fix a failing feature if the cause is a stale selector or command, otherwise report it), then continue at step 9 on branch `chore/verify-[app]-refresh`.
+If `.claude/skills/verify-[app]/` exists and the call has no `refresh`, print #5 and stop. With `refresh` (cut the new branch from the current branch): rerun steps 4 to 6 to rewrite every section of `SKILL.md`, keep the feature files, drive every feature file in step 8 (fix a failing feature if the cause is a stale selector or command, otherwise report it), then continue at step 9 on branch `chore/verify-[app]-refresh`.
 
 ## 4. Read the repo
 Read package scripts, Makefile, README, docker-compose, any Playwright or test setup, routes and seed files. Decide: surface, `Covers` globs, run command, port, env var names, seed data, dependencies, how to drive, and whether two instances can run side by side. Ask only what the repo cannot show, in one round.
@@ -66,7 +66,7 @@ In a fresh shell follow the new skill's own steps once: Launch (clears `.verify-
 - On a yes, push. If refused, retry once; if still refused, print #28 and stop.
 - GitHub host, not a dry run: open the PR with REST only, never `gh pr`:
   `gh api -X POST repos/[owner]/[repo]/pulls -f title="$(head -n 1 .git/make-verify-pr.md)" -f head=chore/verify-[app] -f base=[default_branch] -F body="$(tail -n +3 .git/make-verify-pr.md)"`
-- Any other host, or a dry run: open nothing and print #10.
+- Any other host, or a dry run: open nothing and print #10 in the output right after the push.
 - Profile `evidence: pr-commit`: carry on as `local` and print #18 once, in the final report.
 
 Credits and licence for the adapted method: `references/CREDITS.md`, `references/LICENSE-pstack`.
