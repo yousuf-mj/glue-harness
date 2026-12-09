@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests for spec 009 (profile session-start hooks, folder template). Run: bash scripts/test_profile-hooks.sh
+# Tests for specs 009 and 022 (profile session-start hooks, folder template, notes keys). Run: bash scripts/test_profile-hooks.sh
 set -u
 root="$(cd "$(dirname "$0")/.." && pwd)"
 fails=0
@@ -13,27 +13,37 @@ for p in personal work; do
   run(){ HOME="$1" CLAUDE_PLUGIN_ROOT="$dir" bash -c "$cmd"; }
   profile="$(cat "$dir/skills/profile-$p/SKILL.md")"
 
-  # T1 -> AC-09.2, AC-09.4: folder missing
-  h="$(mktemp -d)"
-  out="$(run "$h")"
-  check "T1 $p prints profile then missing-folder message" "$out" "$profile
+  # AC-22.3: the personal hook prints only the profile, whatever is in ~/glue.
+  # The work hook is unchanged (AC-09.2 to AC-09.4).
+  if [ "$p" = personal ]; then
+    want_missing="$profile"; want_norules="$profile"; want_rules="$profile"
+  else
+    want_missing="$profile
 $missing"
-  check "T1 $p hook writes nothing" "$(ls -A "$h")" ""
-
-  # T2 -> AC-09.3, AC-09.4: folder without standing rules
-  mkdir "$h/glue"
-  out="$(run "$h")"
-  check "T2 $p prints profile then standing-rules message" "$out" "$profile
+    want_norules="$profile
 $norules"
-  check "T2 $p hook writes nothing" "$(ls -A "$h/glue")" ""
-
-  # Folder present: profile and rules, as today
-  printf '# Standing rules\n\n- UK spelling\n' > "$h/glue/standing-rules.md"
-  out="$(run "$h")"
-  check "$p folder present prints profile and rules" "$out" "$profile
+    want_rules="$profile
 # Standing rules
 
 - UK spelling"
+  fi
+
+  # T1 -> AC-09.2, AC-09.4, AC-22.3: folder missing
+  h="$(mktemp -d)"
+  out="$(run "$h")"
+  check "T1 $p output with the folder missing" "$out" "$want_missing"
+  check "T1 $p hook writes nothing" "$(ls -A "$h")" ""
+
+  # T2 -> AC-09.3, AC-09.4, AC-22.3: folder without standing rules
+  mkdir "$h/glue"
+  out="$(run "$h")"
+  check "T2 $p output with no standing rules" "$out" "$want_norules"
+  check "T2 $p hook writes nothing" "$(ls -A "$h/glue")" ""
+
+  # Folder present with rules (AC-22.3 for personal)
+  printf '# Standing rules\n\n- UK spelling\n' > "$h/glue/standing-rules.md"
+  out="$(run "$h")"
+  check "$p output with the folder and rules present" "$out" "$want_rules"
   rm -rf "$h"
 done
 
@@ -49,5 +59,11 @@ check "T3 standing rules title and spelling" "$(head -1 "$t/standing-rules.md"):
 w="$root/profiles/work/skills/profile-work/SKILL.md"
 glue="$(sed -n '/^## Glue$/,/^## /p' "$w" | grep -E '^(board|folder|repos|missed-updates|missed-updates\.url):' | tr '\n' '|')"
 check "T4 work ## Glue keys" "$glue" "board: none|folder: ~/glue/|repos:|missed-updates: collection://4294a75a-2adc-8142-9701-000bfe9fc089|missed-updates.url: https://app.notion.com/p/4294a75a2adc8117a209d24eb5afa4ef|"
+
+# T5 -> AC-22.2: personal notes live in Notion; the work profile has no notes key
+pp="$root/profiles/personal/skills/profile-personal/SKILL.md"
+glue="$(sed -n '/^## Glue$/,/^## /p' "$pp" | grep -E '^[a-z.-]+:' | tr '\n' '|')"
+check "T5 personal ## Glue keys" "$glue" "board: 74ef3f29-ee4e-4a18-9987-c80792cc1b88|board.url: https://claude.ai/artifact/FSVjt7tWMt8kusiq46Kv7y|folder: ~/glue/ (telemetry and backups only)|repos: yousuf-mj/playground-app, yousuf-mj/glue-harness|missed-updates: collection://41c69e9e-1be4-81b6-bb7a-000b29671d6d|missed-updates.url: https://app.notion.com/p/41c69e9e1be48178a0ecdcb040bbda1b|notes: notion|notes.rules: https://app.notion.com/p/43169e9e1be48159b141c2242d04ffea|notes.inbox: collection://43169e9e-1be4-8150-ab9c-000be8005b30|notes.journal: collection://43169e9e-1be4-81ea-859f-000bbad19f44|notes.learnings: collection://43169e9e-1be4-8166-8e06-000b9e6619e3|notes.people: collection://43169e9e-1be4-8135-ae19-000b8243ca8a|"
+check "T5 work has no notes key" "$(sed -n '/^## Glue$/,/^## /p' "$w" | grep -cE '^notes')" "0"
 
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

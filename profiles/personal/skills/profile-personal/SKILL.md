@@ -6,10 +6,16 @@ description: Personal profile for Glue. Says where Glue lives, where docs are pu
 ## Glue
 board: 74ef3f29-ee4e-4a18-9987-c80792cc1b88
 board.url: https://claude.ai/artifact/FSVjt7tWMt8kusiq46Kv7y
-folder: ~/glue/
+folder: ~/glue/ (telemetry and backups only)
 repos: yousuf-mj/playground-app, yousuf-mj/glue-harness
 missed-updates: collection://41c69e9e-1be4-81b6-bb7a-000b29671d6d
 missed-updates.url: https://app.notion.com/p/41c69e9e1be48178a0ecdcb040bbda1b
+notes: notion
+notes.rules: https://app.notion.com/p/43169e9e1be48159b141c2242d04ffea
+notes.inbox: collection://43169e9e-1be4-8150-ab9c-000be8005b30
+notes.journal: collection://43169e9e-1be4-81ea-859f-000bbad19f44
+notes.learnings: collection://43169e9e-1be4-8166-8e06-000b9e6619e3
+notes.people: collection://43169e9e-1be4-8135-ae19-000b8243ca8a
 
 ## Publish
 Repo docs and the claude.ai Project
@@ -26,7 +32,7 @@ evidence: pr-commit
 me, plus my partner for the product calls `sign-off` names
 
 ## Extra rules
-~/glue/standing-rules.md
+The Notion page `notes.rules`
 
 ## Connectors
 suite: Google + Notion Calendar
@@ -38,4 +44,4 @@ mail.search: Gmail search_threads
 mail.draft: Gmail create_draft
 
 ## Standing rules
-Before the first step, read `~/glue/standing-rules.md` and apply every rule. If the folder is not reachable, request access to `~/glue` once, before the first step, with the reason "log telemetry, corrections and journal entries". If I decline or the request fails, say so in one line, carry on without recording, and don't ask again in that chat.
+Before the first step, fetch the Notion page `notes.rules` and apply every rule. Load the Notion tools by keyword, as `add-to-glue`'s Notes rule says. If the fetch fails, say `Standing rules not read: <error>` once and carry on.
