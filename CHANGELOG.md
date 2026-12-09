@@ -132,6 +132,10 @@
 - New "Cold in Xm" countdown from the app's cache expiry
 - Keep warm times pings from the reported cache lifetime (1 hour on a subscription, 5 minutes on API credits), not a fixed 5 minutes
 
+## glue-core 0.4.2 (2026-12-09)
+- Spec 023: new `open-pr` skill. It names the branch `<prefix>/<summary>` (`feat/`, `fix/`, `hotfix/`, `docs/`, `chore/`) from the request, starting with the spec number when there is one, pushes it and opens the PR to main. It never pushes to main and never merges
+- orchestrate-build and build-from-spec name builder branches `feat/<NN>-<slug>` or `fix/<NN>-<slug>` in place of `build/<NN>-<slug>`
+
 ## glue-core 0.4.0, glue-personal 0.3.0 (2026-12-09)
 - Spec 022: on the personal profile, standing rules, inbox, journal, learnings and people live in a private Notion page (`notes: notion` and five `notes.*` keys), so skills can write them from the phone
 - add-to-glue: new Notes rule. Every Notion write is read back and answered with its link; when Notion is down the line parks on the board inbox and moves over on the next write

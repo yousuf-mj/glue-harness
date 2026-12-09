@@ -1,7 +1,7 @@
 # 023: open-pr skill names the branch and opens the PR
 
 Glue ticket: glue-023-open-pr
-Status: approved
+Status: in-progress
 Approved: 2026-12-09 (owner, in chat)
 Route: feature
 Estimate: 45 minutes of agent time from approval to merged PR (estimate)

@@ -6,4 +6,4 @@
 
 | ID | Title | Status | Depends on | Ships in |
 |---|---|---|---|---|
-| [023](023-open-pr.md) | open-pr skill names the branch and opens the PR | approved | none | glue-core next patch |
+| [023](023-open-pr.md) | open-pr skill names the branch and opens the PR | in-progress | none | glue-core next patch |
