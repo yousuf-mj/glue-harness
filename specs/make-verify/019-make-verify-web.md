@@ -1,6 +1,6 @@
 # 019 · make-verify: verify skills for web UI apps, at the laptop
 
-Status: draft
+Status: approved
 Route: feature
 Estimate: 4 h agent time, approval to merged PR (estimate)
 Depends on: none
@@ -12,7 +12,7 @@ Design: [docs/designs/make-verify.md](../../docs/designs/make-verify.md) (sectio
 - It works at the laptop, on GitHub and other hosts, and keeps evidence on the laptop.
 - Three scripts make the result testable and safe to show: a structure checker, a redaction script and an `origin` parser.
 - Nothing uses the verify skill yet (slice 021). Services and cloud evidence come later (020, 022).
-- Status: Waiting for your sign-off.
+- Status: Signed off 2026-12-09 (by you).
 
 ## Scope
 A new skill, `make-verify`, that writes `.claude/skills/verify-<app>/` for a web UI app and lands it as a branch, plus the checker, the redaction script, the `origin` parser, a sample web app for tests, and the profile `## Git` and `## Verify` reading.
@@ -192,4 +192,4 @@ Changed: `README.md` (skill list and count), `CHANGELOG.md`, `core/.claude-plugi
 - Wording rows #1, #2, #5 to #10, #17 to #28 chosen by tier rules (decided for you).
 
 ## Your actions
-- [ ] Approve the spec, or say what to change (blocks build)
+Nothing to action. Approved 2026-12-09 (by you), so build-from-spec can build it.
