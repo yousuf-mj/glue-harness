@@ -1,0 +1,141 @@
+#!/usr/bin/env bash
+# Tests for spec 019 (check-verify-skill.py, AC-19.7, AC-19.8). Run: bash scripts/test_check-verify-skill.sh
+set -u
+root="$(cd "$(dirname "$0")/.." && pwd)"
+c="$root/core/skills/make-verify/scripts/check-verify-skill.py"
+good="$root/tests/fixtures/verify-skills/good/verify-demo"
+fails=0
+check(){ if [ "$2" = "$3" ]; then echo "ok   - $1"; else echo "FAIL - $1 (want [$3] got [$2])"; fails=$((fails+1)); fi; }
+t="$(mktemp -d)"; trap 'rm -rf "$t"' EXIT
+n=0
+# fresh copy of the good skill in its own folder; prints the path
+fresh(){ local w; w="$(mktemp -d "$t/w.XXXXXX")"; cp -R "$good" "$w/verify-demo"; echo "$w/verify-demo"; }
+run(){ python3 "$c" "$@" 2>&1; echo "rc=$?"; }
+# problems with the temp prefix removed
+norm(){ sed "s|$t/w\.[A-Za-z0-9]*/||g"; }
+
+d="$(fresh)"
+check "T2 good skill is ok" "$(run --skip-glob-check "$d")" "check-verify-skill: ok
+rc=0"
+check "T2 missing folder exits 2" "$(run "$t/nope")" "check-verify-skill: cannot read $t/nope
+rc=2"
+
+# name does not match folder
+d="$(fresh)"; w="$(dirname "$d")"; mv "$d" "$w/verify-other"
+check "T2 name does not match folder" "$(run --skip-glob-check "$w/verify-other" | norm)" "verify-other/SKILL.md:2: name does not match folder
+rc=1"
+
+# frontmatter parity with check-frontmatter.py (problem text after 'file:line: ')
+fm(){ # $1 = description line, or "-" for none
+  d="$(fresh)"
+  python3 - "$d/SKILL.md" "$1" <<'PY'
+import sys,re
+p,desc=sys.argv[1:3]
+t=open(p).read()
+body=t.split("---\n",2)[2]
+head="---\nname: verify-demo\n"+("" if desc=="-" else "description: %s\n"%desc)+"---\n"
+open(p,"w").write(head+body)
+PY
+  echo "$d"
+}
+for desc in 'Does a thing: well.' '"Use on add <name>."' '-' "'unclosed"; do
+  d="$(fm "$desc")"
+  mine="$(python3 "$c" --skip-glob-check "$d" | head -1 | sed 's/^[^:]*:[0-9]*: //')"
+  theirs="$(cd "$(dirname "$d")" && python3 "$root/scripts/check-frontmatter.py" verify-demo | head -1 | sed 's/^[^:]*:[0-9]*: //')"
+  check "T2 frontmatter parity: $desc" "$mine" "$theirs"
+done
+
+# header lines
+d="$(fresh)"; grep -v '^Surface: web$' "$d/SKILL.md" > "$d/x" && mv "$d/x" "$d/SKILL.md"
+check "T2 missing Surface line" "$(run --skip-glob-check "$d" | norm)" "verify-demo/SKILL.md:6: missing or malformed line: Surface
+rc=1"
+d="$(fresh)"; sed -i.bak 's/^Parallel runs: no (.*$/Parallel runs: maybe/' "$d/SKILL.md"; rm "$d/SKILL.md.bak"
+check "T2 malformed Parallel runs" "$(run --skip-glob-check "$d" | norm)" "verify-demo/SKILL.md:10: missing or malformed line: Parallel runs
+rc=1"
+d="$(fresh)"; sed -i.bak 's/^Covers: .*$/Covers:/' "$d/SKILL.md"; rm "$d/SKILL.md.bak"
+check "T2 empty Covers" "$(run --skip-glob-check "$d" | norm)" "verify-demo/SKILL.md:9: missing or malformed line: Covers
+rc=1"
+
+# glob check, inside a git repo
+r="$t/repo"; mkdir -p "$r/.claude/skills"; git -C "$r" init -q; : > "$r/server.js"; mkdir "$r/lib"; : > "$r/lib/a.js"
+cp -R "$good" "$r/.claude/skills/verify-demo"
+sed -i.bak 's/^Covers: .*$/Covers: *.js, nothing\/*.md, lib\/*/' "$r/.claude/skills/verify-demo/SKILL.md"; rm "$r/.claude/skills/verify-demo/SKILL.md.bak"
+git -C "$r" add -A && git -C "$r" -c user.name=t -c user.email=t@t commit -qm init
+check "T2 glob that matches nothing" "$(run "$r/.claude/skills/verify-demo" | sed "s|$r/||")" ".claude/skills/verify-demo/SKILL.md:9: glob matches no tracked file: nothing/*.md
+rc=1"
+check "T2 --skip-glob-check skips it" "$(run --skip-glob-check "$r/.claude/skills/verify-demo")" "check-verify-skill: ok
+rc=0"
+sed -i.bak 's/^Covers: .*$/Covers: lib\/*, **\/a.js/' "$r/.claude/skills/verify-demo/SKILL.md"; rm "$r/.claude/skills/verify-demo/SKILL.md.bak"
+check "T2 star crosses folders" "$(run "$r/.claude/skills/verify-demo")" "check-verify-skill: ok
+rc=0"
+
+# missing and misordered sections
+d="$(fresh)"; grep -v '^## Doctor$' "$d/SKILL.md" > "$d/x" && mv "$d/x" "$d/SKILL.md"
+check "T2 missing section" "$(run --skip-glob-check "$d" | norm)" "verify-demo/SKILL.md:1: missing section: ## Doctor
+rc=1"
+d="$(fresh)"; sed -i.bak 's/^## Cleanup$/## Tidy/' "$d/SKILL.md"; rm "$d/SKILL.md.bak"
+check "T2 renamed section" "$(run --skip-glob-check "$d" | norm)" "verify-demo/SKILL.md:1: missing section: ## Cleanup
+rc=1"
+d="$(fresh)"; python3 - "$d/SKILL.md" <<'PY'
+import sys,re
+p=sys.argv[1]; t=open(p).read()
+a=t.index("## Launch"); b=t.index("## Cloud setup")
+launch=t[a:b]; t=t[:a]+t[b:]
+i=t.index("## Doctor"); t=t[:i]+launch+t[i:]
+open(p,"w").write(t)
+PY
+check "T2 out-of-order section" "$(run --skip-glob-check "$d" | norm)" "verify-demo/SKILL.md:1: missing section: ## Cloud setup
+rc=1"
+
+# scripts
+d="$(fresh)"; chmod -x "$d/scripts/redact-evidence.py"
+check "T2 script not executable" "$(run --skip-glob-check "$d" | norm)" "verify-demo/scripts/redact-evidence.py:1: script missing or not executable: scripts/redact-evidence.py
+rc=1"
+d="$(fresh)"; rm "$d/scripts/redact-evidence.py"
+check "T2 script missing" "$(run --skip-glob-check "$d" | norm)" "verify-demo/scripts/redact-evidence.py:1: script missing or not executable: scripts/redact-evidence.py
+rc=1"
+d="$(fresh)"; printf '#!/bin/sh\n' > "$d/scripts/other.sh"
+check "T2 another script not executable" "$(run --skip-glob-check "$d" | norm)" "verify-demo/scripts/other.sh:1: script missing or not executable: scripts/other.sh
+rc=1"
+
+# feature files
+d="$(fresh)"; grep -v '^## Gotchas$' "$d/features/basket.md" > "$d/x" && mv "$d/x" "$d/features/basket.md"
+check "T2 feature file missing an H2" "$(run --skip-glob-check "$d" | norm)" "verify-demo/features/basket.md:1: feature file problem: features/basket.md
+rc=1"
+d="$(fresh)"; cp "$d/features/basket.md" "$d/features/orphan.md"
+check "T2 feature file not in index" "$(run --skip-glob-check "$d" | norm)" "verify-demo/features/orphan.md:1: feature file problem: features/orphan.md
+rc=1"
+d="$(fresh)"; printf -- '- [ghost](ghost.md): not there\n' >> "$d/features/README.md"
+check "T2 index lists a missing file" "$(run --skip-glob-check "$d" | norm)" "verify-demo/features/README.md:1: feature file problem: features/ghost.md
+rc=1"
+d="$(fresh)"; mv "$d/features/basket.md" "$d/features/Bad_Name.md"
+check "T2 bad feature id" "$(run --skip-glob-check "$d" | norm | grep Bad_Name)" "verify-demo/features/Bad_Name.md:1: feature file problem: features/Bad_Name.md"
+
+# placeholders
+d="$(fresh)"; printf '\nOpen http://localhost:<port> to see it.\n' >> "$d/SKILL.md"
+check "T2 angle placeholder in prose" "$(run --skip-glob-check "$d" | norm)" "verify-demo/SKILL.md:51: placeholder: <port>
+rc=1"
+d="$(fresh)"; printf '\nTODO write this.\n' >> "$d/features/basket.md"
+check "T2 TODO" "$(run --skip-glob-check "$d" | norm)" "verify-demo/features/basket.md:22: placeholder: TODO
+rc=1"
+d="$(fresh)"; printf '\n```\nTBD here\n```\n' >> "$d/SKILL.md"
+check "T2 TBD inside a code block" "$(run --skip-glob-check "$d" | norm | sed 's/:[0-9]*:/:N:/')" "verify-demo/SKILL.md:N: placeholder: TBD
+rc=1"
+d="$(fresh)"; printf '\nTODOS and a <b> in `<b>` are different.\n' >> "$d/SKILL.md"
+check "T2 TODOS is not TODO; code span allowed; bare tag rejected" "$(run --skip-glob-check "$d" | norm | sed 's/:[0-9]*:/:N:/')" "verify-demo/SKILL.md:N: placeholder: <b>
+rc=1"
+
+# 100-file skill folder under 2 seconds
+d="$(fresh)"
+for i in $(seq 1 100); do
+  printf -- '- [f%03d](f%03d.md): feature %s\n' "$i" "$i" "$i" >> "$d/features/README.md"
+  sed 's/^# Basket/# F/' "$d/features/basket.md" > "$d/features/f$(printf %03d "$i").md"
+done
+s=$(python3 -c 'import time; print(time.time())')
+out="$(run --skip-glob-check "$d")"
+e=$(python3 -c 'import time; print(time.time())')
+check "T2 100 features still ok" "$out" "check-verify-skill: ok
+rc=0"
+check "T2 100 files under 2 s" "$(python3 -c "print('fast' if $e-$s < 2 else 'slow')")" "fast"
+
+[ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }
