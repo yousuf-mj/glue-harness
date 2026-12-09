@@ -6,7 +6,7 @@ description: "Private profiles of the people the user works with: one file per p
 # 🤝 People
 
 ## 0. Before anything
-Load the `me` skill and the active `profile-<name>` skill. The profile's `## Glue` section names the Glue folder in `folder:`. Set `G` to it, and `P` to the folder holding this skill's scripts:
+Load the `me` skill and the active `profile-<name>` skill. **With `notes: notion` in its `## Glue`,** follow `add-to-glue`'s Notes rule in place of the folder, `$P` and script steps in this skill: each person is a People page, `create.sh` becomes creating that page and `feed.sh` becomes the rule's `meet` matching. Sections 1 to 4 and the data rule apply unchanged, and every reply after a write ends in the page link. Otherwise: The profile's `## Glue` section names the Glue folder in `folder:`. Set `G` to it, and `P` to the folder holding this skill's scripts:
 - **Claude Code:** `P` is this skill's base directory.
 - **Claude app:** the skill's folder isn't on the user's computer, so the scripts live in Glue. Here `G` is the connected folder, `$HOME/mnt/glue` (never a literal `~`). Start each shell call with this line (after a move it prints nothing), which moves an old `$G/.harness/` to `$G/.glue/` once and sets `D` (on a failed move it keeps `.harness/` for this run), and pass on the one line it prints, if any:
   ```bash

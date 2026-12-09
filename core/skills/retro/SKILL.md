@@ -22,7 +22,7 @@ Pipeline: discover -> ux-design -> ui-design / devex-design -> design review -> 
   - Duplicate spec numbers, and specs renumbered during the round
   - Merged branches that were never deleted
   - Run the repo's spec check script if it has one (such as `npm run specs:check`)
-- Repeated learnings: read `learnings.md` in the Glue folder named by the active profile's `## Glue` (`folder:`). List each line with `count` of 2 or more and no `promoted:`. If the folder can't be reached, the file is missing or no line qualifies, say so in one line and carry on.
+- Repeated learnings: read `learnings.md` in the Glue folder named by the active profile's `## Glue` (`folder:`). List each line with `count` of 2 or more and no `promoted:`. If the folder can't be reached, the file is missing or no line qualifies, say so in one line and carry on. With `notes: notion`, read the Learnings rows instead, as `add-to-glue`'s Notes rule says.
 
 ## 2. Ask the team
 Read the chat history first (re-read earlier turns if it was compacted). Ask one question at a time, each starting from the evidence with your own guess, so the team only confirms or corrects:
@@ -51,7 +51,7 @@ Most important first, at most 8, each one a specific edit:
 
 Show the user the exact proposed edit for each skill file. Apply only what they approve. Skill edits go through the skill save card, not local files, except edits from learnings: those go in the retro PR from section 5.
 
-Never edit a skill from learnings automatically. Apply a learning edit only after the user's explicit yes for that edit. When you apply it, add `| promoted: YYYY-MM-DD` to its learning line. Without a yes, change neither the skill nor the line.
+Never edit a skill from learnings automatically. Apply a learning edit only after the user's explicit yes for that edit. When you apply it, add `| promoted: YYYY-MM-DD` to its learning line (with `notes: notion`, set the row's `Promoted` and its body line, as `add-to-glue`'s Notes rule says). Without a yes, change neither the skill nor the line.
 
 ## 5. Record
 Append a short summary to `docs/retros/<YYYY-MM-DD>-<round>.md`: what went well, gaps, root causes, and the changes applied. Land it on main in one PR, with any approved learning edits.
