@@ -1,6 +1,6 @@
 # make-verify: a verify skill for each repo
 
-Status: draft (review-doc rounds 1 and 2 applied; profile setting added 2026-12-09, round 3 not yet triaged)
+Status: approved 2026-12-09 (review-doc rounds 1 to 3 applied; cloud-only items deferred to slice 0)
 Date: 2026-12-07
 Source: pstack `create-verification-skill` and `maintain-verification-skill` (MIT, Lauren Tan), cloned 2026-12-07; [external skill-pack comparison](../reviews/2026-12-07-external-skill-packs.md). Cloud-session facts from code.claude.com/docs (cloud environments, Claude Code on the web), read 2026-12-07; the ones marked *(spike)* are confirmed in slice 0.
 
