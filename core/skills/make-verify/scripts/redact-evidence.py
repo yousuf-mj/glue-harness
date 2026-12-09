@@ -23,7 +23,7 @@ HEADER = re.compile(r"^(\s*(?:Authorization|Cookie|Set-Cookie|X-Api-Key)\s*:\s*)
 JSON_KV = re.compile(r'("((?:[^"\\]|\\.)*)"\s*:\s*)("(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)')
 URL_PARAM = re.compile(r"([?&])([^=&\s#\"']*)=([^&\s#\"']*)")
 JWT = re.compile(r"eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+")
-BEARER = re.compile(r"(Bearer\s+)([A-Za-z0-9._~+/=-]+)")
+BEARER = re.compile(r"(Bearer\s+)([A-Za-z0-9._~+/=-]+)", re.I)
 
 
 def sensitive(name):
@@ -35,7 +35,7 @@ def sensitive(name):
 
 def sub_header(line):
     m = HEADER.match(line)
-    if not m or m.group(2) == MARK:
+    if not m or m.group(2).strip() == MARK:
         return line
     return m.group(1) + MARK + m.group(3)
 
@@ -103,7 +103,7 @@ def dotenv_values():
                     v = v.strip()
                     if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
                         v = v[1:-1]
-                    vals.setdefault(k.strip(), v)
+                    vals.setdefault(k.strip(), []).append(v)
         except (OSError, UnicodeDecodeError):
             pass
     return vals
@@ -115,7 +115,7 @@ def env_secrets(skill_dir):
     dot = dotenv_values()
     out = set()
     for name in env_names(skill_dir):
-        for v in (os.environ.get(name), dot.get(name)):
+        for v in [os.environ.get(name)] + dot.get(name, []):
             if v and len(v) >= 8 and v != MARK:
                 out.add(v)
     return sorted(out, key=len, reverse=True)
@@ -134,8 +134,9 @@ def files_under(d):
     for root, dirs, names in os.walk(d):
         dirs.sort()
         for n in sorted(names):
-            if not n.lower().endswith(".png"):
-                yield os.path.join(root, n)
+            full = os.path.join(root, n)
+            if not n.lower().endswith(".png") and not os.path.islink(full):
+                yield full
 
 
 def main(argv):
@@ -158,9 +159,9 @@ def main(argv):
     problems = []
     for path in files_under(args[0]):
         try:
-            with open(path, encoding="utf-8", newline="") as f:
+            with open(path, encoding="utf-8", errors="surrogateescape", newline="") as f:
                 lines = f.read().splitlines(keepends=True)
-        except (OSError, UnicodeDecodeError):
+        except OSError:
             continue
         new = []
         for n, line in enumerate(lines, 1):
@@ -175,7 +176,7 @@ def main(argv):
         if check_only:
             continue
         if new != lines:
-            with open(path, "w", encoding="utf-8", newline="") as f:
+            with open(path, "w", encoding="utf-8", errors="surrogateescape", newline="") as f:
                 f.write("".join(new))
         for n, line in enumerate(new, 1):
             for name, fn in rules:

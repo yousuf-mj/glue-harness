@@ -125,6 +125,14 @@ d="$(fresh)"; printf '\nTODOS and a <b> in `<b>` are different.\n' >> "$d/SKILL.
 check "T2 TODOS is not TODO; code span allowed; bare tag rejected" "$(run --skip-glob-check "$d" | norm | sed 's/:[0-9]*:/:N:/')" "verify-demo/SKILL.md:N: placeholder: <b>
 rc=1"
 
+# C1: the make-verify description has no angle brackets and no ': '
+desc="$(sed -n 's/^description: //p' "$root/core/skills/make-verify/SKILL.md" | tr -d '"')"
+check "T2 make-verify description has no ': ', '<' or '>'" "$(printf '%s' "$desc" | grep -c -E ': |<|>')" "0"
+# a non-UTF-8 feature file does not crash the checker
+d="$(fresh)"; printf '# Bad\n\xe9\n' > "$d/features/bin.md"
+out="$(run --skip-glob-check "$d" | norm)"
+check "T2 non-UTF-8 feature file is reported, no traceback" "$(echo "$out" | grep -c Traceback):$(echo "$out" | grep -c 'features/bin.md')" "0:1"
+
 # 100-file skill folder under 2 seconds
 d="$(fresh)"
 for i in $(seq 1 100); do

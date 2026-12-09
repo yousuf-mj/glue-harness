@@ -80,6 +80,30 @@ check "T3 second run is idempotent" "$(echo "$out" | tail -1):$(cat "$t/ev/url.t
 check "T3 missing folder exits 2" "$(run nonexistent)" "redact-evidence: cannot read nonexistent
 rc=2"
 
+# review fixes: undecodable file, .env.local override, symlink, trailing space, lowercase bearer
+mkdir -p "$t/rv/ev" "$t/rv/out"
+cat > "$t/rv/skill.md" <<'MD'
+MD
+mkdir -p "$t/rv/skill"; printf '## Cloud setup\n- `DB_PASSWORD`: db\n' > "$t/rv/skill/SKILL.md"
+printf 'DB_PASSWORD=placeholder-dev\n' > "$t/rv/.env"
+printf 'DB_PASSWORD=real-local-secret\n' > "$t/rv/.env.local"
+printf 'log real-local-secret end\n' > "$t/rv/ev/env.txt"
+printf 'Authorization: Bearer abcdef123456 \xe9\n' > "$t/rv/ev/latin.txt"
+printf 'Cookie: [redacted] \n' > "$t/rv/ev/trail.txt"
+printf 'auth bearer lowercasetok123 x\n' > "$t/rv/ev/lower.txt"
+printf 'Cookie: outsidevalue\n' > "$t/rv/out/outside.txt"; ln -s ../out/outside.txt "$t/rv/ev/link.txt"
+out="$( cd "$t/rv" && python3 "$r" --check-only --skill-dir skill ev 2>&1; echo "rc=$?")"
+check "T3 check-only flags the undecodable file" "$(echo "$out" | grep -c 'latin.txt:1: header')" "1"
+check "T3 check-only flags .env.local override" "$(echo "$out" | grep -c 'env.txt:1: env-value')" "1"
+check "T3 trailing space on a redacted header is clean" "$(echo "$out" | grep -c 'trail.txt')" "0"
+check "T3 lowercase bearer flagged" "$(echo "$out" | grep -c 'lower.txt:1: bearer')" "1"
+out="$( cd "$t/rv" && python3 "$r" --skill-dir skill ev 2>&1; echo "rc=$?")"
+check "T3 rewrite then clean" "$(echo "$out" | tail -1)" "rc=0"
+check "T3 undecodable file rewritten, other bytes kept" "$(python3 -c 'print(open("'"$t"'/rv/ev/latin.txt","rb").read())')" "b'Authorization: [redacted]\\n'"
+check "T3 .env.local value redacted" "$(cat "$t/rv/ev/env.txt")" "log [redacted] end"
+check "T3 symlink target outside DIR untouched" "$(cat "$t/rv/out/outside.txt")" "Cookie: outsidevalue"
+check "T3 leak check on all secrets" "$(cat "$t"/ev/*.txt "$t"/ev/*.json "$t"/ev/*.md | grep -cE 'AAAAheader|setcookie99|sess-777|eyJhbGci|cookievalue1|summarycookie|bearersecret|dotvalue|ENVLONG')" "0"
+
 # 100-file folder under 2 seconds
 mkdir "$t/big"
 for i in $(seq 1 100); do printf 'Authorization: Bearer abc%s\n{"token":"v%s"}\nplain line\n' "$i" "$i" > "$t/big/f$i.txt"; done

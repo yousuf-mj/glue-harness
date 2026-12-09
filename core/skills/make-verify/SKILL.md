@@ -1,6 +1,6 @@
 ---
 name: make-verify
-description: "Write a repo's own verify skill for a web UI app: how to launch it, check it is healthy, drive it and what counts as proof. Use only when asked to make or refresh a verify skill."
+description: "Write a repo's own verify skill for a web UI app, covering how to launch it, check it is healthy, drive it and what counts as proof. Use only when asked to make or refresh a verify skill."
 ---
 
 # Make Verify
@@ -11,10 +11,10 @@ Load `me` and the profile skill first. From the profile read `## Git` (`glue.git
 
 **No shell** (the Claude app): print #21 and stop.
 
-Scripts live in this skill's `scripts/`: `parse-origin.py`, `check-verify-skill.py`, `redact-evidence.py`. All are Python 3.9+, standard library only. Never edit app code.
+Scripts live in this skill's own `scripts/` folder (next to this file, not the app's `scripts/`): `parse-origin.py`, `check-verify-skill.py`, `redact-evidence.py`. All are Python 3.9+, standard library only. Never edit app code.
 
 ## 1. Host and settings
-- Run `git config --get remote.origin.url` (the raw URL) and `python3 scripts/parse-origin.py "[url]"`.
+- Run `git config --get remote.origin.url` (the raw URL) and `python3 [this skill's folder]/scripts/parse-origin.py "[url]"`.
 - Output `[host] [owner] [repo]`: the host decides. If the profile's `code.git` names a different host, print #2 once (not for `dryrun`, which has no host).
 - Host `github.com`: run `gh api repos/[owner]/[repo]` and read `default_branch`. If `gh` is missing or the call fails, print #1 and stop.
 - Any other host: make no `gh` call.
@@ -49,7 +49,7 @@ Use `references/feature-map-example.md` as the shape of a feature file. Write `.
   - **Evidence**: proof standards (real user path, action and resulting state, side effects checked), the file names below, and `scripts/redact-evidence.py --skill-dir .claude/skills/verify-[app] .verify-evidence`.
   - **Cleanup**: stop what this run started (never by process name), remove scratch state, never delete evidence.
   - **Helpers**: each script, executable, with its exact invocation.
-- Copy this skill's `scripts/redact-evidence.py` into the new skill's `scripts/` (executable). Write `scripts/package.json` listing `playwright-core` at one exact version, no range: the newest 1.x on npm now (`npm view playwright-core@1 version`, last line).
+- Copy this skill's own `scripts/redact-evidence.py` into the new skill's `scripts/` (executable). Write `scripts/package.json` listing `playwright-core` at one exact version, no range: the newest 1.x on npm now (`npm view playwright-core@1 version`, last line).
 - Evidence files in `.verify-evidence/` at the repo root: `[feature-id]-[step]-laptop.png` (1280×800), `[feature-id]-[step]-phone.png` (390×844), `[feature-id]-[step]-aria.txt`, `port` (one line: the port used, kept after cleanup) and `summary.md`, a table with header `| feature | step | result | files |`, one row per step, result `pass`, `fail` or `blocked: [reason]`.
 
 ## 7. Write the feature map
@@ -59,10 +59,10 @@ Use `references/feature-map-example.md` as the shape of a feature file. Write `.
 In a fresh shell follow the new skill's own steps once: Launch (clears `.verify-evidence/`), Doctor, drive one mapped feature at 1280×800 and 390×844, save the evidence and `port`, redact, Cleanup. Confirm the evidence files still exist after Cleanup, and run Cleanup after any failed attempt too.
 - Headless browser will not start: print #25 and stop.
 - `redact-evidence.py` exits 1: print #26 and stop.
-- Write `Proven in: laptop (cloud setup unproven)`, then run `python3 scripts/check-verify-skill.py .claude/skills/verify-[app]`. If it still fails after one fix attempt, print #27 and commit nothing.
+- Write `Proven in: laptop (cloud setup unproven)`, then run `python3 [this skill's folder]/scripts/check-verify-skill.py .claude/skills/verify-[app]`. If it still fails after one fix attempt, print #27 and commit nothing.
 
 ## 9. Land it
-- Create branch `chore/verify-[app]` (or `-refresh`). Check `.gitignore` still holds the two entries from step 6. Commit the skill and `.gitignore`. Never commit evidence.
+- Create branch `chore/verify-[app]` (or `-refresh`). Check `.gitignore` still holds the three entries from step 6. Commit the skill and `.gitignore`. Never commit evidence.
 - Write `.git/make-verify-pr.md`: line 1 `Verify skill: [app]` (or `Verify skill refresh: [app]`), line 2 blank, then `## Summary` (one line), `## Evidence` (the table from `summary.md`, after redaction) and `Screenshots are in .verify-evidence/ on the laptop and are not committed.`
 - Ask #9 on a GitHub host, or #20 on any other host or a dry run. Nothing reaches the remote before a yes. On a no, push nothing, keep the commit and the PR text, and print #19.
 - On a yes, push. If refused, retry once; if still refused, print #28 and stop.
