@@ -25,3 +25,18 @@ Still open:
 - Wording table for make-verify's chat messages, Noticed lines and PR text (blocks approval of the specs)
 - Slice 0, the cloud spike (personal profile only; blocks the cloud path, not the laptop path)
 - Whether a later version should open GitLab merge requests itself
+
+### 2026-12-09 · write-spec · approved
+Session: Claude Code session on glue-harness, 2026-12-09
+Decisions:
+- Specs 019, 020 and 021 are approved and ready for build-from-spec, in that order (by you)
+- Laptop path first; the personal cloud path is spec 022, not written until the cloud spike has run (by you)
+- Verify lock goes stale by timestamp, with no PID (by you)
+- Other hosts get the non-GitHub behaviour; build-from-spec detail lives in a reference file; `save-exchange.sh` takes structured arguments (by you)
+- Approved after review rounds 1 and 2; the round 2 fixes were not re-reviewed (by you, chose approval over a third round)
+Corrections: none in this stage
+Wording: rows 1-32 chosen by tier rules (docs/designs/make-verify-wording.md)
+Still open:
+- Spec 022 and slice 0, the cloud spike (personal profile only)
+- Whether a later version should open GitLab merge requests itself
+- Estimate to build: 019 4 h, 020 2 h, 021 4 h (estimates)

@@ -1,6 +1,6 @@
 # 020 · make-verify: service and API apps
 
-Status: draft
+Status: approved
 Route: feature
 Estimate: 2 h agent time, approval to merged PR (estimate)
 Depends on: 019
@@ -11,7 +11,7 @@ Design: [docs/designs/make-verify.md](../../docs/designs/make-verify.md) (sectio
 - After this slice, `make-verify` also handles apps that are an HTTP service or API, and apps with both a web page and an API.
 - The generated verify skill drives the service with exact `curl` calls and saves each request and response as redacted text evidence.
 - The checker enforces the extra structure, and the sample app gets an API to test against.
-- Status: Waiting for your sign-off.
+- Status: Signed off 2026-12-09 (by you).
 
 ## Scope
 Service and both-surface support in make-verify, a helper script for saving request/response evidence, the checker rules for it, and the sample app's API.
@@ -109,4 +109,4 @@ Service and both-surface support in make-verify, a helper script for saving requ
 - The `save-exchange.sh` helper, with structured arguments, keeps the evidence format identical across apps (you, 2026-12-09).
 
 ## Your actions
-- [ ] Approve the spec, or say what to change (blocks build)
+Nothing to action. Approved 2026-12-09 (by you), so build-from-spec can build it.

@@ -1,6 +1,6 @@
 # 021 · build-from-spec uses a repo's verify skill, at the laptop
 
-Status: draft
+Status: approved
 Route: feature
 Estimate: 4 h agent time, approval to merged PR (estimate)
 Depends on: 019, 020
@@ -12,7 +12,7 @@ Design: [docs/designs/make-verify.md](../../docs/designs/make-verify.md) (sectio
 - A repo with no matching verify skill builds as it does today, plus one note suggesting `make-verify`.
 - Two builds on one machine can't start the same app at once: one waits for the other, or stops with `BLOCKED`.
 - Evidence stays on the laptop; the PR carries the redacted summary table.
-- Status: Waiting for your sign-off.
+- Status: Signed off 2026-12-09 (by you).
 
 ## Scope
 Changes to build-from-spec's "Verify for real" step and its PR Evidence line, one rule in orchestrate-build's builder prompt, a `--match` mode in `check-verify-skill.py`, a lock script, and fixture specs with tests that prove it.
@@ -146,4 +146,4 @@ Changes to build-from-spec's "Verify for real" step and its PR Evidence line, on
 - Wording rows #11 to #17, #29, #31 and #32 chosen by tier rules (decided for you).
 
 ## Your actions
-- [ ] Approve the spec, or say what to change (blocks build)
+Nothing to action. Approved 2026-12-09 (by you), so build-from-spec can build it.
