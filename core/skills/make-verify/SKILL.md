@@ -37,7 +37,7 @@ Read package scripts, Makefile, README, docker-compose, any Playwright or test s
 - Port in use: use a free port if the app accepts one, otherwise print #24 and stop. Never stop the holder.
 
 ## 6. Write the skill
-Before any install or `git add`, add `.verify-evidence/` and `.claude/skills/verify-[app]/scripts/node_modules/` to `.gitignore`, so no `git add` can pick up evidence or `node_modules`. The generated skill's scripts also write per-run state outside `.verify-evidence/` (in a temp folder, never in the repo).
+Before any install or `git add`, add `.verify-evidence/` and `.claude/skills/verify-[app]/scripts/node_modules/` to `.gitignore`, so no `git add` can pick up evidence or `node_modules`. Per-run state (the pid and the scratch data dir) goes in a fixed, git-ignored folder such as `.verify-scratch/` (add it to `.gitignore` too), so Cleanup can remove a literal path. Launch starts the server process itself (not through a wrapper like `npm start` that forks), so the saved pid is the one that owns the port, which the Doctor checks.
 
 Use `references/feature-map-example.md` as the shape of a feature file. Write `.claude/skills/verify-[app]/` with real commands and selectors:
 - `SKILL.md`: frontmatter `name: verify-[app]`, a `description` naming the app, its surface and "use to launch, drive and prove behaviour" (no angle brackets, no `: `, so quote it). Below the H1, in this order: `Surface: web`, `Covers: [glob], [glob]` (repo-relative, matched with `fnmatch.fnmatchcase`, so `*` crosses folders, and include workspace packages the app depends on), `Parallel runs: yes` or `Parallel runs: no ([reason])`, `Proven in: laptop (cloud setup unproven)`.
