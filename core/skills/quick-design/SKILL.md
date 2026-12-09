@@ -28,7 +28,7 @@ Say which mode you chose in one line.
 Skip research, briefs, principles, palettes and contrast tables. In pre-work mode, the user can name themes they like or dislike, but don't wait for them to.
 
 ## 3. Make the PNGs
-Build each concept as quick throwaway HTML, then screenshot it to PNG. Use realistic content, not lorem ipsum. Cover phone and desktop in the same image when both are in scope.
+Build each concept as quick throwaway HTML, then screenshot it to PNG. Use realistic content, not lorem ipsum. Keep tap targets at 44px and input text at 16px even in a rough concept, so a chosen direction doesn't have to grow later. Cover phone and desktop in the same image when both are in scope.
 
 **Small piece**
 - Use the existing design system.

@@ -132,6 +132,11 @@
 - New "Cold in Xm" countdown from the app's cache expiry
 - Keep warm times pings from the reported cache lifetime (1 hour on a subscription, 5 minutes on API credits), not a fixed 5 minutes
 
+## glue-core 0.4.1 (2026-12-09)
+- ui-design: new `standards.md` beside the skill with dated default numbers (targets, text, contrast, focus), rules with evidence and the sources to fetch; every rule carries a label (standard, convention, research, opinion)
+- ui-design: new step 2b, a standards check before directions are drawn; rules cite their strength and WCAG level; real size defaults replace "sensible"; a build-or-borrow rule (hand-built, native, headless) per component; dark mode follows the device and sets `color-scheme`; the check catches outline main buttons, missing loading states and patterns the research is against; tokens default to the Design Tokens 2025.10 format
+- review-design: the accessibility lens adds WCAG 2.2 focus-not-obscured and dragging, reads `standards.md`, and never blocks on AAA, conventions or opinions; quick-design keeps 44px targets and 16px inputs in rough concepts
+
 ## glue-core 0.4.0, glue-personal 0.3.0 (2026-12-09)
 - Spec 022: on the personal profile, standing rules, inbox, journal, learnings and people live in a private Notion page (`notes: notion` and five `notes.*` keys), so skills can write them from the phone
 - add-to-glue: new Notes rule. Every Notion write is read back and answered with its link; when Notion is down the line parks on the board inbox and moves over on the next write
