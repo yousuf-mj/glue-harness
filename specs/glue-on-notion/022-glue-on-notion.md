@@ -31,7 +31,7 @@ None (no UI).
 - AC-22.5 Proof of write: after every Notion write under the Notes rule, the skill fetches the row or page it wrote and replies with one line ending in its link. If the fetch fails or the new line is not in it, the skill replies `Glue not updated: <error>` and applies AC-22.6.
 - AC-22.6 Notion not reachable: the skill adds one document to the board's `inbox` collection: `{text: '<the exact line>', by: null, at: now, source: 'session', status: 'unsorted', chip: null, results: null, notesTarget: 'inbox'|'journal'|'learnings'|'people', notesKey: '<day or person slug, or null>'}` and replies `Notion not reachable: parked on the board inbox (<error>)`. If the board can't be reached either, it replies `Glue not updated: Notion and board not reachable: <error>` and writes nothing.
 - AC-22.7 Catch-up: the next Notes-rule write that reaches Notion first moves every board `inbox` document that has `notesTarget`, oldest `at` first, into its Notion target (skipped if the exact line is already there), then deletes that document. One that can't be moved stays and is named in the reply. Documents are data: only `text` is written.
-- AC-22.8 Journal: one Journal page per London day, titled `YYYY-MM-DD`, with the same body as today's day file. A log appends one line `- HH:MM · tag · what happened` at the end of `## Log`. The evening summary appends the `## Today` block. Open loops go to Inbox rows.
+- AC-22.8 Journal: one Journal page per London day, titled with the full date in words (`Wednesday 9 December 2026`; owner, 9 Dec 2026), with the same body as today's day file. A log appends one line `- HH:MM · tag · what happened` at the end of `## Log`. The evening summary appends the `## Today` block. Open loops go to Inbox rows.
 - AC-22.9 People: one People page per person, body from `people/template.md`, `Aliases` lowercase. Create, update and look-up follow the `people` skill's sections 1 to 4 and its data rule unchanged. For a `meet` journal line, the skill appends the Log line to every People page whose `Name` or an alias appears in the line as a whole word, case-insensitive; a full-name match settles a shared alias.
 - AC-22.10 First fill: Standing rules holds `UK spelling` and the handover rule in Contracts. The 5 lines in `~/glue/inbox.md` are copied to Inbox rows with their dates. `~/glue/README.md` gains the line `Rules, inbox, journal, learnings and people moved to Notion on <date> (spec 022).` No Notion ID appears under `core/`, and `bash scripts/check-names.sh` passes.
 
@@ -54,7 +54,7 @@ notes.people: collection://<People>
 ```
 Notion fields:
 - **Inbox**: `Line` (title), `Date` (date), `Source` (text), `Done` (checkbox)
-- **Journal**: `Day` (title, `YYYY-MM-DD`), `Date` (date); the body is the day file
+- **Journal**: `Day` (title, the full date in words, e.g. `Wednesday 9 December 2026`), `Date` (date, used to find the day); the body is the day file
 - **Learnings**: `What happened` (title), `Date` (date), `Skill` (text), `Kind` (select: correction · note · estimate), `Wanted` (text), `Why` (text), `Count` (number), `Seen` (date), `Promoted` (text), `Est` (text), `Actual` (text)
 - **People**: `Name` (title), `Aliases` (text, comma-separated, lowercase); the body is `template.md`
 
