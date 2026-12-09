@@ -131,3 +131,7 @@
 - The switch is text inside the Keep warm button, so clicking the switch toggles too
 - New "Cold in Xm" countdown from the app's cache expiry
 - Keep warm times pings from the reported cache lifetime (1 hour on a subscription, 5 minutes on API credits), not a fixed 5 minutes
+
+## glue-core 0.4.0 (2026-12-09)
+- New make-verify skill: reads a web UI app's repo once and writes its verify skill (launch, doctor, drive, evidence, cleanup) plus a feature map, then lands it as a branch (spec 019)
+- Three scripts: `check-verify-skill.py` (structure checker), `redact-evidence.py` (secret redaction) and `parse-origin.py` (origin host parser); a sample web app in `tests/fixtures/sample-web/` for tests

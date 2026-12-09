@@ -1,0 +1,72 @@
+---
+name: make-verify
+description: "Write a repo's own verify skill for a web UI app: how to launch it, check it is healthy, drive it and what counts as proof. Use only when asked to make or refresh a verify skill."
+---
+
+# Make Verify
+
+Reads one web app's repo once and writes `.claude/skills/verify-[app]/`, then lands it as a branch. Calls: `make-verify` and `make-verify refresh`. Wording texts are in `references/wording.md`; refer to them by row number (`#5`) and print the text there, filling placeholders (`web` for the supported surfaces).
+
+Load `me` and the profile skill first. From the profile read `## Git` (`glue.git`, `code.git`) and `## Verify` (`where`, `evidence`). A missing section or key means `where: laptop`, `evidence: local`. The host never comes from the profile.
+
+**No shell** (the Claude app): print #21 and stop.
+
+Scripts live in this skill's `scripts/`: `parse-origin.py`, `check-verify-skill.py`, `redact-evidence.py`. All are Python 3.9+, standard library only. Never edit app code.
+
+## 1. Host and settings
+- Run `git config --get remote.origin.url` (the raw URL) and `python3 scripts/parse-origin.py "[url]"`.
+- Output `[host] [owner] [repo]`: the host decides. If the profile's `code.git` names a different host, print #2 once.
+- Host `github.com`: run `gh api repos/[owner]/[repo]` and read `default_branch`. If `gh` is missing or the call fails, print #1 and stop.
+- Any other host: make no `gh` call.
+- Output `dryrun` (local path or `file://`): owner and repo are `test/test`, no host call, default branch `main`, and step 9 follows the non-GitHub path.
+- Exit 2 from the parser: treat as a non-GitHub host, no `gh` call, and say so in the final report.
+
+## 2. Pick one app
+If several folders each have a `package.json` with a `dev` or `start` script, or the root `package.json` lists `workspaces`, ask #22. With no choice, print #23 and generate nothing. `[app]` is the root `package.json` `name` without `@scope/` (or the repo folder name) for one app, or the chosen folder's name for several. Always kebab case.
+
+## 3. Existing skill
+If `.claude/skills/verify-[app]/` exists and the call has no `refresh`, print #5 and stop. With `refresh`: rerun steps 4 to 6 to rewrite every section of `SKILL.md`, keep the feature files, drive every feature file in step 8 (fix a failing feature if the cause is a stale selector or command, otherwise report it), then continue at step 9 on branch `chore/verify-[app]-refresh`.
+
+## 4. Read the repo
+Read package scripts, Makefile, README, docker-compose, any Playwright or test setup, routes and seed files. Decide: surface, `Covers` globs, run command, port, env var names, seed data, dependencies, how to drive, and whether two instances can run side by side. Ask only what the repo cannot show, in one round.
+- Surface is not `web` (service, API or both): print #6 with what you found, and stop.
+
+## 5. Try to start it
+- Missing env var, stopped dependency or unrun setup step: print #7 with the Cloud setup checklist and stop. Generate nothing.
+- Fails to build or start: print #8 and stop.
+- Port in use: use a free port if the app accepts one, otherwise print #24 and stop. Never stop the holder.
+
+## 6. Write the skill
+Use `references/feature-map-example.md` as the shape of a feature file. Write `.claude/skills/verify-[app]/` with real commands and selectors:
+- `SKILL.md`: frontmatter `name: verify-[app]`, a `description` naming the app, its surface and "use to launch, drive and prove behaviour" (no angle brackets, no `: `, so quote it). Below the H1, in this order: `Surface: web`, `Covers: [glob], [glob]` (repo-relative, matched with `fnmatch.fnmatchcase`, so `*` crosses folders, and include workspace packages the app depends on), `Parallel runs: yes` or `Parallel runs: no ([reason])`, `Proven in: laptop (cloud setup unproven)`.
+- H2s in this order: `## Launch`, `## Cloud setup`, `## Doctor`, `## Drive`, `## Evidence`, `## Cleanup`, `## Helpers`.
+  - **Launch**: clear `.verify-evidence/` first; `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix scripts`; the command, the ready signal (the page heading or a health route answers, not just an open port) and the teardown; start from an empty data dir; with `Parallel runs: yes`, a free port and its own database name each run.
+  - **Cloud setup**: env var names as bullets ``- `NAME`: what it is`` (never values), setup-script lines, a one-time checklist. Test accounts only from the repo's seed or fixture files.
+  - **Doctor**: one read-only check: process up, expected port owned by this run, the served page shows the build's expected heading, seed account can sign in, headless browser starts.
+  - **Drive**: handles in order: ARIA role and accessible name, then data attribute, never coordinates. Headless Playwright with `executablePath` from `$CHROME_PATH`, then `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`, then `google-chrome` or `chromium` on `PATH`. If none exists, the Doctor prints #25.
+  - **Evidence**: proof standards (real user path, action and resulting state, side effects checked), the file names below, and `scripts/redact-evidence.py --skill-dir .claude/skills/verify-[app] .verify-evidence`.
+  - **Cleanup**: stop what this run started (never by process name), remove scratch state, never delete evidence.
+  - **Helpers**: each script, executable, with its exact invocation.
+- Copy this skill's `scripts/redact-evidence.py` into the new skill's `scripts/` (executable). Write `scripts/package.json` listing `playwright-core` at one exact version, no range: the newest 1.x on npm now (`npm view playwright-core@1 version`, last line).
+- Evidence files in `.verify-evidence/` at the repo root: `[feature-id]-[step]-laptop.png` (1280×800), `[feature-id]-[step]-phone.png` (390×844), `[feature-id]-[step]-aria.txt`, `port` (one line: the port used, kept after cleanup) and `summary.md`, a table with header `| feature | step | result | files |`, one row per step, result `pass`, `fail` or `blocked: [reason]`.
+
+## 7. Write the feature map
+`features/README.md` lists every feature as `- [[feature-id]]([feature-id].md): [one line]`, then baseline preconditions, driving conventions and proof rules. Seed 3 to 5 of the most user-facing features. Each `features/[feature-id].md` has an H1, one paragraph of user-visible behaviour, then exactly these H2s in order: `## Sub-features`, `## How to get to it (user POV)`, `## Driving it`, `## Gotchas`. `[feature-id]` matches `[a-z0-9]+(-[a-z0-9]+)*`. A journey whose seed lacks a precondition goes in its Gotchas as `blocked: seed lacks [x]` (#17), never a pass. No account in seed or fixtures: prove a journey that needs no sign-in and mark the others blocked.
+
+## 8. Prove it
+In a fresh shell follow the new skill's own steps once: Launch (clears `.verify-evidence/`), Doctor, drive one mapped feature at 1280×800 and 390×844, save the evidence and `port`, redact, Cleanup. Confirm the evidence files still exist after Cleanup, and run Cleanup after any failed attempt too.
+- Headless browser will not start: print #25 and stop.
+- `redact-evidence.py` exits 1: print #26 and stop.
+- Write `Proven in: laptop (cloud setup unproven)`, then run `python3 scripts/check-verify-skill.py .claude/skills/verify-[app]`. If it still fails after one fix attempt, print #27 and commit nothing.
+
+## 9. Land it
+- Create branch `chore/verify-[app]` (or `-refresh`). Add `.verify-evidence/` to `.gitignore`. Commit the skill and `.gitignore`. Never commit evidence.
+- Write `.git/make-verify-pr.md`: line 1 `Verify skill: [app]` (or `Verify skill refresh: [app]`), line 2 blank, then `## Summary` (one line), `## Evidence` (the table from `summary.md`, after redaction) and `Screenshots are in .verify-evidence/ on the laptop and are not committed.`
+- Ask #9 on a GitHub host, or #20 on any other host or a dry run. Nothing reaches the remote before a yes. On a no, push nothing, keep the commit and the PR text, and print #19.
+- On a yes, push. If refused, retry once; if still refused, print #28 and stop.
+- GitHub host, not a dry run: open the PR with REST only, never `gh pr`:
+  `gh api -X POST repos/[owner]/[repo]/pulls -f title="$(head -n 1 .git/make-verify-pr.md)" -f head=chore/verify-[app] -f base=[default_branch] -F body="$(tail -n +3 .git/make-verify-pr.md)"`
+- Any other host, or a dry run: open nothing and print #10.
+- Profile `evidence: pr-commit`: carry on as `local` and print #18 once, in the final report.
+
+Credits and licence for the adapted method: `references/CREDITS.md`, `references/LICENSE-pstack`.
