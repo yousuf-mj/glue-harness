@@ -37,6 +37,8 @@ Read package scripts, Makefile, README, docker-compose, any Playwright or test s
 - Port in use: use a free port if the app accepts one, otherwise print #24 and stop. Never stop the holder.
 
 ## 6. Write the skill
+Before any install or `git add`, add `.verify-evidence/` and `.claude/skills/verify-[app]/scripts/node_modules/` to `.gitignore`, so no `git add` can pick up evidence or `node_modules`. The generated skill's scripts also write per-run state outside `.verify-evidence/` (in a temp folder, never in the repo).
+
 Use `references/feature-map-example.md` as the shape of a feature file. Write `.claude/skills/verify-[app]/` with real commands and selectors:
 - `SKILL.md`: frontmatter `name: verify-[app]`, a `description` naming the app, its surface and "use to launch, drive and prove behaviour" (no angle brackets, no `: `, so quote it). Below the H1, in this order: `Surface: web`, `Covers: [glob], [glob]` (repo-relative, matched with `fnmatch.fnmatchcase`, so `*` crosses folders, and include workspace packages the app depends on), `Parallel runs: yes` or `Parallel runs: no ([reason])`, `Proven in: laptop (cloud setup unproven)`.
 - H2s in this order: `## Launch`, `## Cloud setup`, `## Doctor`, `## Drive`, `## Evidence`, `## Cleanup`, `## Helpers`.
@@ -60,7 +62,7 @@ In a fresh shell follow the new skill's own steps once: Launch (clears `.verify-
 - Write `Proven in: laptop (cloud setup unproven)`, then run `python3 scripts/check-verify-skill.py .claude/skills/verify-[app]`. If it still fails after one fix attempt, print #27 and commit nothing.
 
 ## 9. Land it
-- Create branch `chore/verify-[app]` (or `-refresh`). Add `.verify-evidence/` and `.claude/skills/verify-[app]/scripts/node_modules/` to `.gitignore`. Commit the skill and `.gitignore`. Never commit evidence.
+- Create branch `chore/verify-[app]` (or `-refresh`). Check `.gitignore` still holds the two entries from step 6. Commit the skill and `.gitignore`. Never commit evidence.
 - Write `.git/make-verify-pr.md`: line 1 `Verify skill: [app]` (or `Verify skill refresh: [app]`), line 2 blank, then `## Summary` (one line), `## Evidence` (the table from `summary.md`, after redaction) and `Screenshots are in .verify-evidence/ on the laptop and are not committed.`
 - Ask #9 on a GitHub host, or #20 on any other host or a dry run. Nothing reaches the remote before a yes. On a no, push nothing, keep the commit and the PR text, and print #19.
 - On a yes, push. If refused, retry once; if still refused, print #28 and stop.
