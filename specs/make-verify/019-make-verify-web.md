@@ -4,7 +4,7 @@ Status: draft
 Route: feature
 Estimate: 4 h agent time, approval to merged PR (estimate)
 Depends on: none
-Ships in: glue-core 0.4.0
+Ships in: glue-core, next minor release (version set at release)
 Design: [docs/designs/make-verify.md](../../docs/designs/make-verify.md) (sections 3.1 to 3.3, 3.7); wording: [docs/designs/make-verify-wording.md](../../docs/designs/make-verify-wording.md)
 
 ## Summary
@@ -27,7 +27,7 @@ A new skill, `make-verify`, that writes `.claude/skills/verify-<app>/` for a web
 Terms: **verify skill**, **feature map**, **doctor** as in `GLOSSARY.md`. "Profile" means the loaded profile skill. Messages quote the wording table by row number; their texts live in `core/skills/make-verify/references/wording.md` (C11).
 
 **Scenario 1: host and settings (step 1).**
-- make-verify runs `parse-origin.py` on `origin` (C10). The host in `origin` always decides. If the profile's `code.git` names a different host, it prints #2 once.
+- make-verify reads `git config --get remote.origin.url` (the raw URL, before any `insteadOf` rewrite) and runs `parse-origin.py` on it (C10). The host in `origin` always decides. If the profile's `code.git` names a different host, it prints #2 once.
 - Given the host is `github.com`, Then it runs `gh api repos/<owner>/<repo>`, reads `default_branch` from the answer, and if the call fails prints #1 and stops.
 - Given any other host, Then it makes no `gh` call and goes to step 2.
 - Given `origin` is a local path or a `file://` URL (a dry run), Then owner and repo are `test/test`, no host call is made, the default branch is `main`, and step 9 follows the non-GitHub behaviour.
@@ -57,7 +57,7 @@ Terms: **verify skill**, **feature map**, **doctor** as in `GLOSSARY.md`. "Profi
 - If the profile's `evidence` is `pr-commit`, it prints #18 once, in the final report, and carries on as `local`.
 
 ## Contracts
-**C1 make-verify skill:** `core/skills/make-verify/SKILL.md`. Frontmatter: `name: make-verify`, and a one-line `description` (no `<`, `>`, or `: `) that says to use it only when asked to make or refresh a verify skill. Calls: `make-verify` and `make-verify refresh`. In a chat with no shell (the Claude app), it prints #21 and stops. Shipped files: `scripts/check-verify-skill.py`, `scripts/redact-evidence.py`, `scripts/parse-origin.py`, `references/` (pstack's MIT `LICENSE`, one feature-map example, credit line, `wording.md`).
+**C1 make-verify skill:** `core/skills/make-verify/SKILL.md`. Frontmatter: `name: make-verify`, and a one-line `description` (no `<`, `>`, or `: `) that says to use it only when asked to make or refresh a verify skill. Calls: `make-verify` and `make-verify refresh`. In a chat with no shell (the Claude app), it prints #21 and stops. Shipped files: `scripts/check-verify-skill.py`, `scripts/redact-evidence.py`, `scripts/parse-origin.py`, `references/`: `LICENSE-pstack` (the MIT licence text copied verbatim from the `cursor/plugins` repository's pstack plugin, by Lauren Tan, as used for `docs/reviews/2026-12-07-external-skill-packs.md`; if it can't be fetched, stop and ask), `CREDITS.md` (one line: `Adapted from pstack create-verification-skill (MIT, Lauren Tan, cursor/plugins).`), `feature-map-example.md` (the sample app's `basket` feature file in the C4 shape, up to 40 lines) and `wording.md`.
 
 **C2 profile reading.** From the loaded profile: `## Git` keys `glue.git` and `code.git` (`github` or `gitlab`); `## Verify` keys `where` and `evidence`. A missing section or key means `where: laptop`, `evidence: local`. The host never comes from the profile (see C10).
 
@@ -78,7 +78,7 @@ Terms: **verify skill**, **feature map**, **doctor** as in `GLOSSARY.md`. "Profi
 
 **C5 evidence** in `.verify-evidence/` at the repo root (git-ignored): `<feature-id>-<step>-laptop.png` (1280×800), `<feature-id>-<step>-phone.png` (390×844), `<feature-id>-<step>-aria.txt`, `port` (one line: the port the instance used, written by the proof run and kept after cleanup), and `summary.md`: a Markdown table with header `| feature | step | result | files |`, one row per step, `result` one of `pass`, `fail`, `blocked: <reason>`.
 
-**C6 `check-verify-skill.py <skill dir>`** (Python 3.9+, standard library only, no network). Prints each problem as `file:line: problem`, then `check-verify-skill: ok` if none. Exit 0 clean, 1 problems, 2 folder unreadable (`check-verify-skill: cannot read <dir>`). Checks and messages:
+**C6 `check-verify-skill.py [--skip-glob-check] <skill dir>`** (Python 3.9+, standard library only, no network). Prints each problem as `file:line: problem`, then `check-verify-skill: ok` if none. Exit 0 clean, 1 problems, 2 folder unreadable (`check-verify-skill: cannot read <dir>`). Checks and messages:
 
 | Check | Problem text |
 |---|---|
@@ -91,9 +91,11 @@ Terms: **verify skill**, **feature map**, **doctor** as in `GLOSSARY.md`. "Profi
 | Each feature file has the four H2s in order; the index lists every feature file and none missing | `feature file problem: <file>` |
 | No `<[a-z][a-z-]*>` outside fenced code blocks and inline code spans; no whole word `TODO` or `TBD` anywhere | `placeholder: <text>` |
 
+The glob row runs against `git ls-files` of the git repo that contains the skill folder (`git -C <dir> rev-parse --show-toplevel`). `--skip-glob-check` skips that row, for fixtures that live inside another repo.
+
 **C7 `redact-evidence.py [--check-only] [--skill-dir DIR] DIR`** (same language rules). Rewrites every file under `DIR` except `*.png` in place, then re-scans. With `--check-only` it rewrites nothing and only scans, so any match exits 1. The replacement is `[redacted]`, and a value that is already `[redacted]` never matches. Rules, with pattern names used in output:
 - `header`: the value of `Authorization`, `Cookie`, `Set-Cookie` and `X-Api-Key` lines (name matched ignoring case).
-- `json-key`: the string or number value of any JSON key whose name contains, ignoring case, `token`, `secret`, `password`, `passwd`, `apikey`, `api_key`, `auth`, `session`, `cookie` or `jwt`. Keys named exactly `author` or `authors` (ignoring case) are exempt.
+- `json-key`: the string or number value of any JSON key (a number becomes the string `"[redacted]"`, so the JSON stays valid) whose name contains, ignoring case, `token`, `secret`, `password`, `passwd`, `apikey`, `api_key`, `auth`, `session`, `cookie` or `jwt`. Keys named exactly `author` or `authors` (ignoring case) are exempt.
 - `url-param`: the value of a URL query parameter whose name contains one of those words.
 - `jwt`: `eyJ` followed by two more dot-separated base64url parts. `bearer`: `Bearer <token>`.
 - `env-value`: any value of 8 or more characters of an env var named in the skill's `## Cloud setup` bullets (read from `--skill-dir`), taken from the process environment and from `.env*` files in the current folder. A `.env` line is `KEY=VALUE` with an optional leading `export `, optional single or double quotes around the value, and `#` comment lines ignored. Values under 8 characters are left.
@@ -102,11 +104,11 @@ Output: for any match that survives, `<file>:<line>: <pattern-name>` (never the 
 
 **C8 `.git/make-verify-pr.md`:** line 1 is the title, `Verify skill: <app>` (or `Verify skill refresh: <app>`); line 2 blank; then the body from line 3: a `## Summary` of one line, a `## Evidence` table copied from `summary.md` after redaction, and `Screenshots are in .verify-evidence/ on the laptop and are not committed.` The REST call in scenario 8 uses line 1 as the title and lines 3 onward as the body.
 
-**C9 sample app** `tests/fixtures/sample-web/` (no company content, no dependencies): `package.json` (`start` runs `node server.js`), `server.js`, `README.md`. Env `PORT` (default 4317), `DATA_DIR` (default `./data`, created if missing, holds `basket.json`). Routes: `GET /health` → 200 `ok`. `GET /` → 200 HTML with `<h1>Sample shop</h1>`, a list of items Tea (`tea`) and Coffee (`coffee`) each with an "Add to basket" button posting to `POST /basket/add` (field `item`), `<p role="status">Basket: <n></p>`, and `Signed in as demo@example.test` when signed in. `GET /login` → form with fields labelled "Email" and "Password" and a button "Sign in". `POST /login` with seed user `demo@example.test` / `demo-pass` → 303 to `/` and cookie `sid`; otherwise 401 with the text "Wrong email or password". `POST /basket/add` without a valid `sid` → 303 to `/login`; with one → adds the item and 303 to `/`.
+**C9 sample app** `tests/fixtures/sample-web/` (no company content, no dependencies): `package.json` (`start` runs `node server.js`), `server.js`, `basket.js` (exports `LABEL`, the string `'Basket'`, and the storage functions; `server.js` builds the status text as `<LABEL>: <n>`), `README.md`. Sessions and tokens live in memory and are valid until the server restarts. Env `PORT` (default 4317), `DATA_DIR` (default `./data`, created if missing, holds `basket.json`). Routes: `GET /health` → 200 `ok`. `GET /` → 200 HTML with `<h1>Sample shop</h1>`, a list of items Tea (`tea`) and Coffee (`coffee`) each with an "Add to basket" button posting to `POST /basket/add` (field `item`), `<p role="status">Basket: <n></p>`, and `Signed in as demo@example.test` when signed in. `GET /login` → form with fields labelled "Email" and "Password" and a button "Sign in". `POST /login` with seed user `demo@example.test` / `demo-pass` → 303 to `/` and cookie `sid`; otherwise 401 with the text "Wrong email or password". `POST /basket/add` without a valid `sid` → 303 to `/login`; with one → adds the item and 303 to `/`; an item that isn't `tea` or `coffee` → 422 with the text `Unknown item`.
 
-**C10 `parse-origin.py <url>`** (same language rules). Prints one line and exits 0: `<host> <owner> <repo>` for a URL; or `dryrun` for a local path or a `file://` URL. Owner and repo are the last two path parts after removing a trailing `.git`. The host is the part between `://` and the next `/`, dropping any `user@` and `:port`; for the scp form `user@host:owner/repo.git` it is the part between `@` and `:`. The caller treats host `github.com` as GitHub and every other host as not GitHub. Exit 2 with `parse-origin: cannot read <url>` if there are fewer than two path parts.
+**C10 `parse-origin.py <url>`** (same language rules; the caller passes the output of `git config --get remote.origin.url`). Prints one line and exits 0: `<host> <owner> <repo>` for a URL; or `dryrun` for a local path or a `file://` URL. Owner and repo are the last two path parts after removing a trailing `.git`. The host is the part between `://` and the next `/`, dropping any `user@` and `:port`; for the scp form `user@host:owner/repo.git` it is the part between `@` and `:`. The caller treats host `github.com` as GitHub and every other host as not GitHub. Exit 2 with `parse-origin: cannot read <url>` if there are fewer than two path parts.
 
-**C11 `references/wording.md`:** one section per wording row used by make-verify (#1, #2, #5 to #10, #17 to #28), `## #<n>` then the chosen text exactly as in the wording table. SKILL.md refers to rows by number and reads their text from this file.
+**C11 `references/wording.md`:** one section per wording row used by make-verify (#1, #2, #5 to #10, #17 to #28, and #30 added by 020), `## #<n>` then the chosen text exactly as in the wording table. Placeholders such as `<supported surfaces>` stay in the text and are filled by the skill (`web` in this spec). SKILL.md refers to rows by number and reads their text from this file.
 
 ## Error and edge cases
 | Case | Result |
@@ -131,8 +133,8 @@ Output: for any match that survives, `<file>:<line>: <pattern-name>` (never the 
 - AC-19.5 Service-only and both-surface apps print #6 and generate nothing.
 - AC-19.6 An existing skill without `refresh` prints #5; with `refresh` steps 4 to 6 rerun and every feature file is driven.
 - AC-19.7 A generated skill has the four header lines, the seven H2s and the feature map exactly as C3 and C4 say, and passes `check-verify-skill.py`.
-- AC-19.8 `check-verify-skill.py` behaves as C6: each check's problem text (including the unmatched `Covers` glob), exit codes 0, 1 and 2, and `check-verify-skill: ok`.
-- AC-19.9 `redact-evidence.py` behaves as C7: each pattern is redacted, `X-Api-Key` is redacted, `author` is not, an 8-character env value is redacted and a 4-character one is not, `.env` quoting and `export` are handled, `summary.md` is scanned, PNGs are not, a redacted file passes `--check-only` (exit 0), and `--check-only` on an unredacted file exits 1 without printing the value.
+- AC-19.8 `check-verify-skill.py` behaves as C6: each check's problem text (including the unmatched `Covers` glob), exit codes 0, 1 and 2, and `check-verify-skill: ok`, and a 100-file skill folder is checked in under 2 seconds.
+- AC-19.9 `redact-evidence.py` behaves as C7: each pattern is redacted, `X-Api-Key` is redacted, `author` is not, an 8-character env value is redacted and a 4-character one is not, `.env` quoting and `export` are handled, `summary.md` is scanned, PNGs are not, a redacted file passes `--check-only` (exit 0), `--check-only` on an unredacted file exits 1 without printing the value, and a 100-file folder finishes in under 2 seconds.
 - AC-19.10 Environment-not-set-up and broken-base cases print #7 and #8 and generate nothing.
 - AC-19.11 The proof run clears `.verify-evidence/` at Launch, saves the C5 files including `port`, redacts, cleans up, leaves the evidence in place, and leaves no process running.
 - AC-19.12 `.verify-evidence/` is in `.gitignore` and nothing in it is committed.
@@ -141,6 +143,7 @@ Output: for any match that survives, `<file>:<line>: <pattern-name>` (never the 
 - AC-19.15 Every text in `references/wording.md` is word for word the chosen text of its row in the wording table, and every number in C11 has a section.
 - AC-19.16 `parse-origin.py` returns the right `<host> <owner> <repo>` for an https URL, an https URL with a trailing `.git`, an https URL with `user@` and `:port`, an scp-form ssh URL, and a GitHub Enterprise host; returns `dryrun` for a local path and a `file://` URL; and exits 2 for a URL with fewer than two path parts.
 - AC-19.17 On a no to #9 or #20, nothing is pushed, `.git/make-verify-pr.md` still exists, and #19 is printed.
+- AC-19.18 #1, #7, #8, #22, #23, #24 and #28 are printed in their stop cases (T6 runs 4, 5, 11, 12, 13, 14). #21, #25, #26 and #27 are checked by reading the skill: each needs a machine or skill state that a dry run can't reliably produce.
 
 ## Test cases
 | Layer | What | New tests |
@@ -152,10 +155,10 @@ Output: for any match that survives, `<file>:<line>: <pattern-name>` (never the 
 Tests use the repo's `check` helper style (see `scripts/test_profile-hooks.sh`). Extend no existing test file.
 - T1 → AC-19.1: run the three repo checks.
 - T2 → AC-19.7, AC-19.8: `test_check-verify-skill.sh`. One good fixture skill under `tests/fixtures/verify-skills/good/` and one bad fixture per C6 row, each expecting its exact problem text and exit code; exit 2 for a missing folder. Allowed: a shell redirect in a code block, `` `<feature-id>-<step>-laptop.png` `` and `<button>` in inline code. Rejected: `<port>` in prose, `TODO`. A parity case runs `check-frontmatter.py` and this checker over the same bad frontmatters and expects the same problem text. A 100-file skill folder finishes in under 2 seconds.
-- T3 → AC-19.9: `test_redact-evidence.sh`. Input files hold a header, `X-Api-Key`, a nested `accessToken`, an `author` key, a `?token=` URL, a JWT, a bearer token, 8-character and 4-character env values, and a `.env` file using `export` and quotes. Check the output text, a PNG left byte-identical, `--check-only` exit codes, exit 2 for a missing folder, that stdout and stderr contain none of the secret values, and that a 100-file folder finishes in under 2 seconds.
+- T3 → AC-19.9: `test_redact-evidence.sh`. Input files hold a header, `X-Api-Key`, a nested `accessToken`, an `author` key, a `?token=` URL, a JWT, a bearer token, 8-character and 4-character env values, and a `.env` file using `export` and quotes. Check the output text, that a numeric value becomes the string `"[redacted]"`, a PNG left byte-identical, `--check-only` exit codes, exit 2 for a missing folder, that stdout and stderr contain none of the secret values, and that a 100-file folder finishes in under 2 seconds.
 - T4 → AC-19.14: `test_sample-web.sh` starts the sample app on a free port and checks `/health`, `/`, `/login`, a bad login (401, text), a good login (303, `sid`), and `POST /basket/add` with and without `sid`.
 - T5 → AC-19.15, AC-19.16: `test_parse-origin.sh` runs every AC-19.16 case; `test_make-verify-wording.sh` parses the wording table's chosen column and compares each row with its `## #<n>` section in `references/wording.md`.
-- T6 → AC-19.2 to AC-19.7, AC-19.10 to AC-19.13, AC-19.17: dry runs, one fresh subagent each, in a `mktemp -d` git repo named `sample-web` holding a copy of `tests/fixtures/sample-web/` without its `.claude/` folder, with a local bare repo as `origin`, no profile (`board: none`, so nothing reaches the Glue board), and the question-tool answers and the "yes" to the push written into the prompt. A stub `gh` on `PATH` records its arguments to a file and answers `gh api repos/<owner>/<repo>` with `{"default_branch":"trunk"}`.
+- T6 → AC-19.2 to AC-19.7, AC-19.10 to AC-19.13, AC-19.17, AC-19.18: dry runs, one fresh subagent each, in a `mktemp -d` git repo named `sample-web` holding a copy of `tests/fixtures/sample-web/` without its `.claude/` folder, with a local bare repo as `origin`, no `## Glue` board (`board: none`, so nothing reaches the Glue board), and the question-tool answers and the "yes" to the push written into the prompt. A stub `gh` on `PATH` records its arguments to a file and answers `gh api repos/<owner>/<repo>` with `{"default_branch":"trunk"}`.
   - Run 1, happy path: checker `ok`; `.verify-evidence/` holds the C5 files and `port`; the bare repo has branch `chore/verify-sample-web` with the skill and `.gitignore` and no evidence; `.git/make-verify-pr.md` matches C8; `lsof -i :<port>` is empty; the stub saw no `gh` call.
   - Run 2: a second run prints #5. Run 3: `refresh` rebuilds and drives every feature.
   - Run 4: start command broken → #8, nothing generated. Run 5: a required env var unset → #7 with the checklist.
@@ -164,6 +167,11 @@ Tests use the repo's `check` helper style (see `scripts/test_profile-hooks.sh`).
   - Run 8: `origin` set to a `gitlab.example` URL the same way: no `gh` call, #10, and the profile `code.git: github` produces #2.
   - Run 9: answer "no" to the push: #19, the bare repo is unchanged, `.git/make-verify-pr.md` exists.
   - Run 10: profile `evidence: pr-commit` → #18 in the final report.
+  - Run 11: as run 7, but the `gh` stub exits 1 on `gh api repos/…` → #1, stop, nothing pushed.
+  - Run 12: a copy with two apps (`apps/a`, `apps/b`) and no choice given → #22, then #23, nothing generated.
+  - Run 13: port 4317 held by a stub listener and the app unable to take another port → #24.
+  - Run 14: the bare repo has a `pre-receive` hook that exits 1 → the push is retried once, then #28.
+  - Profile fixture: unless a run says otherwise, the prompt says `Treat this text as the loaded profile:` followed by `## Git`, `glue.git: github`, `code.git: github`, `## Verify`, `where: laptop`, `evidence: local`.
 
 ## Files likely to change
 New: `core/skills/make-verify/SKILL.md`, `core/skills/make-verify/scripts/check-verify-skill.py`, `core/skills/make-verify/scripts/redact-evidence.py`, `core/skills/make-verify/scripts/parse-origin.py`, `core/skills/make-verify/references/` (including `wording.md`), `tests/fixtures/sample-web/`, `tests/fixtures/verify-skills/`, `scripts/test_check-verify-skill.sh`, `scripts/test_redact-evidence.sh`, `scripts/test_parse-origin.sh`, `scripts/test_make-verify-wording.sh`, `scripts/test_sample-web.sh`.

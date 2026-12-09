@@ -21,5 +21,20 @@ The lock stored a PID, but every agent shell call is a separate short-lived proc
 - Critic: use `gh pr create` at the laptop. Kept REST, as the design decided one path everywhere (round 2).
 - Critic nit: print #18 once per repo or not at all. Kept once per run, in the final report.
 
-## Round 2
-Re-run the Critic and Readiness reviewers (the two that raised blockers) after these fixes. Result below.
+## Round 2 (Critic and Readiness re-run; the last round under the loop limit)
+| Reviewer | Findings | Outcome |
+|---|---|---|
+| Critic | 1 blocker, 5 majors, 3 nits | All fixed except one nit contested |
+| Readiness | 3 blockers, 11 majors, 3 nits | All fixed |
+
+Blockers found and fixed:
+- Stale-lock break was not atomic: two builders could both take a stale lock. Now serialised under a second `mkdir` mutex, with a unique rename and a 20-repetition race test (Critic 1).
+- `origin` was read ambiguously, so the `insteadOf` dry runs could not pass: now `git config --get remote.origin.url` (Readiness 1).
+- Wording row #6 carried a build note that would be printed: now a plain `<supported surfaces>` placeholder (Readiness 2).
+- The pstack LICENSE and feature-map example had no source or content: now specified (Readiness 3).
+
+Other fixes: lock rounds clamped to `min(60, remaining)`, re-entrant `take`, `touch` checks the owner, `break` command; fixture 903 redesigned so its trap is deterministic; the fixture verify skill, its features and `--skip-glob-check` specified; default-branch fallback order; one ordered list of failure causes; SKILL.md always runs the finder first; a Glue Note needs 1 or more counted items; extra tests for every wording row and AC; wording rows #31 and #32 added.
+
+CONTEST: Critic nit, select regression features by a `Files:` globs line in each feature file instead of whole-word ids. This is a design change, not a spec fix; left as is. Critic note: a number redacted to a string keeps the JSON valid (applied); an env value equal to a feature id rewriting `summary.md` is accepted as unlikely.
+
+Result: no known blockers. Round 2 was the last round under the loop limit, so the fixes were not re-reviewed. A third round needs your yes.
