@@ -19,7 +19,7 @@ The journal looks back. Owl looks forward. Don't plan, prioritise or challenge h
 
 ## Where the file lives
 
-**With `notes: notion` in the profile's `## Glue`,** follow `add-to-glue`'s Notes rule in place of this section and the shell steps below: the day file is a Journal page, a log is one Notion insert, `meet` lines go to People pages as that rule says, and open loops go to Inbox rows. Every reply after a write ends in the page link. The `## Speed` step still reads telemetry from the folder; skip it with one line if the folder can't be reached.
+**With `notes: notion` in the profile's `## Glue`,** follow `add-to-glue`'s Notes rule in place of this section and the shell steps below: the day file is a Journal page, a log is one Notion insert, `meet` lines go to People pages as that rule says, and open loops go to Inbox rows. Every reply after a write ends in the page link. Step b2 (Speed review) still reads telemetry from the folder: set `G` and `D` as the next list says, and skip b2 with one line if the folder can't be reached.
 
 Otherwise:
 - Glue folder: `folder:` in the active profile's `## Glue` section (for example `~/glue/`). Set `G` to it.

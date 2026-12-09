@@ -6,7 +6,8 @@ description: Personal profile for Glue. Says where Glue lives, where docs are pu
 ## Glue
 board: 74ef3f29-ee4e-4a18-9987-c80792cc1b88
 board.url: https://claude.ai/artifact/FSVjt7tWMt8kusiq46Kv7y
-folder: ~/glue/ (telemetry and backups only)
+# folder: telemetry and backups only
+folder: ~/glue/
 repos: yousuf-mj/playground-app, yousuf-mj/glue-harness
 missed-updates: collection://41c69e9e-1be4-81b6-bb7a-000b29671d6d
 missed-updates.url: https://app.notion.com/p/41c69e9e1be48178a0ecdcb040bbda1b

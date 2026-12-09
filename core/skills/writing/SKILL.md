@@ -17,7 +17,7 @@ Before drafting or reviewing anything:
 3. Apply each line that fits this piece. Skip lines that don't fit, such as a doc-only rule on a Slack message.
 4. Say in one line which ones you applied, by short label, and don't list the skipped ones: `📚 Applied 3 learnings: ask to rearrange, layout-only first draft, run step 1`. If none fit: `📚 No learnings applied`.
 
-If `learnings.md` is missing, has no `writing` lines, or the folder can't be reached, say `📚 Learnings not read: <reason>` in one line and carry on.
+If `learnings.md` (or the Learnings data source) is missing, has no `writing` lines, or the folder or Notion can't be reached, say `📚 Learnings not read: <reason>` in one line and carry on.
 
 ## 1. Before writing: settle four things
 Ask only what you can't find yourself. One question at a time.
