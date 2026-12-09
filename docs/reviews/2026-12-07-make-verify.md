@@ -7,7 +7,7 @@ Design: [docs/designs/make-verify.md](../designs/make-verify.md), branch `docs/m
 |---|---|---|---|
 | 1 | Comprehension, Critic, Readiness | 34 raw, 20 distinct (4 blockers) | FIX 14, ASK 2 (GitHub only; evidence commits + squash, both decided by Yousuf), CONTEST 1 (design-sync sharing: out of scope), MISREAD 0 |
 | 2 | Critic, Readiness | 4 blockers, 14 majors | All 4 blockers fixed (shipped scripts, test switch, REST PR actions, host check via API); majors fixed |
-| 3 | Critic, Readiness | 2 blockers, about 20 majors | **Not triaged yet** (laptop turned off). Listed below |
+| 3 | Critic, Readiness | 2 blockers, about 20 majors | Triaged 2026-12-09 after the profile change (work: laptop, local; personal: laptop+cloud). Shared D items FIXED in the design. Cloud-only items DEFERRED to slice 0. S items go to write-spec. See below |
 
 Finding most worth having so far: the cloud GitHub proxy blocks GraphQL, so `gh pr` fails in cloud sessions and every PR action must use REST (round 2, Critic).
 
@@ -35,3 +35,12 @@ Recommendation: fix the blockers and the design-level majors marked **D**; send 
 - Set `disable-model-invocation: true` on make-verify (Critic nit 14).
 
 **Spec detail (S), for write-spec:** sample app stack, routes and seed user (Readiness 4); redact CLI and exit codes (Readiness 5); a `Surface:` line, index link format, kebab-case IDs (Readiness 6); slice 2's own seam (Readiness 9); SSH remote parsing; "start a new session" after env changes, and network secrets for API keys; `Merge: squash` always vs only without squash-only; scanning `summary.md`.
+
+## Round 3: triage outcome (2026-12-09)
+Decision (Yousuf): defer the cloud-only items; fix the shared ones now.
+
+**Fixed in the design (apply to both profiles):** dry-run detection from a local `origin` instead of an env var; dry-run harness details (question-tool answers in the prompt, merge onto the bare repo's main before Seam 4, lock-wait file, recorded port); regression pass limited to named features plus one smoke feature, with a "fails on main too" category; atomic verify lock with stale-lock breaking and `BLOCKED` on timeout; redaction of every non-PNG file, env names via `--skill-dir`, `.env*` values on the laptop, leak runbook; refresh reruns steps 4 to 6 and drives every feature; pinned `playwright-core`; `Covers:` includes workspace dependencies and `check-verify-skill.py --match`; separate Noticed line when skills exist but none match; Seam 4 fixture specs `Status: approved` with no profile; `disable-model-invocation: true` on make-verify.
+
+**Deferred to slice 0 and the personal cloud path (`pr-commit`):** the text-and-links image fallback shape (blocker 1); adding glue-core at claude.ai/customize/plugins and script path resolution; per-build `verify-evidence/<branch>` branches versus evidence commits plus squash (Critic raised it twice; still undecided); the "never rebase" rule and the `merge-base --is-ancestor` check; text-only evidence on public repos and a `Visibility:` line; squash settings needing admin rights through the proxy; the cloud-session signal (for example `CLAUDE_CODE_REMOTE`); date suffixes on branch names because the proxy can't delete branches.
+
+**Still for write-spec (S):** unchanged from the list above.
