@@ -1,6 +1,6 @@
 ---
 name: "open-pr"
-description: "Name the branch <prefix>/<summary> from the request, push it and open the pull request to main, so the owner only has to merge. Use on 'open a PR', 'make a PR', 'raise a PR', 'create a branch', or when work is ready for review."
+description: "Name the branch from the request (feat/short-summary, fix/…, docs/…), push it and open the pull request to main, so the owner only has to merge. Use on 'open a PR', 'make a PR', 'raise a PR', 'create a branch', or when work is ready for review."
 ---
 
 # Open PR
