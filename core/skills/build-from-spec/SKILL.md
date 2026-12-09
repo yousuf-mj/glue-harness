@@ -16,7 +16,7 @@ Short route: quick-spec -> **build-from-spec**.
 - If there is no spec, or its status isn't `approved` (or the repo's equivalent, such as `ready`), stop. Tell the user to run `write-spec` or `quick-spec` (or to approve the spec). Do not build from a design doc, a ticket or the conversation.
 - If any spec it depends on isn't `done`, stop and say which.
 - Read the spec, the index if there is one, `GLOSSARY.md` if there is one, and the files it links to. If anything blocks a first-pass build, stop and ask; don't guess.
-- Work on a branch named by `open-pr`'s rule: `feat/<NN>-<slug>`, or `fix/<NN>-<slug>` for a fix spec.
+- Work on a branch named by `open-pr`'s rule: `feat/<NN>-<slug>`, or `fix/<NN>-<slug>` for a fix spec, where `<NN>` is the spec file's 3-digit number (`feat/023-open-pr`).
 - Find the test, type-check and lint commands (package scripts, Makefile, CI config).
 - Set the spec to `Status: in-progress`, and mark its tracker row as started if `.agents/tracker.md` exists.
 - List your steps with an estimate for each, in agent time. Start every turn-end recap with `Step N of M: <step>, est <time>` and what's running, so the user can see progress without opening the session.
