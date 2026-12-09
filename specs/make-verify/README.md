@@ -10,9 +10,9 @@ Design: [docs/designs/make-verify.md](../../docs/designs/make-verify.md) (approv
 
 | ID | Title | Status | Depends on | Ships in |
 |---|---|---|---|---|
-| [019](019-make-verify-web.md) | make-verify: verify skills for web UI apps, at the laptop | draft | none | glue-core 0.4.0 |
-| [020](020-make-verify-service.md) | make-verify: service and API apps | draft | 019 | glue-core 0.4.1 |
-| [021](021-build-uses-verify.md) | build-from-spec uses a repo's verify skill, at the laptop | draft | 019, 020 | glue-core 0.4.2 |
+| [019](019-make-verify-web.md) | make-verify: verify skills for web UI apps, at the laptop | draft (review rounds 1 and 2 applied) | none | next minor |
+| [020](020-make-verify-service.md) | make-verify: service and API apps | draft (review rounds 1 and 2 applied) | 019 | next minor |
+| [021](021-build-uses-verify.md) | build-from-spec uses a repo's verify skill, at the laptop | draft (review rounds 1 and 2 applied) | 019, 020 | next minor |
 | 022 | Personal cloud path: evidence commits, REST PR actions, squash merge | not written (waits for the cloud spike, slice 0) | 0, 019 to 021 | |
 
 ## Dependency order
@@ -24,8 +24,10 @@ Design: [docs/designs/make-verify.md](../../docs/designs/make-verify.md) (approv
 
 ## Decisions
 - Laptop first; the cloud path is split out into 022 (you, 2026-12-09).
-- build-from-spec's detail moves to a reference file to keep it under 90 lines (agent recommendation, not yet confirmed).
-- Wording rows #1 to #18 chosen by tier rules (decided for you).
+- Build-from-spec's detail moves to a reference file to keep it under 90 lines; other hosts get the non-GitHub behaviour; `save-exchange.sh` takes structured arguments (you, 2026-12-09).
+- The verify lock goes stale by timestamp, with no PID (you, 2026-12-09).
+- `disable-model-invocation` is not used (decided for you).
+- Wording rows #1 to #32 chosen by tier rules (decided for you).
 
 ## Your actions
 - [ ] Approve 019, 020 and 021, or say what to change (blocks build)
