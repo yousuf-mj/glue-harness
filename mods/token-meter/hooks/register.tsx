@@ -171,28 +171,28 @@ export const CACHE_READ_PRICES: { prefix: string; usdPerMTok: number; over100kUs
   { prefix: 'claude-haiku-4-5', usdPerMTok: 0.1 },
 ]
 
-// What warming the cache costs: writing the whole conversation into the 5-minute cache.
-// Anthropic prices a 5-minute cache write at 1.25× base input and a cache read at 0.1×,
-// so a write is 12.5× the cache-read price in the table above.
-const CACHE_WRITE_PER_READ = 12.5
+// What warming the cache costs: writing the whole conversation into the cache.
+// Anthropic prices a cache read at 0.1× base input, a 5-minute write at 1.25× and a
+// 1-hour write at 2×, so a write is 12.5× (5 minutes) or 20× (1 hour) the cache-read price.
+const CACHE_WRITE_PER_READ = { '5m': 12.5, '1h': 20 }
 
 // AC-06.2 · The warm-up estimate: the conversation written into the cache.
 // null when the model has no row or the conversation size is not known yet (AC-06.4).
-export const warmUpEstimate = (model: string | null, tokens: number | null) => {
+export const warmUpEstimate = (model: string | null, tokens: number | null, ttl: '5m' | '1h' | null = null) => {
   if (model === null || tokens === null) return null
   const row = CACHE_READ_PRICES.filter(r => model.startsWith(r.prefix)).sort(
     (a, b) => b.prefix.length - a.prefix.length,
   )[0]
   if (!row) return null
   const price = tokens > 100_000 && row.over100kUsdPerMTok !== undefined ? row.over100kUsdPerMTok : row.usdPerMTok
-  return (tokens * price * CACHE_WRITE_PER_READ) / 1_000_000
+  return (tokens * price * CACHE_WRITE_PER_READ[ttl === '1h' ? '1h' : '5m']) / 1_000_000
 }
 
 // The cost text before any ping is answered (AC-06.2, AC-06.4), or, while off, the last
 // answered ping's (AC-06.3). While on with a ping answered, AC-05.7's text is used instead.
 export const costText = (w: Warm, rd: Readings) => {
   if (w.pings.count > 0) return `${usd(w.pings.lastUsd)} per ping, est.`
-  const x = warmUpEstimate(w.lastModel ?? null, rd.contextTokens)
+  const x = warmUpEstimate(w.lastModel ?? null, rd.contextTokens, rd.cacheTtl)
   return x === null ? 'price shown after first ping' : `~${usd(x)} to warm up`
 }
 

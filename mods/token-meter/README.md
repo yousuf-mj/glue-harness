@@ -10,4 +10,4 @@ Install it from the harness marketplace: `claude plugin install token-meter@harn
 
 Spec: `specs/token-meter/005-token-meter.md`, `specs/token-meter/006-token-meter-costs.md`. Design: `docs/designs/token-meter-ui/`.
 
-The warm-up estimate before the first ping (spec 006) is 12.5× the cache-read price table `CACHE_READ_PRICES` in `hooks/register.tsx`, copied from Anthropic's pricing page on 2026-12-01: update it when prices change or a new model ships.
+The warm-up estimate before the first ping (spec 006) is 12.5× (5-minute cache) or 20× (1-hour cache) the cache-read price table `CACHE_READ_PRICES` in `hooks/register.tsx`, copied from Anthropic's pricing page on 2026-12-01: update it when prices change or a new model ships.

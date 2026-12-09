@@ -326,6 +326,25 @@ test('T9 · AC-06.1, AC-06.2: before the first ping, the bar shows the estimate 
   expect(await hasText($, '~$0.01 to warm up')).toBeDefined()
 })
 
+test('T9b · AC-06.2: on a 1-hour cache the estimate is a 1-hour write, 20× the read price', async ($, on) => {
+  const { clock } = world($, on)
+  await start($)
+  // Opus 5.5 reads at $0.20 per million, so a 1-hour write (2× base input) is 20× that, $4.00:
+  // 200,000 × 4.00 ÷ 1,000,000 = $0.80, not the 5-minute $0.50.
+  await measure($, [reading('five_hour', 20, 10, clock.now())], {
+    tokens: 200_000,
+    cache: { expiresAt: clock.now() + 60 * MIN, ttl: '1h' },
+  })
+  await turn($, 't1', OPUS)
+  expect(await hasText($, '~$0.80 to warm up')).toBeDefined()
+  // A 5-minute cache keeps the 12.5× figure.
+  await measure($, [reading('five_hour', 20, 10, clock.now())], {
+    tokens: 200_000,
+    cache: { expiresAt: clock.now() + 5 * MIN, ttl: '5m' },
+  })
+  expect(await hasText($, '~$0.50 to warm up')).toBeDefined()
+})
+
 test("T10 · AC-06.3: with keep warm off, the estimate shows before turning it on; then the last ping's cost", async ($, on) => {
   const { clock } = world($, on)
   await start($)
