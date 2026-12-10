@@ -1,6 +1,6 @@
 # 027: Owl logs focus changes to the journal and shows the top 3 to-dos
 
-Status: in-progress
+Status: done
 Approved: 2026-12-10 (owner, in advance, lunch run)
 Route: feature
 Estimate: 60 minutes of agent time from approval to merged PR (estimate)
@@ -72,3 +72,25 @@ None. The script is internal to Owl.
 ## Docs and guides to update
 - `docs/skill-status.md`: owl row's notes gain "logs focus changes to the journal; shows the top 3 inbox to-dos with slots (spec 027)"; journal row gains "`focus` tag from Owl (spec 027)"
 - `specs/owl-journal/README.md`: set 027 to done when merged
+
+## Findings
+Written by the builder, 10 Dec 2026.
+
+**Unclear or wrong in the spec**
+- AC-27.9 asks for a line under `## Unreleased`, but `CHANGELOG.md` on main had no such section. The build adds `## Unreleased` at the end of the file, which is oldest-first. Other specs in the same run will add the same heading, so expect a small merge conflict there.
+- AC-27.2's close shape always has ` · <outcome>`, but a switched or parked focus may have no outcome. Decided: write `none`, so a re-run writes the same line and `grep -qxF` still stops duplicates.
+- AC-27.8 gives a 60-character subject but no cut rule. Decided: the same rule as the 70-character display (cut at 59 and add `…`).
+- "Docs and guides" says to set 027 to done in the index "when merged". build-from-spec sets it at close-out, so the index says done in the PR, and it becomes true when the PR merges.
+
+**Decisions the spec left open**
+- `--free` takes 24-hour `HH:MM-HH:MM` gaps. It also accepts the en dash from the `📅 Free:` line, and merges overlapping gaps so the "no overlap" decision holds even if the input overlaps. Both came from the review, and each has a test.
+- A missing `inbox.md` shows `📝 No open to-dos` in Owl, and the to-dos are skipped when the Glue folder can't be reached (the folder rule already says to run the focus without records).
+- The priority column shows `-` for a to-do with no priority, exactly as the script prints it.
+
+**Surprises in the code**
+- `scripts/test_core-rename.sh` (T2) and `scripts/test_save-exchange.sh` (T2) fail on a clean main in a cloud container. One test expects a failed `mv`, which still works as root, and the other expects the `en_GB.UTF-8` locale, which isn't installed. Not caused by this spec.
+- Owl's records are described as `focus-*.md`, but the live folder holds `focus-*.json`. The new text says to read times from whichever exists, and the record format is unchanged.
+
+**Notes for the next builder**
+- The AC-27.3 and AC-27.7 tests only check that the strings exist in `owl/SKILL.md`. They don't check placement, such as the to-dos coming right after the `📅 Free:` line.
+- `references/inbox-todos.md` and `inbox_todos.py` must stay in step. A change to one needs the same change to the other.
