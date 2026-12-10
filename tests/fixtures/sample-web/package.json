@@ -1,0 +1,9 @@
+{
+  "name": "sample-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A tiny shop used to test make-verify. No dependencies.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,6 +1,6 @@
 # 019 · make-verify: verify skills for web UI apps, at the laptop
 
-Status: approved
+Status: done
 Route: feature
 Estimate: 4 h agent time, approval to merged PR (estimate)
 Depends on: none

@@ -6,11 +6,11 @@ Design: [docs/designs/make-verify.md](../../docs/designs/make-verify.md) (approv
 - `make-verify` writes a verify skill for a repo, and build-from-spec then proves each change the same way every time.
 - This set covers the laptop path, which is the work profile (GitLab or GitHub, local evidence): web apps (019), service apps (020), and build-from-spec using the skill (021).
 - The personal cloud path (022) is not written yet: it needs the cloud spike (slice 0) first.
-- Status: 019 to 021 approved 2026-12-09 (by you). 022 not written.
+- Status: 019 done 2026-12-09; 020 and 021 approved 2026-12-09 (by you). 022 not written.
 
 | ID | Title | Status | Depends on | Ships in |
 |---|---|---|---|---|
-| [019](019-make-verify-web.md) | make-verify: verify skills for web UI apps, at the laptop | approved 2026-12-09 | none | next minor |
+| [019](019-make-verify-web.md) | make-verify: verify skills for web UI apps, at the laptop | done 2026-12-09 | none | next minor |
 | [020](020-make-verify-service.md) | make-verify: service and API apps | approved 2026-12-09 | 019 | next minor |
 | [021](021-build-uses-verify.md) | build-from-spec uses a repo's verify skill, at the laptop | approved 2026-12-09 | 019, 020 | next minor |
 | 022 | Personal cloud path: evidence commits, REST PR actions, squash merge | not written (waits for the cloud spike, slice 0) | 0, 019 to 021 | |
