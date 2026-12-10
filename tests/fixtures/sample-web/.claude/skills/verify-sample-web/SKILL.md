@@ -36,7 +36,7 @@ One read-only check. It passes only if all of these hold:
 Handles, in order: ARIA role and accessible name, then a data attribute, never coordinates. Headless Playwright uses `executablePath` from `$CHROME_PATH`, then the Chrome app on macOS, then `google-chrome` or `chromium` on `PATH`. Every step is driven at 1280×800 and checked again at 390×844. Use the helper for each step:
 
 ```
-node .claude/skills/verify-sample-web/scripts/drive.js FEATURE STEP [--sign-in BUTTON] [--goto PATH] [--click BUTTON [--in ITEM]] [--expect-status TEXT] [--expect-text TEXT]
+node .claude/skills/verify-sample-web/scripts/drive.js FEATURE STEP [--sign-in BUTTON] [--goto PATH] [--click BUTTON [--in ITEM]] [--expect-status TEXT] [--expect-text TEXT] [--expect-no-text TEXT]
 ```
 
 It exits 0 on pass and 1 on fail, and adds the step's row to `summary.md`. Each feature file gives the exact call. For a step the helper can't express, write a Playwright script with the same handles and save the same files.

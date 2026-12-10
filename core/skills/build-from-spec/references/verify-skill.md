@@ -44,7 +44,7 @@ For each found skill, follow its own sections:
 5. **Cleanup.** If Cleanup fails, say so in Evidence, and still release the lock.
 
 ## 4. When something fails
-If the Doctor or a step fails, relaunch and retry once. If it still fails, sort the cause, taking the **first** that fits in this order. "The spec's diff" means this build's code diff: every changed file except the spec and docs.
+If the Doctor or a step fails, relaunch and retry once: stop the app as Cleanup says, then rerun Launch without the line that clears `.verify-evidence/`, so earlier evidence is kept. If it still fails, sort the cause, taking the **first** that fits in this order. "The spec's diff" means this build's code diff: every changed file except the spec and docs.
 1. **Environment missing** (an env var, a service, seed data): use today's steps for what can't run, and write #16 or #17 in Evidence.
 2. **Unexplained observable change:** the failing step's expected result is something the spec's diff changes and the spec's text doesn't mention. Stop and propose the spec change (§2), or return #29 when unattended. Never edit the recipe.
 3. **Recipe out of date:** a handle or command changed and the spec's text explains it (a renamed button, a moved route). Fix only that selector or command in the skill's files, and put the recipe diff in Review notes. Removing a step, or changing an expected result, is a cheap-green change: stop as in 2.

@@ -2,7 +2,7 @@
 // Drive one step of the sample shop in headless Chrome and save its evidence.
 //   node .claude/skills/verify-sample-web/scripts/drive.js --doctor
 //   node .claude/skills/verify-sample-web/scripts/drive.js FEATURE STEP [--sign-in BUTTON] [--goto PATH]
-//        [--click BUTTON [--in ITEM]] [--expect-status TEXT] [--expect-text TEXT]
+//        [--click BUTTON [--in ITEM]] [--expect-status TEXT] [--expect-text TEXT] [--expect-no-text TEXT]
 // The port is read from .verify-evidence/port. The actions run once at 1280x800; the
 // resulting page is then checked again and captured at 390x844 in the same session.
 // Writes FEATURE-STEP-laptop.png, -phone.png and -aria.txt to .verify-evidence/ and
@@ -53,6 +53,9 @@ async function check(page, o) {
   if (o.expectText !== undefined && (await page.getByText(o.expectText, { exact: true }).count()) === 0) {
     return `no text "${o.expectText}"`;
   }
+  if (o.expectNoText !== undefined && (await page.getByText(o.expectNoText, { exact: true }).count()) > 0) {
+    return `text "${o.expectNoText}" is shown`;
+  }
   return null;
 }
 
@@ -66,7 +69,7 @@ async function main() {
     return 0;
   }
   const o = parse(process.argv.slice(2));
-  if (!o) { console.error('usage: drive.js FEATURE STEP [--sign-in BUTTON] [--goto PATH] [--click BUTTON [--in ITEM]] [--expect-status TEXT] [--expect-text TEXT]'); return 2; }
+  if (!o) { console.error('usage: drive.js FEATURE STEP [--sign-in BUTTON] [--goto PATH] [--click BUTTON [--in ITEM]] [--expect-status TEXT] [--expect-text TEXT] [--expect-no-text TEXT]'); return 2; }
   const port = fs.readFileSync(path.join(EV, 'port'), 'utf8').trim();
   const base = `http://localhost:${port}`;
   const b = await chromium.launch({ executablePath: exe, headless: true });
