@@ -31,7 +31,7 @@ None (no UI).
 
 ## Acceptance criteria
 - AC-24.1 After the PR opens (or an open PR is updated), `open-pr` runs `review-code` with one fresh-context reviewer on the PR's diff against `main`: against the spec when the work comes from one, otherwise against the PR's `Summary`.
-- AC-24.2 Small: at most 100 changed lines (added plus removed, from the PR's own counts) in at most 5 files. A `docs/` PR is small at any size. A PR that touches anything on `quick-spec`'s Project list (payments, auth or permissions, personal data, hard-to-reverse migrations, public contracts) is never small.
+- AC-24.2 Small: at most 100 changed lines (added plus removed, from the PR's own counts) in at most 5 files. A `docs/` PR (every changed file under `docs/` or `specs/`) is small at any size. A PR that touches anything on `quick-spec`'s Project list (payments, auth or permissions, personal data, hard-to-reverse migrations, public contracts) is never small.
 - AC-24.3 Clean: the review has no blocker and no major. Nits go in the PR body under `Review notes`.
 - AC-24.4 Findings: `open-pr` fixes each valid blocker and major, pushes, and runs one more fresh review. If that is clean and the PR is still small, it goes to the merge gate. Otherwise it is not merged, and the findings go in the PR body under `Review notes`.
 - AC-24.5 Merge gate: `open-pr` merges (merge commit) only when all are true: small (AC-24.2), clean (AC-24.3), the repo is in the profile's `repos:`, the repo's local checks passed on the PR's head commit, and GitHub reports the PR mergeable with no conflicts.
