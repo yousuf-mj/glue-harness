@@ -158,4 +158,7 @@
 - Three scripts: `check-verify-skill.py` (structure checker), `redact-evidence.py` (secret redaction) and `parse-origin.py` (origin host parser); a sample web app in `tests/fixtures/sample-web/` for tests
 
 ## glue-core 0.4.6 (2026-12-10)
+- Spec 025: build-from-spec commits everything the build changed (spec, index, review log, evidence) before calling `open-pr`, so `open-pr` never stops to ask. It sets only the tracker row's Status; `roadmap`'s status reconcile fills PR and actual time from merged PRs
+
+## glue-core 0.4.7 (2026-12-10)
 - make-verify now handles HTTP services and APIs, and apps with both a web page and an API (spec 020). The generated skill drives a service with exact `curl` calls and saves each request and response as text evidence with the new `save-exchange.sh`; the checker enforces the extra structure
