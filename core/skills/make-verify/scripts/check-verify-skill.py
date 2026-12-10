@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the structure of a generated verify skill (spec 019, C6).
+"""Check the structure of a generated verify skill (spec 019, C6; spec 020, C5).
 
 Usage: check-verify-skill.py [--skip-glob-check] <skill dir>
 Prints each problem as "file:line: problem", then "check-verify-skill: ok" if
@@ -21,7 +21,7 @@ SECTIONS = ["## Launch", "## Cloud setup", "## Doctor", "## Drive", "## Evidence
 FEATURE_SECTIONS = ["## Sub-features", "## How to get to it (user POV)", "## Driving it", "## Gotchas"]
 HEADER_KEYS = ["Surface", "Covers", "Parallel runs", "Proven in"]
 HEADER_FORMAT = {
-    "Surface": re.compile(r"^Surface: web$"),
+    "Surface": re.compile(r"^Surface: (web|service|web\+service)$"),
     "Covers": re.compile(r"^Covers: \S+(, \S+)*$"),
     "Parallel runs": re.compile(r"^Parallel runs: (yes|no \(.+\))$"),
     "Proven in": re.compile(r"^Proven in: \S.*$"),
@@ -163,7 +163,45 @@ def tracked_files(skill_dir):
         return None
 
 
-def script_problems(skill_dir):
+def surface_of(lines):
+    for line in lines:
+        m = re.match(r"^Surface: (web|service|web\+service)$", line.rstrip())
+        if m:
+            return m.group(1)
+    return None
+
+
+def h3s_in(lines, h2):
+    """H3 headings (outside fences) between the given H2 and the next H2."""
+    out, fenced, inside = [], False, False
+    for line in lines:
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+        elif not fenced and line.startswith("## "):
+            inside = line.rstrip() == h2
+        elif not fenced and inside and line.startswith("### "):
+            out.append(line.rstrip())
+    return out
+
+
+def subsection_problems(lines, surface):
+    hits = []
+    if surface == "web+service":
+        for sec in ("Drive", "Evidence"):
+            found = h3s_in(lines, "## " + sec)
+            for name in ordered_missing(found, ["### Web", "### Service"]):
+                hits.append((1, "missing subsection: %s / %s" % (sec, name[4:])))
+    elif surface == "service":
+        fenced = False
+        for i, line in enumerate(lines, 1):
+            if line.lstrip().startswith("```"):
+                fenced = not fenced
+            elif not fenced and line.rstrip() == "### Web":
+                hits.append((i, "unexpected subsection: Web"))
+    return hits
+
+
+def script_problems(skill_dir, surface=None):
     hits = []
     sdir = os.path.join(skill_dir, "scripts")
     names = []
@@ -174,8 +212,12 @@ def script_problems(skill_dir):
                 if n in ("package.json", "package-lock.json"):
                     continue
                 names.append(os.path.relpath(os.path.join(root, n), skill_dir))
-    if "scripts/redact-evidence.py" not in names:
-        names.append("scripts/redact-evidence.py")
+    required = ["scripts/redact-evidence.py"]
+    if surface in ("service", "web+service"):
+        required.append("scripts/save-exchange.sh")
+    for rel in required:
+        if rel not in names:
+            names.append(rel)
     for rel in sorted(set(names)):
         full = os.path.join(skill_dir, rel)
         if not (os.path.isfile(full) and os.access(full, os.X_OK)):
@@ -270,7 +312,9 @@ def main(argv):
                     problems.append(out("SKILL.md", ln, "glob matches no tracked file: %s" % g))
     found = [h for _, h in h2s(lines)]
     problems += [out("SKILL.md", 1, "missing section: %s" % h) for h in ordered_missing(found, SECTIONS)]
-    problems += [out(rel, 1, t) for rel, t in script_problems(skill_dir)]
+    surface = surface_of(lines)
+    problems += [out("SKILL.md", ln, t) for ln, t in subsection_problems(lines, surface)]
+    problems += [out(rel, 1, t) for rel, t in script_problems(skill_dir, surface)]
     problems += [out(rel, 1, t) for rel, t in feature_problems(skill_dir)]
     problems += [out(rel, ln, t) for rel, ln, t in placeholder_problems(skill_dir)]
     if problems:
