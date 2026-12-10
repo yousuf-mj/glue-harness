@@ -162,3 +162,6 @@
 
 ## glue-core 0.4.7 (2026-12-10)
 - make-verify now handles HTTP services and APIs, and apps with both a web page and an API (spec 020). The generated skill drives a service with exact `curl` calls and saves each request and response as text evidence with the new `save-exchange.sh`; the checker enforces the extra structure
+
+## Unreleased
+- Spec 026: make-verify Doctors check the port owner with the new port-owner.sh, five step-wording gaps closed, pre-commit is quiet on success, writing loads for every draft (Notion included)
