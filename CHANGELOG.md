@@ -146,3 +146,6 @@
 ## glue-core 0.4.2 (2026-12-09)
 - Spec 023: new `open-pr` skill. It names the branch `<prefix>/<summary>` (`feat/`, `fix/`, `hotfix/`, `docs/`, `chore/`) from the request, starting with the spec number when there is one, pushes it and opens the PR to main. It never pushes to main and never merges
 - orchestrate-build and build-from-spec name builder branches `feat/<NN>-<slug>` or `fix/<NN>-<slug>` in place of `build/<NN>-<slug>`
+
+## glue-core 0.4.3 (2026-12-10)
+- Spec 024: `open-pr` reviews every PR with one fresh-context reviewer. It merges only when the review has no blocker or major, the PR is small (at most 100 lines in 5 files; `docs/` at any size; never the Project list), the repo is in the profile, local checks passed and there are no conflicts. It leaves a PR comment with the result. Anything else waits for the owner, and the reply names the first gate that failed

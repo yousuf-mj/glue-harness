@@ -1,7 +1,7 @@
 # 024: open-pr reviews every PR and merges small, clean ones
 
 Glue ticket: glue-024-auto-merge
-Status: approved
+Status: in-progress
 Approved: 2026-12-10 (owner, in chat)
 Route: feature
 Depends on: 023 (open-pr, PR #69)

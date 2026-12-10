@@ -6,4 +6,4 @@
 
 | ID | Title | Status | Depends on | Ships in |
 |---|---|---|---|---|
-| [024](024-auto-merge.md) | open-pr reviews every PR and merges small, clean ones | approved | 023 | glue-core next patch |
+| [024](024-auto-merge.md) | open-pr reviews every PR and merges small, clean ones | in-progress | 023 | glue-core next patch |
