@@ -57,7 +57,7 @@ For `Route: feature` specs, and builds run by `orchestrate-build`, the review is
 
 ## 5. Close out
 - Set the spec to `Status: done` and update the index if there is one.
-- If `.agents/tracker.md` exists, update the row's Status, PR and actual time (first commit to merge). If the spec has no row, create one. The work isn't closed until this is done.
+- If `.agents/tracker.md` exists, update the row's Status now (create the row if the spec has none). Its PR and actual time (first commit to merge) are added once the PR exists, in the last step below. The work isn't closed until both are done.
 - Write the PR body:
   - **Summary**: the smallest description or diagram that makes the change clear
   - **Spec**: link, plus a table of AC IDs and the tests that cover each
@@ -66,7 +66,7 @@ For `Route: feature` specs, and builds run by `orchestrate-build`, the review is
   - **Review notes** (`Route: feature` and `orchestrate-build` builds): majors marked `reasoned, not run`, and any spec corrections made during the build
   - **Noticed, not touching**: the list from §1, or `None`
   - **Steps**: a table of step | estimate | actual | why it differed (agent time). Above it, one line: `Spec estimate <time> · actual <time> (approval to merge, from commit times)`, using the spec's `Estimate:` line, or `no estimate in the spec` if it has none
-- Commit the spec and index changes, then open the PR with `open-pr`, using the body above in place of its default body. It pushes, opens and merges only through its gate. The §4 review stands in for its review unless the diff changed after §4; any major left in Review notes means the PR waits for the owner. Update the tracker row's PR and actual time after `open-pr` returns. A builder run by `orchestrate-build` follows that skill's push instruction instead.
+- Commit the spec, index and tracker changes, then open the PR with `open-pr`, using the body above in place of its default body. It pushes, opens and merges only through its gate. The §4 review stands in for its review unless code or tests changed after §4; any major left in Review notes means the PR waits for the owner. After `open-pr` returns: if the PR is still open, add its number to the tracker row in one more commit on it; if `open-pr` merged it, give the PR number and actual time in the reply for the owner to add. A builder run by `orchestrate-build` follows that skill's push instruction instead, and does not run `open-pr`.
 
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
