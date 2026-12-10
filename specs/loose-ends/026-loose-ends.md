@@ -1,6 +1,6 @@
 # 026: loose ends from specs 019 and 020
 
-Status: in-progress
+Status: done
 Approved: 2026-12-10 (owner, in advance, lunch run)
 Route: feature
 Estimate: 1.5 h of agent time from approval to merged PR (estimate)
@@ -97,3 +97,25 @@ None (no UI).
 - **The `writing` rule stays out of `me` for now.** Spec 028 changes `me` in parallel; a one-line pointer in `me` is a follow-up once 028 merges.
 - **Safe to build alongside 021.** The only file both specs change is `CHANGELOG.md`, and a line under `## Unreleased` merges cleanly.
 - **The route is feature, not quick.** It adds a script that every generated verify skill ships.
+
+## Findings
+Builder notes, 10 Dec 2026 (branch `feat/026-loose-ends`).
+
+### Unclear or wrong in the spec
+- AC-26.1 doesn't say where messages go. Results print to stdout; the usage and "needs lsof or ss" messages print to stderr, like `save-exchange.sh`. A Doctor that captures only stdout sees nothing on exit 2.
+- AC-26.1 doesn't say how several "held by" pids are joined. They print sorted and unique, joined by `, ` (an IPv4 and an IPv6 listener from one process count once).
+- The Tests list leaves out the empty pid file that AC-26.1 names. I added that case, plus a pid file that isn't a number and a pid file holding a prefix of the owning pid (see Decisions below).
+- AC-26.4 adds `test_port-owner.sh` to README's test list but not `test_loose-ends.sh`, so I left that one out.
+
+### Decisions the spec left open
+- A pid file whose content isn't a whole number exits 2 with the usage line. Without this, a pattern such as `.*` would match any pid.
+- If `ss` shows a listener but no pid (the process belongs to another user), the message says `held by pid unknown`, exit 1.
+- The hook sends a failing check's lines to stderr, merging the check's stdout and stderr, so each line prints once.
+
+### Surprises in the code
+- Without root, `lsof` does not list another user's sockets, so a port held by another user's process reads as `nothing listens`. Exit 1 either way, so the Doctor still fails, but the message is wrong. An old `ss` without `-H` errors out and reads the same way.
+- `test_save-exchange.sh` (the Latin-1 header case) and `test_core-rename.sh` (the failed-move case) each fail once on the base branch too. Both are in the PR's Noticed list.
+
+### Notes for the next builder
+- The `ss` branch was tested only with a fake `ss` on PATH: this cloud image has `lsof` and no `ss`.
+- Follow-ups the spec names: a checker rule that the Doctor calls `port-owner.sh` (after 021), and a one-line `writing` pointer in `me` (after 028).
