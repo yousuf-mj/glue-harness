@@ -162,3 +162,6 @@
 
 ## glue-core 0.4.7 (2026-12-10)
 - make-verify now handles HTTP services and APIs, and apps with both a web page and an API (spec 020). The generated skill drives a service with exact `curl` calls and saves each request and response as text evidence with the new `save-exchange.sh`; the checker enforces the extra structure
+
+## Unreleased
+- Spec 028: new `core/hooks/glue_status.py` prints open inbox lines, today's journal, the latest Owl focus and the newest hand-off's next step in one call. `me` ("Glue state in one call", including "pick up handoff") and `add-to-glue` step 6 use it under `board: none`
