@@ -28,7 +28,7 @@ Every skill is in `core/skills/` and loads as-is. Port each one in turn: add a s
 | devex-design | 3 | copied | |
 | write-spec | 3 | copied | |
 | build-from-spec | 3 | copied | |
-| open-pr | 2 | done | New: names the branch <prefix>/<summary> and opens the PR (spec 023) |
+| open-pr | 2 | done | New: names the branch <prefix>/<summary>, opens the PR, reviews it and merges small clean ones (specs 023, 024) |
 | roadmap | 3 | copied | Notion today; needs a Jira-shaped adapter |
 | orchestrate-build | 3 | copied | |
 | design-sync | 3 | copied | |

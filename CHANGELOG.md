@@ -148,5 +148,11 @@
 - orchestrate-build and build-from-spec name builder branches `feat/<NN>-<slug>` or `fix/<NN>-<slug>` in place of `build/<NN>-<slug>`
 
 ## glue-core 0.4.3 (2026-12-10)
+- Spec 024: `open-pr` reviews every PR with one fresh-context reviewer. It merges only when the review has no blocker or major, the PR is small (at most 100 lines in 5 files; `docs/` at any size; never the Project list), the repo is in the profile, local checks passed and there are no conflicts. It leaves a PR comment with the result. Anything else waits for the owner, and the reply names the first gate that failed
+
+## glue-core 0.4.4 (2026-12-10)
+- build-from-spec opens its PR with `open-pr` in place of asking before the push; builders under orchestrate-build keep its push instruction
+
+## glue-core 0.4.5 (2026-12-10)
 - New make-verify skill: reads a web UI app's repo once and writes its verify skill (launch, doctor, drive, evidence, cleanup) plus a feature map, then lands it as a branch (spec 019)
 - Three scripts: `check-verify-skill.py` (structure checker), `redact-evidence.py` (secret redaction) and `parse-origin.py` (origin host parser); a sample web app in `tests/fixtures/sample-web/` for tests
