@@ -1,7 +1,7 @@
 # 025: build-from-spec hands over to open-pr cleanly
 
 Glue ticket: glue-025-build-handover
-Status: approved
+Status: done
 Route: feature
 Depends on: 024 (open-pr review and merge)
 Estimate: 30 minutes of agent time from approval to merged PR (estimate)
