@@ -149,3 +149,6 @@
 
 ## glue-core 0.4.3 (2026-12-10)
 - Spec 024: `open-pr` reviews every PR with one fresh-context reviewer. It merges only when the review has no blocker or major, the PR is small (at most 100 lines in 5 files; `docs/` at any size; never the Project list), the repo is in the profile, local checks passed and there are no conflicts. It leaves a PR comment with the result. Anything else waits for the owner, and the reply names the first gate that failed
+
+## glue-core 0.4.4 (2026-12-10)
+- build-from-spec opens its PR with `open-pr` in place of asking before the push; builders under orchestrate-build keep its push instruction

@@ -31,6 +31,7 @@ if [ "$hits" = "0" ]; then echo "ok   - T3 no build/ branch name under core/"; e
 ob="$root/core/skills/orchestrate-build/SKILL.md"
 if grep -qF 'feat/<NN>-<slug>' "$ob" && grep -qF 'fix/<NN>-<slug>' "$ob"; then echo "ok   - T3 orchestrate-build uses feat/ and fix/"; else echo "FAIL - T3 orchestrate-build uses feat/ and fix/"; fails=$((fails+1)); fi
 if grep -qF "open-pr" "$root/core/skills/build-from-spec/SKILL.md"; then echo "ok   - T3 build-from-spec names its branch by open-pr's rule"; else echo "FAIL - T3 build-from-spec names its branch by open-pr's rule"; fails=$((fails+1)); fi
+if grep -qF "Open the PR with \`open-pr\`" "$root/core/skills/build-from-spec/SKILL.md" && ! grep -qF "Ask the user before pushing" "$root/core/skills/build-from-spec/SKILL.md"; then echo "ok   - T3 build-from-spec opens its PR with open-pr"; else echo "FAIL - T3 build-from-spec opens its PR with open-pr"; fails=$((fails+1)); fi
 if grep -qF 'docs/spec-<NN>-ready' "$root/core/skills/quick-spec/SKILL.md"; then echo "ok   - T3 docs/spec-<NN>-ready unchanged"; else echo "FAIL - T3 docs/spec-<NN>-ready unchanged"; fails=$((fails+1)); fi
 
 # T4 -> AC-24.1 to AC-24.7: review, small, clean, one re-review, gate, record, reasons.
