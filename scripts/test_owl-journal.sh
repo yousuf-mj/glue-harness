@@ -81,6 +81,15 @@ rc=0"
 check "AC-27.6 earliest first when gaps are out of order" "$(run "$tmp/inbox.md" --today 2026-12-10 --limit 1 --free "15:00-16:00,09:00-09:30")" \
 "P1${T}2026-12-03${T}09:00-09:30${T}Fix the calendar merge
 rc=0"
+# Extra (review): the spec's "no overlap" decision, and the 📅 Free line's en dash.
+check "AC-27.6 overlapping gaps give no overlapping slots" "$(run "$tmp/inbox.md" --today 2026-12-10 --free "10:15-11:00,10:00-10:30")" \
+"P1${T}2026-12-03${T}10:00-10:30${T}Fix the calendar merge
+P1${T}2026-12-03${T}10:30-11:00${T}Second P1 same date
+P2${T}2026-12-02${T}no slot${T}Older P2
+rc=0"
+check "AC-27.6 en dash accepted" "$(run "$tmp/inbox.md" --today 2026-12-10 --limit 1 --free "09:00–10:00")" \
+"P1${T}2026-12-03${T}09:00-09:30${T}Fix the calendar merge
+rc=0"
 check "AC-27.6 --free \"\" means none" "$(run "$tmp/inbox.md" --today 2026-12-10 --limit 1 --free "")" \
 "P1${T}2026-12-03${T}no slot${T}Fix the calendar merge
 rc=0"

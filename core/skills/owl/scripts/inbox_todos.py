@@ -47,14 +47,26 @@ def hhmm(mins):
 
 
 def slots(free):
-    """Every 30-minute piece of the free gaps, earliest first."""
-    pieces = []
+    """Every 30-minute piece of the free gaps, earliest first, with no overlap.
+
+    Gaps are sorted and overlapping ones merged first. Accepts `-` or `–` between times.
+    """
+    gaps = []
     for gap in filter(None, (g.strip() for g in free.split(","))):
-        start, end = (minutes(x) for x in gap.split("-"))
+        start, end = (minutes(x.strip()) for x in gap.replace("–", "-").split("-"))
+        gaps.append([start, end])
+    merged = []
+    for start, end in sorted(gaps):
+        if merged and start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+    pieces = []
+    for start, end in merged:
         while start + SLOT <= end:
             pieces.append(start)
             start += SLOT
-    return [f"{hhmm(s)}-{hhmm(s + SLOT)}" for s in sorted(pieces)]
+    return [f"{hhmm(s)}-{hhmm(s + SLOT)}" for s in pieces]
 
 
 def main(argv):

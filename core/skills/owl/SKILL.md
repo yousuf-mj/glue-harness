@@ -93,14 +93,14 @@ Under `board: none`, gather exactly these instead, with no board or Notion call:
 **Show free time first:** `📅 Free: 09:00–11:00 · 11:30–14:00`. List the gaps of 15 minutes or more between events, from now (or the start of `calendar.day`, if later) to the end of `calendar.day`. With no such gap: `📅 Free: none today`.
 
 **To-dos (first focus of the day).** Run this under `board: none` without `notes: notion`, and only when there is no `owl/focus-<today>-*` record yet. Right after the `📅 Free:` line, show the top 3 open to-dos from `inbox.md`:
-- Claude Code: run `python3 "<this skill's base directory>/scripts/inbox_todos.py" "<folder>/inbox.md" --today <today, London time> --free "<the 📅 Free gaps as HH:MM-HH:MM, comma-separated>"`. Pass `--free ""` for `📅 Free: none today`, and leave `--free` out when the calendar isn't connected. It prints one tab-separated line per to-do: priority, date, slot, text.
+- Claude Code: run `python3 "<this skill's base directory>/scripts/inbox_todos.py" "<folder>/inbox.md" --today <today, London time> --free "<the 📅 Free gaps as 24-hour HH:MM-HH:MM, comma-separated>"`. Pass `--free ""` for `📅 Free: none today`, and leave `--free` out when the calendar isn't connected. It prints one tab-separated line per to-do: priority, date, slot, text.
 - Claude app (the script can't run): read `inbox.md` and apply `references/inbox-todos.md`, which gives the same rules.
 
 Show `📝 To-dos`, then one line per to-do, in the script's order:
 `<n>. <text, up to 70 characters> · <priority> · 🕒 <slot>`
 Cut a longer text at 69 characters and add `…`. The priority is `P1`, `P2`, `P3` or `-`, as printed. When the calendar isn't connected, leave out `· 🕒 <slot>`. When the script prints nothing, show `📝 No open to-dos` instead. A missing `inbox.md` also shows `📝 No open to-dos`. When the Glue folder can't be reached, skip the to-dos.
 
-**Book slots.** When at least one to-do got a slot (not `no slot`), ask one multi-select question: book which slots? One option per to-do with a slot (`<text> · <slot>`), plus "None". Create an event with `calendar.create` only for the ones picked: subject `🦉 To-do: <text, up to 60 characters>`, from the slot's start to its end, shown as busy. "None", no answer or an unattended run books nothing. Then go on to the buckets. Owl never ticks or edits inbox lines.
+**Book slots.** When at least one to-do got a slot (not `no slot`), ask one multi-select question: book which slots? One option per to-do with a slot (`<text> · <slot>`), plus "None". Create an event with `calendar.create` only for the ones picked: subject `🦉 To-do: <text, up to 60 characters>` (cut a longer text at 59 characters and add `…`), from the slot's start to its end, shown as busy. "None", no answer or an unattended run books nothing. Then go on to the buckets. Owl never ticks or edits inbox lines.
 
 **Then show three buckets, at most 3 items each:**
 - 🔥 **Finish first**: work in progress: tickets that are `todo` with `readyFor: build` (specs waiting to build), `in_progress` (being built or a PR waiting to merge) or `ready_to_release` (merged, waiting for a deploy or post-deploy steps). Finishing beats starting.
@@ -118,7 +118,7 @@ Then add **⭐ Owl's pick**: one item and one line of why. Prefer, in order: any
 **Log focus changes to the journal.** Owl appends one line to today's journal on each focus change: a focus set, done, parked or switched. Append it with the journal skill's step 1 append (or its Notes rule under `notes: notion`), in exactly these shapes:
 `- HH:MM · focus · set: <focus> (<budget> min)`
 `- HH:MM · focus · <done|parked|switched>: <focus> · <outcome> (<used> of <budget> min)`
-A switch writes the `switched` line, then the new `set` line. HH:MM comes from `startedAt` (set) or `checkedAt` (close), in London time; `<used>` is the whole minutes from `startedAt` to `checkedAt`. Records written as `focus-*.json` carry the same fields: read the times from whichever form exists.
+A switch writes the `switched` line, then the new `set` line. HH:MM comes from `startedAt` (set) or `checkedAt` (close), in London time; `<used>` is the whole minutes from `startedAt` to `checkedAt`. With no outcome on the record, write `none` as `<outcome>`, so a re-run writes the same line. Records written as `focus-*.json` carry the same fields: read the times from whichever form exists.
 - Before it appends, Owl skips the line if exactly the same line is already in today's file, so a re-run writes nothing new:
   ```bash
   l="$(cat <<'TXT'
