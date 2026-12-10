@@ -13,6 +13,7 @@ from datetime import date, datetime
 LINE_MAX, NEXT_MAX = 160, 300  # At most 36 lines in all by construction (spec: 50).
 INBOX_SHOW, JOURNAL_SHOW = 15, 12
 FOCUS_RE = re.compile(r"^focus-(\d{4}-\d{2}-\d{2})-(\d+)\.(json|md)$")
+HANDOFF_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-\d{4}\.md$")
 
 
 def cut(text, limit=LINE_MAX):
@@ -132,12 +133,12 @@ def handoff(glue):
     folder = os.path.join(glue, "handoff")
     try:
         names = sorted(n for n in os.listdir(folder)
-                       if n.endswith(".md") and os.path.isfile(os.path.join(folder, n)))
+                       if HANDOFF_RE.match(n) and os.path.isfile(os.path.join(folder, n)))
     except OSError:
         names = []
     if not names:
         return ["## Hand-off: none"]
-    name = names[-1]  # Hand-off files are named YYYY-MM-DD-HHMM.md: newest sorts last.
+    name = names[-1]  # Only YYYY-MM-DD-HHMM.md names count: newest sorts last.
     head = cut("## Hand-off: handoff/" + name)
     try:
         lines = read(os.path.join(folder, name)).splitlines()

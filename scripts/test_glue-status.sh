@@ -39,7 +39,7 @@ $long
 - 2026-12-06 · Idea: open item 06
 …and 5 more"
 check "T2 inbox section" "$(section "$out" "## Inbox")" "$want_inbox"
-check "T2 no done line" "$(printf '%s\n' "$out" | grep -ci 'done item')" "0"
+check "T2 no ticked line" "$(printf '%s\n' "$out" | grep -ciE 'done item|^- \[x\]')" "0"
 
 # T3 -> AC-28.3: last 12 non-empty ## Log lines and the count
 want_journal="## Journal 2026-12-10: 20 lines (last 12)
@@ -74,6 +74,7 @@ Next step: Run `bash scripts/test_glue-status.sh`, then make T4 pass.'
 check "T5 hand-off section" "$(section "$out" "## Hand-off")" "$want_hand"
 h="$(mktemp -d)"; mkdir -p "$h/handoff"
 printf '## Next step\nFirst one.\n## Next step, again\nSecond one.\n' > "$h/handoff/2026-12-10-0900.md"
+printf '## Next step\nStale readme.\n' > "$h/handoff/README.md"
 check "T5 only the first next-step heading" "$(section "$(run "$h" --today 2026-12-10)" "## Hand-off" | tail -1)" "Next step: First one."
 
 # T6 -> AC-28.6: empty folder, missing folder, malformed focus, exit 0, fixture unchanged
@@ -119,6 +120,14 @@ check "T8 me names glue_status.py" "$(grep -c 'glue_status.py' "$me")" "1"
 check "T8 me covers pick up handoff" "$(grep -ci 'pick up handoff' "$me")" "1"
 check "T8 me carries the exact version string" "$(grep -cF "$ver" "$me")" "1"
 check "T8 me version string is the spec's" "$ver" "# glue-scripts-version: 0.3.0"
+# The me shell line itself: copies once, runs, and creates nothing when the folder is missing
+line="$(grep -F 'S="$D/glue_status.py"' "$me" | sed 's/^ *//')"
+r="$(mktemp -d)"; G="$r/g"; mkdir "$G"; D="$G/.glue"; C="$root/core"
+check "T8 me line runs the copy" "$(eval "$line" | head -1)" "Glue status · $(python3 -I -S "$s" "$G" | head -1 | cut -d' ' -f4) · $G"
+check "T8 me line copied the script" "$(sed -n 2p "$D/glue_status.py")" "$ver"
+G="$r/missing"; D="$G/.glue"
+check "T8 me line, missing folder" "$(eval "$line")" "Glue folder not found: $r/missing"
+check "T8 me line creates nothing" "$([ -e "$r/missing" ] && echo yes || echo no)" "no"
 check "T8 add-to-glue step 6 uses the run" "$(grep '^6\. ' "$atg" | grep -c 'glue_status.py')" "1"
 
 # T9 -> AC-28.9: owl, journal and plugin.json unchanged; CHANGELOG ends with ## Unreleased
