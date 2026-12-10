@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Tests for spec 019 (references/wording.md, AC-19.15). Run: bash scripts/test_make-verify-wording.sh
+set -u
+root="$(cd "$(dirname "$0")/.." && pwd)"
+out="$(python3 - "$root" <<'PY'
+import re, sys
+root = sys.argv[1]
+table = open(root + "/docs/designs/make-verify-wording.md", encoding="utf-8").read()
+ref = open(root + "/core/skills/make-verify/references/wording.md", encoding="utf-8").read()
+rows = {}
+for line in table.splitlines():
+    cells = [c.strip() for c in line.strip().strip("|").split("|")]
+    if len(cells) == 10 and cells[0].isdigit():
+        n = int(cells[0])
+        col = {"A": 3, "B": 4, "C": 5}[cells[8]]
+        rows[n] = cells[col]
+sections = {}
+for m in re.finditer(r"^## #(\d+)\n\n(.*?)(?=\n\n## #|\n*\Z)", ref, re.S | re.M):
+    sections[int(m.group(1))] = m.group(2).strip()
+wanted = [1, 2] + list(range(5, 11)) + list(range(17, 29))
+for n in wanted:
+    if n not in sections:
+        print("FAIL - row %d has no section" % n)
+    elif sections[n] != rows[n]:
+        print("FAIL - row %d text differs: [%s] vs [%s]" % (n, sections[n], rows[n]))
+    else:
+        print("ok   - row %d matches" % n)
+for n in sections:
+    if n not in wanted:
+        print("FAIL - unexpected section #%d" % n)
+PY
+)"
+echo "$out"
+fails=$(echo "$out" | grep -c '^FAIL')
+[ "$(echo "$out" | grep -c '^ok')" -eq 20 ] || fails=$((fails+1))
+[ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }
