@@ -1,13 +1,12 @@
 ---
 name: "review-code"
-description: "Review a code diff against its spec, or diagnose a stubborn bug, with fresh-context reviewers that never saw the conversation, then triage with the user."
+description: "Review a code diff against its spec with fresh-context reviewers that never saw the conversation, then triage with the user."
 ---
 
 # Review code
 
 Where it runs in the pipeline:
 - On every diff: **code** mode, unless the repo names its own code review
-- On stubborn bugs: **bug** mode
 
 <!-- shared:review -->
 A fresh reviewer is a reviewer with no memory of this conversation. It sees only the artifacts, so it doesn't share your blind spots. `review-doc`, `review-design` and `review-code` are the review primitives for the whole pipeline; don't stack other review skills on top of them.
@@ -41,7 +40,7 @@ Each skill's Loop section sets the number of rounds. If blockers remain after th
 Reviewers read and reason; they don't prove the product works. Tests, a real run and real users still have to do that.
 <!-- /shared:review -->
 
-Reference packs don't apply to code or bug mode: skip the "With packs" rules in triage and log.
+Reference packs don't apply to code mode: skip the "With packs" rules in triage and log.
 
 ## Mode: code (a diff)
 Default base: the branch's merge-base with main. Code reviewers may explore the repo and run tests, type checks and lint, but must not edit files.
@@ -81,11 +80,6 @@ Lenses:
 - **Performance** (when the diff touches queries, loops over collections, rendering, caching or network calls, or the spec has a performance AC): N+1 queries, repeated work inside loops, unbounded results, needless re-renders, stale or missing cache invalidation, and network calls in series that could run together. Without measured data, every finding says `potential impact`, and no figure is stated as measured.
 
 **Verify before triage.** Spawn one fresh verifier with the reviewed commit and the findings. It runs the clean-checkout check, reruns each `command`, and keeps a finding only if the output still shows the problem. It keeps or drops; it never adds labels or changes severity. Findings marked `reasoned, not run` skip this step. Triage only what it keeps.
-
-## Mode: bug
-1. Before spawning, write your own root-cause hypothesis to a scratch note. Don't share it.
-2. Spawn one reviewer with only the symptom, the repro steps and the relevant code paths: "Diagnose the root cause. Say what evidence would confirm it."
-3. Compare. Agreement raises confidence; proceed. Disagreement: show the user both and gather the evidence that separates them before fixing.
 
 ## Loop
 - code: after fixes, re-run the reviewer that raised the blockers. Stop when there are no blockers, or after 2 rounds.
