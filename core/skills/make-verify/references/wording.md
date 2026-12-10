@@ -1,6 +1,6 @@
 # Wording used by make-verify
 
-Each section is the chosen text of that row in `docs/designs/make-verify-wording.md`. Placeholders such as `<supported surfaces>` are filled in by the skill (`web` in this version). Row #30 is added by spec 020.
+Each section is the chosen text of that row in `docs/designs/make-verify-wording.md`. Placeholders such as `<supported surfaces>` are filled in by the skill (`web and service` in this version). Row #30 is added by spec 020.
 
 ## #1
 
