@@ -1,0 +1,27 @@
+# Inbox
+
+- 2026-12-01 · Idea: open item 01
+- 2026-12-02 · Idea: open item 02
+- 2026-12-03 · Idea: open item 03
+- 2026-12-04 · Idea: open item 04
+- [x] 2026-12-01 · Idea: done item 0
+- 2026-12-05 · Idea: open item 05
+- 2026-12-06 · Idea: open item 06
+- 2026-12-07 · Idea: open item 07
+- 2026-12-08 · Idea: open item 08
+- [x] 2026-12-01 · Idea: done item 1
+- 2026-12-09 · Idea: open item 09
+- 2026-12-10 · Idea: open item 10
+- 2026-12-10 · Idea: open item 11
+- 2026-12-10 · Idea: open item 12
+- [x] 2026-12-01 · Idea: done item 2
+- 2026-12-10 · Idea: open item 13
+- 2026-12-10 · Idea: open item 14
+- 2026-12-10 · Idea: open item 15
+- 2026-12-10 · Idea: open item 16
+- [x] 2026-12-01 · Idea: done item 3
+- 2026-12-10 · Idea: open item 17
+- 2026-12-10 · Idea: long line xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+- 2026-12-10 · Idea: open item 19
+- 2026-12-10 · Idea: open item 20
+- [X] 2026-12-01 · Idea: done item 4 upper

@@ -6,7 +6,7 @@
 
 | ID | Title | Status | Depends on | Ships in |
 |---|---|---|---|---|
-| [028](028-glue-status.md) | glue status reads Glue state in one call | approved | none | glue-core, next patch release |
+| [028](028-glue-status.md) | glue status reads Glue state in one call | in-progress | none | glue-core, next patch release |
 
 ## Follow-up
 Owl and journal adopt the script after spec 027 lands (027 is changing both skills).

@@ -1,6 +1,6 @@
 # 028: glue status reads Glue state in one call
 
-Status: approved
+Status: in-progress
 Approved: 2026-12-10 (owner, in advance, lunch run)
 Route: feature
 Estimate: 60 minutes of agent time from approval to merged PR (estimate)
