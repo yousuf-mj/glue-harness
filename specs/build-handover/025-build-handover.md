@@ -1,5 +1,6 @@
 # 025: build-from-spec hands over to open-pr cleanly
 
+Glue ticket: glue-025-build-handover
 Status: draft
 Route: feature
 Depends on: 024 (open-pr review and merge)
