@@ -72,6 +72,9 @@ check "T4 same date and N: later startedAt wins" "$(section "$(run "$t" --today 
 want_hand='## Hand-off: handoff/2026-12-10-1230.md
 Next step: Run `bash scripts/test_glue-status.sh`, then make T4 pass.'
 check "T5 hand-off section" "$(section "$out" "## Hand-off")" "$want_hand"
+h="$(mktemp -d)"; mkdir -p "$h/handoff"
+printf '## Next step\nFirst one.\n## Next step, again\nSecond one.\n' > "$h/handoff/2026-12-10-0900.md"
+check "T5 only the first next-step heading" "$(section "$(run "$h" --today 2026-12-10)" "## Hand-off" | tail -1)" "Next step: First one."
 
 # T6 -> AC-28.6: empty folder, missing folder, malformed focus, exit 0, fixture unchanged
 e="$(mktemp -d)"

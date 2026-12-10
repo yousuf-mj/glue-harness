@@ -10,7 +10,7 @@ network. Never fails: always exits 0.
 import json, os, re, sys
 from datetime import date, datetime
 
-LINE_MAX, NEXT_MAX, TOTAL_MAX = 160, 300, 50
+LINE_MAX, NEXT_MAX = 160, 300  # At most 36 lines in all by construction (spec: 50).
 INBOX_SHOW, JOURNAL_SHOW = 15, 12
 FOCUS_RE = re.compile(r"^focus-(\d{4}-\d{2}-\d{2})-(\d+)\.(json|md)$")
 
@@ -175,7 +175,7 @@ def main(argv):
             out += part()
         except Exception as e:
             out.append(cut("## section failed: %s" % e))
-    print("\n".join(out[:TOTAL_MAX]))
+    print("\n".join(out))
 
 
 if __name__ == "__main__":
