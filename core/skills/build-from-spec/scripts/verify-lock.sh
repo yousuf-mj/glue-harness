@@ -63,6 +63,8 @@ is_stale(){
 
 # Break a stale lock and take it, under the break mutex. 0 = taken.
 break_stale(){
+  # test hook: widen the gap between seeing a stale lock and taking the mutex
+  [ -n "${VERIFY_LOCK_TEST_PAUSE:-}" ] && sleep "$VERIFY_LOCK_TEST_PAUSE"
   if ! mkdir "$mtx" 2>/dev/null; then
     [ -d "$mtx" ] && [ "$(age_of "$mtx")" -gt "$YOUNG" ] || return 1
     rm -rf "$mtx"

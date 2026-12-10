@@ -76,6 +76,13 @@ for i in $(seq 1 20); do
   reset
 done
 check "T2 20 races on a stale lock: exactly one taken each" "$bad" "0"
+# extra test (reason: proves the breaker re-reads staleness inside the mutex; a race can't hit that gap reliably)
+run take app feat/old >/dev/null; age "$lk/owner" 1801
+(cd "$r" && VERIFY_LOCK_TEST_PAUSE=2 bash "$L" take app feat/slow > "$t/slow.out" 2>&1) & ps=$!
+sleep 0.5; fast="$(run take app feat/fast)"; wait $ps
+check "T2 a breaker that saw a stale lock leaves a lock taken meanwhile" "$fast|$(head -1 "$t/slow.out" | cut -d' ' -f1-3)|$(cut -d' ' -f2 "$lk/owner")" "taken
+rc=0|held by feat/fast|feat/fast"
+reset
 
 # touch
 run take app feat/a >/dev/null; age "$lk/owner" 600
