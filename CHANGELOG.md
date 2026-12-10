@@ -162,3 +162,6 @@
 
 ## glue-core 0.4.7 (2026-12-10)
 - make-verify now handles HTTP services and APIs, and apps with both a web page and an API (spec 020). The generated skill drives a service with exact `curl` calls and saves each request and response as text evidence with the new `save-exchange.sh`; the checker enforces the extra structure
+
+## Unreleased
+- Owl writes one `focus` line to the journal for each focus set, done, parked or switched, and at the first focus of the day shows the top 3 open inbox to-dos with suggested 30-minute slots it books only after a yes (spec 027)
