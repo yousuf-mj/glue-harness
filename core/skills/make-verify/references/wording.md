@@ -81,3 +81,7 @@ The verify skill is a draft: it fails the checker. Nothing was committed. Proble
 ## #28
 
 The push was refused after one retry: `<error>`. The branch is local.
+
+## #30
+
+Doctor did not catch: `<what failed>`. Add a check for it.

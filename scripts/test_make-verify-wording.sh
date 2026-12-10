@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests for spec 019 (references/wording.md, AC-19.15). Run: bash scripts/test_make-verify-wording.sh
+# Tests for specs 019 and 020 (references/wording.md, AC-19.15). Run: bash scripts/test_make-verify-wording.sh
 set -u
 root="$(cd "$(dirname "$0")/.." && pwd)"
 out="$(python3 - "$root" <<'PY'
@@ -17,7 +17,7 @@ for line in table.splitlines():
 sections = {}
 for m in re.finditer(r"^## #(\d+)\n\n(.*?)(?=\n\n## #|\n*\Z)", ref, re.S | re.M):
     sections[int(m.group(1))] = m.group(2).strip()
-wanted = [1, 2] + list(range(5, 11)) + list(range(17, 29))
+wanted = [1, 2] + list(range(5, 11)) + list(range(17, 29)) + [30]
 for n in wanted:
     if n not in sections:
         print("FAIL - row %d has no section" % n)
@@ -32,5 +32,5 @@ PY
 )"
 echo "$out"
 fails=$(echo "$out" | grep -c '^FAIL')
-[ "$(echo "$out" | grep -c '^ok')" -eq 20 ] || fails=$((fails+1))
+[ "$(echo "$out" | grep -c '^ok')" -eq 21 ] || fails=$((fails+1))
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

@@ -1,6 +1,6 @@
 # 020 · make-verify: service and API apps
 
-Status: approved
+Status: in-progress
 Route: feature
 Estimate: 2 h agent time, approval to merged PR (estimate)
 Depends on: 019
