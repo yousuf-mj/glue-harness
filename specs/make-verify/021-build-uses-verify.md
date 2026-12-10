@@ -1,6 +1,6 @@
 # 021 · build-from-spec uses a repo's verify skill, at the laptop
 
-Status: approved
+Status: in-progress
 Route: feature
 Estimate: 4 h agent time, approval to merged PR (estimate)
 Depends on: 019, 020
