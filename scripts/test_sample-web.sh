@@ -59,6 +59,7 @@ check "T3 basket count matches the web page (1)" "$(j -H "$auth" "$u/api/basket"
 check "T3 add tea 201 count 2" "$(j -H "$auth" -d '{"item":"tea"}' "$u/api/basket")" '{"count":2}|201'
 check "T3 add unknown 422" "$(j -H "$auth" -d '{"item":"milk"}' "$u/api/basket")" '{"error":"unknown item"}|422'
 check "T3 add bad json 422" "$(j -H "$auth" -d 'oops' "$u/api/basket")" '{"error":"unknown item"}|422'
+check "T3 add with a non-string item 422" "$(j -H "$auth" -d '{"item":["tea"]}' "$u/api/basket")" '{"error":"unknown item"}|422'
 check "T3 basket after add lists both" "$(j -H "$auth" "$u/api/basket")" '{"count":2,"items":["tea","tea"]}|200'
 check "T3 web page shows the API count" "$(curl -s -b "$jar" "$u/" | grep -c '<p role="status">Basket: 2</p>')" "1"
 

@@ -107,9 +107,51 @@ x-c: d
 
 body-textEND"
 args="$(tr '\n' ' ' < "$t/args")"
-check "T2 stub: fixed flags then method and URL" "$(echo "$args" | cut -d" " -f1-7)" "-sS -L --max-time 30 -X PUT http://x.test/y"
+check "T2 stub: fixed flags then method and URL" "$(echo "$args" | cut -d" " -f1-9)" "-q -sS -L --max-time 30 -X PUT --url http://x.test/y"
 check "T2 stub: each header is -H" "$(echo "$args" | grep -c -- '-H A: b -H C: d ')" "1"
-check "T2 stub: body goes by --data-binary" "$(echo "$args" | grep -c -- '--data-binary payload ')" "1"
+check "T2 stub: body goes by --data-binary from a file" "$(echo "$args" | grep -c -E -- '--data-binary @\S+ ')" "1"
 check "T2 stub: -D and -o used" "$(echo "$args" | grep -c -E -- '-D \S+ -o \S+')" "1"
+
+# --- review fixes (spec 020 build) ---
+# unsafe feature-id or step: exit 2, nothing written outside the folder
+check "T2 step with a slash: exit 2" "$(run f a/b GET "$u/api/items" >/dev/null 2>&1; echo "rc=$?")" "rc=2"
+check "T2 feature-id with .. : exit 2, no file outside" "$(run ../../escaped x GET "$u/api/items" >/dev/null 2>&1; echo "rc=$?"; ls "$t"/escaped* 2>/dev/null | wc -l | tr -d ' ')" "rc=2
+0"
+# a failed write is not success
+repo2="$t/repo2"; mkdir "$repo2"; git -C "$repo2" init -q; : > "$repo2/.verify-evidence"
+out="$(cd "$repo2" && "$sx" f 1 GET "$u/api/items" 2>/dev/null; echo "rc=$?")"
+check "T2 unwritable evidence folder: nothing on stdout, exit 1" "$out" "rc=1"
+# a non-UTF-8 header byte under a UTF-8 locale still keeps the last block
+cat > "$stub/curl" <<'STUB'
+#!/bin/sh
+while [ $# -gt 0 ]; do case "$1" in -D) shift; d="$1";; -o) shift; o="$1";; esac; shift; done
+printf 'HTTP/1.1 302 Found\r\nX-Name: caf\351\r\nLocation: /b\r\n\r\nHTTP/1.1 200 OK\r\nX-Last: yes\r\n\r\n' > "$d"
+printf 'ok' > "$o"
+STUB
+out="$(cd "$repo/sub" && LC_ALL=en_GB.UTF-8 PATH="$stub:$PATH" "$sx" loc 1 GET http://x.test/y 2>&1; echo "rc=$?")"
+check "T2 UTF-8 locale, Latin-1 header byte: final status 200" "$out" "200
+rc=0"
+check "T2 UTF-8 locale: file holds the last block only" "$(sed -n '/^# Response$/,$p' "$ev/loc-1.txt" | head -3 | tr '\n' '|')" "# Response|200 OK|X-Last: yes|"
+# a user's .curlrc cannot make curl print the request
+mkdir "$t/curlhome"; printf 'verbose\n' > "$t/curlhome/.curlrc"
+out="$(run rc 1 POST "$u/api/basket" --header 'Authorization: Bearer SEKRET' --header 'Content-Type: application/json' --data '{"item":"tea"}' 2>&1)"
+out2="$(cd "$repo/sub" && CURL_HOME="$t/curlhome" "$sx" rc 2 POST "$u/api/basket" --header 'Authorization: Bearer SEKRET' --header 'Content-Type: application/json' --data '{"item":"tea"}' 2>&1)"
+check "T2 .curlrc with verbose: still only the status" "$out2" "401"
+# a body that starts with @ is sent and recorded literally
+cat > "$t/echo.js" <<'JS'
+require('http').createServer((q, r) => { let b = ''; q.on('data', (c) => { b += c; }); q.on('end', () => r.end(b)); }).listen(Number(process.argv[2]));
+JS
+eport="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()')"
+node "$t/echo.js" "$eport" & epid=$!
+for _ in $(seq 1 50); do curl -s "localhost:$eport/" >/dev/null 2>&1 && break; sleep 0.1; done
+printf 'SECRETFILE' > "$t/sec.txt"
+run at 1 POST "http://localhost:$eport/" --data "@$t/sec.txt" >/dev/null
+check "T2 body starting with @ is sent literally" "$(tail -1 "$ev/at-1.txt")" "@$t/sec.txt"
+check "T2 body starting with @ is recorded literally" "$(sed -n 4p "$ev/at-1.txt")" "@$t/sec.txt"
+check "T2 body of just 0 is kept" "$(run zero 1 POST "http://localhost:$eport/" --data 0 >/dev/null; sed -n 4p "$ev/zero-1.txt"):$(tail -1 "$ev/zero-1.txt")" "0:0"
+kill "$epid" 2>/dev/null; wait "$epid" 2>/dev/null
+# a URL that starts with - is a URL, not an option
+out="$(run dash 1 GET "-o$t/dashfile" 2>/dev/null; echo "rc=$?")"
+check "T2 URL starting with -: exit 1, no file written" "$out:$(test -e "$t/dashfile" && echo wrote || echo none)" "rc=1:none"
 
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

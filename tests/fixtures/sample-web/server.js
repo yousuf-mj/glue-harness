@@ -65,7 +65,7 @@ function api(req, res) {
   if (route === 'POST /api/basket') {
     return readJson(req, (b) => {
       if (!authed) return json(res, 401, { error: 'unauthorised' });
-      if (!Object.prototype.hasOwnProperty.call(basket.ITEMS, b.item)) return json(res, 422, { error: 'unknown item' });
+      if (typeof b.item !== 'string' || !Object.prototype.hasOwnProperty.call(basket.ITEMS, b.item)) return json(res, 422, { error: 'unknown item' });
       basket.add(DATA_DIR, b.item);
       return json(res, 201, { count: basket.count(DATA_DIR) });
     });
