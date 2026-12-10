@@ -37,7 +37,7 @@ Modes, picked from the user's request:
 5. Show a short table and the first-use date. Get the user's OK, then sync to Notion and write the mirror.
 
 ## Status
-`build-from-spec` sets Status when a spec starts and finishes, and nothing else. The reconcile fills each row's PR and actual time (first commit to merge) from merged PRs, and creates missing rows.
+`build-from-spec` sets Status when a spec starts and finishes, creating the row if it is missing, and writes no PR or actual time. The reconcile fills each row's PR and actual time (first commit to merge) from merged PRs, and creates missing rows.
 
 When asked for status, reconcile first, from main and the merged PRs (no Notion fetch beyond one filtered query):
 - A spec whose build PR has merged but isn't `done` on main: fix the spec status and its index row in one docs PR, and mark the row done.
