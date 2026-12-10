@@ -30,5 +30,11 @@ check "AC-26.1 port abc: usage, exit 2" "$("$po" abc "$t/pid" 2>&1; echo "rc=$?"
 rc=2"
 check "AC-26.1 missing pid file: usage, exit 2" "$("$po" "$port" "$t/nope" 2>&1; echo "rc=$?")" "$usage
 rc=2"
+: > "$t/empty"; echo '.*' > "$t/junk"
+# Extra cases: AC-26.1 names an empty pid file; a pid file that isn't a number would match any pid as a pattern.
+check "AC-26.1 empty pid file: usage, exit 2" "$("$po" "$port" "$t/empty" 2>&1; echo "rc=$?")" "$usage
+rc=2"
+check "AC-26.1 pid file that isn't a number: usage, exit 2" "$("$po" "$port" "$t/junk" 2>&1; echo "rc=$?")" "$usage
+rc=2"
 
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }
