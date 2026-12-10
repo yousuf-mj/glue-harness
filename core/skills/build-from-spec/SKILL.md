@@ -66,7 +66,7 @@ For `Route: feature` specs, and builds run by `orchestrate-build`, the review is
   - **Review notes** (`Route: feature` and `orchestrate-build` builds): majors marked `reasoned, not run`, and any spec corrections made during the build
   - **Noticed, not touching**: the list from §1, or `None`
   - **Steps**: a table of step | estimate | actual | why it differed (agent time). Above it, one line: `Spec estimate <time> · actual <time> (approval to merge, from commit times)`, using the spec's `Estimate:` line, or `no estimate in the spec` if it has none
-- Open the PR with `open-pr`: it pushes, opens, reviews and merges only through its gate. A builder run by `orchestrate-build` follows that skill's push instruction instead.
+- Commit the spec and index changes, then open the PR with `open-pr`, using the body above in place of its default body. It pushes, opens and merges only through its gate. The §4 review stands in for its review unless the diff changed after §4; any major left in Review notes means the PR waits for the owner. Update the tracker row's PR and actual time after `open-pr` returns. A builder run by `orchestrate-build` follows that skill's push instruction instead.
 
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
