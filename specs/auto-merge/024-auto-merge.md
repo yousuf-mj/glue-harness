@@ -1,6 +1,8 @@
 # 024: open-pr reviews every PR and merges small, clean ones
 
-Status: draft
+Glue ticket: glue-024-auto-merge
+Status: approved
+Approved: 2026-12-10 (owner, in chat)
 Route: feature
 Depends on: 023 (open-pr, PR #69)
 Estimate: 45 minutes of agent time from approval to merged PR (estimate)
