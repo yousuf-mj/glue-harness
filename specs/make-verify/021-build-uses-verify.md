@@ -28,7 +28,7 @@ Changes to build-from-spec's "Verify for real" step and its PR Evidence line, on
 
 **Scenario 2: none found, or the finder fails.**
 - Exit 3 (no verify skills in the repo): today's Verify for real steps, and `No verify skill: run make-verify` (#11) in the PR's `Noticed, not touching` list.
-- Exit 1 (skills exist, none cover these files): the same, with `No verify skill covers these files: run make-verify refresh` (#12).
+- Exit 1 (skills exist, none cover these files): the same, with `No verify skill covers these files: run make-verify to add one, or make-verify refresh to update one` (#12).
 - Any other exit code, or the script not found (an older glue-core): today's steps, no Noticed line, and `Verify skill not used: <reason>` (#31) in Review notes, where `<reason>` is `finder not found` or `finder failed (exit <n>)`.
 - It never blocks. These two Noticed lines stay in the PR's list but are not counted in the Glue Note's `<n> items`, and a Note goes out only when the counted items number 1 or more (build-from-spec §Tell Glue).
 

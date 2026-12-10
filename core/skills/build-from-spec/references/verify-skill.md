@@ -44,7 +44,7 @@ For each found skill, follow its own sections:
 5. **Cleanup.** If Cleanup fails, say so in Evidence, and still release the lock.
 
 ## 4. When something fails
-If the Doctor or a step fails, relaunch and retry once: stop the app as Cleanup says, then rerun Launch without the line that clears `.verify-evidence/`, so earlier evidence is kept. If it still fails, sort the cause, taking the **first** that fits in this order. "The spec's diff" means this build's code diff: every changed file except the spec and docs.
+If the Doctor or a step fails, relaunch and retry once: run Cleanup, then Launch and the Doctor again. Launch clears `.verify-evidence/`, so drive again every step already driven in this run, not only the one that failed. If it still fails, sort the cause, taking the **first** that fits in this order. "The spec's diff" means this build's code diff: every changed file except the spec and docs.
 1. **Environment missing** (an env var, a service, seed data): use today's steps for what can't run, and write #16 or #17 in Evidence.
 2. **Unexplained observable change:** the failing step's expected result is something the spec's diff changes and the spec's text doesn't mention. Stop and propose the spec change (§2), or return #29 when unattended. Never edit the recipe.
 3. **Recipe out of date:** a handle or command changed and the spec's text explains it (a renamed button, a moved route). Fix only that selector or command in the skill's files, and put the recipe diff in Review notes. Removing a step, or changing an expected result, is a cheap-green change: stop as in 2.
@@ -57,7 +57,7 @@ If the Doctor or a step fails, relaunch and retry once: stop the app as Cleanup 
 - If the spec changes a journey, update its feature file under the recipe rule in section 4 (cause 3).
 
 ## 6. Evidence in the PR
-1. Before copying anything into the PR, run `.claude/skills/verify-<app>/scripts/redact-evidence.py --skill-dir .claude/skills/verify-<app> .verify-evidence`. If it exits 1, stop before writing the Evidence line, and name the file and line it reports.
+1. Before copying anything into the PR, run `.claude/skills/verify-<app>/scripts/redact-evidence.py --skill-dir .claude/skills/verify-<app> .verify-evidence`. If it exits with anything but 0 (or can't run), stop before writing the Evidence line: name the file and line it reports, or its exit code and message. Never copy evidence that redaction didn't pass.
 2. The PR's Evidence line then holds the `summary.md` table as text and the line `Screenshots are in .verify-evidence/ on the laptop and are not committed.`
 3. Screenshots are not redacted: they never leave the laptop. Never commit anything from `.verify-evidence/`; check `git status` before each commit.
 

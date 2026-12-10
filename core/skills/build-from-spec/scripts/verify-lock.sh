@@ -6,6 +6,7 @@
 # PID: a lock goes stale when `owner` is 30 minutes untouched (or is missing and
 # the directory is over 60 seconds old), and a stale lock is broken by an atomic
 # mv under a second mutex, <lock>.break.
+# Test hook only: VERIFY_LOCK_TEST_PAUSE=<seconds> sleeps before taking the break mutex.
 set -u
 STALE=1800 YOUNG=60 POLL=5
 

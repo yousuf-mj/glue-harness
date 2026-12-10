@@ -307,7 +307,8 @@ def match(files):
         try:
             lines = read_lines(os.path.join(base, name, "SKILL.md"))
         except OSError:
-            continue
+            print("check-verify-skill: cannot read .claude/skills")
+            return 2
         _, globs = covers_globs(lines)
         if any(fnmatch.fnmatchcase(f, g) for f in files for g in globs):
             hits.append(name[len("verify-"):])

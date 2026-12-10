@@ -252,6 +252,14 @@ if [ "$(id -u)" != 0 ]; then
   check "T1 --match: unreadable folder exits 2" "$(mrun server.js)" "check-verify-skill: cannot read .claude/skills
 rc=2"
   chmod 755 "$m/.claude/skills"
+  chmod 000 "$m/.claude/skills/verify-web/SKILL.md"
+  check "T1 --match: an unreadable SKILL.md exits 2" "$(mrun server.js)" "check-verify-skill: cannot read .claude/skills
+rc=2"
+  chmod 644 "$m/.claude/skills/verify-web/SKILL.md"
 fi
+mkdir -p "$m/.claude/skills/verify-empty"
+check "T1 --match: a verify-* folder with no SKILL.md exits 2" "$(mrun server.js)" "check-verify-skill: cannot read .claude/skills
+rc=2"
+rmdir "$m/.claude/skills/verify-empty"
 
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }
