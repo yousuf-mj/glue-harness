@@ -1,6 +1,6 @@
 # 026: loose ends from specs 019 and 020
 
-Status: approved
+Status: in-progress
 Approved: 2026-12-10 (owner, in advance, lunch run)
 Route: feature
 Estimate: 1.5 h of agent time from approval to merged PR (estimate)

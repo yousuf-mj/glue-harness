@@ -6,4 +6,4 @@
 
 | ID | Title | Status | Depends on | Ships in |
 |---|---|---|---|---|
-| [026](026-loose-ends.md) | Loose ends from specs 019 and 020 | approved | none | glue-core next patch |
+| [026](026-loose-ends.md) | Loose ends from specs 019 and 020 | in-progress | none | glue-core next patch |
