@@ -6,4 +6,4 @@
 
 | ID | Title | Status | Depends on | Ships in |
 |---|---|---|---|---|
-| [027](027-owl-journal-and-todos.md) | Owl logs focus changes to the journal and shows the top 3 to-dos | approved | none | glue-core next patch |
+| [027](027-owl-journal-and-todos.md) | Owl logs focus changes to the journal and shows the top 3 to-dos | in-progress | none | glue-core next patch |
