@@ -1,6 +1,6 @@
 # 029: diagnose skill gets a red command before any hypothesis
 
-Status: in-progress
+Status: done
 Approved: 2026-12-10 (owner, in advance, lunch run)
 Route: feature
 Estimate: 45 minutes of agent time from approval to merged PR (estimate)
@@ -73,3 +73,22 @@ None.
 - `docs/skill-status.md`: review-code's note becomes `Spec 016: code mode; bug mode moved to diagnose (spec 029)`, and add `| diagnose | 2 | done | New: one red command before any hypothesis; replaces review-code's bug mode (spec 029) |`
 - `README.md`: after the `make-verify` line, add `` - `diagnose` finds a bug's cause from one red command before any hypothesis. Its test: `bash scripts/test_diagnose.sh`. ``
 - `CHANGELOG.md`: under `## Unreleased`, `- Spec 029: new diagnose skill: one command that goes red on the bug before any hypothesis, one change at a time, the same command green after the fix. review-code's bug mode moves into it`
+
+## Findings
+Builder notes, 10 Dec 2026.
+
+**Unclear or wrong in the spec**
+- Step order. Behaviour puts the open-pr hand-off in step 5 (Fix) and the clean-up in step 6. Followed literally, a small fix could reach `open-pr`, which can merge it, with debug logs still in it. The skill keeps six steps but moves the route choice (open-pr or quick-spec) to the end of step 6. This is a correction within scope, found in review.
+- "step 6 greps the tag". A bare `grep -rnF "[DEBUG-" .` always matches the skill, the spec and the test in this repo, and vendored code in other repos. The skill greps the session's own tag and skips `.git`: `grep -rnF --exclude-dir=.git "[DEBUG-<4 hex>]" .`. It uses `grep -r`, not `git grep`, so untracked throwaway files are caught too.
+- AC-29.2 says the step order and the step 1 done-list "are checked by reading the skill". The test also checks the six `## N.` headings are in order, and that the rule line sits above step 3, so a reader isn't the only check.
+
+**Decisions the spec left open**
+- The rule `No red command, no hypothesis.` sits at the end of step 2, just before step 3.
+- The fresh second opinion keeps bug mode's reviewer prompt word for word, and points at `review-code`'s fresh-reviewer rules instead of copying the shared block.
+- Tell Glue sends **PR opened** when the PR opens, and a **Note** on either stop.
+- The skill-status row goes after `open-pr` (both wave 2). `make-verify` has no row there; not added (out of scope).
+
+**Notes for the next builder**
+- The follow-up spec (pointer from build-from-spec §1 to `diagnose`) can start once spec 021 lands.
+- Spec 021 may also add a `## Unreleased` section to `CHANGELOG.md`. Whoever merges second should keep one `## Unreleased` heading with both lines.
+- `scripts/test_core-rename.sh` and `scripts/test_save-exchange.sh` fail in a root cloud container with no `en_GB.UTF-8` locale. They fail on main too, so they are environment issues, not spec 029's.
