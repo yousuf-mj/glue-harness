@@ -10,7 +10,7 @@ First prompt for the new session, ready to type:
 ## Summary
 `open-pr` (specs 023 and 024, glue-core 0.4.3) names the branch, opens the PR, reviews it with a fresh-context reviewer, and merges it only when it is small and clean. PR #74 (glue-core 0.4.4) made `build-from-spec` open its PR with `open-pr`. Its four review rounds kept finding gaps in that hand-over, so the owner merged it as it stood and asked for one spec to settle the rest.
 
-Spec 025 is that spec. It is on main as a **draft**: the owner hasn't approved it yet.
+Spec 025 is that spec. The owner approved it on 10 Dec 2026.
 
 ## Where everything is
 - **Spec 025 (draft):** `specs/build-handover/025-build-handover.md`, with the index `specs/build-handover/README.md`
