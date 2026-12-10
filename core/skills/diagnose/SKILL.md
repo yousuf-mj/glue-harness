@@ -66,14 +66,15 @@ A hypothesis is confirmed when its change turns the command green and undoing it
 
 If no seam can show the real bug, don't add a shallow test: say so in the PR.
 
-Then pick the route, as `quick-spec` §1 does:
-- **No behaviour decision:** commit the fix with its regression test and hand it to `open-pr` (`fix/` prefix).
-- **Needs a behaviour decision** (what the product should do is unclear): stop, show the user the confirmed cause, and name `quick-spec` as the next step.
+Don't commit yet: clean up first.
 
 ## 6. Clean up
-- `grep -rnF "[DEBUG-" .` finds nothing: no debug log is left.
+- `grep -rnF --exclude-dir=.git "[DEBUG-<4 hex>]" .` with your own tag (for example `"[DEBUG-3fa1]"`) finds nothing: no debug log is left.
 - Throwaway files (harness, captured payloads, scratch scripts) are deleted.
-- The confirmed hypothesis is in the commit message and the PR body, with the red command and the regression test.
+
+Then pick the route, as `quick-spec` §1 does:
+- **No behaviour decision:** commit the fix with its regression test, the confirmed hypothesis in the commit message, and hand it to `open-pr` (`fix/` prefix). The PR body holds the confirmed hypothesis, the red command and the regression test.
+- **Needs a behaviour decision** (what the product should do is unclear): stop, show the user the confirmed cause, and name `quick-spec` as the next step.
 
 No new log file: the PR is the record.
 

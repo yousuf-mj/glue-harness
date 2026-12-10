@@ -40,7 +40,10 @@ has "AC-29.3 reviewer prompt from bug mode" "Diagnose the root cause. Say what e
 # AC-29.4: one change at a time, debug tag, cleanup grep, rerun to green.
 has "AC-29.4 one thing at a time" "one thing at a time"
 has "AC-29.4 debug tag" "[DEBUG-"
-has "AC-29.4 step 6 greps the tag" 'grep -rnF "[DEBUG-" .'
+has "AC-29.4 step 6 greps the tag" 'grep -rnF --exclude-dir=.git "[DEBUG-<4 hex>]" .'
+# Review fix: clean-up (step 6) comes before the open-pr hand-off.
+c6="$(grep -n '^## 6\. ' "$skill" 2>/dev/null | cut -d: -f1)"; hand="$(grep -nF 'hand it to `open-pr`' "$skill" 2>/dev/null | cut -d: -f1)"
+if [ -n "$c6" ] && [ -n "$hand" ] && [ "$c6" -lt "$hand" ]; then ok "AC-29.5 clean-up before the open-pr hand-off"; else bad "AC-29.5 clean-up before the open-pr hand-off"; fi
 has "AC-29.4 step 5 reruns the step 1 command" "rerun the step 1 command"
 
 # AC-29.5: stop, hand-offs, Glue, length.
@@ -49,6 +52,8 @@ has "AC-29.5 hands to open-pr" "\`open-pr\`"
 has "AC-29.5 names quick-spec" "\`quick-spec\`"
 has "AC-29.5 runs add-to-glue" "\`add-to-glue\`"
 has "AC-29.5 credits Pocock" "Source:"
+has "AC-29.5 credits diagnosing-bugs" "diagnosing-bugs"
+has "AC-29.5 credits MIT licence" "MIT licence"
 lines="$([ -f "$skill" ] && wc -l < "$skill" | tr -d ' ')"
 if [ -n "$lines" ] && [ "$lines" -le 110 ]; then ok "AC-29.5 at most 110 lines ($lines)"; else bad "AC-29.5 at most 110 lines (${lines:-missing})"; fi
 
