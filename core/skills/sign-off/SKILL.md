@@ -163,6 +163,7 @@ Rules:
 - **A correction is any time the user rejects, edits or overrides what an agent proposed:** wording, a recommendation, a triage call, a design choice, a spec line, an answer for a blocked builder. Record it even when it's small. Corrections are what retro learns from.
 - If the reason isn't obvious, ask "why?" once, lightly. If the user skips it, write "no reason given" and don't ask again.
 - If a correction should apply again ("never use modals for this", "we say members, not users"), mark it `rule` and add it to **Standing rules** at the top. Ask if you aren't sure whether it's a one-off.
+- A correction that should change a skill also goes to Glue's learnings as a `correction` line, as `add-to-glue`'s Notes rule says (a Learnings row with `notes: notion`).
 - Summarise. It's a log, not a transcript.
 - Land the log on main with the stage's docs, in the same docs-only PR. If the stage has no PR, open a docs-only one for the log.
 

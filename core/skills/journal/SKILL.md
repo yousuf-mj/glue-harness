@@ -19,6 +19,9 @@ The journal looks back. Owl looks forward. Don't plan, prioritise or challenge h
 
 ## Where the file lives
 
+**With `notes: notion` in the profile's `## Glue`,** follow `add-to-glue`'s Notes rule in place of this section and the shell steps below: the day file is a Journal page, a log is one Notion insert, `meet` lines go to People pages as that rule says, and open loops go to Inbox rows. Every reply after a write ends in the page link. Step b2 (Speed review) still reads telemetry from the folder: set `G` and `D` as the next list says, and skip b2 with one line if the folder can't be reached.
+
+Otherwise:
 - Glue folder: `folder:` in the active profile's `## Glue` section (for example `~/glue/`). Set `G` to it.
   - Claude Code: read and write `$G/journal/` directly.
   - Claude app: use the device shell on the connected `glue` folder (`$HOME/mnt/glue/journal/`). If the folder isn't connected, say so in one line and ask him to connect it. Don't fall back to the artifact or Project docs: they are slow, and that's why this skill exists.

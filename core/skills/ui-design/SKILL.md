@@ -22,6 +22,7 @@ All output goes in `docs/designs/<slug>-ui/`.
 - **Every type size has a job.** Use as few sizes as you can. Name what each one is for, and use the same size for the same job. If you can't say why two sizes differ, make them the same.
 - **Actions look like actions.** Navigation and buttons must look like controls you can press, not bare text. A new link in a menu or side panel gets the same treatment as its neighbours.
 - **Small details are judgement calls.** Decide differences of a few pixels yourself, and don't take them to the user or a reviewer.
+- **Say how strong each rule is.** Label every rule you cite as standard (a formal requirement, with its level), convention (a platform or design system says so), research (a study, with its date and size) or opinion. Never present a convention or an opinion as a requirement. For WCAG, always give the level: A, AA or AAA.
 
 ## 0. Start from what exists
 - If `docs/designs/<slug>-ux/` exists, read it fully. Take users, flows, screens and states from it (its labels are placeholders). Don't re-ask what it answers and don't redesign flows; if a flow looks wrong, raise it with the user and update the UX docs first.
@@ -50,7 +51,7 @@ Ask in rounds, using the multiple-choice question tool when available (up to 4 q
 
 **Round 4: constraints**
 - Accessibility target (default WCAG 2.2 AA)
-- Tech: component library and styling, and anything that must be kept
+- Tech: component library and styling, any headless or native parts already in use, the oldest browsers to support, and anything that must be kept
 - Screens in scope
 
 Save to `brief.md`. Read it back in five lines and get a yes.
@@ -63,6 +64,13 @@ Study at least 5 real products that show the same kind of screen as ours, such a
 - For each reference: link, screenshot or description, and specifically why it looks good: how it uses colour, type sizes, grouping, density, buttons and navigation. Note how it handles both laptop and phone.
 - References are inspiration, not templates: never copy a layout wholesale, and never reuse logos, illustrations, brand names or copy.
 - Write `research.md` with cited links and a synthesis: what we'll borrow, what would make ours stand out, and what to avoid.
+
+## 2b. Standards check
+Looks come from step 2. Rules come from here. Do this before any direction is drawn.
+- Read `standards.md` beside this skill. If its "Last checked" date is over 12 months old, or the work uses a pattern it doesn't cover, fetch the named sources. Don't answer from memory.
+- For each screen type in scope (list, table, form, settings, navigation), write what applies in `research.md` under "Standards": the rule, its label (standard, convention, research or opinion) and the link.
+- List every decision already made that a standard touches, and say whether it passes, passes with a condition, or conflicts. Take any conflict to the user before step 4.
+- If sources disagree, say so and show both. Don't pick one silently.
 
 ## 3. Principles
 Write 3-5 visual principles specific to this product, each usable to settle a disagreement later. Add them to `brief.md`.
@@ -86,15 +94,16 @@ The user picks one or names what to mix. Record the decision and why. Build a se
 - Semantic colours: success, warning, danger, info, each with a scale and clearly distinct from the brand colour.
 - Semantic tokens on top: background, surface, surface-raised, border, text, text-muted, primary, primary-hover, on-primary, focus-ring, and so on. Components use semantic tokens only.
 - Set how much of each screen is colour from the brief, not from a fixed ratio.
-- Dark mode, if in scope, is its own token set (not inverted), slightly desaturated, with elevation shown by lighter surfaces.
+- Dark mode, if in scope, is its own token set (not inverted), slightly desaturated, with elevation shown by lighter surfaces, not shadows. Follow the device by default and offer system, light and dark. Set `color-scheme` so native controls and scrollbars match. Check every screen in both modes, including images, dividers and QR codes.
 - Verify contrast with code, not by eye, for text and control pairs in both modes. Body text at least 4.5:1; large text, icons and control borders at least 3:1; focus ring at least 3:1. Fix failures and record the table.
 
 ## 6. Design system
-Write `design-system.md` plus `tokens.json` and CSS variables (or the stack's format):
+Write `design-system.md` plus tokens and CSS variables. Keep the repo's token format if it has one. If it has none, write `tokens.json` in the Design Tokens format (designtokens.org, version 2025.10: `$value`, `$type`, aliases in `{braces}`):
 - Colour tokens, spacing, radius, elevation, motion, breakpoints, icon size and stroke
 - A type table: each size, its job, and where it's used on laptop and phone
 - Components in scope, each with every state: default, hover, focus-visible, active, disabled, loading, error, empty
-- Rules: 44x44px minimum touch targets on phone, sensible pointer sizes on laptop, focus always visible, never colour alone for meaning, truncation and wrapping behaviour
+- For each component, say how it gets built: **hand-built** on tokens (buttons, notices, headers, fields, chips, tables), **native** (`<dialog>` for sheets and modals, the Popover API for simple menus and hints), or a **headless primitive** from one library (menu with arrow keys, select with search, combobox, date picker). Choose native or headless whenever the hard part is keyboard and focus behaviour, not the look. Use the library already in the repo; if there is none, propose one and give its cost (size, lock-in, upkeep). Don't propose a styled library to a product that has its own design system. Check browser support on web.dev Baseline or MDN before relying on a native feature.
+- Rules: sizes and targets from `standards.md` (44px tap targets on phone with an 8px gap, 24px the floor anywhere, inputs at 16px or more, focus ring 2px or more), focus always visible and never covered by a sticky bar, never colour alone for meaning, a tap alternative for anything dragged, truncation and wrapping behaviour. When a control looks smaller than its target (a 40px button in a dense row), say how the tap area reaches the target size.
 
 ## 7. Screens
 Write `screens.md`: for every screen and state from the UX inventory (or your own if there's no UX doc), the visual layout at laptop and phone, components and tokens used. Refine the chosen prototype to cover the key screens and states.
@@ -114,7 +123,8 @@ Before acting on a comment on the canvas or a screen:
 ## 8. Check
 - Render every key screen and look at screenshots of the actual pixels at laptop and phone widths.
 - Check each screen against "The bar for every screen". Fix anything that looks plain before showing it.
-- Check the basics: one clear primary action per screen, contrast table passes, every state designed, long content tested, generic AI tells avoided (default purple gradients, everything in centred cards, emoji as icons, identical stat tiles, decorative blobs).
+- Check the basics: one clear primary action per screen and it is filled, not an outline; busy buttons show a loading state; contrast table passes; every state designed; long content tested; generic AI tells avoided (default purple gradients, everything in centred cards, emoji as icons, identical stat tiles, decorative blobs).
+- Check for patterns the research is against: navigation hidden behind a menu when it would fit, placeholder text used as a label, errors shown in a toast, carousels and sideways-scrolling rows of tabs or filters, a sheet opened from a sheet. Each one needs a stated reason or a fix.
 - Show the user the screenshots. Their reaction comes first.
 - Run `review-design` on this folder (stage mode), with the screenshots. Triage and apply fixes.
 

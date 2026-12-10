@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests for specs 007, 014 and 012 (check-names.sh). Run: bash scripts/test_check-names.sh
+# Tests for specs 007, 014, 012 and 022 (check-names.sh). Run: bash scripts/test_check-names.sh
 set -u
 here="$(cd "$(dirname "$0")" && pwd)"
 fails=0
@@ -18,6 +18,15 @@ for needle in FSVjt7tWMt8kusiq46Kv7y 41c69e9e 4294a75a yousuf-mj/; do
   printf 'x %s y\n' "$needle" > "$t/core/skills/x/SKILL.md"
   (cd "$t" && bash "$here/check-names.sh" core >/dev/null); rc=$?
   check "T1 $needle is a hit" "$rc" "1"
+done
+
+# AC-22.10: every notes.* ID in the personal profile is a hit in core/
+ids="$(sed -n '/^## Glue$/,/^## /p' "$here/../profiles/personal/skills/profile-personal/SKILL.md" | sed -nE 's#^notes\.[a-z]+: (collection://|https://app\.notion\.com/p/)([0-9a-f-]+).*#\2#p')"
+check "AC-22.10 personal profile has five notes.* IDs" "$(printf '%s\n' "$ids" | grep -c .)" "5"
+for needle in $ids; do
+  printf 'x %s y\n' "$needle" > "$t/core/skills/x/SKILL.md"
+  (cd "$t" && bash "$here/check-names.sh" core >/dev/null); rc=$?
+  check "AC-22.10 notes ID $needle is a hit" "$rc" "1"
 done
 
 printf 'line one\n' > "$t/core/skills/x/SKILL.md"
