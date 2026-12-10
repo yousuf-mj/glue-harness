@@ -1,6 +1,6 @@
 # 020 · make-verify: service and API apps
 
-Status: approved
+Status: done
 Route: feature
 Estimate: 2 h agent time, approval to merged PR (estimate)
 Depends on: 019
@@ -53,7 +53,7 @@ Service and both-surface support in make-verify, a helper script for saving requ
 <response body>
 ```
 
-**C3 `scripts/save-exchange.sh <feature-id> <step> <METHOD> <URL> [--header 'Name: value']… [--data <body>]`** (bash, executable, ships in the new skill's `scripts/`, copied from `core/skills/make-verify/scripts/`). It runs `curl -sS -L --max-time 30 -X <METHOD> <URL>`, passing each `--header` as `-H` and the body as `--data-binary`, with `-D <temp file>` for response headers and `-o <temp file>` for the body, so it knows the request exactly. It creates `.verify-evidence/` under the git top level if missing, writes the C2 file, prints only the final status code on stdout, and exits 0 if curl succeeded (whatever the status), 1 if curl failed, 2 on missing arguments (`save-exchange: usage: <feature-id> <step> <METHOD> <URL> [--header …] [--data …]`). The response in the file is the last header block of the `-D` file; earlier blocks (redirects, `100 Continue`) are dropped. The reason phrase may be empty (HTTP/2): the line is then just `<status code>`. On exit 1 no C2 file is written. It never prints headers or bodies.
+**C3 `scripts/save-exchange.sh <feature-id> <step> <METHOD> <URL> [--header 'Name: value']… [--data <body>]`** (bash, executable, ships in the new skill's `scripts/`, copied from `core/skills/make-verify/scripts/`). It runs `curl -sS -L --max-time 30 -X <METHOD> <URL>`, passing each `--header` as `-H` and the body as `--data-binary`, with `-D <temp file>` for response headers and `-o <temp file>` for the body, so it knows the request exactly. It creates `.verify-evidence/` under the git top level if missing, writes the C2 file, prints only the final status code on stdout, and exits 0 if curl succeeded (whatever the status), 1 if curl failed, 2 on missing arguments (`save-exchange: usage: <feature-id> <step> <METHOD> <URL> [--header …] [--data …]`). Build corrections (from the fresh-context review, within C3's intent): `-q` first so a user's `~/.curlrc` cannot print the request; `--url <URL>` so a URL starting with `-` is a URL; the body is passed from a temp file (`--data-binary @<file>`) so a body starting with `@` is sent as written; `<feature-id>` and `<step>` must match `[a-z0-9]+(-[a-z0-9]+)*` (else exit 2); `LC_ALL=C` for byte-safe header handling; a failed write of the evidence file exits 1. The response in the file is the last header block of the `-D` file; earlier blocks (redirects, `100 Continue`) are dropped. The reason phrase may be empty (HTTP/2): the line is then just `<status code>`. On exit 1 no C2 file is written. It never prints headers or bodies.
 
 **C4 Helpers section.** For a skill whose `Surface:` includes `service`, `## Helpers` lists `scripts/save-exchange.sh` with its invocation.
 

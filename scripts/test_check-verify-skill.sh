@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests for spec 019 (check-verify-skill.py, AC-19.7, AC-19.8). Run: bash scripts/test_check-verify-skill.sh
+# Tests for specs 019 and 020 (check-verify-skill.py, AC-19.7, AC-19.8, AC-20.2, AC-20.4). Run: bash scripts/test_check-verify-skill.sh
 set -u
 root="$(cd "$(dirname "$0")/.." && pwd)"
 c="$root/core/skills/make-verify/scripts/check-verify-skill.py"
@@ -145,5 +145,82 @@ e=$(python3 -c 'import time; print(time.time())')
 check "T2 100 features still ok" "$out" "check-verify-skill: ok
 rc=0"
 check "T2 100 files under 2 s" "$(python3 -c "print('fast' if $e-$s < 2 else 'slow')")" "fast"
+
+# --- spec 020, C5 (T1, AC-20.4, AC-20.2) ---
+fx="$root/tests/fixtures/verify-skills"
+fresh2(){ local w; w="$(mktemp -d "$t/w.XXXXXX")"; cp -R "$fx/$1/verify-demo" "$w/verify-demo"; echo "$w/verify-demo"; }
+d="$(fresh2 good-service)"
+check "T1 good service-only skill is ok (no package.json needed)" "$(run --skip-glob-check "$d"; test -e "$d/scripts/package.json" && echo has-package)" "check-verify-skill: ok
+rc=0"
+d="$(fresh2 good-both)"
+check "T1 good both-surface skill is ok" "$(run --skip-glob-check "$d")" "check-verify-skill: ok
+rc=0"
+d="$(fresh)"; sed -i.bak 's/^Surface: web$/Surface: cli/' "$d/SKILL.md"; rm "$d/SKILL.md.bak"
+check "T1 Surface outside the three values" "$(run --skip-glob-check "$d" | norm)" "verify-demo/SKILL.md:8: missing or malformed line: Surface
+rc=1"
+d="$(fresh2 good-service)"; sed -i.bak 's/^Surface: service$/Surface: web + service/' "$d/SKILL.md"; rm "$d/SKILL.md.bak"
+check "T1 Surface with spaces is malformed" "$(run --skip-glob-check "$d" | norm)" "verify-demo/SKILL.md:8: missing or malformed line: Surface
+rc=1"
+# both-surface subsections
+d="$(fresh2 good-both)"; python3 - "$d/SKILL.md" <<'PY'
+import sys
+p=sys.argv[1]; t=open(p).read()
+a=t.index("## Evidence"); b=t.index("## Cleanup")
+ev=t[a:b].replace("### Service","**Service**")
+open(p,"w").write(t[:a]+ev+t[b:])
+PY
+check "T1 Evidence has no ### Service" "$(run --skip-glob-check "$d" | norm)" "verify-demo/SKILL.md:1: missing subsection: Evidence / Service
+rc=1"
+d="$(fresh2 good-both)"; python3 - "$d/SKILL.md" <<'PY'
+import sys
+p=sys.argv[1]; t=open(p).read()
+a=t.index("## Drive"); b=t.index("## Evidence")
+dr=t[a:b].replace("### Web","**Web**")
+open(p,"w").write(t[:a]+dr+t[b:])
+PY
+check "T1 Drive has no ### Web" "$(run --skip-glob-check "$d" | norm)" "verify-demo/SKILL.md:1: missing subsection: Drive / Web
+rc=1"
+d="$(fresh2 good-both)"; python3 - "$d/SKILL.md" <<'PY'
+import sys
+p=sys.argv[1]; t=open(p).read()
+a=t.index("## Drive"); b=t.index("## Evidence")
+dr=t[a:b].replace("### Web","### TMP").replace("### Service","### Web").replace("### TMP","### Service")
+open(p,"w").write(t[:a]+dr+t[b:])
+PY
+check "T1 Drive has Service before Web" "$(run --skip-glob-check "$d" | norm)" "verify-demo/SKILL.md:1: missing subsection: Drive / Service
+rc=1"
+d="$(fresh2 good-both)"; python3 - "$d/SKILL.md" <<'PY'
+import sys
+p=sys.argv[1]; t=open(p).read()
+t=t.replace("### Web","**Web**").replace("### Service","**Service**")
+open(p,"w").write(t)
+PY
+check "T1 both headings gone in both sections: four problems, in order" "$(run --skip-glob-check "$d" | norm)" "verify-demo/SKILL.md:1: missing subsection: Drive / Web
+verify-demo/SKILL.md:1: missing subsection: Drive / Service
+verify-demo/SKILL.md:1: missing subsection: Evidence / Web
+verify-demo/SKILL.md:1: missing subsection: Evidence / Service
+rc=1"
+d="$(fresh2 good-both)"; sed -i.bak 's/^Surface: web+service$/Surface: web/' "$d/SKILL.md"; rm "$d/SKILL.md.bak"
+check "T1 a web skill with subsections is not rejected for them" "$(run --skip-glob-check "$d")" "check-verify-skill: ok
+rc=0"
+# service-only: no ### Web anywhere
+d="$(fresh2 good-service)"; printf '\n### Web\nBrowser steps.\n' >> "$d/SKILL.md"
+check "T1 service-only skill with a ### Web heading" "$(run --skip-glob-check "$d" | norm | sed 's/:[0-9]*:/:N:/')" "verify-demo/SKILL.md:N: unexpected subsection: Web
+rc=1"
+d="$(fresh2 good-service)"; printf '\n```\n### Web\n```\n' >> "$d/SKILL.md"
+check "T1 ### Web inside a code block is allowed" "$(run --skip-glob-check "$d")" "check-verify-skill: ok
+rc=0"
+# save-exchange.sh
+for k in good-service good-both; do
+  d="$(fresh2 $k)"; rm "$d/scripts/save-exchange.sh"
+  check "T1 $k: save-exchange.sh missing" "$(run --skip-glob-check "$d" | norm)" "verify-demo/scripts/save-exchange.sh:1: script missing or not executable: scripts/save-exchange.sh
+rc=1"
+  d="$(fresh2 $k)"; chmod -x "$d/scripts/save-exchange.sh"
+  check "T1 $k: save-exchange.sh not executable" "$(run --skip-glob-check "$d" | norm)" "verify-demo/scripts/save-exchange.sh:1: script missing or not executable: scripts/save-exchange.sh
+rc=1"
+done
+d="$(fresh)"
+check "T1 a web skill needs no save-exchange.sh" "$(run --skip-glob-check "$d"; test -e "$d/scripts/save-exchange.sh" && echo has-it)" "check-verify-skill: ok
+rc=0"
 
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

@@ -8,6 +8,7 @@ const PORT = Number(process.env.PORT || 4317);
 const DATA_DIR = path.resolve(process.env.DATA_DIR || './data');
 const SEED = { email: 'demo@example.test', password: 'demo-pass' };
 const sessions = new Set(); // in memory: valid until the server restarts
+const tokens = new Set(); // API tokens, same lifetime
 
 function page(body, signedIn) {
   const who = signedIn ? `<p>Signed in as ${SEED.email}</p>` : '<p><a href="/login">Sign in</a></p>';
@@ -31,7 +32,49 @@ function send(res, status, body, headers) {
   res.end(body);
 }
 
+function json(res, status, obj, headers) {
+  send(res, status, JSON.stringify(obj), Object.assign({ 'Content-Type': 'application/json' }, headers || {}));
+}
+
+function readJson(req, cb) {
+  let raw = '';
+  req.on('data', (c) => { raw += c; });
+  req.on('end', () => { try { cb(JSON.parse(raw)); } catch (e) { cb({}); } });
+}
+
+function api(req, res) {
+  const route = req.method + ' ' + req.url;
+  const m = /^Bearer (\S+)$/.exec(req.headers.authorization || '');
+  const authed = Boolean(m) && tokens.has(m[1]);
+  if (route === 'POST /api/login') {
+    return readJson(req, (b) => {
+      if (b.email !== SEED.email || b.password !== SEED.password) return json(res, 401, { error: 'unauthorised' });
+      const token = crypto.randomBytes(16).toString('hex');
+      tokens.add(token);
+      return json(res, 200, { token });
+    });
+  }
+  if (route === 'GET /api/items') return json(res, 200, Object.entries(basket.ITEMS).map(([id, name]) => ({ id, name })));
+  if (route === 'GET /api/old-items') return send(res, 301, '', { Location: '/api/items' });
+  if (route === 'GET /api/basket') {
+    if (!authed) return json(res, 401, { error: 'unauthorised' });
+    const items = [];
+    Object.entries(basket.load(DATA_DIR)).forEach(([id, n]) => { for (let i = 0; i < n; i++) items.push(id); });
+    return json(res, 200, { count: items.length, items });
+  }
+  if (route === 'POST /api/basket') {
+    return readJson(req, (b) => {
+      if (!authed) return json(res, 401, { error: 'unauthorised' });
+      if (typeof b.item !== 'string' || !Object.prototype.hasOwnProperty.call(basket.ITEMS, b.item)) return json(res, 422, { error: 'unknown item' });
+      basket.add(DATA_DIR, b.item);
+      return json(res, 201, { count: basket.count(DATA_DIR) });
+    });
+  }
+  return json(res, 404, { error: 'not found' });
+}
+
 const server = http.createServer((req, res) => {
+  if (req.url.startsWith('/api/')) return api(req, res);
   const signedIn = sessions.has(sid(req));
   if (req.method === 'GET' && req.url === '/health') return send(res, 200, 'ok', { 'Content-Type': 'text/plain' });
   if (req.method === 'GET' && req.url === '/') {
