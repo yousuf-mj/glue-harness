@@ -64,11 +64,15 @@ repo="$(mktemp -d)"
   && cp "$here/check-frontmatter.py" "$here/check-names.sh" "$here/check-shared.py" scripts/ \
   && cp "$here/../.githooks/pre-commit" .githooks/ && git config core.hooksPath .githooks)
 printf -- '---\nname: demo\ndescription: Bad: value\n---\n' > "$repo/core/skills/demo/SKILL.md"
-(cd "$repo" && git add -A && git commit -qm bad >/dev/null 2>&1); rc=$?
+out="$(cd "$repo" && git add -A && git commit -qm bad 2>&1)"; rc=$?
 check "hook blocks a broken skill" "$rc" "1"
+problem="core/skills/demo/SKILL.md:3: description: unquoted value contains ': ' (wrap it in double quotes)"
+check "AC-26.3 bad commit prints its problem line once" "$(printf '%s\n' "$out" | grep -cxF "$problem")" "1"
+check "AC-26.3 bad commit ends with the pre-commit line" "$(printf '%s\n' "$out" | tail -n 1)" "pre-commit: fix the lines above, then commit again."
 printf -- '---\nname: demo\ndescription: "Good: value"\n---\n' > "$repo/core/skills/demo/SKILL.md"
-(cd "$repo" && git add -A && git commit -qm good >/dev/null 2>&1); rc=$?
+out="$(cd "$repo" && git add -A && git commit -qm good 2>&1)"; rc=$?
 check "hook allows a fixed skill" "$rc" "0"
+check "AC-26.3 good commit prints no check- line" "$(printf '%s\n' "$out" | grep -c '^check-')" "0"
 
 rm -rf "$t" "$repo"
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }
