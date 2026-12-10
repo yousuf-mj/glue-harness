@@ -48,7 +48,7 @@ check "AC-26.6 description ending" \
 check "AC-26.7 last heading is Unreleased" "$(grep '^## ' CHANGELOG.md | tail -n 1)" "## Unreleased"
 check "AC-26.7 one Unreleased heading" "$(grep -c '^## Unreleased$' CHANGELOG.md)" "1"
 has "AC-26.7 changelog line" CHANGELOG.md '- Spec 026: make-verify Doctors check the port owner with the new port-owner.sh, five step-wording gaps closed, pre-commit is quiet on success, writing loads for every draft (Notion included)'
-check "AC-26.7 plugin.json unchanged" "$(git diff origin/main -- core/.claude-plugin/plugin.json)" ""
+check "AC-26.7 plugin.json unchanged" "$(git diff --exit-code origin/main -- core/.claude-plugin/plugin.json >/dev/null 2>&1; echo $?)" "0"
 python3 scripts/check-frontmatter.py >/dev/null 2>&1; check "AC-26.7 check-frontmatter passes" "$?" "0"
 bash scripts/check-names.sh >/dev/null 2>&1; check "AC-26.7 check-names passes" "$?" "0"
 python3 scripts/check-shared.py >/dev/null 2>&1; check "AC-26.7 check-shared passes" "$?" "0"

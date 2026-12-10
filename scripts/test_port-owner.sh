@@ -37,4 +37,9 @@ rc=2"
 check "AC-26.1 pid file that isn't a number: usage, exit 2" "$("$po" "$port" "$t/junk" 2>&1; echo "rc=$?")" "$usage
 rc=2"
 
+# Exact match only (spec decision): a pid file holding a prefix of the owning pid is not the owner.
+short="${pid%?}"; echo "$short" > "$t/prefix"
+check "AC-26.1 prefix of the owning pid: exit 1" "$("$po" "$port" "$t/prefix" 2>&1; echo "rc=$?")" "port-owner: port $port is held by pid $pid, not $short
+rc=1"
+
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }
