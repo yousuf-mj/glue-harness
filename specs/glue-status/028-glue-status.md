@@ -1,6 +1,6 @@
 # 028: glue status reads Glue state in one call
 
-Status: approved
+Status: done
 Approved: 2026-12-10 (owner, in advance, lunch run)
 Route: feature
 Estimate: 60 minutes of agent time from approval to merged PR (estimate)
@@ -85,3 +85,24 @@ Next step: <text>                     | Next step: not found in file
 ## Docs and guides to update
 - `README.md`, Claude app section: after the `mark.py` sentence add "`glue_status.py` is copied there too and reads inbox, journal, Owl focus and the latest hand-off in one call."
 - `docs/skill-status.md`: `me` row Notes gains "Spec 028: Glue state in one call".
+
+## Findings
+Builder notes, 10 Dec 2026 (unattended build, `feat/028-glue-status`).
+
+**Unclear or wrong in the spec**
+- The README sentence in "Docs and guides to update" says `glue_status.py` "is copied there too", after a sentence that names `~/glue/.glue/telemetry/`. The script goes to `~/glue/.glue/` (the Decisions say `$G/.glue/glue_status.py`). I used the spec's exact words; a later docs pass can name the folder.
+- "Newest hand-off" didn't say how to compare. I used the file name, because hand-offs are named `YYYY-MM-DD-HHMM.md`, and only names in that form count (review found `README.md` would otherwise win). Modification times aren't stable in a git checkout.
+- The Contracts show `(newest 15)` on every inbox header. I print it only when there are more than 15 open lines, so `## Inbox: 3 open` doesn't claim to cut anything.
+
+**Decisions the spec left open**
+- A malformed focus file is checked only when it is in the latest group (highest date, then N). If every file in that group is unreadable, the header reads `## Owl focus: unreadable owl/<file>`; Owl doesn't fall back to an older focus, so nor does this.
+- `startedAt` is shown as the `HH:MM` stored in the file, without converting to London time, and the same-date-and-N tie-break compares `startedAt` as text. Both are right while Owl writes one offset; mixed offsets would need real time parsing.
+- The spec's 50-line limit is met by construction (at most 36 lines), so the script has no separate cap. A cap no test can reach was removed under build-from-spec's mutation rule.
+- The `me` shell line runs the core copy when the Glue folder is missing, so it prints `Glue folder not found:` and creates nothing (the first version ran `mkdir -p "$D"`, which created the folder; found in review).
+
+**Surprises in the code**
+- `scripts/test_core-rename.sh` (T2) and `scripts/test_save-exchange.sh` (T2) fail in a cloud container, before and after this change: one expects `mv` to fail but runs as root, the other needs the `en_GB.UTF-8` locale.
+
+**Notes for the next builder**
+- Owl and journal adopting the script (the follow-up after 027) can drop their own reads of `inbox.md`, `journal/` and `owl/focus-*` under `board: none`.
+- `glue_status.py` carries `glue-scripts-version: 0.3.0`; `mark.py` stays at 0.2.0. Bump both strings (script line 2 and `me`) together; T8 checks they match.

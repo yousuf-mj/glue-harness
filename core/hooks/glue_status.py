@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+# glue-scripts-version: 0.3.0
+"""Print a short read of the Glue folder in one call (spec 028).
+
+Usage: glue_status.py <glue-folder> [--today YYYY-MM-DD]
+Sections: open inbox lines, today's journal log, the latest Owl focus, and the
+newest hand-off with its next step. Reads files only, writes nothing, calls no
+network. Never fails: always exits 0.
+"""
+import json, os, re, sys
+from datetime import date, datetime
+
+LINE_MAX, NEXT_MAX = 160, 300  # At most 36 lines in all by construction (spec: 50).
+INBOX_SHOW, JOURNAL_SHOW = 15, 12
+FOCUS_RE = re.compile(r"^focus-(\d{4}-\d{2}-\d{2})-(\d+)\.(json|md)$")
+HANDOFF_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-\d{4}\.md$")
+
+
+def cut(text, limit=LINE_MAX):
+    return text if len(text) <= limit else text[:limit - 1] + "…"
+
+
+def read(path):
+    with open(path, encoding="utf-8", errors="replace") as f:
+        return f.read()
+
+
+def today_london():
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("Europe/London")).date().isoformat()
+    except Exception:
+        return date.today().isoformat()
+
+
+def inbox(glue):
+    path = os.path.join(glue, "inbox.md")
+    if not os.path.isfile(path):
+        return ["## Inbox: no inbox.md"]
+    try:
+        lines = read(path).splitlines()
+    except OSError:
+        return ["## Inbox: unreadable inbox.md"]
+    # Open: starts "- " and isn't ticked (Owl's sweep rule).
+    open_lines = [l.rstrip() for l in lines
+                  if l.startswith("- ") and not l.startswith(("- [x]", "- [X]"))]
+    n = len(open_lines)
+    head = "## Inbox: %d open" % n + (" (newest %d)" % INBOX_SHOW if n > INBOX_SHOW else "")
+    out = [head] + [cut(l) for l in reversed(open_lines[-INBOX_SHOW:])]
+    if n > INBOX_SHOW:
+        out.append("…and %d more" % (n - INBOX_SHOW))
+    return out
+
+
+def journal(glue, day):
+    path = os.path.join(glue, "journal", day + ".md")
+    if not os.path.isfile(path):
+        return ["## Journal %s: no file" % day]
+    try:
+        lines = read(path).splitlines()
+    except OSError:
+        return ["## Journal %s: unreadable journal/%s.md" % (day, day)]
+    log, on = [], False
+    for l in lines:
+        if l.startswith("## "):
+            on = l.strip().lower() == "## log"
+        elif on and l.strip():
+            log.append(l.strip())
+    out = ["## Journal %s: %d lines (last %d)" % (day, len(log), JOURNAL_SHOW)]
+    return out + [cut(l if l.startswith("- ") else "- " + l) for l in log[-JOURNAL_SHOW:]]
+
+
+def front_matter(text):
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        raise ValueError("no front matter")
+    data = {}
+    for l in lines[1:]:
+        if l.strip() == "---":
+            return data
+        m = re.match(r"^([A-Za-z]\w*):\s*(.*)$", l)
+        if m:
+            v = m.group(2).strip()
+            if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+                v = v[1:-1]
+            data[m.group(1)] = None if v in ("", "null", "~") else v
+    raise ValueError("front matter not closed")
+
+
+def load_focus(path):
+    text = read(path)
+    data = json.loads(text) if path.endswith(".json") else front_matter(text)
+    if not isinstance(data, dict) or not data.get("focus"):
+        raise ValueError("no focus")
+    return data
+
+
+def owl(glue):
+    folder = os.path.join(glue, "owl")
+    try:
+        names = os.listdir(folder)
+    except OSError:
+        names = []
+    found = {}
+    for name in names:
+        m = FOCUS_RE.match(name)
+        if m and os.path.isfile(os.path.join(folder, name)):
+            found.setdefault((m.group(1), int(m.group(2))), []).append(name)
+    if not found:
+        return ["## Owl focus: none"]
+    # Owl's rule: highest date, then highest N, then the later startedAt.
+    group = sorted(found[max(found)])
+    loaded, bad = [], []
+    for name in group:
+        try:
+            loaded.append(load_focus(os.path.join(folder, name)))
+        except Exception:
+            bad.append("unreadable owl/" + name)
+    if not loaded:
+        return ["## Owl focus: " + bad[0]] + bad[1:]
+    f = max(loaded, key=lambda d: str(d.get("startedAt") or ""))
+    status = str(f.get("status") or "unknown")
+    started = re.search(r"T?(\d{2}:\d{2})", str(f.get("startedAt") or ""))
+    out = [cut("## Owl focus: %s · %s · budget %s min · started %s" % (
+        f.get("focus"), status, f.get("budget") if f.get("budget") is not None else "?",
+        started.group(1) if started else "?"))]
+    if status != "active":
+        out.append(cut("Outcome: %s" % (f.get("outcome") or "none")))
+    return out + bad
+
+
+def handoff(glue):
+    folder = os.path.join(glue, "handoff")
+    try:
+        names = sorted(n for n in os.listdir(folder)
+                       if HANDOFF_RE.match(n) and os.path.isfile(os.path.join(folder, n)))
+    except OSError:
+        names = []
+    if not names:
+        return ["## Hand-off: none"]
+    name = names[-1]  # Only YYYY-MM-DD-HHMM.md names count: newest sorts last.
+    head = cut("## Hand-off: handoff/" + name)
+    try:
+        lines = read(os.path.join(folder, name)).splitlines()
+    except OSError:
+        return [head, "Next step: unreadable file"]
+    words, on = [], False
+    for l in lines:
+        if l.startswith("#"):
+            if on:
+                break
+            on = "next step" in l.lower()
+        elif on and l.strip():
+            words.append(l.strip())
+    text = " ".join(" ".join(words).split())
+    return [head, cut("Next step: " + text, NEXT_MAX) if text else "Next step: not found in file"]
+
+
+def main(argv):
+    if len(argv) < 2:
+        print("Usage: glue_status.py <glue-folder> [--today YYYY-MM-DD]")
+        return
+    glue = argv[1]
+    day = None
+    if "--today" in argv[2:]:
+        i = argv.index("--today", 2)
+        if i + 1 < len(argv) and re.match(r"^\d{4}-\d{2}-\d{2}$", argv[i + 1]):
+            day = argv[i + 1]
+    day = day or today_london()
+    if not os.path.isdir(glue):
+        print(cut("Glue folder not found: " + glue))
+        return
+    out = [cut("Glue status · %s · %s" % (day, glue))]
+    for part in (lambda: inbox(glue), lambda: journal(glue, day), lambda: owl(glue), lambda: handoff(glue)):
+        try:
+            out += part()
+        except Exception as e:
+            out.append(cut("## section failed: %s" % e))
+    print("\n".join(out))
+
+
+if __name__ == "__main__":
+    try:
+        main(sys.argv)
+    except Exception as e:
+        print(cut("Glue status failed: %s" % e))
+    sys.exit(0)

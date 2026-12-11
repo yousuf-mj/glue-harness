@@ -17,6 +17,11 @@ description: How Yousuf likes to work and read. Load before any Glue skill runs,
     ```bash
     D="$G/.glue"; if [ -d "$G/.harness" ] && [ ! -e "$D" ]; then if mv "$G/.harness" "$D" 2>/dev/null; then echo "Moved ~/glue/.harness/ to ~/glue/.glue/"; else D="$G/.harness"; echo "Couldn't move ~/glue/.harness/ to ~/glue/.glue/: using .harness/ for now"; fi; fi
     ```
+- **Glue state in one call.** When the profile's `## Glue` has `board: none` and sets `folder:`, read Glue with one shell call for "pick up handoff" and for any step that needs two or more of the inbox, journal, Owl focus or hand-off. `G` is the folder (`~/glue` in Claude Code, `$HOME/mnt/glue` in the Claude app), `D` is set as above, and `C` is the glue-core plugin folder (the one that holds `hooks/` and `skills/`). The call checks the copy's version string, copies the core file into `$D/` only if it differs, and runs it. When the folder is missing it runs the core copy, which prints `Glue folder not found:` and creates nothing:
+    ```bash
+    S="$D/glue_status.py"; if [ ! -d "$G" ]; then S="$C/hooks/glue_status.py"; elif [ "$(sed -n 2p "$S" 2>/dev/null)" != "# glue-scripts-version: 0.3.0" ]; then mkdir -p "$D" && cp "$C/hooks/glue_status.py" "$D/"; fi; python3 "$S" "$G"
+    ```
+  Then read only the files the output names: for a pick-up, the hand-off file. Under `notes: notion`, ignore its Inbox and Journal sections and read those as the Notes rule says.
 - **Glue notes.** Standing rules, the inbox, the journal, learnings and people profiles are read and written as `add-to-glue`'s Notes rule says: in Notion when the profile sets `notes: notion`, with every write answered by its link.
 - **No surprises.** Flag any change to plan or format before making it.
 - **Easy to read.** Short chunks, clear headings, at most 3 items per list in chat. Plain summary first; decisions and my actions at the end.

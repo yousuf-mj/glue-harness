@@ -62,13 +62,7 @@ if grep -n -i "bug" "$rc" >/dev/null; then bad "AC-29.6 no 'bug' in review-code"
 want='description: "Review a code diff against its spec with fresh-context reviewers that never saw the conversation, then triage with the user."'
 if grep -qxF -- "$want" "$rc"; then ok "AC-29.6 review-code description"; else bad "AC-29.6 review-code description"; fi
 
-# AC-29.7: protected paths unchanged against main.
-base="$(git -C "$root" merge-base origin/main HEAD 2>/dev/null)"
-if [ -z "$base" ]; then bad "AC-29.7 no origin/main to diff against"
-else
-  hits="$(git -C "$root" diff --name-only "$base" -- core/skills/build-from-spec core/skills/orchestrate-build core/.claude-plugin; git -C "$root" diff --name-only origin/main...HEAD -- core/skills/build-from-spec core/skills/orchestrate-build core/.claude-plugin)"
-  if [ -z "$hits" ]; then ok "AC-29.7 protected paths unchanged"; else bad "AC-29.7 protected paths changed: $hits"; fi
-fi
+# AC-29.7 (protected paths unchanged) was a build-time scope guard; removed after merge so later branches can change those paths.
 
 # AC-29.8: CHANGELOG ends with ## Unreleased holding the spec 029 line; docs rows.
 cl="$root/CHANGELOG.md"

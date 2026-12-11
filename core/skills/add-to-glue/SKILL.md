@@ -24,7 +24,7 @@ Every core skill that reads or writes the board, creates or moves tickets, write
    - Person present: ask "`<repo>` isn't in this profile's repos. Record it on the board?" Write to the board only on yes; otherwise write the `inbox.md` line.
    - Unattended: write the `inbox.md` line instead.
    - Events with no repo (a chat note, a parked idea) are not guarded.
-6. **Writing to the folder.** Claude Code: write `<folder>` directly. Claude app: use the device shell on the connected folder (`$HOME/mnt/glue/`). If the folder can't be reached:
+6. **Writing to the folder.** Claude Code: write `<folder>` directly. Claude app: use the device shell on the connected folder (`$HOME/mnt/glue/`). Under `board: none`, check the folder with the `me` skill's "Glue state in one call" run of `glue_status.py`: the folder can't be reached when it prints `Glue folder not found:` or the shell call fails. If the folder can't be reached:
    - `missed-updates` set: park the line in Notion (section 0a, "Under `board: none`").
    - `missed-updates: none` or unset: say `Glue folder not reachable` in one line and write nothing.
 
