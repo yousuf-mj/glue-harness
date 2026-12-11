@@ -34,6 +34,8 @@ Work through the spec's test cases in order. Write only the tests the spec lists
 
 **Noticed, not touching.** Don't fix anything out of scope that you notice (a bug, a smell, a missing test elsewhere). Add it to a `Noticed, not touching` list for the PR.
 
+**No scope guards in tests.** Don't write tests that diff against `origin/main` or a merge base, or that check other files are untouched. They pass on your branch and fail on every branch after it. If the spec has an AC like that, check it against the PR diff and record the result in the PR, not as a test.
+
 ## 2. Spec changes during the build
 If the spec turns out wrong or incomplete, stop coding. Propose the change to the user. Once they approve, update the spec first (and the design doc if the change affects it), then continue. Never let code silently diverge from the spec. Small choices the spec left open don't need a stop: make them and list only those that change behaviour.
 
