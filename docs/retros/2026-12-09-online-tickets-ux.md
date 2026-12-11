@@ -7,7 +7,7 @@ Written by Claude about its own work · Covers three chats on 9 Dec: shape (14:5
 - The flows and the 13 decisions held up. Yousuf approved the three flows without changes.
 - In the third chat Claude made three avoidable mistakes: a Foundations box written without checking the repo, a board lane built without saying first what it would hold, and a board never looked at.
 - Hand-off jobs (repo copy, Glue epic, glossary, `flows.md`) were listed as "not done" in two handovers and carried through three chats.
-- Yousuf accepted all five proposed skill changes. They are in glue-core 0.4.4.
+- Yousuf accepted all five proposed skill changes. They are in PR 73, under Unreleased.
 
 ## What went well
 - Every "read first" doc and the whole Whiteboard were read before the first question.
@@ -27,12 +27,12 @@ Written by Claude about its own work · Covers three chats on 9 Dec: shape (14:5
 | 7 | Question style corrected three times; the two handovers contradict each other | The rule changed during the day and the first handover was not updated | The `me` and `writing` skills (learning already at count 2) |
 | 8 | Hand-off debt carried through three chats | Each handover listed it under "not done" and nothing made the next chat do it first | Handovers (`add-to-glue` section 6) |
 
-## Changes applied (Yousuf, 10 Dec; glue-core 0.4.4)
+## Changes applied (Yousuf, 10 Dec; Unreleased, PR 73)
 1. `ux-design`, Pick the size: "State a time budget for the stage in agent minutes, labelled as an estimate. Show time used against the budget at each hand-off."
 2. `ux-design` step 3: "Before writing how the app works today (prices, sign-in, data), check the repo. If it isn't checked, mark the box or line 'not checked'."
 3. `ux-design` step 3: "Before adding a lane or section to a Whiteboard, say in two lines what it will hold. Wait for a yes."
 4. `ux-design` step 5 (repeat learning, count 2): "Look at a board or canvas once before showing it. If it can't be looked at, say plainly that it was not looked at."
-5. `add-to-glue` section 6: "A 'not done' item that two handovers in a row have listed is done first in the next chat, before new work, or dropped by the owner."
+5. `add-to-glue` section 6: "A 'not done' item that two handovers in a row have listed is done first in the next chat, before new work, or dropped by the owner. Never carry it a third time."
 
 ## Checked after the retro
 - **Prices:** confirmed in the repo. Door prices are price lists saved in the admin (`/admin/prices`, `src/server/services/prices.ts`); a save applies from the next night that hasn't opened. `priceSale` (`src/shared/door-sale.ts`) reads them. Today it prices the `online` entry type at £0 and gives the beginner deal to the `door` entry type only, so the online-buy mode is new work on both points.
