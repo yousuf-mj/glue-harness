@@ -55,9 +55,10 @@ Owl follows `add-to-glue`'s board rule: it reads `board`, `board.url`, `folder`,
 - **Calendar**: the tools named in the active profile's `## Connectors` (`calendar.search`, `calendar.create`, `calendar.times`, `calendar.day`). If the section, the key or the tool is missing, or a call fails, carry on without the calendar and say `📅 Calendar not connected` in one line. Show times as `calendar.times` says, and compare them with the current time in that same zone.
 
 ### Calendar rules
-- **Read-only by default.** Create an event with `calendar.create` only after an explicit yes in this chat. Owl may offer two kinds:
+- **Read-only by default.** Create an event with `calendar.create` only after an explicit yes in this chat. Owl may offer three kinds:
   - a focus block in a free slot: shown as busy, subject `🦉 Focus: <focus>`
   - a reminder: 5 minutes, shown as free, subject `🦉 Wrap up or park: <focus>`, starting 10 minutes before the next meeting. Offer it once per meeting; don't offer again after a no.
+  - a to-do slot from the first focus of the day: 30 minutes, shown as busy, subject `🦉 To-do: <text, up to 60 characters>` (see "To-dos" in section 1)
 - **Skip** cancelled events, events he declined, all-day events, events shown as free, and Owl's own events (subject starts with `🦉`). Everything left is a meeting.
 - **Merge** overlapping meetings. If one is in progress now, free time starts at its end.
 - **Next meeting**: the first meeting that starts after now. Look it up again with `calendar.search` at every time check and hand-off, and update `nextMeeting` on the focus doc.
@@ -91,6 +92,16 @@ Under `board: none`, gather exactly these instead, with no board or Notion call:
 
 **Show free time first:** `📅 Free: 09:00–11:00 · 11:30–14:00`. List the gaps of 15 minutes or more between events, from now (or the start of `calendar.day`, if later) to the end of `calendar.day`. With no such gap: `📅 Free: none today`.
 
+**To-dos (first focus of the day).** Run this under `board: none` without `notes: notion`, and only when there is no `owl/focus-<today>-*` record yet. Right after the `📅 Free:` line, show the top 3 open to-dos from `inbox.md`:
+- Claude Code: run `python3 "<this skill's base directory>/scripts/inbox_todos.py" "<folder>/inbox.md" --today <today, London time> --free "<the 📅 Free gaps as 24-hour HH:MM-HH:MM, comma-separated>"`. Pass `--free ""` for `📅 Free: none today`, and leave `--free` out when the calendar isn't connected. It prints one tab-separated line per to-do: priority, date, slot, text.
+- Claude app (the script can't run): read `inbox.md` and apply `references/inbox-todos.md`, which gives the same rules.
+
+Show `📝 To-dos`, then one line per to-do, in the script's order:
+`<n>. <text, up to 70 characters> · <priority> · 🕒 <slot>`
+Cut a longer text at 69 characters and add `…`. The priority is `P1`, `P2`, `P3` or `-`, as printed. When the calendar isn't connected, leave out `· 🕒 <slot>`. When the script prints nothing, show `📝 No open to-dos` instead. A missing `inbox.md` also shows `📝 No open to-dos`. When the Glue folder can't be reached, skip the to-dos.
+
+**Book slots.** When at least one to-do got a slot (not `no slot`), ask one multi-select question: book which slots? One option per to-do with a slot (`<text> · <slot>`), plus "None". Create an event with `calendar.create` only for the ones picked: subject `🦉 To-do: <text, up to 60 characters>` (cut a longer text at 59 characters and add `…`), from the slot's start to its end, shown as busy. "None", no answer or an unattended run books nothing. Then go on to the buckets. Owl never ticks or edits inbox lines.
+
 **Then show three buckets, at most 3 items each:**
 - 🔥 **Finish first**: work in progress: tickets that are `todo` with `readyFor: build` (specs waiting to build), `in_progress` (being built or a PR waiting to merge) or `ready_to_release` (merged, waiting for a deploy or post-deploy steps). Finishing beats starting.
 - ⏳ **Waiting on you**: decisions that block other work, like a kill criterion or a pick between options.
@@ -103,6 +114,22 @@ Then add **⭐ Owl's pick**: one item and one line of why. Prefer, in order: any
 **Challenge:** if the user picks anything other than Owl's pick, ask once why, and name what it pushes back. Then accept the answer.
 
 **Record** a `focus-*` doc (a file in `<folder>/owl/` under `board: none`) with status `active`, and `nextMeeting` set to the next meeting's start, end and subject (or `null`). If the previous focus is still `active`, ask in one line: done, parked or switched? Then close it: set its `status`, `outcome` and `checkedAt`.
+
+**Log focus changes to the journal.** Owl appends one line to today's journal on each focus change: a focus set, done, parked or switched. Append it with the journal skill's step 1 append (or its Notes rule under `notes: notion`), in exactly these shapes:
+`- HH:MM · focus · set: <focus> (<budget> min)`
+`- HH:MM · focus · <done|parked|switched>: <focus> · <outcome> (<used> of <budget> min)`
+A switch writes the `switched` line, then the new `set` line. HH:MM comes from `startedAt` (set) or `checkedAt` (close), in London time; `<used>` is the whole minutes from `startedAt` to `checkedAt`. With no outcome on the record, write `none` as `<outcome>`, so a re-run writes the same line. Records written as `focus-*.json` carry the same fields: read the times from whichever form exists.
+- Before it appends, Owl skips the line if exactly the same line is already in today's file, so a re-run writes nothing new:
+  ```bash
+  l="$(cat <<'TXT'
+  <the line>
+  TXT
+  )"
+  grep -qxF -- "$l" "$f" || printf '%s\n' "$l" >> "$f"
+  ```
+  Here `f` is today's file, created as the journal's step 1 says. Under `notes: notion`, check the Journal page for the same line instead.
+- Owl writes no journal line for time checks, hand-offs, sweeps, a "wrap up" choice or a new budget. A "park" choice before a meeting writes the normal `parked` line.
+- When the Glue folder can't be reached, Owl writes no journal line and adds no message beyond `Glue folder not reachable`.
 
 **Name the chat.** Every Owl session's chat title starts with 🦉, so Yousuf can find it later. As soon as a focus is set, rename the chat to `🦉 <focus in 3–6 words>` (e.g. `🦉 Scanner way out, spec 128`). If no rename tool is available in the session, put the title on its own line in the reply so he can copy it: `📛 Rename this chat: 🦉 <title>`. If the focus changes later in the session, rename it again (or give the new title).
 
@@ -150,6 +177,6 @@ For each item, at most 8 per sweep, oldest first, ask for one choice:
 Write the result to `owl/sweep-latest` (`<folder>/owl/sweep-latest.md` under `board: none`). In an unattended run, don't decide anything: write the list to `sweep-latest` and stop. Owl shows it at the next focus.
 
 ## 5. Reply shape
-- **Focus:** the `📅 Free:` line (or `📅 Calendar not connected`), the three buckets, Owl's pick, then the question. Once the focus is set: the 🦉 chat title (renamed, or the copy line).
+- **Focus:** the `📅 Free:` line (or `📅 Calendar not connected`), the `📝 To-dos` block and its booking question at the first focus of the day (see section 1), the three buckets, Owl's pick, then the question. Once the focus is set: the 🦉 chat title (renamed, or the copy line).
 - **Hand-off:** the ✅ / ❌ list, the time line if any, the "wrap up or park?" question if a meeting is 10 minutes away or less, then one 👉 next step.
 - **Sweep:** one line per item with its question, then a count of what's left.
