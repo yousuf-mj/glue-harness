@@ -125,8 +125,8 @@ has "AC-27.8 third kind of event" "$owl" 'Owl may offer three kinds'
 
 # AC-27.9 changelog, untouched files, frontmatter
 # AC-27.9 untouched-file checks were build-time scope guards; removed after merge.
-check "AC-27.9 one changelog line under Unreleased" \
-  "$(awk '/^## /{u=($0=="## Unreleased")} u&&/spec 027/' "$root/CHANGELOG.md" | wc -l | tr -d ' ')" "1"
+# The heading checks were build-time guards that broke on every release; removed at 0.4.9.
+check "AC-27.9 one changelog line" "$(grep -c 'spec 027' "$root/CHANGELOG.md" | tr -d ' ')" "1"
 check "AC-27.9 check-frontmatter passes" "$(cd "$root" && python3 scripts/check-frontmatter.py; echo "rc=$?")" "check-frontmatter: ok
 rc=0"
 

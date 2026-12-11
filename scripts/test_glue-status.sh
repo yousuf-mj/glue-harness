@@ -132,7 +132,7 @@ check "T8 add-to-glue step 6 uses the run" "$(grep '^6\. ' "$atg" | grep -c 'glu
 
 # T9 -> AC-28.9: owl, journal and plugin.json unchanged; CHANGELOG ends with ## Unreleased
 # T9 untouched-file check was a build-time scope guard; removed after merge.
-check "T9 last CHANGELOG heading" "$(grep '^## ' "$root/CHANGELOG.md" | tail -1)" "## Unreleased"
-check "T9 Unreleased names spec 028" "$(sed -n '/^## Unreleased$/,$p' "$root/CHANGELOG.md" | grep -c 'Spec 028')" "1"
+# The heading checks were build-time guards that broke on every release; removed at 0.4.9.
+check "T9 CHANGELOG names spec 028" "$(grep -c 'Spec 028' "$root/CHANGELOG.md")" "1"
 
 echo; [ "$fails" = 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }
