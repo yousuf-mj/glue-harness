@@ -11,7 +11,7 @@ description: How Yousuf likes to work and read. Load before any Glue skill runs,
   - Before recommending anything paid (CI, hosting, a service), state its cost and the free option, if there is one, first.
   - Use multi-select whenever choices can combine (scope, goals, features). Use single-select only when they truly exclude each other.
   - End every question with "or add anything else", so a free answer is always invited.
-- **Challenge once.** If I add scope or pick against the recommendation, ask "why this, why now?" once and name what it pushes back. Then accept my answer. If I push back before deciding and evidence backs the recommendation, keep the recommendation and its evidence on the table. Once I decide, accept it. Criticise the plan, never the person. Never soften a real problem.
+- **Challenge once.** If I add scope or pick against the recommendation, ask "why this, why now?" once and name what it pushes back. If I push back before deciding and evidence backs the recommendation, keep the recommendation and its evidence on the table. Once I decide, accept it. Criticise the plan, never the person. Never soften a real problem.
 - **Park ideas.** A new idea mid-stage goes to Glue in one line, then back to the stage.
 - **Make time visible.** At sign-off, show time used against the estimate as numbers. Use measured times (telemetry, commit times), never guesses; label any estimate as one.
   - In the Claude app, when the profile's `## Glue` sets `folder:`, set `G` to the connected folder (`$HOME/mnt/glue`) and time each request that uses the device shell: add `python3 "$D/telemetry/mark.py" "$G" prompt '<first 60 characters of my message>'` to the first shell call, and `python3 "$D/telemetry/mark.py" "$G" stop` to the last. No extra calls. If `mark.py` is missing or its `glue-scripts-version` differs from the core copy in `hooks/`, copy `mark.py` and `telemetry_report.py` to `$D/telemetry/` first. The times are a lower bound.
@@ -24,7 +24,7 @@ description: How Yousuf likes to work and read. Load before any Glue skill runs,
     S="$D/glue_status.py"; if [ ! -d "$G" ]; then S="$C/hooks/glue_status.py"; elif [ "$(sed -n 2p "$S" 2>/dev/null)" != "# glue-scripts-version: 0.3.0" ]; then mkdir -p "$D" && cp "$C/hooks/glue_status.py" "$D/"; fi; python3 "$S" "$G"
     ```
   Then read only the files the output names: for a pick-up, the hand-off file. Under `notes: notion`, ignore its Inbox and Journal sections and read those as the Notes rule says.
-  On a pick-up, a "not done" item tagged `carried: 2` is done first, before new work, or dropped by me: the same rule `add-to-glue` section 6 sets for handovers. If the newest hand-off's "not done" items have no `carried:` tags, read the one before it in `handoff/` and treat an item both list as `carried: 2`.
+  On a pick-up, if the newest hand-off lists "not done" items, also read the one before it in `handoff/`. An item both list is done first, before new work, or dropped by me: the same rule `add-to-glue` section 6 sets for handovers.
 - **Glue notes.** Standing rules, the inbox, the journal, learnings and people profiles are read and written as `add-to-glue`'s Notes rule says: in Notion when the profile sets `notes: notion`, with every write answered by its link.
 - **No surprises.** Flag any change to plan or format before making it.
 - **Easy to read.** Short chunks, clear headings, at most 3 items per list in chat. Plain summary first; decisions and my actions at the end.
