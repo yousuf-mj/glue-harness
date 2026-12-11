@@ -124,14 +124,7 @@ has "AC-27.8 no yes, no booking" "$owl" '"None", no answer or an unattended run 
 has "AC-27.8 third kind of event" "$owl" 'Owl may offer three kinds'
 
 # AC-27.9 changelog, untouched files, frontmatter
-base="$(git -C "$root" merge-base origin/main HEAD 2>/dev/null)"
-if [ -n "$base" ]; then
-  changed="$(git -C "$root" diff --name-only "$base" HEAD; git -C "$root" diff --name-only HEAD)"
-  check "AC-27.9 plugin.json untouched" "$(printf '%s\n' "$changed" | grep -c '^core/\.claude-plugin/plugin\.json$')" "0"
-  check "AC-27.9 core/hooks untouched" "$(printf '%s\n' "$changed" | grep -c '^core/hooks/')" "0"
-else
-  echo "FAIL - AC-27.9 no origin/main to diff against"; fails=$((fails+1))
-fi
+# AC-27.9 untouched-file checks were build-time scope guards; removed after merge.
 check "AC-27.9 one changelog line under Unreleased" \
   "$(awk '/^## /{u=($0=="## Unreleased")} u&&/spec 027/' "$root/CHANGELOG.md" | wc -l | tr -d ' ')" "1"
 check "AC-27.9 check-frontmatter passes" "$(cd "$root" && python3 scripts/check-frontmatter.py; echo "rc=$?")" "check-frontmatter: ok

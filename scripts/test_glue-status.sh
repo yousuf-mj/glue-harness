@@ -131,7 +131,7 @@ check "T8 me line creates nothing" "$([ -e "$r/missing" ] && echo yes || echo no
 check "T8 add-to-glue step 6 uses the run" "$(grep '^6\. ' "$atg" | grep -c 'glue_status.py')" "1"
 
 # T9 -> AC-28.9: owl, journal and plugin.json unchanged; CHANGELOG ends with ## Unreleased
-check "T9 owl, journal, plugin.json unchanged" "$(cd "$root" && git diff --name-only origin/main -- core/skills/owl core/skills/journal core/.claude-plugin/plugin.json)" ""
+# T9 untouched-file check was a build-time scope guard; removed after merge.
 check "T9 last CHANGELOG heading" "$(grep '^## ' "$root/CHANGELOG.md" | tail -1)" "## Unreleased"
 check "T9 Unreleased names spec 028" "$(sed -n '/^## Unreleased$/,$p' "$root/CHANGELOG.md" | grep -c 'Spec 028')" "1"
 
