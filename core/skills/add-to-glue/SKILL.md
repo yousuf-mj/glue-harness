@@ -123,7 +123,7 @@ After writing to the board, or the `inbox.md` line from the board rule's step 3,
 
 ## 6. Handover docs are thrown away once picked up
 A handover (`handover-*.md`, in the claude.ai Project or the repo) only carries work to the next session. Once that work is on `main` and in Glue, it is a stale copy that search will still find.
-- **Writing one:** put `Delete when: <the stage or spec> lands on main and in Glue` on its second line.
+- **Writing one:** line 1 is the `# ` heading, `<what the next chat does> - <project> handover`, with the work first so chat names differ at the start (for example `# Triage review then plan - finance handover`). Line 2 is `Delete when: <the stage or spec> lands on main and in Glue`. Then `**Type this to start the next chat:**` with the same words as the heading, ready to type. The file name keeps the `handover-*.md` pattern.
 - **Replacing one:** a new handover for the same stage or spec replaces the old one. Copy the old one's "not done" items into it, each tagged `carried: N` (how many handovers have listed it, this one included; an untagged item counts as 1), then delete the old one in the same run, so each stage has one current handover.
 - **Picking one up:** when this run records the stage or PR the handover was for (Stage finished or PR merged), delete the handover in the same run: `project_delete` in the Claude app, `git rm` in the work's PR in Claude Code. Its decisions already live in the repo docs and the Glue ticket; copy any line that doesn't into the ticket's `notes` first.
 - **Carried over twice:** a "not done" item tagged `carried: 2` is done first in the next chat, before new work, or dropped by the owner. Never write `carried: 3`.

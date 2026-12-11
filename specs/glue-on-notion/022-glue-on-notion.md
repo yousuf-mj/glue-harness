@@ -60,6 +60,8 @@ Notion fields:
 
 Handover rule (second standing rule): `The first prompt of a handover chat starts with the scope or project in a few words, then the word "handover" (for example "Glue on Notion handover: run plan"). Every handover doc includes that first line, ready to type, and its title follows the same order.`
 
+Changed 11 Dec 2026 (owner): the work now comes first, `<what the next chat does> - <project> handover`. The Notion standing rule and `add-to-glue` section 6 (glue-core 0.4.13) say so; the wording above is history.
+
 ## Files likely to change
 - `profiles/personal/skills/profile-personal/SKILL.md`, `profiles/personal/hooks/hooks.json`
 - `core/skills/add-to-glue/SKILL.md`
