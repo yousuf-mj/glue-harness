@@ -22,9 +22,8 @@ The app doesn't run hooks, so core skills load `me` and `profile-work` as their 
 - Glue's private notes never go to GitHub. On the personal profile they live in a private Notion page; at work, in `~/glue/`.
 - Skill porting status: docs/skill-status.md
 - Local checks, no CI: after cloning, run `git config core.hooksPath .githooks` once. The pre-commit hook runs `scripts/check-frontmatter.py` (skill frontmatter and plugin JSON that claude.ai would reject), `scripts/check-names.sh` and `scripts/check-shared.py` (shared blocks in the review skills must match), and blocks the commit on a hit. Tests: `bash scripts/test_check-frontmatter.sh`, `bash scripts/test_check-shared.sh`.
-- `make-verify` writes a repo's own verify skill for a web UI app (laptop path). Its tests: `bash scripts/test_check-verify-skill.sh`, `test_redact-evidence.sh`, `test_parse-origin.sh`, `test_make-verify-wording.sh`, `test_sample-web.sh`.
-- `diagnose` finds a bug's cause from one red command before any hypothesis. Its test: `bash scripts/test_diagnose.sh`.
 - `make-verify` writes a repo's own verify skill for a web UI app, an HTTP service or API, or both (laptop path). Its tests: `bash scripts/test_check-verify-skill.sh`, `test_redact-evidence.sh`, `test_parse-origin.sh`, `test_make-verify-wording.sh`, `test_sample-web.sh`, `test_save-exchange.sh`, `test_port-owner.sh`.
+- `diagnose` finds a bug's cause from one red command before any hypothesis. Its test: `bash scripts/test_diagnose.sh`.
 - Core skills never name a mail or calendar provider or tool. They read `## Connectors` from the active profile.
 
 ## Profiles
