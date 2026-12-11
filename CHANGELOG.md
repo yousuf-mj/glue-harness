@@ -183,3 +183,6 @@
 
 ## glue-core 0.4.11 (2026-12-11)
 - Retro (admin kit ui-design, 11 Dec): ui-design gains groundwork before drawing (step 0), test-page rules (step 4: named options, one current-picks page, a Pick step that can't be missed, source kept as a file) and look at the pixels before showing anything (step 8); sign-off 0b shows a second reviewer each batch as it's picked; `me` holds an evidence-backed challenge; writing asks for my rough words for a message sent as me and makes every question say why; add-to-glue section 6: a new handover replaces the old one and carries its "not done" items tagged `carried: N`; `carried: 2` is done first
+
+## glue-core 0.4.12 (2026-12-11)
+- Prompt audit (PR 92): the pipeline line in ui-design, devex-design, roadmap and retro now includes `shape` and says `review-design`; the review-doc Critic asks only for misses that change what gets built or how it lands, with no expert role; review-design's Design quality prompt drops the "demanding designer" opener; writing describes `me` as it reads; plan states its no-code rule without capitals
