@@ -163,5 +163,9 @@
 ## glue-core 0.4.7 (2026-12-10)
 - make-verify now handles HTTP services and APIs, and apps with both a web page and an API (spec 020). The generated skill drives a service with exact `curl` calls and saves each request and response as text evidence with the new `save-exchange.sh`; the checker enforces the extra structure
 
+## glue-core 0.4.8 (2026-12-10)
+- build-from-spec uses a repo's verify skill in Verify for real (spec 021): it finds the skills that cover the change with the new `check-verify-skill.py --match`, takes a per-app lock with the new `verify-lock.sh` so two builds on one machine never start the same app at once, walks every AC at laptop and phone widths, runs a short regression pass, sorts failures in a fixed order and puts the redacted summary table in the PR. The detail is in `build-from-spec/references/verify-skill.md`. A repo with no matching skill builds as before, plus a Noticed line suggesting `make-verify`
+- orchestrate-build: a builder returns `BLOCKED` on a verify lock timeout or a cheap-green recipe change, and a lock `BLOCKED` needs no answer
+
 ## Unreleased
 - Spec 029: new diagnose skill: one command that goes red on the bug before any hypothesis, one change at a time, the same command green after the fix. review-code's bug mode moves into it

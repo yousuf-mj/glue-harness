@@ -1,6 +1,6 @@
 # 021 · build-from-spec uses a repo's verify skill, at the laptop
 
-Status: approved
+Status: done
 Route: feature
 Estimate: 4 h agent time, approval to merged PR (estimate)
 Depends on: 019, 020
@@ -28,7 +28,7 @@ Changes to build-from-spec's "Verify for real" step and its PR Evidence line, on
 
 **Scenario 2: none found, or the finder fails.**
 - Exit 3 (no verify skills in the repo): today's Verify for real steps, and `No verify skill: run make-verify` (#11) in the PR's `Noticed, not touching` list.
-- Exit 1 (skills exist, none cover these files): the same, with `No verify skill covers these files: run make-verify refresh` (#12).
+- Exit 1 (skills exist, none cover these files): the same, with `No verify skill covers these files: run make-verify to add one, or make-verify refresh to update one` (#12).
 - Any other exit code, or the script not found (an older glue-core): today's steps, no Noticed line, and `Verify skill not used: <reason>` (#31) in Review notes, where `<reason>` is `finder not found` or `finder failed (exit <n>)`.
 - It never blocks. These two Noticed lines stay in the PR's list but are not counted in the Glue Note's `<n> items`, and a Note goes out only when the counted items number 1 or more (build-from-spec §Tell Glue).
 
@@ -153,3 +153,29 @@ Changes to build-from-spec's "Verify for real" step and its PR Evidence line, on
 
 ## Your actions
 Nothing to action. Approved 2026-12-09 (by you), so build-from-spec can build it.
+
+## Findings
+Written by the builder, 2026-12-10.
+
+**Unclear or wrong in the spec**
+- Scenario 2 quoted #12 shorter than the wording table's chosen text. AC-21.13 makes the table win, so the reference uses the table text and scenario 2 now quotes it too.
+- T4's redaction case ("an unredactable token-shaped file name") can't fail: `redact-evidence.py` never reads file names. The dry run used a read-only evidence file holding a bearer header, which makes the redactor exit 1 (a traceback, not `file:line`). Launch also clears `.verify-evidence/` first, so a file placed before the build is gone before redaction; the dry run added it mid-run.
+- C2 doesn't say what `held by` prints when `owner` is missing: the script prints `held by unknown since unknown`.
+- "Relaunch and retry once" collides with a Launch that clears `.verify-evidence/`. The reference now says to run Cleanup, then Launch, and drive again every step already driven in the run.
+- Scenario 7 only said to stop on redaction exit 1. The reference now stops on any non-zero exit, so redaction fails closed (review finding).
+- The regression rule reads only Behaviour and Acceptance criteria. In 901 the new journey's id `greeting` is only in Scope, so it is proved by the AC walk, not the regression pass. That is fine, but builders asked.
+- Dropping every `*.md` file also drops the verify skill's own feature files, so a change that only edits the feature map never triggers a verify run. This matches the spec; it may surprise someone.
+
+**Decisions the spec left open**
+- `--match` exits 2 with `check-verify-skill: cannot read .claude/skills` when a `verify-*` folder's `SKILL.md` can't be read, not only the folder (review finding; C1's "can't be read").
+- `verify-lock.sh` rejects an app name that is empty, starts with `.` or holds `/`, and a branch whose last part is empty (usage, exit 2). After breaking a stale lock it deletes the moved `verify-<app>.lock.stale-*` folder.
+- `verify-lock.sh` has a test-only hook, `VERIFY_LOCK_TEST_PAUSE`, so the re-check of staleness inside the break mutex has a deterministic test; races alone never caught its mutant.
+- `take --wait N` sleeps in steps of at most 5 seconds and never past N.
+- The fixture skill ships a small driver, `scripts/drive.js` (sign in, go to, click, expect status, expect text, expect no text), so dry runs are cheap and the recipe's handles live in the feature files where a recipe fix shows up. Its port comes from `VERIFY_PORT` (default 4317) so dry runs can run side by side.
+- The fixture's `.gitignore` also ignores the skill's `scripts/package-lock.json`, which `npm install --prefix` writes.
+- glue-core version 0.4.8 (the repo bumps a patch per merge), though the spec said "next minor".
+
+**For the next builder**
+- T4 ran as 16 fresh dry-run builders, one per case, on throwaway copies with a local bare origin (`trunk`) and a logging wrapper around `verify-lock.sh`. Every case gave the expected result: #11, #12, #31 (`finder not found`), no note for docs-only, #16, #13, #14, `could not check main`, no lock calls with `Parallel runs: yes`, #15 in 5 seconds, a wait then a run, #32, #29 for 903 with no recipe edit, a selector-only recipe fix for 902, and a stop before the Evidence line on a redaction failure.
+- Git commands outside the worktree must be single plain `git -C <dir> ...` calls in this environment; put loops in a script file.
+- Mutation-check only on a clean, committed tree: a restore from HEAD silently drops uncommitted edits.
