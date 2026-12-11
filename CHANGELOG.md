@@ -186,3 +186,6 @@
 
 ## glue-core 0.4.12 (2026-12-11)
 - Prompt audit (PR 92): the pipeline line in ui-design, devex-design, roadmap and retro now includes `shape` and says `review-design`; the review-doc Critic asks only for misses that change what gets built or how it lands, with no expert role; review-design's Design quality prompt drops the "demanding designer" opener; writing describes `me` as it reads; plan states its no-code rule without capitals
+
+## glue-core 0.4.13 (2026-12-11)
+- add-to-glue section 6: a handover's title and first prompt read `<what the next chat does> - <project> handover`, work first, so chat names don't all start the same
