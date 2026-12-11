@@ -22,7 +22,7 @@ Before drafting or reviewing anything:
 If `learnings.md` (or the Learnings data source) is missing, has no `writing` lines, or the folder or Notion can't be reached, say `📚 Learnings not read: <reason>` in one line and carry on.
 
 ## 1. Before writing: settle four things
-Ask only what you can't find yourself. One question at a time.
+Ask only what you can't find yourself. One question at a time. Every question says what it means and why it's asked, and each option states its trade-off.
 1. **Reader.** Who reads this, what do they already know, and what will they do after reading it? Name the least experienced reader. The author is not the reader (see `references.md`: COK, EBS).
 2. **Job.** What one decision or action should the doc lead to?
 3. **Type.** Pick one from the table. A doc that tries to be two types gets split.
@@ -54,6 +54,7 @@ A first draft is layout only: headings, the named reader and the job, with no as
 
 - The style rules in section 3 apply in every tone. Casual is no excuse for unclear.
 - **By channel:** Slack updates are casual and spoken ("so", "cause", "tho"), short and honest. Notion pages I own (team or leadership) use my voice, first person and a neutral tone, with one emoji per heading and actions with owners at the end. Feedback to a colleague is full first-person sentences in a neutral tone, never terse notes.
+- **A Slack message, DM or email sent as me:** ask for my rough words first, then tidy them. Don't write it from scratch: a draft from nothing reads as AI.
 - **Writing to me is not writing as me.** `me` governs replies to me (signpost emojis, confidence ratings, hard answer first). The voice file governs text I'll send. Never carry one into the other.
 
 ## 2. Layout of every doc

@@ -28,6 +28,7 @@ All output goes in `docs/designs/<slug>-ui/`.
 - If `docs/designs/<slug>-ux/` exists, read it fully. Take users, flows, screens and states from it (its labels are placeholders). Don't re-ask what it answers and don't redesign flows; if a flow looks wrong, raise it with the user and update the UX docs first.
 - If it doesn't exist and the change involves new flows, recommend running `ux-design` first. If the user declines, cover the basics in Round 1 below.
 - Read the repo for an existing design system, tokens, component library and brand files, plus any project preferences about design.
+- **Groundwork before drawing.** Before any direction in step 4 is drawn, run the standards check (2b) and the research (2, Mobbin first) and write `brief.md`. If you skip any of them, name what you skipped to the user before drawing. The `quick-design` pre-work below is exempt.
 - If no direction has been chosen yet, start with `quick-design` in pre-work mode: 5 rough PNGs, then 3. Use what the user liked and disliked as input to the intake and research.
 
 ## 1. Intake
@@ -88,6 +89,15 @@ Before presenting, put the three side by side and ask: would someone notice the 
 
 The user picks one or names what to mix. Record the decision and why. Build a self-contained HTML prototype in `directions/` only for the chosen direction.
 
+### Test pages for picks
+When the user picks from options on a page (boards, A/B/C, notes, a Pick button):
+- **Name the options.** Each option button and caption shows the option's name, not only a letter. Letters restart on every board, so never refer to an option by its letter alone in chat.
+- **One current page.** Keep one "current picks" page that shows only what is picked, on real screens. When a pick changes, redraw that page; don't add a new board beside the old one. Old boards live in the page's version history.
+- **The Pick step can't be missed.** Until every board has a pick, the text the Pick button copies starts with "Not picked yet: boards …".
+- **Look before showing.** Render each board or page and look at it at laptop and phone widths before showing it to the user. If it can't be looked at, say plainly that it was not looked at.
+- **Keep the source as a file.** Write the page to a file in the working folder and publish from that file, so step 8 can render it.
+- The second reviewer (Christine, as `sign-off` 0b says) sees each batch as it's picked, not everything at the end.
+
 ## 5. Palette
 - Start from one brand hue (or the existing brand colour). Generate a 50-950 scale in OKLCH so steps are perceptually even.
 - Neutrals: a grey scale tinted slightly towards the brand hue.
@@ -121,7 +131,7 @@ Before acting on a comment on the canvas or a screen:
 - If the user says they left comments you can't see, ask them to paste them or send each to you. Never guess what they said.
 
 ## 8. Check
-- Render every key screen and look at screenshots of the actual pixels at laptop and phone widths.
+- Render every key screen and look at screenshots of the actual pixels at laptop and phone widths, before showing them, from a local render of the source file. Checking widths by calculation, not by looking, doesn't count. If you couldn't look, say plainly that it wasn't looked at.
 - Check each screen against "The bar for every screen". Fix anything that looks plain before showing it.
 - Check the basics: one clear primary action per screen and it is filled, not an outline; busy buttons show a loading state; contrast table passes; every state designed; long content tested; generic AI tells avoided (default purple gradients, everything in centred cards, emoji as icons, identical stat tiles, decorative blobs).
 - Check for patterns the research is against: navigation hidden behind a menu when it would fit, placeholder text used as a label, errors shown in a toast, carousels and sideways-scrolling rows of tabs or filters, a sheet opened from a sheet. Each one needs a stated reason or a fix.
