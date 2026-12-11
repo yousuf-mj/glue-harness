@@ -28,11 +28,13 @@ Written by Claude about its own work · Covers three chats on 9 Dec: shape (14:5
 | 8 | Hand-off debt carried through three chats | Each handover listed it under "not done" and nothing made the next chat do it first | Handovers (`add-to-glue` section 6) |
 
 ## Changes applied (Yousuf, 10 Dec; Unreleased, PR 73)
-1. `ux-design`, Pick the size: "State a time budget for the stage in agent minutes, labelled as an estimate. Show time used against the budget at each hand-off."
-2. `ux-design` step 3: "Before writing how the app works today (prices, sign-in, data), check the repo. If it isn't checked, mark the box or line 'not checked'."
+1. `ux-design`, Pick the size: "State a time budget for the stage in agent minutes, as an estimate. Show time used against it as the `me` skill's time rule says, at sign-off and at each hand-off."
+2. `ux-design` step 0: "Before stating how the app works today (prices, sign-in, data) at any step, check the repo. If it isn't checked, mark that statement 'not checked'."
 3. `ux-design` step 3: "Before adding a lane or section to a Whiteboard, say in two lines what it will hold. Wait for a yes."
-4. `ux-design` step 5 (repeat learning, count 2): "Look at a board or canvas once before showing it. If it can't be looked at, say plainly that it was not looked at."
+4. `ux-design` step 3 (repeat learning, count 2): "Look before showing. Look at a Whiteboard, canvas or wireframe file before showing it to the user. If it can't be looked at, say plainly that it was not looked at."
 5. `add-to-glue` section 6: "A 'not done' item that two handovers in a row have listed is done first in the next chat, before new work, or dropped by the owner. Never carry it a third time."
+
+Rules 1, 2 and 4 were reworded and moved after the PR review on 11 Dec, so they don't repeat `me` or step 0. Yousuf approved the changes.
 
 ## Checked after the retro
 - **Prices:** confirmed in the repo. Door prices are price lists saved in the admin (`/admin/prices`, `src/server/services/prices.ts`); a save applies from the next night that hasn't opened. `priceSale` (`src/shared/door-sale.ts`) reads them. Today it prices the `online` entry type at £0 and gives the beginner deal to the `door` entry type only, so the online-buy mode is new work on both points.

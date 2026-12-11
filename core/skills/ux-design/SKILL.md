@@ -21,12 +21,12 @@ Before the first question, read `docs/decisions/<slug>.md` and apply its standin
 
 Say which size you chose in one line. The user can overrule it.
 
-State a time budget for the stage in agent minutes, labelled as an estimate. Show time used against the budget at each hand-off.
+State a time budget for the stage in agent minutes, as an estimate. Show time used against it as the `me` skill's time rule says, at sign-off and at each hand-off.
 
 ## 0. Start from the shaping
 - If `docs/designs/<slug>-shape/pitch.md` exists, read it fully, plus anything in `docs/designs/<slug>-discovery/`. Design the detailed flows for the chosen option only, within its appetite and no-gos. Don't re-open the options; if the pitch looks wrong, raise it with the user and update the pitch first.
 - If there's no pitch and the change involves a new way of working, recommend running `shape` first. If the user declines, cover the basics in the intake below.
-- Read the repo and existing docs so you don't ask what you can see.
+- Read the repo and existing docs so you don't ask what you can see. Before stating how the app works today (prices, sign-in, data) at any step, check the repo. If it isn't checked, mark that statement "not checked".
 
 ## 1. Intake
 Ask in rounds, using the multiple-choice question tool when available (following the `me` skill's question rule: 3–4 genuinely different options, multi-select when choices can combine, "or add anything else" at the end). Skip anything the discovery or pitch already answers.
@@ -61,8 +61,8 @@ Save answers to `brief.md`. Mark anything not backed by the user or evidence as 
 ## 3. Journeys and flows
 - **Journey map** per main segment: stages, actions, what they're thinking, pain points, opportunities. Include before and after the product touchpoint.
 - **Task flows** for every key task as Mermaid flowcharts, expanding the pitch's breadboard. Include decision points, validation, error and recovery paths, cancel/back, and re-entry after interruption.
-- **Check before stating.** Before writing how the app works today (prices, sign-in, data), check the repo. If it isn't checked, mark the box or line "not checked".
 - **Say before adding.** Before adding a lane or section to a Whiteboard, say in two lines what it will hold. Wait for a yes.
+- **Look before showing.** Look at a Whiteboard, canvas or wireframe file before showing it to the user. If it can't be looked at, say plainly that it was not looked at.
 - For key interaction choices within the chosen option, give two options: the proven pattern and a bolder one, with honest pros and cons. When principles conflict (e.g. fewer steps vs safety), decide by task frequency first, then cost of an error, then the user's emotional state. Record the decision.
 
 ## 4. Information architecture
@@ -78,7 +78,6 @@ Save answers to `brief.md`. Mark anything not backed by the user or evidence as 
 - **Start from the built screen.** For a screen marked (changed), start from today's built screen: its image in the repo's current designs folder and its code. Draw it as it is and mark only what changes. Never redraw a built screen from the flow notes.
 - **Reuse the user's own words.** Before naming a label, look for the user's word in the decisions, the glossary and memory, and use it. If there is none, mark the label as a placeholder; `ui-design` gives the options.
 - **Recommend on the merits.** When a screen has options, give the reason from the screen itself. Quote the user's earlier words beside the recommendation, never as its reason.
-- **Look once.** Look at a board or canvas once before showing it. If it can't be looked at, say plainly that it was not looked at.
 
 ## 6. Keep it light: flows, wireframes, concepts
 UX is for understanding what the design needs, not for polishing it. The output is flow diagrams, greyscale wireframes and rough screen concepts the user can react to.
