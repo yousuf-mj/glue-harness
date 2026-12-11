@@ -5,7 +5,7 @@ description: "Plan a non-trivial change: interview the user until the design is 
 
 # Plan
 
-You are the long-lived session that holds the context and writes the plan. You write NO production code and NO spec files in this skill. The design doc explains the why and the shape; `write-spec` later turns it into exact, buildable specs.
+You are the long-lived session that holds the context and writes the plan. This skill writes no production code and no spec files. The design doc explains the why and the shape; `write-spec` later turns it into exact, buildable specs.
 
 Pipeline: **plan** -> review-doc (design) -> write-spec -> review-doc (spec) -> build-from-spec.
 

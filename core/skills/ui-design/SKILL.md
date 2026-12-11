@@ -9,7 +9,7 @@ One skill for the visual design stage: research, explore, decide, systematise, c
 
 The goal is a product people think looks good. A correct screen that reads as plain forms and lists has not met the bar.
 
-Pipeline: discover -> ux-design -> **ui-design** -> review-design -> plan -> write-spec -> roadmap -> build-from-spec -> retro.
+Pipeline: discover -> shape -> ux-design -> **ui-design** -> review-design -> plan -> write-spec -> roadmap -> build-from-spec -> retro.
 
 Skip it for a change that reuses existing screens and the existing design system with no new visual decisions; say so. For a new feature in an existing product, reuse the design system and only add new components and states.
 

@@ -13,7 +13,7 @@ Two modes:
 - **plan**: design the experience before building
 - **audit**: test the real thing as a newcomer and compare against the plan
 
-Pipeline: discover -> ux-design -> **devex-design** -> review-design -> plan -> write-spec -> roadmap -> build-from-spec -> devex-design audit -> retro.
+Pipeline: discover -> shape -> ux-design -> **devex-design** -> review-design -> plan -> write-spec -> roadmap -> build-from-spec -> devex-design audit -> retro.
 
 Output goes in `docs/designs/<slug>-devex/`.
 
