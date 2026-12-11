@@ -16,7 +16,7 @@
 - **Evidence commit:** a commit on a PR's branch holding only the redacted `.verify-evidence/` folder, removed by the next commit. The PR embeds its files by SHA and is squash-merged, so they never reach main.
 - **Fresh reviewer:** a reviewer subagent with no memory of the conversation. It sees only the files it is given, so it doesn't share the lead agent's blind spots.
 - **Lead agent:** the long-lived session that holds the context, plans the work and triages review findings.
-- **Review skills:** `review-doc` (design docs, specs, shape pitches and plans), `review-design` (one design stage or the whole design) and `review-code` (a code diff or a stubborn bug). Each runs fresh reviewers, then triages with the user.
+- **Review skills:** `review-doc` (design docs, specs, shape pitches and plans), `review-design` (one design stage or the whole design) and `review-code` (a code diff). Each runs fresh reviewers, then triages with the user.
 - **Triage:** the lead agent sorts each review finding into MISREAD (wrong only because the input was unclear: fix the input, drop the finding; checked first), FIX, CONTEST or ASK.
 - **Severity:** blocker, major or nit. Glue uses no other labels.
 - **Noticed, not touching:** out-of-scope things a builder spots during a build. They go in a PR list, not the diff.
