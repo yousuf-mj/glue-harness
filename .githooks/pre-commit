@@ -2,13 +2,14 @@
 # Glue pre-commit: blocks a commit that would break skill frontmatter, plugin JSON,
 # the name rules or the shared review blocks. Turn on once per clone: git config core.hooksPath .githooks
 # Skip once (not recommended): git commit --no-verify
+# Prints nothing when all three checks pass; on a failure, prints that check's lines once.
 set -u
 root="$(git rev-parse --show-toplevel)" || exit 1
 cd "$root" || exit 1
 rc=0
-python3 scripts/check-frontmatter.py || rc=1
-names="$(bash scripts/check-names.sh)" || { echo "$names"; rc=1; }
-python3 scripts/check-shared.py || rc=1
+out="$(python3 scripts/check-frontmatter.py 2>&1)" || { printf '%s\n' "$out" >&2; rc=1; }
+out="$(bash scripts/check-names.sh 2>&1)" || { printf '%s\n' "$out" >&2; rc=1; }
+out="$(python3 scripts/check-shared.py 2>&1)" || { printf '%s\n' "$out" >&2; rc=1; }
 if [ "$rc" -ne 0 ]; then
   echo "pre-commit: fix the lines above, then commit again." >&2
 fi
