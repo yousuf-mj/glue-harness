@@ -71,6 +71,9 @@ Save answers to `brief.md`. Mark anything not backed by the user or evidence as 
 - Greyscale wireframes of the key screens at laptop and phone widths, as one self-contained HTML file, with realistic content.
 - A state inventory for every screen: loading, empty first use, empty no results, partial data, error, offline, permission denied, success.
 - Interaction details: what gives feedback within 0.1s, what shows progress past 1s, what lets the user leave and come back for anything longer.
+- **Start from the built screen.** For a screen marked (changed), start from today's built screen: its image in the repo's current designs folder and its code. Draw it as it is and mark only what changes. Never redraw a built screen from the flow notes.
+- **Reuse the user's own words.** Before naming a label, look for the user's word in the decisions, the glossary and memory, and use it. If there is none, mark the label as a placeholder; `ui-design` gives the options.
+- **Recommend on the merits.** When a screen has options, give the reason from the screen itself. Quote the user's earlier words beside the recommendation, never as its reason.
 
 ## 6. Keep it light: flows, wireframes, concepts
 UX is for understanding what the design needs, not for polishing it. The output is flow diagrams, greyscale wireframes and rough screen concepts the user can react to.
