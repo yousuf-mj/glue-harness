@@ -54,7 +54,7 @@ A first draft is layout only: headings, the named reader and the job, with no as
 
 - The style rules in section 3 apply in every tone. Casual is no excuse for unclear.
 - **By channel:** Slack updates are casual and spoken ("so", "cause", "tho"), short and honest. Notion pages I own (team or leadership) use my voice, first person and a neutral tone, with one emoji per heading and actions with owners at the end. Feedback to a colleague is full first-person sentences in a neutral tone, never terse notes.
-- **A message sent as me:** ask for my rough words first, then tidy them. Don't write it from scratch: a draft from nothing reads as AI.
+- **A Slack message, DM or email sent as me:** ask for my rough words first, then tidy them. Don't write it from scratch: a draft from nothing reads as AI.
 - **Writing to me is not writing as me.** `me` governs replies to me (signpost emojis, confidence ratings, hard answer first). The voice file governs text I'll send. Never carry one into the other.
 
 ## 2. Layout of every doc
