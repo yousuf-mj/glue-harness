@@ -8,7 +8,7 @@ Every skill is in `core/skills/` and loads as-is. Port each one in turn: add a s
 | plan | 1 | copied | Renamed in spec 016 |
 | review-doc | 1 | copied | Spec 016: doc mode |
 | review-design | 1 | copied | Spec 016: stage and design modes |
-| review-code | 1 | copied | Spec 016: code and bug modes |
+| review-code | 1 | copied | Spec 016: code mode; bug mode moved to diagnose (spec 029) |
 | sign-off | 1 | copied | Split: reading rules now in the `me` skill; Christine/Playground parts move to personal profile |
 | owl | 1 | copied | Glue checks need the files adapter; uses the calendar from `## Connectors` (spec 004); logs focus changes to the journal; shows the top 3 inbox to-dos with slots (spec 027) |
 | me | 1 | done | Replaces core/me.md so the Claude app gets it too |
@@ -29,6 +29,7 @@ Every skill is in `core/skills/` and loads as-is. Port each one in turn: add a s
 | write-spec | 3 | copied | |
 | build-from-spec | 3 | copied | |
 | open-pr | 2 | done | New: names the branch <prefix>/<summary>, opens the PR, reviews it and merges small clean ones (specs 023, 024) |
+| diagnose | 2 | done | New: one red command before any hypothesis; replaces review-code's bug mode (spec 029) |
 | roadmap | 3 | copied | Notion today; needs a Jira-shaped adapter |
 | orchestrate-build | 3 | copied | |
 | design-sync | 3 | copied | |

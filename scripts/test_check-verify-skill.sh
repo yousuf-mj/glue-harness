@@ -223,4 +223,43 @@ d="$(fresh)"
 check "T1 a web skill needs no save-exchange.sh" "$(run --skip-glob-check "$d"; test -e "$d/scripts/save-exchange.sh" && echo has-it)" "check-verify-skill: ok
 rc=0"
 
+# --- spec 021, C1 (T1, AC-21.1): --match ---
+m="$t/match"; mkdir -p "$m"
+mk(){ # $1 = skill name, $2 = Covers line
+  mkdir -p "$m/.claude/skills/verify-$1"; printf -- '---\nname: verify-%s\n---\n\n# Verify\n\nSurface: web\nCovers: %s\n' "$1" "$2" > "$m/.claude/skills/verify-$1/SKILL.md"; }
+mrun(){ (cd "$m" && python3 "$c" --match "$@" 2>&1; echo "rc=$?"); }
+check "T1 --match: .claude/skills missing exits 3" "$(mrun server.js)" "rc=3"
+mkdir -p "$m/.claude/skills/other"
+check "T1 --match: no verify-* folder exits 3" "$(mrun server.js)" "rc=3"
+mk web 'server.js, basket.js, package.json'
+check "T1 --match: one matching skill" "$(mrun server.js)" "web
+rc=0"
+mk api 'api/*, server.js'
+check "T1 --match: two matching, sorted, prefix dropped" "$(mrun server.js)" "api
+web
+rc=0"
+check "T1 --match: none matching with skills present exits 1" "$(mrun README.txt lib/x.py)" "rc=1"
+check "T1 --match: any one file is enough" "$(mrun README.txt api/v1/routes.js)" "api
+rc=0"
+mk front 'apps/front/*, packages/shared/*'
+check "T1 --match: workspace-dependency glob matches" "$(mrun packages/shared/src/util.ts)" "front
+rc=0"
+check "T1 --match: matching is case-sensitive" "$(mrun Server.js)" "rc=1"
+check "T1 --match: no files exits 2" "$(mrun)" "check-verify-skill: no files given
+rc=2"
+if [ "$(id -u)" != 0 ]; then
+  chmod 000 "$m/.claude/skills"
+  check "T1 --match: unreadable folder exits 2" "$(mrun server.js)" "check-verify-skill: cannot read .claude/skills
+rc=2"
+  chmod 755 "$m/.claude/skills"
+  chmod 000 "$m/.claude/skills/verify-web/SKILL.md"
+  check "T1 --match: an unreadable SKILL.md exits 2" "$(mrun server.js)" "check-verify-skill: cannot read .claude/skills
+rc=2"
+  chmod 644 "$m/.claude/skills/verify-web/SKILL.md"
+fi
+mkdir -p "$m/.claude/skills/verify-empty"
+check "T1 --match: a verify-* folder with no SKILL.md exits 2" "$(mrun server.js)" "check-verify-skill: cannot read .claude/skills
+rc=2"
+rmdir "$m/.claude/skills/verify-empty"
+
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

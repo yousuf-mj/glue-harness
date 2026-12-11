@@ -44,8 +44,8 @@ For `Route: feature` specs, a correction that stays within the agreed scope does
 - Run the repo's per-PR check locally on that commit (its changed-tests check if it has one, otherwise the full suite), plus type check and lint, and the E2E journey the spec names, if any. All must pass. Repos that run the full suites at deploy don't need them per PR. Don't rely on hosted CI, and give the commit you tested in the PR.
 - Check traceability: every AC in the spec has one owning passing test. List any gaps and close them. If an AC has tests at more than one layer, keep the second only if it proves something the first can't, and say what.
 - Mutation-check each new guard (permission check, validation, state rule, transaction), never with uncommitted fixes in the tree: commit, invert the guard, run only its owning test file, then restore it from the commit. A guard that no test catches gets a test or is removed. A guard that only a browser/E2E test catches is missing its lower test.
-- If the slice has a UI: open it in a browser at laptop and phone widths, walk every Given/When/Then scenario or acceptance criterion, check the console for errors, and capture screenshots of both as evidence. These walk screenshots are the PR evidence. Don't add screenshot steps to the automated suite for that.
-- If it's a service: run it locally and exercise the happy path and the spec's error cases.
+- Run the verify finder in references/verify-skill.md first. It says whether a verify skill covers this change and which Noticed line to add. If one does, follow it for the UI or service check: it takes the lock, walks every AC, runs a short regression pass, and sorts failures.
+- If the finder finds none, use today's steps: for a UI slice, open it in a browser at laptop and phone widths, walk every Given/When/Then scenario or acceptance criterion, check the console for errors, and capture screenshots of both as evidence. These walk screenshots are the PR evidence. Don't add screenshot steps to the automated suite for that. For a service, run it locally and exercise the happy path and the spec's error cases.
 
 ## 4. Review
 Run the repo's code review if it names one, otherwise `review-code` against the diff, passing the spec file as the spec (not the design doc). **The reviewer is always fresh-context** (a subagent or session that never saw the build); never review your own build inline. Fix approved blockers, then re-verify. Never CONTEST a rule written in the repo's CLAUDE.md or spec rules: follow it, or ASK.
@@ -61,7 +61,7 @@ For `Route: feature` specs, and builds run by `orchestrate-build`, the review is
 - Write the PR body:
   - **Summary**: the smallest description or diagram that makes the change clear
   - **Spec**: link, plus a table of AC IDs and the tests that cover each
-  - **Evidence**: test output, screenshots, or a log of the real run
+  - **Evidence**: test output, screenshots, or a log of the real run. With a verify skill: the redacted summary.md table, and the line Screenshots are in .verify-evidence/ on the laptop and are not committed.
   - **Risk**: one-way door or two-way door, the blast radius, and how to roll back
   - **Review notes** (`Route: feature` and `orchestrate-build` builds): majors marked `reasoned, not run`, and any spec corrections made during the build
   - **Noticed, not touching**: the list from §1, or `None`
@@ -74,5 +74,5 @@ When this skill finishes, before the final reply, run `add-to-glue` so Glue show
 - At the gate (with a board set): read the spec's ticket key, `Glue ticket: <id>` or the older form below (or `glue:<id>` in an existing PR for the spec), and move that ticket to `in_progress` (an old status reads as add-to-glue's section 3 says). If the spec has none of these, create a ticket in the repo's project and write `Glue ticket: <id>` on the spec.
   - `Glue quest: <id>` (the old form; read it, never write it)
 - In the PR body (with a board set): include `glue:<id>`.
-- When the PR opens: **PR opened** event. If the `Noticed, not touching` list isn't empty, also send a **Note** event with the text `Noticed during <spec>: <n> items` and the PR link. Send nothing when it's empty. A builder that stops before the PR opens puts the count in its report instead. When it merges: **PR merged** event (ticket to `ready_to_release`; it becomes `done` after a successful deploy).
+- When the PR opens: **PR opened** event. If the `Noticed, not touching` list isn't empty, also send a **Note** event with the text `Noticed during <spec>: <n> items` and the PR link. Send nothing when it's empty. Noticed lines that start with "No verify skill" are not counted, and a Note is sent only when the counted items number 1 or more. A builder that stops before the PR opens puts the count in its report instead. When it merges: **PR merged** event (ticket to `ready_to_release`; it becomes `done` after a successful deploy).
 - **No board:** follow `add-to-glue`'s board rule. Under `board: none`, create, move and key nothing: no ticket, no `Glue ticket:` or `glue:<id>` line (existing lines stay). `add-to-glue` writes the event to `inbox.md` instead. With the profile missing, ask which profile applies, or unattended write nothing and report `Glue not updated: no profile`.
