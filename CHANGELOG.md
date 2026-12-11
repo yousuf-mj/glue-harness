@@ -175,3 +175,7 @@
 - Spec 026: make-verify Doctors check the port owner with the new port-owner.sh, five step-wording gaps closed, pre-commit is quiet on success, writing loads for every draft (Notion included)
 - Spec 028: new `core/hooks/glue_status.py` prints open inbox lines, today's journal, the latest Owl focus and the newest hand-off's next step in one call. `me` ("Glue state in one call", including "pick up handoff") and `add-to-glue` step 6 use it under `board: none`
 - Retro (online tickets ux-design, 9 Dec): `ux-design` gains four rules: a time budget per stage, shown as `me` says; step 0: check the repo before stating how the app works; step 3: say what a Whiteboard addition will hold before adding it, and look at a Whiteboard, canvas or wireframe file before showing it. `add-to-glue` section 6: a "not done" item carried through two handovers is done first or dropped
+
+## Unreleased
+- retro: repeated learnings also group lines of one skill by theme; a theme of 3 or more lines becomes one proposal, even at count 1
+- writing (promoted from 11 learnings by theme, 11 Dec): a Meeting notes doc type, tone defaults by channel (Slack, Notion pages, feedback), and a new step 7b for applying my edits
