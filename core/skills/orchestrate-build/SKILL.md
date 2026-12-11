@@ -45,6 +45,7 @@ For Needs improving, run `review-doc` (Readiness reviewer only) on those specs, 
    Conflicting specs go in the next wave, so builds don't fight over merges.
 4. A dependent spec can only start once its dependency's PR has merged to main (build-from-spec checks `done` on main). Show this as the critical path.
 5. Show the user one short table: wave, spec, priority, depends on, why it's in this wave, estimate (from the tracker if there is one). Note the critical path and anything blocked. Get one OK, then start.
+6. If two or more specs in a wave add `CHANGELOG.md` lines, first land one `## Unreleased` heading on main in a one-line docs PR. Builders add their lines under it and never create the heading.
 
 ## 3. Run builders
 For each spec in the wave, spawn one builder agent in the background with an isolated git worktree. Pass only:
@@ -70,6 +71,7 @@ While builders run:
 - When a PR is open and green, ask the user to merge it (or merge it if they say so). Merging is what unblocks dependents.
 - When main moves, check `git diff --name-only` before sending a builder back to rerun: docs-only moves don't need one, unless the repo's tests read those docs.
 - Don't land your own process or tooling PRs while builders are in their test phase; each one forces reruns.
+- After merging main into a builder branch, rerun the whole test suite, not only the files that conflicted. A line that a clean merge duplicates passes the conflict check but can fail a test.
 
 Keep the user's view short: one line per event (started, blocked, PR ready, merged), and the task list ticked as specs finish.
 

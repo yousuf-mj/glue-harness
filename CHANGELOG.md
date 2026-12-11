@@ -168,6 +168,7 @@
 - orchestrate-build: a builder returns `BLOCKED` on a verify lock timeout or a cheap-green recipe change, and a lock `BLOCKED` needs no answer
 
 ## Unreleased
+- Build round retro (10 Dec): build-from-spec bans scope-guard tests; orchestrate-build lands one `## Unreleased` heading before a wave and reruns every test after merging main; quick-spec calibrates skill-text estimates to 30–60 min and names behaviour moved between skills
 - ux-design step 5 (online tickets retro, 11 Dec): start a (changed) screen from the built screen, reuse the user's own words for labels, and recommend options on the merits
 - Spec 029: new diagnose skill: one command that goes red on the bug before any hypothesis, one change at a time, the same command green after the fix. review-code's bug mode moves into it
 - Owl writes one `focus` line to the journal for each focus set, done, parked or switched, and at the first focus of the day shows the top 3 open inbox to-dos with suggested 30-minute slots it books only after a yes (spec 027)

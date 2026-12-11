@@ -41,7 +41,7 @@ If you still can't make the behaviour exact after that round, it isn't a Feature
 ## 3. Write the spec
 Use the repo's spec folder and numbering, taking the next free number from the latest main (fetch it first). Otherwise write `specs/<slug>/001-<slug>.md`. If the spec folder's README sets its own rule for how specs reach main, follow it.
 
-1. Header: `Status: draft`, `Route: feature`, `Estimate: <time from approval to merged PR>` (labelled as an estimate)
+1. Header: `Status: draft`, `Route: feature`, `Estimate: <time from approval to merged PR>` (labelled as an estimate). For a spec that only changes skill text or scripts, start from 30–60 min. Past builds of this kind finished 4–8x under hour-scale estimates.
 2. Scope: what this delivers, in one or two sentences
 3. Out of scope: what it deliberately doesn't do
 4. Design: link to the chosen PNG, if there is one
@@ -59,7 +59,7 @@ Rules:
 - Use `GLOSSARY.md` terms when the repo has one, but don't add ADRs or new glossary entries.
 
 ## 4. Approve and land on main
-Show the user the scope, out of scope and acceptance criteria. One yes approves the spec and approves landing it on main.
+Show the user the scope, out of scope and acceptance criteria. If the spec moves behaviour from one skill to another, name the move on its own line, even when the user approved the batch up front. One yes approves the spec and approves landing it on main.
 
 Then, before any code:
 1. Fetch main and branch `docs/spec-<NN>-ready` from it. If another PR took the number, renumber.
