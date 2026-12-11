@@ -45,8 +45,7 @@ check "AC-26.6 description ending" \
   "$(sed -n 's/^description: "\(.*\)"$/\1/p' $wr | grep -c 'Use for drafting, editing or reviewing prose, including text written straight into Notion, Claude Docs or another docs tool\.$')" "1"
 
 # AC-26.7 CHANGELOG, plugin.json, repo checks
-check "AC-26.7 last heading is Unreleased" "$(grep '^## ' CHANGELOG.md | tail -n 1)" "## Unreleased"
-check "AC-26.7 one Unreleased heading" "$(grep -c '^## Unreleased$' CHANGELOG.md)" "1"
+# The heading checks were build-time guards that broke on every release; removed at 0.4.9.
 has "AC-26.7 changelog line" CHANGELOG.md '- Spec 026: make-verify Doctors check the port owner with the new port-owner.sh, five step-wording gaps closed, pre-commit is quiet on success, writing loads for every draft (Notion included)'
 # AC-26.7 plugin.json check was a build-time scope guard; removed after merge.
 python3 scripts/check-frontmatter.py >/dev/null 2>&1; check "AC-26.7 check-frontmatter passes" "$?" "0"

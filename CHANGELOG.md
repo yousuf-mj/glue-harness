@@ -167,7 +167,7 @@
 - build-from-spec uses a repo's verify skill in Verify for real (spec 021): it finds the skills that cover the change with the new `check-verify-skill.py --match`, takes a per-app lock with the new `verify-lock.sh` so two builds on one machine never start the same app at once, walks every AC at laptop and phone widths, runs a short regression pass, sorts failures in a fixed order and puts the redacted summary table in the PR. The detail is in `build-from-spec/references/verify-skill.md`. A repo with no matching skill builds as before, plus a Noticed line suggesting `make-verify`
 - orchestrate-build: a builder returns `BLOCKED` on a verify lock timeout or a cheap-green recipe change, and a lock `BLOCKED` needs no answer
 
-## Unreleased
+## glue-core 0.4.9 (2026-12-11)
 - Build round retro (10 Dec): build-from-spec bans scope-guard tests and quick-spec and write-spec ban scope-guard ACs; orchestrate-build lands one `## Unreleased` heading before a wave and reruns every test after merging main; quick-spec calibrates skill-text estimates to 30–60 min and names behaviour moved between skills
 - ux-design step 5 (online tickets retro, 11 Dec): start a (changed) screen from the built screen, reuse the user's own words for labels, and recommend options on the merits
 - Spec 029: new diagnose skill: one command that goes red on the bug before any hypothesis, one change at a time, the same command green after the fix. review-code's bug mode moves into it

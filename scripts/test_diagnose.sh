@@ -64,11 +64,10 @@ if grep -qxF -- "$want" "$rc"; then ok "AC-29.6 review-code description"; else b
 
 # AC-29.7 (protected paths unchanged) was a build-time scope guard; removed after merge so later branches can change those paths.
 
-# AC-29.8: CHANGELOG ends with ## Unreleased holding the spec 029 line; docs rows.
+# AC-29.8: CHANGELOG has the spec 029 line; docs rows.
+# The heading checks were build-time guards that broke on every release; removed at 0.4.9.
 cl="$root/CHANGELOG.md"
-last_h="$(grep -n '^## ' "$cl" | tail -1)"
-if printf '%s' "$last_h" | grep -qF "## Unreleased"; then ok "AC-29.8 CHANGELOG ends with ## Unreleased"; else bad "AC-29.8 CHANGELOG ends with ## Unreleased"; fi
-if sed -n "/^## Unreleased/,\$p" "$cl" | grep -qF -- "- Spec 029: new diagnose skill"; then ok "AC-29.8 CHANGELOG spec 029 line"; else bad "AC-29.8 CHANGELOG spec 029 line"; fi
+if grep -qF -- "- Spec 029: new diagnose skill" "$cl"; then ok "AC-29.8 CHANGELOG spec 029 line"; else bad "AC-29.8 CHANGELOG spec 029 line"; fi
 ss="$root/docs/skill-status.md"
 if grep -qF "| review-code | 1 | copied | Spec 016: code mode; bug mode moved to diagnose (spec 029) |" "$ss"; then ok "AC-29.8 skill-status review-code row"; else bad "AC-29.8 skill-status review-code row"; fi
 if grep -qF "| diagnose | 2 | done | New: one red command before any hypothesis; replaces review-code's bug mode (spec 029) |" "$ss"; then ok "AC-29.8 skill-status diagnose row"; else bad "AC-29.8 skill-status diagnose row"; fi
