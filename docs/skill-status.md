@@ -10,11 +10,11 @@ Every skill is in `core/skills/` and loads as-is. Port each one in turn: add a s
 | review-design | 1 | copied | Spec 016: stage and design modes |
 | review-code | 1 | copied | Spec 016: code mode; bug mode moved to diagnose (spec 029) |
 | sign-off | 1 | copied | Split: reading rules now in the `me` skill; Christine/Playground parts move to personal profile |
-| owl | 1 | copied | Glue checks need the files adapter; uses the calendar from `## Connectors` (spec 004) |
+| owl | 1 | copied | Glue checks need the files adapter; uses the calendar from `## Connectors` (spec 004); logs focus changes to the journal; shows the top 3 inbox to-dos with slots (spec 027) |
 | me | 1 | done | Replaces core/me.md so the Claude app gets it too |
 | profile-work | 1 | done | In profiles/work; Claude app equivalent of the hook |
 | writing | 1 | done | New: doc types, Microsoft-based style rules, layout, wording table, reader check, humanizer pass, references |
-| journal | 1 | done | New: fast append-only daily log in Glue `journal/`, evening wrap with open loops to inbox |
+| journal | 1 | done | New: fast append-only daily log in Glue `journal/`, evening wrap with open loops to inbox; `focus` tag from Owl (spec 027) |
 | people | 1 | done | New: private profiles in Glue `resources/people/`, fed by journal meet lines (spec 001); fills meetings from the calendar invite (spec 003) |
 | learn | 1 | to write | New: Friday review, promotions, scrub check, estimates |
 | add-to-quest | 2 | copied | Rename to add-to-glue; drop quest/saga |

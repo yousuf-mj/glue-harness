@@ -51,6 +51,7 @@ Tags (pick one, don't ask him):
 - `learn`: something learnt about the company, the team or the work
 - `open`: something left hanging that needs a next step
 - `feel`: energy or mood, only if he says it
+- `focus`: a focus set, done, parked or switched, written by Owl (Owl's section 1 gives the line shapes; he doesn't type these)
 
 Rules for the text:
 - His words, tidied, not rewritten. Keep names, ticket ids and links as he gave them.
@@ -79,7 +80,7 @@ Run on "wrap up the day", "evening summary", "what did I do today", or the eveni
 **b. Pull to fill gaps** (in parallel, skip any source that isn't connected and say which in one line):
 - Calendar: today's meetings, using `calendar.search` from the profile's `## Connectors` (missing or failing: `📅 Calendar not connected`)
 - Slack and Teams: threads he started or replied in that look like decisions or asks
-- Owl: today's `focus-*` records (focus, time used, outcome)
+- Owl: today's `focus-*` records (focus, time used, outcome). Pull a record only when today's file has no `· focus ·` line naming that focus
 - Repo/Glue: PRs opened or merged today
 
 Only add what isn't already logged. Append them as one block at the end of `## Log` (don't reorder earlier lines; appending keeps it fast and safe). Mark each with `(pulled)` so he can tell them from his own:
