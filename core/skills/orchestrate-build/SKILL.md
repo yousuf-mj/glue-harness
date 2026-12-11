@@ -80,6 +80,7 @@ Keep the user's view short: one line per event (started, blocked, PR ready, merg
 2. **Debrief**: write `docs/builds/debriefs/<NN>-<slug>.md`, about 5 minutes of work, from evidence rather than impressions. Read the builder's report, the PR diff and description, the review log lines, and the spec's Findings section.
    - Outcome: done / done with changes / parked, and the PR link
    - Estimate vs actual time, and builder rounds (retries, SendMessage continuations)
+   - Usage: the builder's total tokens and run time, copied from the notice its agent sends when it finishes (and from each continuation), summed per spec. Write `not reported` when the notice has none. Never estimate it.
    - Spec quality: changes made mid-build, questions raised, ACs that were untestable or missing. This is the best signal of how well the spec stage worked.
    - What the agents did: steps that helped, steps that were wasted, anything done that wasn't asked for, review findings that were worth having vs noise
    - Usefulness: 1–5, with one sentence on why
