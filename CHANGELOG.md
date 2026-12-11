@@ -178,3 +178,4 @@
 
 ## Unreleased
 - retro: repeated learnings also group lines of one skill by theme; a theme of 3 or more lines becomes one proposal, even at count 1
+- writing (promoted from 11 learnings by theme, 11 Dec): a Meeting notes doc type, tone defaults by channel (Slack, Notion pages, feedback), and a new step 7b for applying my edits

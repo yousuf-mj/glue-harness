@@ -36,6 +36,7 @@ Ask only what you can't find yourself. One question at a time.
 | **Proposal** | Asking for a decision (AI credits) | Problem, options with cost and risk, recommendation, what happens if we do nothing, decision needed by when |
 | **Runbook / troubleshooting** | Fixing a known problem | Title is the exact error or symptom, when it happens, cause, fix, warning before any step that changes data |
 | **Decision record** | Recording a hard-to-reverse call | Context, decision, consequences |
+| **Meeting notes** | Writing up a meeting | Full notes in a Claude Docs artifact first (every topic, by speaker, all actions), then a shorter Notion draft under them: outcomes and decisions, short topic bullets, one emoji per heading, no names except action owners. Check names and odd words against the transcript, and mark any guess |
 
 An onboarding doc is usually a short tutorial for day one plus a reference page, not one long document.
 
@@ -52,6 +53,7 @@ A first draft is layout only: headings, the named reader and the job, with no as
 | **Formal** | `tone/formal.md` | Policies, proposals, decision records, anything for leadership, customers or outside the company |
 
 - The style rules in section 3 apply in every tone. Casual is no excuse for unclear.
+- **By channel:** Slack updates are casual and spoken ("so", "cause", "tho"), short and honest. Notion pages I own (team or leadership) use my voice, first person and a neutral tone, with one emoji per heading and actions with owners at the end. Feedback to a colleague is full first-person sentences in a neutral tone, never terse notes.
 - **Writing to me is not writing as me.** `me` governs replies to me (signpost emojis, confidence ratings, hard answer first). The voice file governs text I'll send. Never carry one into the other.
 
 ## 2. Layout of every doc
@@ -99,6 +101,12 @@ Keep my meaning. Don't add claims.
 
 ## 7. Reviewing someone's writing
 Every finding must quote the exact text it's about and name the rule it breaks (a section 3 rule or a source key). A finding with no quote or no rule is dropped. Allow "not enough information to judge". Never rest a finding on "as an expert" (PERSONA).
+
+## 7b. Applying my edits
+- Change only what each comment or edit asks. Keep every detail and every word I added.
+- Bullets I write under a line pasted from your draft replace that line. New lines I write replace your matching lines.
+- When I give a list (for example, the actions), use only my items. Never pad it from other sources.
+- Show the edits before writing them to a doc, and make targeted edits so comment threads stay attached.
 
 ## 8. Record
 - Any change I make to your wording or structure is a correction: record it in Glue as `add-to-glue`'s Notes rule says (a `correction` line in `learnings.md`, or a Learnings row with `notes: notion`). Before adding the line, look for one with the same skill and the same lesson (the same "what I wanted", even if the situation differs). If there is one, add 1 to its `count` and add today's date to its `seen:` list instead of adding a line. If the line has no `seen:` yet, add `| seen: <leading date>, <today>` after `count`.
