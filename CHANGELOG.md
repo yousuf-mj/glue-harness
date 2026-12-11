@@ -180,3 +180,6 @@
 - retro: repeated learnings also group lines of one skill by theme; a theme of 3 or more lines becomes one proposal, even at count 1
 - writing (promoted from 11 learnings by theme, 11 Dec): a Meeting notes doc type, tone defaults by channel (Slack, Notion pages, feedback), and a new step 7b for applying my edits
 - me: each option names what else it changes; anything paid is recommended only after its cost and the free option; a pick-up does an item two hand-offs carried first (from the 7 Dec retro and the PR 73 review)
+
+## Unreleased
+- Retro (admin kit ui-design, 11 Dec): ui-design gains groundwork before drawing (step 0), test-page rules (step 4: named options, one current-picks page, a Pick step that can't be missed, source kept as a file) and look at the pixels before showing anything (step 8); sign-off 0b shows a second reviewer each batch as it's picked; `me` holds an evidence-backed challenge; writing asks for my rough words for a message sent as me and makes every question say why; add-to-glue section 6: a new handover deletes the one it replaces
