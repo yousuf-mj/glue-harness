@@ -170,3 +170,4 @@
 ## Unreleased
 - Spec 029: new diagnose skill: one command that goes red on the bug before any hypothesis, one change at a time, the same command green after the fix. review-code's bug mode moves into it
 - Owl writes one `focus` line to the journal for each focus set, done, parked or switched, and at the first focus of the day shows the top 3 open inbox to-dos with suggested 30-minute slots it books only after a yes (spec 027)
+- Spec 026: make-verify Doctors check the port owner with the new port-owner.sh, five step-wording gaps closed, pre-commit is quiet on success, writing loads for every draft (Notion included)

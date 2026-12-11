@@ -1,6 +1,6 @@
 ---
 name: writing
-description: "Write or review any document people will read (proposal, onboarding guide, how-to, runbook, decision doc, update, email): pick the doc type, voice and tone, apply the Microsoft-based style rules with UK spelling, use the summary-first layout, offer wording options when naming things, check it against the reader, and run a humanizer pass. Use for drafting, editing or reviewing prose."
+description: "Write or review any document people will read (proposal, onboarding guide, how-to, runbook, decision doc, update, email): pick the doc type, voice and tone, apply the Microsoft-based style rules with UK spelling, use the summary-first layout, offer wording options when naming things, check it against the reader, and run a humanizer pass. Use for drafting, editing or reviewing prose, including text written straight into Notion, Claude Docs or another docs tool."
 ---
 
 # Writing
@@ -8,6 +8,8 @@ description: "Write or review any document people will read (proposal, onboardin
 Version: 0.3.0
 
 ## 0. Load first
+Load this skill for every draft people will read, wherever it is written: chat, a file, Claude Docs, Notion, Google Docs, Confluence, Slack or email. Text written straight into a docs tool is still a draft.
+
 Load the `me` skill and the active `profile-<name>` skill. Apply every standing rule they list. Say in one line which ones you're applying.
 
 ## 0b. Apply learnings
