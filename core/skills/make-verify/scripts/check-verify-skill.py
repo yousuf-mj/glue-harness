@@ -2,9 +2,16 @@
 """Check the structure of a generated verify skill (spec 019, C6; spec 020, C5).
 
 Usage: check-verify-skill.py [--skip-glob-check] <skill dir>
+       check-verify-skill.py --match <file>...   (spec 021, C1)
 Prints each problem as "file:line: problem", then "check-verify-skill: ok" if
 there are none. Exit 0 clean, 1 problems, 2 folder unreadable. Python 3.9+,
 standard library only, no network.
+
+--match, run from the repo root, prints (sorted, one per line, without the
+"verify-" prefix) each .claude/skills/verify-*/ skill whose Covers globs match
+any given repo-relative file. Exit 0 if one was printed, 1 if verify skills
+exist and none matched, 3 if there are none, 2 if the folder can't be read or
+no files were given.
 
 --skip-glob-check skips the check that each Covers glob matches a tracked file
 (for fixtures that live inside another repo).
@@ -279,7 +286,40 @@ def placeholder_problems(skill_dir):
     return hits
 
 
+def match(files):
+    """Spec 021, C1: names of the verify skills whose Covers globs match any file."""
+    if not files:
+        print("check-verify-skill: no files given")
+        return 2
+    base = os.path.join(".claude", "skills")
+    if not os.path.isdir(base):
+        return 3
+    try:
+        names = sorted(n for n in os.listdir(base)
+                       if n.startswith("verify-") and os.path.isdir(os.path.join(base, n)))
+    except OSError:
+        print("check-verify-skill: cannot read .claude/skills")
+        return 2
+    if not names:
+        return 3
+    hits = []
+    for name in names:
+        try:
+            lines = read_lines(os.path.join(base, name, "SKILL.md"))
+        except OSError:
+            print("check-verify-skill: cannot read .claude/skills")
+            return 2
+        _, globs = covers_globs(lines)
+        if any(fnmatch.fnmatchcase(f, g) for f in files for g in globs):
+            hits.append(name[len("verify-"):])
+    for h in hits:
+        print(h)
+    return 0 if hits else 1
+
+
 def main(argv):
+    if argv[:1] == ["--match"]:
+        return match(argv[1:])
     skip_glob = "--skip-glob-check" in argv
     args = [a for a in argv if a != "--skip-glob-check"]
     if len(args) != 1:
