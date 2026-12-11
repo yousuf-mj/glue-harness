@@ -53,6 +53,7 @@ Use the repo's spec folder and numbering, taking the next free number from the l
 10. For every new UI element, its default state (open or closed, empty, error)
 
 Rules:
+- No scope-guard ACs ("files X and Y are unchanged"). They become tests that fail on every later branch. Put the limits in Out of scope; the build checks them in the PR diff.
 - Keep it to one page. If it needs more, it is probably not a Feature.
 - Aim for 8 acceptance criteria or fewer.
 - No "etc.", "should probably", "handle errors appropriately" or TBD.

@@ -53,6 +53,7 @@ Wrap every spec in the `sign-off` layout. Right after the header, add a **Summar
 Any user-facing text in Behaviour, Contracts or acceptance criteria quotes the chosen wording from `docs/designs/<slug>-wording.md` with its row number, e.g. `"Save changes" (wording #12)`. New text that isn't in the table yet gets a row with three options first (`sign-off` step 3). A spec with a row that isn't `chosen` can't be approved.
 
 Rules:
+- No scope-guard ACs ("files X and Y are unchanged"). They become tests that fail on every later branch. Put the limits in Out of scope; the build checks them in the PR diff.
 - No "should probably", "etc.", "handle errors appropriately" or TBD. If you can't make it exact, it's an open question; ask the user.
 - Every behaviour in the design that falls in this slice appears as an AC. Nothing in the spec contradicts the design; if the design was wrong, fix the design first and say so.
 - Every string a person reads has a wording row, including error, review, offline and email text. Each wording row handed to a later spec appears in that spec's Behaviour. `effort:` holds the raw estimate and both results, local and cloud.
