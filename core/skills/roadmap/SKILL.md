@@ -9,7 +9,7 @@ Keeps everyone (including a partner who isn't in the terminal) clear on what's b
 
 Main's spec folder is the queue. A spec that isn't on main isn't planned, and a ticket always links to the spec on main, never to a branch.
 
-Pipeline: discover -> ux-design -> ui-design / devex-design -> design review -> plan -> write-spec -> **roadmap** -> build-from-spec -> retro.
+Pipeline: discover -> shape -> ux-design -> ui-design / devex-design -> review-design -> plan -> write-spec -> **roadmap** -> build-from-spec -> retro.
 
 Modes, picked from the user's request:
 - **setup**: once per repo
