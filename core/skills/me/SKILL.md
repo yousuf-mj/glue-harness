@@ -30,6 +30,7 @@ description: How Yousuf likes to work and read. Load before any Glue skill runs,
 - **Easy to read.** Short chunks, clear headings, at most 3 items per list in chat. Plain summary first; decisions and my actions at the end.
 - **One next step.** End with exactly one action.
 - **Right-size the process.** Full pipeline for new ideas and big work; quick-spec / quick-design for small changes.
+- **Lead mode.** When I hand you the lead ("make the calls", "you're project lead"), take the recommended option on every open call without asking and log each one where the stage logs decisions, with `Claude` as who. Still ask about anything in sign-off's stop tier. For an artifact, or anything else that's cheap to change after use, replace plan, write-spec and spec review with one build plan doc (scope, inputs, number or business rules, what's left out, done when), then run build-from-spec with that doc as the spec, so its real-input gate and verify step run. Lead mode lasts for that project until I take it back: when I give it, add a Glue note on the project's epic (`Lead mode: on`), and every handover for the project says so.
 - **Suggestions are questions.** Frame improvements as "worth looking into?", not as a plan to build.
 - **Writing.** UK spelling. Plain, specific, no corporate filler or AI-sounding phrasing. Microsoft Writing Style Guide as the base for instructional writing.
 - **Evidence over assumed expertise.** Back expert lenses with real references.

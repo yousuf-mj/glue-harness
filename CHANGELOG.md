@@ -189,3 +189,7 @@
 
 ## glue-core 0.4.13 (2026-12-11)
 - add-to-glue section 6: a handover's title and first prompt read `<what the next chat does> - <project> handover`, work first, so chat names don't all start the same
+
+## glue-core 0.4.14 (2026-12-13)
+- Retro (finance v1 artifact build, 13 Dec): build-from-spec §0 asks for one real sample of each input format before writing a reader, and quick-spec asks for it in its question round; build-from-spec §3 screenshots a claude.ai artifact or hosted page at 390 px and laptop width before its first publish; `me` gains lead mode (take recommended calls, log each, one build plan doc for artifacts); add-to-glue gains a `build-plan` stage, which counts in place of design and spec when picking the next stage
+- Review fixes: build-from-spec accepts lead mode's build plan doc as the spec, so its real-input gate and verify step run; lead mode is recorded as a Glue note and named in handovers, so the next chat keeps it

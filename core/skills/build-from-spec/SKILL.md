@@ -14,9 +14,11 @@ Short route: quick-spec -> **build-from-spec**.
 ## 0. Gate
 - Input: a path to one spec file, in `specs/<feature>/` or the spec folder the repo uses.
 - If there is no spec, or its status isn't `approved` (or the repo's equivalent, such as `ready`), stop. Tell the user to run `write-spec` or `quick-spec` (or to approve the spec). Do not build from a design doc, a ticket or the conversation.
+- Lead mode (`me`): the project's build plan doc counts as an approved spec. Its "done when" lines are the acceptance criteria, and every other step here applies as written.
 - If any spec it depends on isn't `done`, stop and say which.
 - Read the spec, the index if there is one, `GLOSSARY.md` if there is one, and the files it links to. If anything blocks a first-pass build, stop and ask; don't guess.
 - Work on a branch named by `open-pr`'s rule: `feat/<NN>-<slug>`, or `fix/<NN>-<slug>` for a fix spec, where `<NN>` is the spec file's 3-digit number (`feat/023-open-pr`).
+- **Real input first.** If the spec has the code read an outside file or feed (a bank statement, an export, an API response), get one real sample of each format before you write the reader. If the repo has none, ask the user for one and keep a redacted copy as a test fixture. With no sample, stop: a reader built from a guessed format can't be called done.
 - Find the test, type-check and lint commands (package scripts, Makefile, CI config).
 - Set the spec to `Status: in-progress`, and mark its tracker row as started if `.agents/tracker.md` exists.
 - List your steps with an estimate for each, in agent time. Start every turn-end recap with `Step N of M: <step>, est <time>` and what's running, so the user can see progress without opening the session.
@@ -48,6 +50,7 @@ For `Route: feature` specs, a correction that stays within the agreed scope does
 - Mutation-check each new guard (permission check, validation, state rule, transaction), never with uncommitted fixes in the tree: commit, invert the guard, run only its owning test file, then restore it from the commit. A guard that no test catches gets a test or is removed. A guard that only a browser/E2E test catches is missing its lower test.
 - Run the verify finder in references/verify-skill.md first. It says whether a verify skill covers this change and which Noticed line to add. If one does, follow it for the UI or service check: it takes the lock, walks every AC, runs a short regression pass, and sorts failures.
 - If the finder finds none, use today's steps: for a UI slice, open it in a browser at laptop and phone widths, walk every Given/When/Then scenario or acceptance criterion, check the console for errors, and capture screenshots of both as evidence. These walk screenshots are the PR evidence. Don't add screenshot steps to the automated suite for that. For a service, run it locally and exercise the happy path and the spec's error cases.
+- A claude.ai artifact or other hosted page gets the same phone and laptop screenshots before its first publish, not after (in the Claude app, the artifact-emulator skill). Look at them before you publish.
 
 ## 4. Review
 Run the repo's code review if it names one, otherwise `review-code` against the diff, passing the spec file as the spec (not the design doc). **The reviewer is always fresh-context** (a subagent or session that never saw the build); never review your own build inline. Fix approved blockers, then re-verify. Never CONTEST a rule written in the repo's CLAUDE.md or spec rules: follow it, or ASK.
