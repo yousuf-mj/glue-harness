@@ -14,6 +14,7 @@ Short route: quick-spec -> **build-from-spec**.
 ## 0. Gate
 - Input: a path to one spec file, in `specs/<feature>/` or the spec folder the repo uses.
 - If there is no spec, or its status isn't `approved` (or the repo's equivalent, such as `ready`), stop. Tell the user to run `write-spec` or `quick-spec` (or to approve the spec). Do not build from a design doc, a ticket or the conversation.
+- Lead mode (`me`): the project's build plan doc counts as an approved spec. Its "done when" lines are the acceptance criteria, and every other step here applies as written.
 - If any spec it depends on isn't `done`, stop and say which.
 - Read the spec, the index if there is one, `GLOSSARY.md` if there is one, and the files it links to. If anything blocks a first-pass build, stop and ask; don't guess.
 - Work on a branch named by `open-pr`'s rule: `feat/<NN>-<slug>`, or `fix/<NN>-<slug>` for a fix spec, where `<NN>` is the spec file's 3-digit number (`feat/023-open-pr`).
