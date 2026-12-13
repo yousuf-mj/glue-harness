@@ -107,7 +107,7 @@ With a board set only; under `board: none` the board rule, step 3, applies.
 | **Deploy succeeded** (session names the project) | Every ticket in that project that is `ready_to_release` with `pr.state 'merged'` → `done`, `doneAt` now. List them in the reply. A failed deploy changes nothing. |
 | **Note** (from a chat) | Ticket: append to `notes` `{text (one line, what was decided), url (chat link if known), at, source: 'from a chat'}`, keep the last 8. |
 
-Stage names in `stageHistory`: discover, shape, ux-design, ui-design (also for devex-design), write-spec, build. A stage counts only when its final doc exists: decision.md, pitch.md, flows.md, design-system.md or the devex contract, a spec file. write-spec counts only when every spec ticket has `readyFor: build`, or is `in_progress`, `ready_to_release` or `done`.
+Stage names in `stageHistory`: discover, shape, ux-design, ui-design (also for devex-design), write-spec, build-plan, build. `build-plan` is the one build plan doc that `me`'s lead mode writes in place of plan and write-spec; it sets `stage` to build. A stage counts only when its final doc exists: decision.md, pitch.md, flows.md, design-system.md or the devex contract, a spec file, the build plan doc. write-spec counts only when every spec ticket has `readyFor: build`, or is `in_progress`, `ready_to_release` or `done`.
 
 ## 3. Rules for moving tickets
 - Event key: `open:<pr url>`, `merged:<pr url>`, `deployed:<pr url>`. If it is already in the ticket's `applied`, do nothing (an Undo sticks). Otherwise append it (keep the last 40).
