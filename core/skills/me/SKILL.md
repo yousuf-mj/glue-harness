@@ -23,7 +23,7 @@ description: How Yousuf likes to work and read. Load before any Glue skill runs,
     ```bash
     S="$D/glue_status.py"; if [ ! -d "$G" ]; then S="$C/hooks/glue_status.py"; elif [ "$(sed -n 2p "$S" 2>/dev/null)" != "# glue-scripts-version: 0.4.0" ]; then mkdir -p "$D" && cp "$C/hooks/glue_status.py" "$D/"; fi; python3 "$S" "$G"
     ```
-  A new chat whose first message ends in `- handoff` counts as a pick-up: add `--match '<that message>'` to the `python3` call, and it reads the newest hand-off whose first line matches (case-insensitive, ignoring a trailing date in brackets). If it prints `No hand-off titled`, it read the newest instead: say so in one line.
+  A new chat whose first message ends in `- handoff` counts as a pick-up: add `--match '<that message>'` to the `python3` call (write any `'` in the message as `'\''`), and it reads the newest hand-off whose first line matches (case-insensitive, ignoring a trailing date in brackets). If it prints `No hand-off titled`, it read the newest instead: say so in one line.
   Then read only the files the output names: for a pick-up, the hand-off file. Under `notes: notion`, ignore its Inbox and Journal sections and read those as the Notes rule says.
   On a pick-up, if the newest hand-off lists "not done" items, also read the one before it in `handoff/`. An item both list is done first, before new work, or dropped by me: the same rule `add-to-glue` section 6 sets for handovers.
 - **Glue notes.** Standing rules, the inbox, the journal, learnings and people profiles are read and written as `add-to-glue`'s Notes rule says: in Notion when the profile sets `notes: notion`, with every write answered by its link.

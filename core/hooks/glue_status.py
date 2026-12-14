@@ -14,8 +14,9 @@ LINE_MAX, NEXT_MAX = 160, 300  # At most 38 lines in all by construction (spec: 
 INBOX_SHOW, JOURNAL_SHOW = 15, 12
 FOCUS_RE = re.compile(r"^focus-(\d{4}-\d{2}-\d{2})-(\d+)\.(json|md)$")
 HANDOFF_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-\d{4}\.md$")
-# A trailing bracketed date, e.g. "(14 Dec)" or "[2026-12-14]": anything in brackets with a digit.
-TRAILING_DATE_RE = re.compile(r"\s*[(\[][^()\[\]]*\d[^()\[\]]*[)\]]\s*$")
+# A trailing bracketed date: "(14 Dec)", "(14 December 2026)", "[2026-12-14]". Not "(v2)" or "(issue 42)".
+TRAILING_DATE_RE = re.compile(
+    r"\s*[(\[]\s*(\d{4}-\d{2}-\d{2}|\d{1,2}\s+[A-Za-z]{3,9}(\s+\d{4})?)\s*[)\]]\s*$")
 
 
 def cut(text, limit=LINE_MAX):
@@ -134,14 +135,14 @@ def owl(glue):
 def title_key(text):
     """Spec 030 match rule: no leading # or spaces, no trailing bracketed date,
     lower case, spaces collapsed."""
-    text = TRAILING_DATE_RE.sub("", text.strip().lstrip("#").strip())
+    text = TRAILING_DATE_RE.sub("", text.strip().lstrip("\ufeff#").strip())
     return " ".join(text.lower().split())
 
 
 def first_line(path):
     try:
         with open(path, encoding="utf-8", errors="replace") as f:
-            return f.readline().strip().lstrip("#").strip()
+            return f.readline().strip().lstrip("\ufeff#").strip()
     except OSError:
         return ""
 
@@ -168,7 +169,7 @@ def handoff(glue, match=None):
         lines = read(os.path.join(folder, name)).splitlines()
     except OSError:
         return [head] + ([note] if note else []) + ["Next step: unreadable file"]
-    title = lines[0].strip().lstrip("#").strip() if lines else ""
+    title = lines[0].strip().lstrip("\ufeff#").strip() if lines else ""
     out = [head, cut("Title: " + (title or "none"))] + ([note] if note else [])
     words, on = [], False
     for l in lines:
@@ -195,7 +196,7 @@ def main(argv):
     match = None
     if "--match" in argv[2:]:
         i = argv.index("--match", 2)
-        if i + 1 < len(argv) and argv[i + 1].strip():
+        if i + 1 < len(argv) and argv[i + 1].strip() and not argv[i + 1].startswith("--"):
             match = argv[i + 1]
     day = day or today_london()
     if not os.path.isdir(glue):
