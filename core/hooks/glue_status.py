@@ -15,7 +15,8 @@ INBOX_SHOW, JOURNAL_SHOW = 15, 12
 FOCUS_RE = re.compile(r"^focus-(\d{4}-\d{2}-\d{2})-(\d+)\.(json|md)$")
 HANDOFF_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-\d{4}\.md$")
 # A trailing bracketed date: "(14 Dec)", "(14 December 2026)", "[2026-12-14]". Not "(v2)" or "(3 bugs)".
-MONTH = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*"
+MONTH = (r"(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?"
+         r"|sep(t|tember)?|oct(ober)?|nov(ember)?|dec(ember)?)")
 TRAILING_DATE_RE = re.compile(
     r"\s*(\(\s*(\d{4}-\d{2}-\d{2}|\d{1,2}\s+" + MONTH + r"(\s+\d{4})?)\s*\)"
     r"|\[\s*(\d{4}-\d{2}-\d{2}|\d{1,2}\s+" + MONTH + r"(\s+\d{4})?)\s*\])\s*$", re.I)
