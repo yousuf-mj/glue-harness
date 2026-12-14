@@ -143,6 +143,10 @@ printf '# Finance - v2 - handoff\n## Next step\nOther.\n' > "$m/handoff/2026-12-
 check "T10 newest of two matches, trailing date ignored" "$(section "$(run "$m" --today 2026-12-14 --match "engineering health - dashboard redesign - handoff")" "## Hand-off" | tail -1)" "Next step: Newer."
 printf '# App - fix (issue 42) - handoff (v2)\n## Next step\nV2.\n' > "$m/handoff/2026-12-14-1000.md"
 check "T10 a bracket that is not a date is kept" "$(section "$(run "$m" --today 2026-12-14 --match "app - fix (issue 42) - handoff")" "## Hand-off" | sed -n 3p)" 'No hand-off titled "app - fix (issue 42) - handoff": showing the newest'
+printf '# App - export - handoff (3 bugs)\n## Next step\nBugs.\n' > "$m/handoff/2026-12-14-1100.md"
+check "T10 a number-plus-word bracket is not a date" "$(section "$(run "$m" --today 2026-12-14 --match "app - export - handoff")" "## Hand-off" | sed -n 3p)" 'No hand-off titled "app - export - handoff": showing the newest'
+printf '# Glue - next step tracking - handoff\nDelete when: spec 031 lands\n## Next step\nWrite the test.\n' > "$m/handoff/2026-12-14-1200.md"
+check "T10 a title saying next step is not the section" "$(section "$(run "$m" --today 2026-12-14 --match "glue - next step tracking - handoff")" "## Hand-off" | tail -1)" "Next step: Write the test."
 printf '' > "$m/handoff/2026-12-15-0900.md"
 check "T10 empty file title" "$(section "$(run "$m" --today 2026-12-14)" "## Hand-off" | sed -n 2p)" "Title: none"
 

@@ -14,9 +14,11 @@ LINE_MAX, NEXT_MAX = 160, 300  # At most 38 lines in all by construction (spec: 
 INBOX_SHOW, JOURNAL_SHOW = 15, 12
 FOCUS_RE = re.compile(r"^focus-(\d{4}-\d{2}-\d{2})-(\d+)\.(json|md)$")
 HANDOFF_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-\d{4}\.md$")
-# A trailing bracketed date: "(14 Dec)", "(14 December 2026)", "[2026-12-14]". Not "(v2)" or "(issue 42)".
+# A trailing bracketed date: "(14 Dec)", "(14 December 2026)", "[2026-12-14]". Not "(v2)" or "(3 bugs)".
+MONTH = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*"
 TRAILING_DATE_RE = re.compile(
-    r"\s*[(\[]\s*(\d{4}-\d{2}-\d{2}|\d{1,2}\s+[A-Za-z]{3,9}(\s+\d{4})?)\s*[)\]]\s*$")
+    r"\s*(\(\s*(\d{4}-\d{2}-\d{2}|\d{1,2}\s+" + MONTH + r"(\s+\d{4})?)\s*\)"
+    r"|\[\s*(\d{4}-\d{2}-\d{2}|\d{1,2}\s+" + MONTH + r"(\s+\d{4})?)\s*\])\s*$", re.I)
 
 
 def cut(text, limit=LINE_MAX):
@@ -172,7 +174,7 @@ def handoff(glue, match=None):
     title = lines[0].strip().lstrip("\ufeff#").strip() if lines else ""
     out = [head, cut("Title: " + (title or "none"))] + ([note] if note else [])
     words, on = [], False
-    for l in lines:
+    for l in lines[1:]:  # Line 1 is the title (spec 030): its theme may say "next step".
         if l.startswith("#"):
             if on:
                 break

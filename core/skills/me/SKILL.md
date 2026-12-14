@@ -25,7 +25,7 @@ description: How Yousuf likes to work and read. Load before any Glue skill runs,
     ```
   A new chat whose first message ends in `- handoff` counts as a pick-up: add `--match '<that message>'` to the `python3` call (write any `'` in the message as `'\''`), and it reads the newest hand-off whose first line matches (case-insensitive, ignoring a trailing date in brackets). If it prints `No hand-off titled`, it read the newest instead: say so in one line.
   Then read only the files the output names: for a pick-up, the hand-off file. Under `notes: notion`, ignore its Inbox and Journal sections and read those as the Notes rule says.
-  On a pick-up, if the newest hand-off lists "not done" items, also read the one before it in `handoff/`. An item both list is done first, before new work, or dropped by me: the same rule `add-to-glue` section 6 sets for handovers.
+  On a pick-up, if the hand-off it read lists "not done" items (its Open loops), also read the one before it in `handoff/`. An item both list is done first, before new work, or dropped by me: the same rule `add-to-glue` section 6 sets for handovers.
 - **Glue notes.** Standing rules, the inbox, the journal, learnings and people profiles are read and written as `add-to-glue`'s Notes rule says: in Notion when the profile sets `notes: notion`, with every write answered by its link.
 - **No surprises.** Flag any change to plan or format before making it.
 - **Easy to read.** Short chunks, clear headings, at most 3 items per list in chat. Plain summary first; decisions and my actions at the end.
