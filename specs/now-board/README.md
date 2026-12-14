@@ -5,6 +5,6 @@ A view of what's going on in Glue: a page on the laptop where Glue has no board,
 | Spec | What | Status | Depends on |
 |---|---|---|---|
 | [031](031-work-board-page.md) | Board page on the laptop (`board: none`) | done | 028, 030 |
-| [032](032-board-now-strip.md) | Now strip on the Glue board | approved | none |
+| [032](032-board-now-strip.md) | Now strip on the Glue board | done | none |
 
 Build order: 031, then 032 (owner, 14 Dec 2026).

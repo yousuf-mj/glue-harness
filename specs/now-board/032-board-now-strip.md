@@ -1,7 +1,7 @@
 Glue ticket: glue-now-strip
 # 032: a Now strip on the Glue board
 
-Status: approved
+Status: done
 Approved: 2026-12-14 (owner, with the "Decisions (Claude)" list)
 Route: feature
 Estimate: 60 minutes of agent time from approval to published page (estimate)
@@ -75,3 +75,9 @@ Read only: `owl` (`date`, `focus`, `budget`, `startedAt`, `checkedAt`, `status`,
 
 ## Default states
 The strip is always shown and can't be collapsed. Loading: it appears with the rest of the board once the database has loaded; the existing "Couldn't load Glue" covers failure.
+
+## Build notes (14 Dec 2026, Claude in lead mode)
+- Published to the board as version `1797267098-8e63`. The page before the change is version `1796301294-f6eb` in the artifact's history; it is not in `~/glue/backups/`, because the build ran in a cloud session without the laptop folder.
+- Placement: the strip is at the top of the Projects page at every width. Below 1000px the board opens on the Today tab, so a phone-only copy also sits at the top of Today, so that it is on the first screen (AC-32.1).
+- The board now loads the `owl` collection (read only). No change to the declaration, capabilities or rules.
+- Test copy: checked on a local copy of the page with a stand-in `window.claude` (T1–T5 in Playwright, screenshots at 390 and 1280px), not on a published test artifact, which would have had an empty database. The test script lives beside the page source, outside git, as spec 011 set for the page.
