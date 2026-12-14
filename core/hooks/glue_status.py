@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
-# glue-scripts-version: 0.3.0
-"""Print a short read of the Glue folder in one call (spec 028).
+# glue-scripts-version: 0.4.0
+"""Print a short read of the Glue folder in one call (specs 028, 030).
 
-Usage: glue_status.py <glue-folder> [--today YYYY-MM-DD]
+Usage: glue_status.py <glue-folder> [--today YYYY-MM-DD] [--match "<title>"]
 Sections: open inbox lines, today's journal log, the latest Owl focus, and the
-newest hand-off with its next step. Reads files only, writes nothing, calls no
+newest hand-off (or the newest whose title matches) with its title and next step. Reads files only, writes nothing, calls no
 network. Never fails: always exits 0.
 """
 import json, os, re, sys
 from datetime import date, datetime
 
-LINE_MAX, NEXT_MAX = 160, 300  # At most 36 lines in all by construction (spec: 50).
+LINE_MAX, NEXT_MAX = 160, 300  # At most 38 lines in all by construction (spec: 50).
 INBOX_SHOW, JOURNAL_SHOW = 15, 12
 FOCUS_RE = re.compile(r"^focus-(\d{4}-\d{2}-\d{2})-(\d+)\.(json|md)$")
 HANDOFF_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-\d{4}\.md$")
+# A trailing bracketed date, e.g. "(14 Dec)" or "[2026-12-14]": anything in brackets with a digit.
+TRAILING_DATE_RE = re.compile(r"\s*[(\[][^()\[\]]*\d[^()\[\]]*[)\]]\s*$")
 
 
 def cut(text, limit=LINE_MAX):
@@ -129,7 +131,22 @@ def owl(glue):
     return out + bad
 
 
-def handoff(glue):
+def title_key(text):
+    """Spec 030 match rule: no leading # or spaces, no trailing bracketed date,
+    lower case, spaces collapsed."""
+    text = TRAILING_DATE_RE.sub("", text.strip().lstrip("#").strip())
+    return " ".join(text.lower().split())
+
+
+def first_line(path):
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            return f.readline().strip().lstrip("#").strip()
+    except OSError:
+        return ""
+
+
+def handoff(glue, match=None):
     folder = os.path.join(glue, "handoff")
     try:
         names = sorted(n for n in os.listdir(folder)
@@ -138,12 +155,21 @@ def handoff(glue):
         names = []
     if not names:
         return ["## Hand-off: none"]
-    name = names[-1]  # Only YYYY-MM-DD-HHMM.md names count: newest sorts last.
+    name, note = names[-1], None  # Only YYYY-MM-DD-HHMM.md names count: newest sorts last.
+    if match is not None:
+        want = title_key(match)
+        hits = [n for n in names if title_key(first_line(os.path.join(folder, n))) == want]
+        if hits:
+            name = hits[-1]
+        else:
+            note = cut('No hand-off titled "%s": showing the newest' % match.strip())
     head = cut("## Hand-off: handoff/" + name)
     try:
         lines = read(os.path.join(folder, name)).splitlines()
     except OSError:
-        return [head, "Next step: unreadable file"]
+        return [head] + ([note] if note else []) + ["Next step: unreadable file"]
+    title = lines[0].strip().lstrip("#").strip() if lines else ""
+    out = [head, cut("Title: " + (title or "none"))] + ([note] if note else [])
     words, on = [], False
     for l in lines:
         if l.startswith("#"):
@@ -153,12 +179,12 @@ def handoff(glue):
         elif on and l.strip():
             words.append(l.strip())
     text = " ".join(" ".join(words).split())
-    return [head, cut("Next step: " + text, NEXT_MAX) if text else "Next step: not found in file"]
+    return out + [cut("Next step: " + text, NEXT_MAX) if text else "Next step: not found in file"]
 
 
 def main(argv):
     if len(argv) < 2:
-        print("Usage: glue_status.py <glue-folder> [--today YYYY-MM-DD]")
+        print('Usage: glue_status.py <glue-folder> [--today YYYY-MM-DD] [--match "<title>"]')
         return
     glue = argv[1]
     day = None
@@ -166,12 +192,17 @@ def main(argv):
         i = argv.index("--today", 2)
         if i + 1 < len(argv) and re.match(r"^\d{4}-\d{2}-\d{2}$", argv[i + 1]):
             day = argv[i + 1]
+    match = None
+    if "--match" in argv[2:]:
+        i = argv.index("--match", 2)
+        if i + 1 < len(argv) and argv[i + 1].strip():
+            match = argv[i + 1]
     day = day or today_london()
     if not os.path.isdir(glue):
         print(cut("Glue folder not found: " + glue))
         return
     out = [cut("Glue status · %s · %s" % (day, glue))]
-    for part in (lambda: inbox(glue), lambda: journal(glue, day), lambda: owl(glue), lambda: handoff(glue)):
+    for part in (lambda: inbox(glue), lambda: journal(glue, day), lambda: owl(glue), lambda: handoff(glue, match)):
         try:
             out += part()
         except Exception as e:

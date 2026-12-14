@@ -1,6 +1,6 @@
 # 030: one naming rule for every Glue hand-off
 
-Status: approved
+Status: in-progress
 Approved: 2026-12-14 (owner)
 Route: feature
 Estimate: 45 minutes of agent time from approval to merged PR (estimate)
