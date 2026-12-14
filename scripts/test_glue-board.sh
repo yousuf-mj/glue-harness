@@ -28,6 +28,9 @@ check "T2 nothing created" "$([ -e "$r/missing" ] && echo yes || echo no)" "no"
 ro="$(copy)"; mkdir "$ro/board.html"; out="$(run "$ro")"; rc=$?
 check "T2 other failure exit 0" "$rc" "0"
 check "T2 other failure line" "$(printf '%s\n' "$out" | cut -c1-19)" "Board not written: "
+lone="$(mktemp -d)"; cp "$s" "$lone/"; out="$(python3 -I -S "$lone/glue_board.py" "$ro" 2>&1)"; rc=$?
+check "T2 no glue_status.py beside it: exit 0" "$rc" "0"
+check "T2 no glue_status.py beside it: one line" "$(printf '%s\n' "$out" | cut -c1-19)" "Board not written: "
 
 # T3 -> AC-31.3, AC-31.4: latest focus by Owl's rule, pill, budget, start; next step; empty states
 b="$g/board.html"
@@ -44,6 +47,8 @@ e="$(mktemp -d)"; run "$e" >/dev/null
 check "T3 empty: no focus" "$(has "$e/board.html" 'No focus set')" "1"
 check "T3 empty: no hand-off" "$(has "$e/board.html" 'No hand-off yet')" "1"
 check "T3 empty: no to-dos" "$(has "$e/board.html" 'No open to-dos')" "1"
+n="$(copy)"; printf '# Notes only\n\nNo step here.\n' > "$n/handoff/2026-12-11-0900.md"; run "$n" >/dev/null
+check "T3 hand-off without a next step reads as glue_status does" "$(has "$n/board.html" '>not found in file<')" "1"
 
 # T4 -> AC-31.5: 20 open and ticked lines: 15 newest first, overflow line, no ticked line, dates
 check "T4 header" "$(has "$b" 'To do · 20 open')" "1"

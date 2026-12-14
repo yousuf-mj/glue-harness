@@ -10,7 +10,10 @@ import html, os, re, sys
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # -I leaves the script's folder off the path
-import glue_status as gs  # noqa: E402
+try:
+    import glue_status as gs
+except Exception as e:  # Reported by main(), so a missing copy still exits 0 with one line.
+    gs, GS_ERROR = None, e
 
 TODO_SHOW = 15
 DATED_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})\s*·\s*(.*)$")
@@ -75,7 +78,9 @@ def focus_html(glue, now):
     start, checked = parse_time(f.get("startedAt")), parse_time(f.get("checkedAt"))
     try:
         budget = int(float(f.get("budget")))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
+        budget = None
+    if budget is not None and budget < 1:
         budget = None
     end = now if status == "active" or checked is None else checked
     used = minutes(start, end) if start else 0
@@ -106,8 +111,12 @@ def focus_html(glue, now):
 
 def next_html(glue):
     h = gs.newest_handoff(glue)
-    text = h["next"] if h and h.get("next") else None
-    body = '<p class="next">%s</p>' % esc(text) if text else '<p class="empty">No hand-off yet</p>'
+    if h is None:
+        body = '<p class="empty">No hand-off yet</p>'
+    elif h.get("next"):
+        body = '<p class="next">%s</p>' % esc(h["next"])
+    else:  # Same words glue_status.py prints for this hand-off.
+        body = '<p class="empty">%s</p>' % esc(h.get("error") or "not found in file")
     return '<h2 class="label">Next step</h2>\n' + body
 
 
@@ -212,7 +221,10 @@ def main(argv):
         return
     glue = argv[1]
     if not os.path.isdir(glue):
-        print(gs.cut("Glue folder not found: " + glue))
+        print("Glue folder not found: " + glue)
+        return
+    if gs is None:
+        print("Board not written: %s" % GS_ERROR)
         return
     target = os.path.join(glue, "board.html")
     try:
@@ -226,7 +238,7 @@ def main(argv):
             os.remove(target + ".tmp")
         except OSError:
             pass
-        print(gs.cut("Board not written: %s" % e))
+        print("Board not written: %s" % e)
         return
     print("Board written: " + target)
 
