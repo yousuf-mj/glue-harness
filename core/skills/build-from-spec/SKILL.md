@@ -61,7 +61,7 @@ For `Route: feature` specs, and builds run by `orchestrate-build`, the review is
 - Majors no verifier reproduced (marked `reasoned, not run`, or from a repo review with no verifier) go in the PR's Review notes. Drop nits.
 
 ## 5. Close out
-- Set the spec to `Status: done` and update the index if there is one. Add the spec's row to `specs/build-times.md` (create it with the same columns if it is missing): spec, what, AC count, PR size, real run, the `Estimate:` value and the actual time from the first to the last build commit.
+- Set the spec to `Status: done` and update the index if there is one. Under its `Estimate:` line (or the header's last line if it has none), add `Measured: <time>, first to last build commit · <n> ACs · real run yes/no`, from commit times; `quick-spec` estimates new specs from these lines. This is separate from the tracker's actual time below.
 - If `.agents/tracker.md` exists, set only the row's Status now (create the row if the spec has none). Its PR and actual time are filled by `roadmap`'s status reconcile from the merged PR, not by this skill.
 - Write the PR body:
   - **Summary**: the smallest description or diagram that makes the change clear
@@ -70,7 +70,7 @@ For `Route: feature` specs, and builds run by `orchestrate-build`, the review is
   - **Risk**: one-way door or two-way door, the blast radius, and how to roll back
   - **Review notes** (`Route: feature` and `orchestrate-build` builds): majors marked `reasoned, not run`, and any spec corrections made during the build
   - **Noticed, not touching**: the list from §1, or `None`
-  - **Steps**: a table of step | estimate | actual | why it differed (agent time). Above it, one line: `Spec estimate <time> · actual <time> (approval to merge, from commit times)`, using the spec's `Estimate:` line, or `no estimate in the spec` if it has none
+  - **Steps**: a table of step | estimate | actual | why it differed (agent time). Above it, one line: `Spec estimate <time> · actual <time> (first to last build commit, from commit times)`, using the spec's `Estimate:` line, or `no estimate in the spec` if it has none
 - Commit everything the build changed (spec, index, review log, evidence) before calling `open-pr`, so the tree is clean. Then open the PR with `open-pr`, using the body above in place of its default body. It pushes, opens and merges only through its gate. The §4 review stands in for its review only if it found no blocker or major and nothing but the spec, index, review log and evidence changed after it; otherwise `open-pr` runs its one fresh review. Any major left in Review notes means the PR waits for the owner. A builder run by `orchestrate-build` commits, then follows that skill's push instruction instead of running `open-pr`.
 
 ## Tell Glue (last step, every time)

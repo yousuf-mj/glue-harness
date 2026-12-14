@@ -5,6 +5,7 @@ Status: done
 Approved: 2026-12-09 (owner, in chat)
 Route: feature
 Estimate: 45 minutes of agent time from approval to merged PR (estimate)
+Measured: 4 min, first to last build commit · 9 ACs · real run no · PR #69
 
 ## Scope
 A new core skill, `open-pr`, that turns "open a PR" into a well-named branch and an open pull request to main: `<prefix>/<summary>`, pushed, with the PR open and its link in the reply. Builder branches move to the same prefixes.

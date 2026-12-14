@@ -4,6 +4,7 @@ Status: done
 Approved: 2026-12-10 (owner, in advance, lunch run)
 Route: feature
 Estimate: 45 minutes of agent time from approval to merged PR (estimate)
+Measured: 3 min, first to last build commit · 8 ACs · real run no · PR #79
 Depends on: none
 Ships in: glue-core, next patch release (version set at release)
 Source: inbox idea "standalone diagnose skill (Pocock diagnosing-bugs: red-capable command before any hypothesis)"; [docs/reviews/2026-12-07-external-skill-packs.md](../../docs/reviews/2026-12-07-external-skill-packs.md) shortlist #5; Matt Pocock's [`diagnosing-bugs`](https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md) (MIT)

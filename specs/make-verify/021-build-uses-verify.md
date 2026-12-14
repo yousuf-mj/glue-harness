@@ -3,6 +3,7 @@
 Status: done
 Route: feature
 Estimate: 4 h agent time, approval to merged PR (estimate)
+Measured: 50 min, first to last build commit · 14 ACs · real run yes · PR #83
 Depends on: 019, 020
 Ships in: glue-core, next minor release (version set at release)
 Design: [docs/designs/make-verify.md](../../docs/designs/make-verify.md) (section 3.5); wording: [docs/designs/make-verify-wording.md](../../docs/designs/make-verify-wording.md)

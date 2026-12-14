@@ -6,6 +6,7 @@ Approved: 2026-12-10 (owner, in chat)
 Route: feature
 Depends on: 023 (open-pr, PR #69)
 Estimate: 45 minutes of agent time from approval to merged PR (estimate)
+Measured: 3 min, first to last build commit · 9 ACs · real run no · PR #72
 
 ## Scope
 After `open-pr` opens a PR, a fresh-context reviewer checks it. If the review finds no blocker or major, the PR is small, and the checks pass, `open-pr` merges it and leaves a record on the PR. Anything else waits for the owner, with the reason.

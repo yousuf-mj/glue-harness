@@ -5,6 +5,7 @@ Status: done
 Route: feature
 Depends on: 024 (open-pr review and merge)
 Estimate: 30 minutes of agent time from approval to merged PR (estimate)
+Measured: 3 min, first to last build commit · 6 ACs · real run no · PR #76
 
 ## Scope
 `build-from-spec` commits everything the build changed before it calls `open-pr`, so `open-pr` never stops to ask. The tracker row's PR and actual time come from `roadmap`'s status reconcile, not from the builder.
