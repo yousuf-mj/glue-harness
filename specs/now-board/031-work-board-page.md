@@ -1,7 +1,7 @@
 Glue ticket: glue-now-board
 # 031: a board page on the laptop for Glue without a board
 
-Status: approved
+Status: done
 Approved: 2026-12-14 (owner, with the "Decisions (Claude)" list)
 Route: feature
 Estimate: 60 minutes of agent time from approval to merged PR (estimate)
@@ -50,7 +50,7 @@ Owner, 14 Dec 2026: "I need a visual board of what's going on, especially on the
 | Empty states | `No focus set` · `No hand-off yet` · `No open to-dos` |
 
 ## Acceptance criteria
-- AC-31.1 `python3 -I -S glue_board.py <folder>` writes `<folder>/board.html`, prints `Board written: <path>` and exits 0. Line 2 of the script is `# glue-scripts-version: 0.3.0`.
+- AC-31.1 `python3 -I -S glue_board.py <folder>` writes `<folder>/board.html`, prints `Board written: <path>` and exits 0. Line 2 of the script is `# glue-scripts-version: 0.4.0` (corrected in the build from 0.3.0: spec 030 moved the shared string to 0.4.0).
 - AC-31.2 Folder missing: prints `Glue folder not found: <path>`, creates nothing, exits 0. Any other failure prints `Board not written: <error>` and exits 0.
 - AC-31.3 The page shows the latest focus by Owl's rule (highest date, then N, then later `startedAt`) with its status pill, budget and started time. With no focus file it shows `No focus set`.
 - AC-31.4 The page shows the next step from the newest hand-off as `glue_status.py` reads it, or `No hand-off yet`.

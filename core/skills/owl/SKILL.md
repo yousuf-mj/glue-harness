@@ -113,7 +113,7 @@ Then add **⭐ Owl's pick**: one item and one line of why. Prefer, in order: any
 
 **Challenge:** if the user picks anything other than Owl's pick, ask once why, and name what it pushes back. Then accept the answer.
 
-**Record** a `focus-*` doc (a file in `<folder>/owl/` under `board: none`) with status `active`, and `nextMeeting` set to the next meeting's start, end and subject (or `null`). If the previous focus is still `active`, ask in one line: done, parked or switched? Then close it: set its `status`, `outcome` and `checkedAt`.
+**Record** a `focus-*` doc (a file in `<folder>/owl/` under `board: none`) with status `active`, and `nextMeeting` set to the next meeting's start, end and subject (or `null`). If the previous focus is still `active`, ask in one line: done, parked or switched? Then close it: set its `status`, `outcome` and `checkedAt`. Under `board: none`, after writing or closing a focus file, rewrite the board page with `python3 -I -S "$D/glue_board.py" "$G"`, as `add-to-glue`'s board rule step 3 does.
 
 **Log focus changes to the journal.** Owl appends one line to today's journal on each focus change: a focus set, done, parked or switched. Append it with the journal skill's step 1 append (or its Notes rule under `notes: notion`), in exactly these shapes:
 `- HH:MM · focus · set: <focus> (<budget> min)`
