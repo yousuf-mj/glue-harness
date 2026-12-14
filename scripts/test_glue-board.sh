@@ -28,7 +28,7 @@ check "T2 nothing created" "$([ -e "$r/missing" ] && echo yes || echo no)" "no"
 ro="$(copy)"; mkdir "$ro/board.html"; out="$(run "$ro")"; rc=$?
 check "T2 other failure exit 0" "$rc" "0"
 check "T2 other failure line" "$(printf '%s\n' "$out" | cut -c1-19)" "Board not written: "
-lone="$(mktemp -d)"; cp "$s" "$lone/"; out="$(python3 -I -S "$lone/glue_board.py" "$ro" 2>&1)"; rc=$?
+lone="$(mktemp -d)"; cp "$s" "$lone/"; lg="$(copy)"; out="$(python3 -I -S "$lone/glue_board.py" "$lg" 2>&1)"; rc=$?
 check "T2 no glue_status.py beside it: exit 0" "$rc" "0"
 check "T2 no glue_status.py beside it: one line" "$(printf '%s\n' "$out" | cut -c1-19)" "Board not written: "
 
