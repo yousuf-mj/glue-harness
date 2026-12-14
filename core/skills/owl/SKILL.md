@@ -178,5 +178,5 @@ Write the result to `owl/sweep-latest` (`<folder>/owl/sweep-latest.md` under `bo
 
 ## 5. Reply shape
 - **Focus:** the `📅 Free:` line (or `📅 Calendar not connected`), the `📝 To-dos` block and its booking question at the first focus of the day (see section 1), the three buckets, Owl's pick, then the question. Once the focus is set: the 🦉 chat title (renamed, or the copy line).
-- **Hand-off:** the ✅ / ❌ list, the time line if any, the "wrap up or park?" question if a meeting is 10 minutes away or less, then one 👉 next step.
+- **Hand-off:** the ✅ / ❌ list, the time line if any, the "wrap up or park?" question if a meeting is 10 minutes away or less, then one 👉 next step. When the stage's run wrote a hand-off file, the last line is instead exactly `🧠 Hand-off saved to <path>. Start a fresh chat with: <product> - <theme> - handoff` (`add-to-glue` section 6).
 - **Sweep:** one line per item with its question, then a count of what's left.

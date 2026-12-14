@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests for spec 028 (glue status). Run: bash scripts/test_glue-status.sh
+# Tests for spec 028 (glue status) and spec 030 (hand-off naming). Run: bash scripts/test_glue-status.sh
 set -u
 here="$(cd "$(dirname "$0")" && pwd)"
 root="$(cd "$here/.." && pwd)"
@@ -13,8 +13,8 @@ run(){ python3 -I -S "$s" "$@" 2>&1; }
 section(){ printf '%s\n' "$1" | awk -v h="$2" 'index($0,h)==1{on=1} on&&/^## /&&index($0,h)!=1{on=0} on'; }
 before="$(sum "$fx")"
 
-# T1 -> AC-28.1: version line, runs under python3 -I -S (stdlib only)
-check "T1 line 2 is the version line" "$(sed -n 2p "$s" 2>/dev/null)" "# glue-scripts-version: 0.3.0"
+# T1 -> AC-28.1, AC-30.7: version line, runs under python3 -I -S (stdlib only)
+check "T1 line 2 is the version line" "$(sed -n 2p "$s" 2>/dev/null)" "# glue-scripts-version: 0.4.0"
 out="$(run "$fx" --today 2026-12-10)"; rc=$?
 check "T1 python3 -I -S run exits 0" "$rc" "0"
 check "T1 first line" "$(printf '%s\n' "$out" | head -1)" "Glue status · 2026-12-10 · $fx"
@@ -68,8 +68,9 @@ rm -f "$t/owl/focus-2026-12-11-1.md"
 printf -- '---\nfocus: "Same N, later start"\nbudget: 5\nstartedAt: "2026-12-10T12:45:00+00:00"\nstatus: switched\noutcome: "Switched to 029"\n---\n' > "$t/owl/focus-2026-12-10-2.md"
 check "T4 same date and N: later startedAt wins" "$(section "$(run "$t" --today 2026-12-10)" "## Owl focus" | head -1)" "## Owl focus: Same N, later start · switched · budget 5 min · started 12:45"
 
-# T5 -> AC-28.5: newest hand-off and its next step
+# T5 -> AC-28.5, AC-30.4: newest hand-off, its title and its next step
 want_hand='## Hand-off: handoff/2026-12-10-1230.md
+Title: Hand-off 10 December 12:30
 Next step: Run `bash scripts/test_glue-status.sh`, then make T4 pass.'
 check "T5 hand-off section" "$(section "$out" "## Hand-off")" "$want_hand"
 h="$(mktemp -d)"; mkdir -p "$h/handoff"
@@ -96,6 +97,7 @@ check "T6 malformed focus prints unreadable" "$(printf '%s\n' "$o" | grep -c 'un
 check "T6 other sections still print" "$(printf '%s\n' "$o" | grep -c '^## Hand-off: handoff/2026-12-10-1230.md$')" "1"
 mkdir "$t/handoff/2026-12-11-0900.md"; printf 'no heading here\n' > "$t/handoff/2026-12-11-0800.md"
 check "T6 hand-off without next step" "$(section "$(run "$t" --today 2026-12-10)" "## Hand-off")" "## Hand-off: handoff/2026-12-11-0800.md
+Title: no heading here
 Next step: not found in file"
 o="$(run "$fx" --today not-a-date)"; rc=$?
 check "T6 bad --today exits 0" "$rc" "0"
@@ -119,7 +121,7 @@ ver="$(sed -n 2p "$s" 2>/dev/null)"
 check "T8 me names glue_status.py" "$(grep -c 'glue_status.py' "$me")" "1"
 check "T8 me covers pick up handoff" "$(grep -ci 'pick up handoff' "$me")" "1"
 check "T8 me carries the exact version string" "$(grep -cF "$ver" "$me")" "1"
-check "T8 me version string is the spec's" "$ver" "# glue-scripts-version: 0.3.0"
+check "T8 me version string is the spec's" "$ver" "# glue-scripts-version: 0.4.0"
 # The me shell line itself: copies once, runs, and creates nothing when the folder is missing
 line="$(grep -F 'S="$D/glue_status.py"' "$me" | sed 's/^ *//')"
 r="$(mktemp -d)"; G="$r/g"; mkdir "$G"; D="$G/.glue"; C="$root/core"
@@ -129,6 +131,44 @@ G="$r/missing"; D="$G/.glue"
 check "T8 me line, missing folder" "$(eval "$line")" "Glue folder not found: $r/missing"
 check "T8 me line creates nothing" "$([ -e "$r/missing" ] && echo yes || echo no)" "no"
 check "T8 add-to-glue step 6 uses the run" "$(grep '^6\. ' "$atg" | grep -c 'glue_status.py')" "1"
+
+# T10 -> AC-30.5: --match picks the newest hand-off whose title matches, even when a newer one exists
+check "T10 match found" "$(section "$(run "$fx" --today 2026-12-10 --match "  HAND-OFF 9 december   17:00 (9 Dec)")" "## Hand-off")" "## Hand-off: handoff/2026-12-09-1700.md
+Title: Hand-off 9 December 17:00
+Next step: Old step that must not show."
+m="$(mktemp -d)"; mkdir -p "$m/handoff"
+printf '# Engineering health - dashboard redesign - handoff\n## Next step\nOld.\n' > "$m/handoff/2026-12-12-0900.md"
+printf '# Engineering health - dashboard redesign - handoff [2026-12-13]\n## Next step\nNewer.\n' > "$m/handoff/2026-12-13-0900.md"
+printf '# Finance - v2 - handoff\n## Next step\nOther.\n' > "$m/handoff/2026-12-14-0900.md"
+check "T10 newest of two matches, trailing date ignored" "$(section "$(run "$m" --today 2026-12-14 --match "engineering health - dashboard redesign - handoff")" "## Hand-off" | tail -1)" "Next step: Newer."
+printf '# App - fix (issue 42) - handoff (v2)\n## Next step\nV2.\n' > "$m/handoff/2026-12-14-1000.md"
+check "T10 a bracket that is not a date is kept" "$(section "$(run "$m" --today 2026-12-14 --match "app - fix (issue 42) - handoff")" "## Hand-off" | sed -n 3p)" 'No hand-off titled "app - fix (issue 42) - handoff": showing the newest'
+printf '# App - export - handoff (3 bugs)\n## Next step\nBugs.\n' > "$m/handoff/2026-12-14-1100.md"
+check "T10 a number-plus-word bracket is not a date" "$(section "$(run "$m" --today 2026-12-14 --match "app - export - handoff")" "## Hand-off" | sed -n 3p)" 'No hand-off titled "app - export - handoff": showing the newest'
+printf '# Glue - next step tracking - handoff\nDelete when: spec 031 lands\n## Next step\nWrite the test.\n' > "$m/handoff/2026-12-14-1200.md"
+check "T10 a title saying next step is not the section" "$(section "$(run "$m" --today 2026-12-14 --match "glue - next step tracking - handoff")" "## Hand-off" | tail -1)" "Next step: Write the test."
+printf '' > "$m/handoff/2026-12-15-0900.md"
+check "T10 empty file title" "$(section "$(run "$m" --today 2026-12-14)" "## Hand-off" | sed -n 2p)" "Title: none"
+
+# T11 -> AC-30.6: no match falls back to newest with one line, exit 0
+o="$(run "$fx" --today 2026-12-10 --match "nothing like this")"; rc=$?
+check "T11 no match exit 0" "$rc" "0"
+check "T11 no match falls back to newest" "$(section "$o" "## Hand-off")" '## Hand-off: handoff/2026-12-10-1230.md
+Title: Hand-off 10 December 12:30
+No hand-off titled "nothing like this": showing the newest
+Next step: Run `bash scripts/test_glue-status.sh`, then make T4 pass.'
+
+# T12 -> AC-30.1, AC-30.2, AC-30.3, AC-30.8: the rule is written where hand-offs are made and picked up
+close='🧠 Hand-off saved to <path>. Start a fresh chat with: <product> - <theme> - handoff'
+so="$root/core/skills/sign-off/SKILL.md"; ow="$root/core/skills/owl/SKILL.md"; tpl="$root/core/templates/glue-files/standing-rules.md"
+check "T12 add-to-glue heading rule" "$(grep -cF '`# <product> - <theme> - handoff`' "$atg")" "1"
+check "T12 add-to-glue example" "$(grep -cF '`# Engineering health - dashboard redesign - handoff`' "$atg")" "1"
+check "T12 old heading rule gone" "$(grep -cF '<project> handover' "$atg")" "0"
+check "T12 add-to-glue names both file kinds" "$(grep -F '<product> - <theme> - handoff' "$atg" | grep -F 'handover-*.md' | grep -cF 'handoff/YYYY-MM-DD-HHMM.md')" "1"
+check "T12 add-to-glue six sections" "$(grep -cF 'Focus, Done, Open loops (max 3, rest counted), Decisions (who decided), Links, Next step' "$atg")" "1"
+for f in "$atg" "$so" "$ow" "$tpl"; do check "T12 closing line in ${f#$root/}" "$(grep -cF "$close" "$f")" "1"; done
+check "T12 me: first message ending - handoff is a pick-up" "$(grep -cF '`- handoff`' "$me")" "1"
+check "T12 me: pick-up passes --match" "$(grep -cF -- "--match '<" "$me")" "1"
 
 # T9 -> AC-28.9: owl, journal and plugin.json unchanged; CHANGELOG ends with ## Unreleased
 # T9 untouched-file check was a build-time scope guard; removed after merge.
