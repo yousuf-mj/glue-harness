@@ -39,17 +39,23 @@ def today_london():
         return date.today().isoformat()
 
 
-def inbox(glue):
+def open_inbox_lines(glue):
+    """Open lines of inbox.md, oldest first: start "- " and aren't ticked (Owl's sweep rule).
+    Raises FileNotFoundError when there is no inbox.md, OSError when it can't be read."""
     path = os.path.join(glue, "inbox.md")
     if not os.path.isfile(path):
-        return ["## Inbox: no inbox.md"]
+        raise FileNotFoundError(path)
+    return [l.rstrip() for l in read(path).splitlines()
+            if l.startswith("- ") and not l.startswith(("- [x]", "- [X]"))]
+
+
+def inbox(glue):
     try:
-        lines = read(path).splitlines()
+        open_lines = open_inbox_lines(glue)
+    except FileNotFoundError:
+        return ["## Inbox: no inbox.md"]
     except OSError:
         return ["## Inbox: unreadable inbox.md"]
-    # Open: starts "- " and isn't ticked (Owl's sweep rule).
-    open_lines = [l.rstrip() for l in lines
-                  if l.startswith("- ") and not l.startswith(("- [x]", "- [X]"))]
     n = len(open_lines)
     head = "## Inbox: %d open" % n + (" (newest %d)" % INBOX_SHOW if n > INBOX_SHOW else "")
     out = [head] + [cut(l) for l in reversed(open_lines[-INBOX_SHOW:])]
@@ -101,7 +107,8 @@ def load_focus(path):
     return data
 
 
-def owl(glue):
+def latest_focus(glue):
+    """Owl's latest focus record: (record or None, unreadable-file notes, any focus file found)."""
     folder = os.path.join(glue, "owl")
     try:
         names = os.listdir(folder)
@@ -113,7 +120,7 @@ def owl(glue):
         if m and os.path.isfile(os.path.join(folder, name)):
             found.setdefault((m.group(1), int(m.group(2))), []).append(name)
     if not found:
-        return ["## Owl focus: none"]
+        return None, [], False
     # Owl's rule: highest date, then highest N, then the later startedAt.
     group = sorted(found[max(found)])
     loaded, bad = [], []
@@ -123,8 +130,16 @@ def owl(glue):
         except Exception:
             bad.append("unreadable owl/" + name)
     if not loaded:
+        return None, bad, True
+    return max(loaded, key=lambda d: str(d.get("startedAt") or "")), bad, True
+
+
+def owl(glue):
+    f, bad, any_found = latest_focus(glue)
+    if not any_found:
+        return ["## Owl focus: none"]
+    if f is None:
         return ["## Owl focus: " + bad[0]] + bad[1:]
-    f = max(loaded, key=lambda d: str(d.get("startedAt") or ""))
     status = str(f.get("status") or "unknown")
     started = re.search(r"T?(\d{2}:\d{2})", str(f.get("startedAt") or ""))
     out = [cut("## Owl focus: %s · %s · budget %s min · started %s" % (
@@ -150,7 +165,9 @@ def first_line(path):
         return ""
 
 
-def handoff(glue, match=None):
+def newest_handoff(glue, match=None):
+    """The newest hand-off (or the newest whose title matches) as data, or None when there is none.
+    Keys: name, title, note (no-match line or None), next (text, or None), error (or None)."""
     folder = os.path.join(glue, "handoff")
     try:
         names = sorted(n for n in os.listdir(folder)
@@ -158,7 +175,7 @@ def handoff(glue, match=None):
     except OSError:
         names = []
     if not names:
-        return ["## Hand-off: none"]
+        return None
     name, note = names[-1], None  # Only YYYY-MM-DD-HHMM.md names count: newest sorts last.
     if match is not None:
         want = title_key(match)
@@ -166,14 +183,14 @@ def handoff(glue, match=None):
         if hits:
             name = hits[-1]
         else:
-            note = cut('No hand-off titled "%s": showing the newest' % match.strip())
-    head = cut("## Hand-off: handoff/" + name)
+            note = 'No hand-off titled "%s": showing the newest' % match.strip()
+    h = {"name": name, "title": None, "note": note, "next": None, "error": None}
     try:
         lines = read(os.path.join(folder, name)).splitlines()
     except OSError:
-        return [head] + ([note] if note else []) + ["Next step: unreadable file"]
-    title = lines[0].strip().lstrip("\ufeff#").strip() if lines else ""
-    out = [head, cut("Title: " + (title or "none"))] + ([note] if note else [])
+        h["error"] = "unreadable file"
+        return h
+    h["title"] = lines[0].strip().lstrip("\ufeff#").strip() if lines else ""
     words, on = [], False
     # A "# " title on line 1 (spec 030) is never the next-step heading: its theme may say "next step".
     body = lines[1:] if lines and lines[0].lstrip("\ufeff").startswith("# ") else lines
@@ -184,8 +201,20 @@ def handoff(glue, match=None):
             on = "next step" in l.lower()
         elif on and l.strip():
             words.append(l.strip())
-    text = " ".join(" ".join(words).split())
-    return out + [cut("Next step: " + text, NEXT_MAX) if text else "Next step: not found in file"]
+    h["next"] = " ".join(" ".join(words).split()) or None
+    return h
+
+
+def handoff(glue, match=None):
+    h = newest_handoff(glue, match)
+    if h is None:
+        return ["## Hand-off: none"]
+    head = cut("## Hand-off: handoff/" + h["name"])
+    note = [cut(h["note"])] if h["note"] else []
+    if h["error"]:
+        return [head] + note + ["Next step: " + h["error"]]
+    out = [head, cut("Title: " + (h["title"] or "none"))] + note
+    return out + [cut("Next step: " + h["next"], NEXT_MAX) if h["next"] else "Next step: not found in file"]
 
 
 def main(argv):

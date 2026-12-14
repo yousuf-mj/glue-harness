@@ -196,3 +196,4 @@
 
 ## Unreleased
 - Spec 030: one naming rule for every Glue hand-off, `<product> - <theme> - handoff` (add-to-glue section 6, with six sections and one closing line used by sign-off section 7, owl's hand-off and the standing-rules template's new 20-turn rule). `me` picks up a chat whose first message ends in `- handoff` by title; `glue_status.py` 0.4.0 prints `Title:` and takes `--match`
+- Spec 031: `glue_board.py` writes `~/glue/board.html` for Glue without a board: Owl's focus with minutes used against budget, the next step from the newest hand-off, and the open to-dos. `add-to-glue` (board rule step 3) and Owl (after a focus record) rewrite it under `board: none`; `me` copies it next to `glue_status.py`, which gains data helpers and keeps its output
