@@ -174,7 +174,9 @@ def handoff(glue, match=None):
     title = lines[0].strip().lstrip("\ufeff#").strip() if lines else ""
     out = [head, cut("Title: " + (title or "none"))] + ([note] if note else [])
     words, on = [], False
-    for l in lines[1:]:  # Line 1 is the title (spec 030): its theme may say "next step".
+    # A "# " title on line 1 (spec 030) is never the next-step heading: its theme may say "next step".
+    body = lines[1:] if lines and lines[0].lstrip("\ufeff").startswith("# ") else lines
+    for l in body:
         if l.startswith("#"):
             if on:
                 break
