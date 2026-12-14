@@ -61,7 +61,7 @@ For `Route: feature` specs, and builds run by `orchestrate-build`, the review is
 - Majors no verifier reproduced (marked `reasoned, not run`, or from a repo review with no verifier) go in the PR's Review notes. Drop nits.
 
 ## 5. Close out
-- Set the spec to `Status: done` and update the index if there is one.
+- Set the spec to `Status: done` and update the index if there is one. Add the spec's row to `specs/build-times.md` (create it with the same columns if it is missing): spec, what, AC count, PR size, real run, the `Estimate:` value and the actual time from the first to the last build commit.
 - If `.agents/tracker.md` exists, set only the row's Status now (create the row if the spec has none). Its PR and actual time are filled by `roadmap`'s status reconcile from the merged PR, not by this skill.
 - Write the PR body:
   - **Summary**: the smallest description or diagram that makes the change clear

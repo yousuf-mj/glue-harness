@@ -41,7 +41,9 @@ If you still can't make the behaviour exact after that round, it isn't a Feature
 ## 3. Write the spec
 Use the repo's spec folder and numbering, taking the next free number from the latest main (fetch it first). Otherwise write `specs/<slug>/001-<slug>.md`. If the spec folder's README sets its own rule for how specs reach main, follow it.
 
-1. Header: `Status: draft`, `Route: feature`, `Estimate: <time from approval to merged PR>` (labelled as an estimate). For a spec that only changes skill text or scripts, start from 30–60 min. Past builds of this kind finished 4–8x under hour-scale estimates.
+1. Header: `Status: draft`, `Route: feature`, `Estimate: <agent time from approval to the last build commit> (estimate, <basis>)`. Set it after the acceptance criteria and files are written, from what this spec asks for, never from a default range:
+   - **Past builds first.** Pick the two or three rows in the repo's `specs/build-times.md` closest to this spec: same kind of work, similar AC count, and a real run or not. Use the middle of their actual times. The basis names them, for example `like 030 (5 min) and 027 (4 min)`.
+   - **Sizing when there are none.** If the file is missing or no row is close: 10 min for up to 10 ACs, plus 5 min per AC over 10, plus 20 min if the build has to run something outside the repo's test scripts (a browser, a running service, the laptop). The basis says `sized: <n> ACs, real run yes/no`.
 2. Scope: what this delivers, in one or two sentences
 3. Out of scope: what it deliberately doesn't do
 4. Design: link to the chosen PNG, if there is one
