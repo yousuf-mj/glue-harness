@@ -1,9 +1,10 @@
 # 033: to-dos, epics and a Today strip on the laptop board
 
-Status: in-progress
+Status: done
 Approved: 2026-12-15 (owner, with the "Decisions (Claude)" list, the done change and category filters)
 Route: feature
 Estimate: 7–15 min agent time, first to last build commit (estimate, like 031 (7 min, 8 ACs, real run) and 032 (10 min, 7 ACs, real run))
+Measured: 6 min, first to last build commit · 9 ACs · real run yes
 Depends on: 031 (done)
 Ships in: glue-core, next patch release
 
@@ -48,12 +49,12 @@ Owner, 15 Dec 2026: the board is "a large 105 thing list". Most lines are Glue n
 - AC-33.8 The page still meets AC-31.6 (one file, no `http(s)://`, everything escaped), and `glue_status.py` output is unchanged.
 
 ## Tests
-`scripts/test_glue-board.sh` gains cases; fixtures in `tests/fixtures/glue-board/`. Seam: run the script, read the file.
+`scripts/test_glue-board.sh` gains cases; fixtures in `tests/fixtures/glue-board-033/` (corrected in the build: a new folder, so 031's fixture keeps its own counts). Seam: run the script, read the file.
 - T1 -> AC-33.1, AC-33.3: a fixture with 2 `(todo)`, 1 `P2` line, 1 `(todo) glue:` line, 2 `(idea)`, 3 `(build)` gives `To do · 3`, `Ideas · 2`, `Glue log · 4`.
 - T2 -> AC-33.2: to-dos in 2 epics plus 1 with no epic appear in the stated order.
 - T3 -> AC-33.4, AC-33.5: a `today.json` for today shows its meetings, gaps and a ticked plan item, and two focus files show in start order; yesterday's `today.json` gives `No plan for today`.
 - T4 -> AC-33.8: an `epic: <script>` line appears escaped; `bash scripts/test_glue-status.sh` exits 0.
-- T6 -> AC-33.9: Playwright in headless Chrome on the T1 fixture page: all boxes ticked at first; unticking `build` hides the 3 build lines and shows `Glue log · 1`; `None` then ticking `idea` shows only the 2 ideas; after reload the choice is kept.
+- T6 -> AC-33.9: headless Chrome on the T1 fixture page, driven over the DevTools protocol by `scripts/board_filters_check.mjs` (corrected in the build: Playwright isn't on the laptop, and this needs no download): all boxes ticked at first; unticking `build` hides the 3 build lines and shows `Glue log · 1`; `None` then ticking `idea` shows only the 2 ideas; after reload the choice is kept.
 - T5 -> AC-33.6, AC-33.7: `core/skills/owl/SKILL.md` names `owl/today.json` with the fields above and the priority, epic and done edit rule (grep).
 
 ## Contracts
