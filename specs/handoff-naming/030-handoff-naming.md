@@ -4,6 +4,7 @@ Status: done
 Approved: 2026-12-14 (owner)
 Route: feature
 Estimate: 45 minutes of agent time from approval to merged PR (estimate)
+Measured: 5 min, first to last build commit · 8 ACs · real run no · PR #98
 Depends on: 028 (glue status)
 Ships in: glue-core, next patch release (version set at release)
 

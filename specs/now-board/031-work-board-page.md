@@ -5,6 +5,7 @@ Status: done
 Approved: 2026-12-14 (owner, with the "Decisions (Claude)" list)
 Route: feature
 Estimate: 60 minutes of agent time from approval to merged PR (estimate)
+Measured: 7 min, first to last build commit · 8 ACs · real run yes · PR #100
 Depends on: 028 (glue status, done), 030 (hand-off naming: build 031 after 030 merges, both change `glue_status.py`)
 Ships in: glue-core, next patch release (version set at release)
 

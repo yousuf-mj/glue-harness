@@ -5,6 +5,7 @@ Status: done
 Approved: 2026-12-09 (owner, in chat)
 Route: feature (owner overruled the route rule on people profiles, 9 Dec 2026)
 Estimate: 60 minutes of agent time from approval to merged PR (estimate)
+Measured: 7 min, first to last build commit · 10 ACs · real run no · PR #65
 
 ## Scope
 On the personal profile, standing rules, the inbox, the journal, learnings and people profiles move from the laptop folder `~/glue/` to a private Notion page, so every skill can read and write them from the phone. Each write is read back and answered with a link.

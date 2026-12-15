@@ -5,6 +5,7 @@ Status: done
 Approved: 2026-12-14 (owner, with the "Decisions (Claude)" list)
 Route: feature
 Estimate: 60 minutes of agent time from approval to published page (estimate)
+Measured: 10 min (to publish), first to last build commit · 7 ACs · real run yes · PR #100
 Depends on: none (031 is built first by the owner's choice, but shares no code)
 Ships in: the board artifact (personal profile `board:`), published after a check on a test copy
 
