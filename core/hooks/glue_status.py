@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# glue-scripts-version: 0.4.0
+# glue-scripts-version: 0.4.1
 """Print a short read of the Glue folder in one call (specs 028, 030).
 
 Usage: glue_status.py <glue-folder> [--today YYYY-MM-DD] [--match "<title>"]

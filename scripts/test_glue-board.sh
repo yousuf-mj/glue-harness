@@ -17,7 +17,7 @@ g="$(copy)"; out="$(run "$g")"; rc=$?
 check "T1 exit 0" "$rc" "0"
 check "T1 stdout line" "$out" "Board written: $g/board.html"
 check "T1 board.html exists" "$([ -f "$g/board.html" ] && echo yes || echo no)" "yes"
-check "T1 line 2 is the version line" "$(sed -n 2p "$s" 2>/dev/null)" "# glue-scripts-version: 0.4.0"
+check "T1 line 2 is the version line" "$(sed -n 2p "$s" 2>/dev/null)" "# glue-scripts-version: 0.4.1"
 
 # T2 -> AC-31.2: missing folder: one line, nothing created, exit 0
 r="$(mktemp -d)"; out="$(run "$r/missing")"; rc=$?

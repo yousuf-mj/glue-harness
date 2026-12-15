@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# glue-scripts-version: 0.4.0
+# glue-scripts-version: 0.4.1
 """Write <glue-folder>/board.html: Owl's latest focus, the next step, a Today strip, and the open
 inbox lines as to-dos by epic and priority, ideas and the Glue log (specs 031, 033).
 
