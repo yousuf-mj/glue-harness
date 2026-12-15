@@ -36,6 +36,7 @@ Each profile skill has a `## Glue` section that says where Glue lives. One `key:
 |---|---|
 | `board` | The Glue board's artifact slug, or `none`. With `none`, no skill creates, moves or keys tickets, and events go to `<folder>/inbox.md` |
 | `board.url` | The board's link (only when `board` is set) |
+| `questions`, `questions.url` | The question page's artifact slug and link; unset means a page is made from `core/templates/question-page/` when one is needed (`me`'s "Question page by default") |
 | `folder` | The private Glue folder, for example `~/glue/` |
 | `repos` | Comma-separated `owner/name` repos whose events may reach the board; may be empty |
 | `missed-updates` | Notion data source for parked updates (board writes, or inbox lines when the folder can't be reached), or `none` |

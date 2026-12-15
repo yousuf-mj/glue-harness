@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions</title>
+<meta name="claude:search" content="A question page that is reused for every round of decisions. It shows one question at a time with the reason for asking, large tappable answers, a recommended pick and a notes box, then a summary to check and send. Answers save as you go. Bold yellow and black. Also called a decision form, questionnaire or survey.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd84d,#17150c);--ink:light-dark(#17150c,#fff6d6);--card:light-dark(#fff,#26221a);--soft:light-dark(#57502f,#c9bf9a);--line:light-dark(#17150c,#6d6440);--on:light-dark(#17150c,#ffd84d);--onink:light-dark(#fff,#17150c);--rec:light-dark(#0b6b4f,#7fe0bd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:680px;margin:0 auto;padding:20px 16px 130px}
+h1{font-size:clamp(26px,6.4vw,36px);line-height:1.12;font-weight:800;margin:0 0 12px;text-wrap:balance;outline:0}
+p{margin:0 0 12px}
+button,textarea{font:inherit;color:inherit}
+button{min-height:48px;border-radius:12px;border:2px solid var(--line);background:transparent;padding:10px 18px;font-weight:600;cursor:pointer}
+button.main{background:var(--on);color:var(--onink);border-color:var(--on)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.top{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:10px}
+.top{align-items:center;min-height:44px}.top #saved{margin-left:auto}#all{min-height:44px;padding:4px 14px}
+.steps{display:flex;gap:5px;margin-bottom:24px}
+.steps button{flex:1;min-height:32px;padding:0;border:0;border-radius:0;display:flex;align-items:center}
+.steps i{display:block;width:100%;height:8px;border-radius:4px;border:2px solid var(--line)}
+.steps .done i{background:var(--on);border-color:var(--on)}
+.steps [aria-current] i{height:16px;border-radius:8px}
+.why{color:var(--soft)}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:0 0 14px}
+</style>
+<div class="top"><span id="where">Loading your questions</span><span id="saved" role="status"></span><button id="all" type="button" hidden>See all</button></div>
+<div class="steps" id="steps"></div>
+<section id="view"></section>
+</main>
+
+<style>
+fieldset{border:0;padding:0;margin:18px 0 0}
+legend{font-size:15px;color:var(--soft);padding:0;margin-bottom:8px}
+.opt{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid transparent;border-radius:16px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
+.opt input{width:24px;height:24px;margin:1px 0 0;flex:none;accent-color:var(--on)}
+.opt b{display:block;font-weight:600;line-height:1.35}
+.opt small{display:block;font-size:15px;color:var(--soft);line-height:1.45;margin-top:3px}
+.opt em{font-style:normal;font-weight:600;font-size:14px;color:var(--rec);display:block}
+.opt:has(:checked){border-color:var(--ink)}
+.opt:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+label.note{display:block;font-size:15px;font-weight:600;margin:16px 0 6px}
+textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:12px;resize:vertical}
+.bar{position:fixed;inset:auto 0 0;background:var(--bg);border-top:2px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar div{max-width:680px;margin:0 auto;display:flex;gap:10px}
+.bar .main{flex:1}
+.sum{display:block;width:100%;text-align:left;background:var(--card);border-color:transparent;margin-bottom:10px;padding:14px 16px;font-weight:400}
+.sum b{display:block;font-weight:600}
+.sum span{display:block;font-size:15px;color:var(--soft);overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 22px}
+#out{font-size:14px;min-height:180px;margin-top:12px}
+</style>
+<nav class="bar" id="bar" aria-label="Question steps" hidden><div><button id="back" type="button">Back</button><button id="next" type="button" class="main">Next</button></div></nav>
+
+<script>
+{
+/* Rounds live in the database: rounds/<id> holds the questions, answers/<id> holds the picks. Nothing about a round is in this file. */
+const $=id=>document.getElementById(id),view=$("view");
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p))a in e?e[a]=v:e.setAttribute(a,v);e.append(...k.filter(x=>x!=null&&x!==""));return e};
+const TALK={t:"Discuss this one first",d:"I want to talk it through in the chat."};
+let db,rounds=[],R=null,A={picks:{},notes:{},sentAt:null},step=0,timer,writing=false,dirty=false,loaded=false;
+const opts=q=>[...(q.opts||[]),TALK],picks=q=>A.picks[q.id]||[],note=q=>(A.notes[q.id]||"").trim(),done=q=>picks(q).length||note(q);
+const last=()=>R.questions.length;
+
+function text(){
+  return "Answers: "+R.title+"\n"+R.questions.map((q,i)=>"\n"+(i+1)+". "+q.q+"\n"+(picks(q).length?picks(q).map(n=>"   - "+opts(q)[n].t).join("\n"):"   - (no answer)")+(note(q)?"\n   Notes: "+note(q):"")).join("\n");
+}
+async function save(){
+  if(writing){dirty=true;return}
+  writing=true;$("saved").textContent="Saving";
+  const id=R.id,body=JSON.parse(JSON.stringify(A));
+  try{await db.doc("answers/"+id).set(body);$("saved").textContent="Saved"}
+  catch(e){$("saved").textContent="Not saved. Copy your answers at the end."}
+  writing=false;if(dirty){dirty=false;save()}
+}
+function touch(now){A.sentAt=null;clearTimeout(timer);$("saved").textContent="Saving";timer=setTimeout(save,now?0:600)}
+
+function bars(){
+  $("steps").replaceChildren(...R.questions.map((q,i)=>{const b=el("button",{type:"button",className:done(q)?"done":"",ariaLabel:"Question "+(i+1)+(done(q)?", answered":""),onclick:()=>go(i)},el("i"));if(i===step)b.setAttribute("aria-current","step");return b}));
+  $("where").textContent=step===last()?"Check and send":"Question "+(step+1)+" of "+last();
+  $("all").hidden=step===last();
+  $("back").disabled=step===0&&rounds.length<2;
+  const n=$("next");n.textContent=step===last()?"Send answers":step===last()-1?"Check answers":done(R.questions[step])?"Next":"Skip for now";
+}
+function go(n){step=n;draw();window.scrollTo(0,0);view.querySelector("h1")?.focus({preventScroll:true})}
+function h1(t){return el("h1",{tabIndex:-1},t)}
+
+function question(){
+  const q=R.questions[step],type=q.multi?"checkbox":"radio";
+  const set=el("fieldset",{},el("legend",{},q.multi?"Pick all that apply":"Pick one"),...opts(q).map((o,i)=>{
+    const input=el("input",{type,name:"q-"+q.id,id:"q-"+q.id+"-"+i,checked:picks(q).includes(i)});
+    input.onchange=()=>{A.picks[q.id]=q.multi?(input.checked?[...picks(q),i]:picks(q).filter(x=>x!==i)).sort((a,b)=>a-b):[i];bars();touch(true)};
+    return el("label",{className:"opt"},input,el("span",{},o.rec?el("em",{},"Recommended"):null,el("b",{},o.t),o.d?el("small",{},o.d):null));
+  }));
+  const t=el("textarea",{id:"note-"+q.id,value:A.notes[q.id]||"",placeholder:"Optional"});
+  t.oninput=()=>{A.notes[q.id]=t.value;bars();touch()};
+  view.replaceChildren(h1(q.q),q.why?el("p",{className:"why"},q.why):"",set,el("label",{className:"note",htmlFor:t.id},"Add a note, or a different answer"),t);
+}
+function summary(){
+  const left=R.questions.filter(q=>!done(q)),rec=left.filter(q=>(q.opts||[]).some(o=>o.rec));
+  const kids=[h1(A.sentAt?"Sent. Go back to the chat and say “done”.":left.length?left.length+" still to answer":"Check your answers")];
+  kids.push(el("p",{className:"why"},A.sentAt?"Your answers are saved here for Claude to read. You can still change them, then send again.":"Tap any answer to change it."));
+  if(rec.length)kids.push(el("div",{className:"row"},el("button",{type:"button",onclick:()=>{rec.forEach(q=>A.picks[q.id]=q.opts.flatMap((o,i)=>o.rec?[i]:[]));touch(true);draw()}},"Use the recommended answer for the "+(rec.length===1?"one":rec.length)+" left")));
+  R.questions.forEach((q,i)=>kids.push(el("button",{type:"button",className:"sum",onclick:()=>go(i)},el("b",{},q.q),el("span",{},picks(q).map(n=>opts(q)[n].t).join(", ")||(note(q)?"":"No answer yet")),note(q)?el("span",{},"Note: "+note(q)):null)));
+  const out=el("textarea",{id:"out",readOnly:true,value:text(),ariaLabel:"All answers as text"});
+  const copy=el("button",{type:"button"},"Copy answers");
+  copy.onclick=async()=>{try{await navigator.clipboard.writeText(out.value);copy.textContent="Copied"}catch(e){out.focus();out.select();copy.textContent="Select and copy the text below"}};
+  kids.push(el("p",{className:"why",style:"margin-top:22px"},"If sending doesn't work, copy your answers and paste them in the chat."),copy,out);
+  view.replaceChildren(...kids);
+}
+function draw(){if(step===last())summary();else question();bars()}
+
+async function open(r){
+  R=r;loaded=false;step=0;
+  try{const s=await db.doc("answers/"+r.id).get();const d=s.exists?s.data():{};A=JSON.parse(JSON.stringify({picks:d.picks||{},notes:d.notes||{},sentAt:d.sentAt||null}))}
+  catch(e){return say("Your saved answers didn't load","Close this page and open it again. Nothing has been lost.")}
+  loaded=true;$("bar").hidden=false;$("steps").hidden=false;$("saved").textContent="";
+  if(A.sentAt)step=last();else{const f=R.questions.findIndex(q=>!done(q));step=f<0?last():f}
+  draw();
+}
+function say(a,b){$("all").hidden=true;$("bar").hidden=true;$("steps").hidden=true;$("where").textContent="Questions";$("saved").textContent="";view.replaceChildren(h1(a),el("p",{},b))}
+function list(){
+  R=null;
+  if(!rounds.length)return say("No questions waiting","When Claude needs decisions from you, they show up here. Answered rounds are cleared once they're written into your docs.");
+  if(rounds.length===1)return open(rounds[0]);
+  say("Pick a round to answer","");
+  rounds.forEach(r=>view.append(el("button",{type:"button",className:"sum",onclick:()=>open(r)},el("b",{},r.title),el("span",{},(r.project?r.project+" · ":"")+r.questions.length+" questions"))));
+}
+$("next").onclick=()=>{if(step<last())return go(step+1);clearTimeout(timer);A.sentAt=new Date().toISOString();save();go(step)};
+$("all").onclick=()=>go(last());
+$("back").onclick=()=>step?go(step-1):list();
+
+(async()=>{
+  const slow=setTimeout(()=>{if(!db)say("Still loading","If this stays here, check that you're signed in to Claude.")},10000);
+  db=await window.claude?.use?.("db");clearTimeout(slow);
+  if(!db)return say("Your questions can't load here","Open this page while signed in to Claude, or answer in the chat.");
+  let wait=setTimeout(()=>say("Still loading","Your connection may be slow. This page will update by itself."),10000);
+  db.collection("rounds").onSnapshot(s=>{
+    if(s.metadata.fromCache&&s.empty)return;
+    clearTimeout(wait);
+    rounds=s.docs.map(d=>({...d.data(),id:d.id})).filter(r=>Array.isArray(r.questions)&&r.questions.length).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+    const live=R&&rounds.find(r=>r.id===R.id);
+    if(!R||!live)list();
+    else if(loaded&&JSON.stringify(live)!==JSON.stringify(R)){R=live;step=Math.min(step,last());draw()}
+  },()=>{clearTimeout(wait);say("Your questions didn't load","Close this page and open it again.")});
+})();
+}
+</script>
+</body>
+</html>
