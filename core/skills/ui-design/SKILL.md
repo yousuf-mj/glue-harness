@@ -95,6 +95,7 @@ When the user picks from options on a page (boards, A/B/C, notes, a Pick button)
 - **One current page.** Keep one "current picks" page that shows only what is picked, on real screens. When a pick changes, redraw that page; don't add a new board beside the old one. Old boards live in the page's version history.
 - **The Pick step can't be missed.** Until every board has a pick, the text the Pick button copies starts with "Not picked yet: boards …".
 - **Look before showing.** Render each board or page and look at it at laptop and phone widths before showing it to the user. If it can't be looked at, say plainly that it was not looked at.
+- **Keep typed notes.** A redraw keeps the notes and picks already typed on the page: keep the same browser storage key and the same screen ids. If it can't, say so before publishing and wait for a yes, so the user can copy them out first.
 - **Keep the source as a file.** Write the page to a file in the working folder and publish from that file, so step 8 can render it.
 - The second reviewer (Christine, as `sign-off` 0b says) sees each batch as it's picked, not everything at the end.
 
