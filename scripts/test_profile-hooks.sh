@@ -55,10 +55,10 @@ check "T3 no (work) titles" "$(cd "$root" && git grep -n "(work)" core/templates
 check "T3 README title" "$(head -1 "$t/README.md")" "# Glue"
 check "T3 standing rules title and spelling" "$(head -1 "$t/standing-rules.md"):$(grep -c '^- UK spelling$' "$t/standing-rules.md")" "# Standing rules:1"
 
-# T4 -> AC-14.1: work profile parks missed updates in its own Notion database
+# T4 -> AC-14.1: work profile parks missed updates in its own Notion database (board set 2026-12-15)
 w="$root/profiles/work/skills/profile-work/SKILL.md"
 glue="$(sed -n '/^## Glue$/,/^## /p' "$w" | grep -E '^(board|folder|repos|missed-updates|missed-updates\.url):' | tr '\n' '|')"
-check "T4 work ## Glue keys" "$glue" "board: none|folder: ~/glue/|repos:|missed-updates: collection://4294a75a-2adc-8142-9701-000bfe9fc089|missed-updates.url: https://app.notion.com/p/4294a75a2adc8117a209d24eb5afa4ef|"
+check "T4 work ## Glue keys" "$glue" "board: 3d712498-0bf9-4bc9-b5fe-ada5baaa1a99|folder: ~/glue/|repos: yousuf-mj/glue-harness|missed-updates: collection://4294a75a-2adc-8142-9701-000bfe9fc089|missed-updates.url: https://app.notion.com/p/4294a75a2adc8117a209d24eb5afa4ef|"
 
 # T5 -> AC-22.2: personal notes live in Notion; the work profile has no notes key
 pp="$root/profiles/personal/skills/profile-personal/SKILL.md"

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glue · Work</title>
+<meta name="claude:search" content="A personal work board: the current focus with a timer, today's timeline of meetings and planned focus blocks, and to-dos grouped into foldable epics with priorities. Each item has a number, a short title and a description, and can be edited, moved between epics or marked done. Like a simple Kanban or task list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211f1c);--ink:light-dark(#1b1a18,#ece8e2);--mute:light-dark(#6b675f,#a39d93);--rule:light-dark(#d9d5cd,#38342f);--acc:#c8371e;--dark:light-dark(#1b1a18,#0f0e0d);--ok:#3f8f4f;--amber:#e3a33b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 60px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+h1{font-size:32px;line-height:1.05;margin:0}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{border:1px solid var(--rule);border-radius:8px;background:var(--panel);padding:10px 12px;width:100%}
+.cols{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px}
+.focus{background:var(--dark);color:#f4f1ec;border:0}
+.lab{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 8px}
+.focus .lab{color:#b9b3a8}
+.ftext{font-size:22px;font-weight:700;line-height:1.2;margin:0 0 14px}
+.big{font-size:60px;font-weight:700;line-height:1}.of{font-size:22px;color:#b9b3a8;margin-left:6px}
+.bar{height:10px;border-radius:5px;background:#3d3a35;overflow:hidden;margin:12px 0 6px}.fill{height:100%}
+.meta{font-size:14px;color:#b9b3a8;margin:0}
+.ext{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.ext button{background:#2b2925;color:#fff;border-color:#4a463f}.ext button.go-next{background:#2e7d3e;border-color:#2e7d3e;font-weight:700;color:#fff}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:999px;background:var(--rule);color:var(--ink);margin-left:6px}
+.pill.active{background:#9be3a8;color:#1b1a18}
+.today{margin-top:18px}
+.tl{list-style:none;margin:0;padding:0}.tl li{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.tl .t{flex:none;width:7.5em;color:var(--mute)}.tl .free .t{color:var(--ok)}.tl .meet{font-weight:600}.tl .done{color:var(--mute)}.tl .done .w{text-decoration:line-through}.tl li.now{background:light-dark(#e3f2e5,#1f3324);border-left:4px solid var(--ok);padding-left:8px;margin-left:-12px;font-weight:600}.tl .past{color:var(--mute)}.tl .w{flex:1 1 0}.tl .pill{flex:none;font-size:12px;margin-left:auto;text-align:center;white-space:nowrap}.tl .go{min-height:36px;font-size:13px;padding:0 10px;margin-left:auto}.tl li{align-items:center}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.bar2 input[type=search]{flex:1 1 220px;width:auto}
+.bar2 label{display:flex;gap:6px;align-items:center;font-size:15px;color:var(--mute);min-height:44px}
+.bar2 label input{width:auto}
+details.epic{border-top:1px solid var(--rule)}
+details.epic>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 0;font-weight:700;font-size:18px}
+details.epic>summary::before{content:"▸";color:var(--mute);width:1em}details.epic[open]>summary::before{content:"▾"}
+.cnt{font-weight:400;color:var(--mute);font-size:15px}
+.add{margin-left:auto;min-height:36px;font-size:14px;padding:0 10px;font-weight:400}
+.items{list-style:none;margin:0 0 10px;padding:0}
+.it{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:4px 12px;padding:10px 8px;border-radius:8px;cursor:pointer}
+.it:hover{background:light-dark(#f4f2ee,#2a2723)}
+.num{color:var(--mute);font-size:14px;padding-top:2px}
+.tt{font-weight:600}
+.ds{grid-column:3/5;color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.right{display:flex;gap:6px;align-items:start;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:600px){.it{grid-template-columns:auto auto minmax(0,1fr)}.it .right{grid-column:3/4;justify-content:flex-start}.ds{grid-column:3/4}.tl .t{width:6.2em}.tl li{flex-wrap:wrap}.tl .pill,.tl .go{margin-left:calc(6.2em + 12px)}.tl .w{flex-basis:calc(100% - 6.2em - 12px)}.bar2 input[type=search]{flex-basis:100%}}
+.p{font-size:12px;font-weight:700;padding:1px 7px;border-radius:5px;background:var(--rule)}
+.p.P1{background:var(--acc);color:#fff}.p.P2{background:var(--amber);color:#1b1a18}.p.P3{background:light-dark(#cfe0ee,#2d4152)}
+.st{font-size:12px;padding:1px 7px;border-radius:5px;border:1px solid var(--rule);color:var(--mute)}
+.it.backlog .tt{font-weight:400}.it.isdone .tt{text-decoration:line-through;color:var(--mute)}
+.empty{color:var(--mute);font-size:15px;margin:4px 0 12px}
+.due{font-size:13px;font-weight:600;white-space:nowrap}.due.late{color:var(--acc)}
+.tick{min-height:0;width:26px;height:26px;padding:0;border-radius:50%;border:2px solid var(--mute);background:transparent;margin-top:-1px;display:grid;place-items:center;font-size:14px;color:transparent}
+.tick:hover{border-color:var(--ok);color:var(--ok)}.isdone .tick{background:var(--ok);border-color:var(--ok);color:#fff}
+.it[draggable=true]{cursor:grab}.it.drag{opacity:.4}
+details.epic.over>summary{background:light-dark(#f4e3df,#3a2420);border-radius:8px}
+#drop{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);padding:18px 40px;border-radius:12px;background:var(--ok);color:#fff;font-weight:700;border:3px dashed #fff;display:none;z-index:5}
+#drop.on{display:block}#drop.over{background:#2d6b3a}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--dark);color:#f4f1ec;border-radius:10px;padding:8px 8px 8px 16px;display:none;gap:12px;align-items:center;z-index:6}
+#toast.on{display:flex}#toast button{min-height:36px;background:#2b2925;color:#fff;border-color:#4a463f}
+.log{margin-top:18px}.log summary{cursor:pointer;font-weight:700}
+.log li{font-size:14px;padding:6px 0;border-bottom:1px solid var(--rule)}.log .k{color:var(--mute);margin-right:8px}
+dialog{border:0;border-radius:12px;padding:0;width:min(640px,94vw);background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:#0007}
+dialog form{padding:20px;display:grid;gap:12px}
+dialog .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:600px){dialog .row{grid-template-columns:minmax(0,1fr)}}
+dialog label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+dialog textarea{min-height:140px;resize:vertical}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pick{position:relative}.res{list-style:none;margin:4px 0 0;padding:0;border:1px solid var(--rule);border-radius:8px;max-height:240px;overflow:auto;display:none;background:var(--panel)}.res.on{display:block}
+.res li{padding:8px 12px;cursor:pointer;font-size:15px;border-bottom:1px solid var(--rule)}.res li:hover,.res li.sel{background:light-dark(#e3f2e5,#1f3324)}.res .e{color:var(--mute);font-size:13px;margin-left:6px}
+.merge summary{cursor:pointer;color:var(--mute);font-size:14px}
+.msg{font-size:14px;color:var(--mute);min-height:1.2em;margin:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Glue · Work</h1><div class="tools"><button class="pri" id="newBtn" type="button">Add item</button><button id="epicBtn" type="button">Add epic</button></div></header>
+<p class="msg" id="status">Loading Glue…</p>
+<div class="cols">
+<div>
+<section class="card focus" id="focus"><p class="lab">Focus</p><p class="ftext">No focus set</p></section>
+<section class="card today"><p class="lab">Today</p><ul class="tl" id="today"><li><span class="t"></span><span>No plan for today</span></li></ul><div class="acts" style="margin-top:12px;justify-content:flex-start"><button type="button" id="addSlot">Add to today</button></div></section>
+</div>
+<section class="card">
+<div class="bar2"><input type="search" id="q" placeholder="Search items" aria-label="Search items"><label><input type="checkbox" id="showIdeas" checked> Ideas</label><label><input type="checkbox" id="showDone"> Done</label></div>
+<div id="epics"></div>
+<details class="log"><summary>Glue log <span class="cnt" id="logCnt"></span></summary><ul class="items" id="log"></ul></details>
+</section>
+</div>
+</main>
+<div id="drop">Drop here to mark done</div><div id="toast" role="status"><span id="toastMsg"></span><button type="button" id="undoBtn">Undo</button></div>
+<dialog id="dlg"><form id="form" method="dialog">
+<p class="lab" id="dlgTitle">Item</p>
+<label>Title<input id="fTitle" required maxlength="120"></label>
+<label>Description<textarea id="fDesc"></textarea></label>
+<details class="merge" id="mergeBox"><summary>Merge into another item</summary><div class="pick"><label>Keep this item, and fold the one you're editing into it<input id="mFind" type="search" autocomplete="off" placeholder="Type a number or words"></label><ul class="res" id="mRes"></ul></div></details>
+<div class="row">
+<label>End date<input type="date" id="fDue"></label>
+</div>
+<div class="row">
+<label>Priority<select id="fPrio"><option value="">None</option><option>P1</option><option>P2</option><option>P3</option></select></label>
+<label>Epic<select id="fEpic"></select></label>
+<label>Status<select id="fState"><option value="backlog">Idea</option><option value="todo">To do</option><option value="in_progress">In progress</option><option value="ready_to_release">Ready to release</option><option value="done">Done</option><option value="wont_do">Won't do</option></select></label>
+</div>
+<p class="msg" id="dlgMsg"></p>
+<div class="acts"><button type="button" id="planBtn">Add to today</button><button type="button" id="focusBtn">Start focus</button><button type="button" id="doneBtn">Mark done</button><button type="button" id="cancelBtn">Cancel</button><button class="pri" type="submit" id="saveBtn">Save</button></div>
+</form></dialog>
+<dialog id="sdlg"><form id="sform" method="dialog"><p class="lab" id="sTitle">Add to today</p><div class="pick"><label>Item from your list (optional)<input id="sFind" type="search" autocomplete="off" placeholder="Type a number or words, e.g. 13 or tooling"></label><ul class="res" id="sRes"></ul><p class="msg" id="sPicked"></p></div><label>What<input id="sText" required maxlength="120"></label><div class="row"><label>Start<input type="time" id="sStart"></label><label>End<input type="time" id="sEnd"></label><label>Minutes<input type="number" id="sMins" min="5" step="5" value="30"></label></div><p class="msg" id="sMsg"></p><div class="acts"><button type="button" id="sDel">Remove from today</button><button type="button" id="sCancel">Cancel</button><button type="button" id="sAdd">Add to today</button><button class="pri" type="submit" id="sGo">Start now</button></div></form></dialog>
+<dialog id="edlg"><form id="eform" method="dialog"><p class="lab">New epic</p><label>Name<input id="eName" required maxlength="60"></label><p class="msg" id="eMsg"></p><div class="acts"><button type="button" id="eCancel">Cancel</button><button class="pri" type="submit">Add</button></div></form></dialog>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const ORDER={in_progress:0,ready_to_release:1,todo:2,backlog:3,done:4,wont_do:5};
+const PR={P1:0,P2:1,P3:2};
+const SNAME={backlog:'Idea',todo:'To do',in_progress:'In progress',ready_to_release:'Ready to release',done:'Done',wont_do:"Won't do"};
+const norm=t=>({...t,description:t.description??t.desc??'',num:t.num??null});
+const tag=t=>t.num!=null?'#'+t.num:'';
+const ref=t=>(tag(t)?tag(t)+' ':'')+t.title;
+let db=null, S={tickets:[],epics:[],inbox:[],owl:[]}, editing=null, extTimer=null;
+const london=d=>new Date(d).toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit'});
+const todayStr=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Europe/London'});
+const day=iso=>{if(!iso)return'';const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso);return m?(+m[3])+' '+MON[+m[2]-1]:''};
+const mins=(a,b)=>Math.max(0,Math.floor((b-a)/60000));
+
+const focusDocs=()=>S.owl.filter(d=>/^focus-\d{4}-\d{2}-\d{2}-\d+$/.test(d.id)&&d.focus);
+const fkey=d=>{const m=d.id.match(/^focus-(.+)-(\d+)$/);return [m[1],+m[2]]};
+function latestFocus(){
+  const f=focusDocs().sort((a,b)=>{const [da,na]=fkey(a),[dbb,nb]=fkey(b);return da<dbb?-1:da>dbb?1:(na-nb)||String(a.startedAt||'').localeCompare(String(b.startedAt||''))});
+  return f[f.length-1]||null;
+}
+const activeFocus=()=>{const f=latestFocus();return f&&String(f.status).toLowerCase()==='active'?f:null};
+const usedOf=f=>{const st=String(f.status||'').toLowerCase(),start=Date.parse(f.startedAt),end=st==='active'||!f.checkedAt?Date.now():Date.parse(f.checkedAt);
+  const brs=Array.isArray(f.breaks)?f.breaks:[],brk=brs.reduce((a,x)=>a+Math.max(0,(x.end?Date.parse(x.end):end)-Date.parse(x.start)),0);
+  return isNaN(start)?0:Math.max(0,mins(start,end)-Math.floor(brk/60000))};
+const todayDoc=()=>{const t=S.owl.find(d=>d.id==='today');return t&&t.date===todayStr()?t:null};
+const hm=d=>new Date(d).toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hour12:false});
+const minsBetween=(a,b)=>{if(!a||!b)return 0;const [h1,m1]=a.split(':').map(Number),[h2,m2]=b.split(':').map(Number);return (h2*60+m2)-(h1*60+m1)};
+async function closeFocus(f,status,outcome){
+  const now=new Date().toISOString(),brs=(Array.isArray(f.breaks)?f.breaks:[]).map(x=>x.end?x:{...x,end:now});
+  await db.doc('owl/'+f.id).update({status,checkedAt:now,breaks:brs,outcome:outcome||f.outcome||null});
+  const t=todayDoc();
+  if(status==='done'&&t&&Number.isInteger(f.planIdx)&&t.plan&&t.plan[f.planIdx]){const plan=t.plan.map((p,i)=>i===f.planIdx?{...p,done:true}:p);await db.doc('owl/today').update({plan})}
+  const tk=status==='done'&&f.ticketId&&S.tickets.find(x=>x.id===f.ticketId);
+  if(tk&&!['done','wont_do'].includes(tk.state))await setState(tk,'done');
+}
+async function startFocus(o){
+  const cur=o.closed?null:activeFocus(); if(cur)await closeFocus(cur,'switched','switched from the board');
+  const td=todayStr(), n=Math.max(0,...focusDocs().filter(d=>fkey(d)[0]===td).map(d=>fkey(d)[1]))+1;
+  await db.doc('owl/focus-'+td+'-'+n).set({date:td,focus:o.text,budget:o.budget||30,startedAt:new Date().toISOString(),checkedAt:null,status:'active',outcome:null,by:'yousuf',
+    ticketId:o.ticketId||null,epicId:o.epicId||null,planIdx:Number.isInteger(o.planIdx)?o.planIdx:null,breaks:[],source:'board'});
+  $('status').textContent='Focus started: '+o.text;
+}
+async function addPlan(item){
+  const t=S.owl.find(d=>d.id==='today');
+  if(t&&t.date===todayStr()){const plan=[...(t.plan||[]),item];await db.doc('owl/today').update({plan});return plan.length-1}
+  await db.doc('owl/today').set({date:todayStr(),writtenAt:new Date().toISOString(),meetings:[],free:[],plan:[item]});return 0;
+}
+function nextPlan(){const t=todayDoc();if(!t)return null;const act=activeFocus();const now=hm(Date.now());
+  const c=(t.plan||[]).map((p,i)=>({...p,i})).filter(p=>!p.done&&!(act&&act.planIdx===p.i));
+  c.sort((a,b)=>(a.start||'99').localeCompare(b.start||'99'));return c[0]||null}
+function renderFocus(){
+  const f=latestFocus(), el=$('focus'), st=f?String(f.status||'').toLowerCase():'';
+  if(!f||st!=='active'){const nx=nextPlan();
+    el.innerHTML='<p class="lab">Focus</p><p class="ftext">No focus running</p>'+(f?'<p class="meta">Last: '+esc(f.focus)+' · '+esc(st)+' · '+usedOf(f)+' of '+esc(f.budget)+' min</p>':'')+
+      '<div class="ext">'+(nx?'<button type="button" id="goNext">Start next: '+esc(nx.text)+'</button>':'')+'<button type="button" id="goNew">Start a focus</button></div>';
+    if(nx)$('goNext').onclick=()=>startPlan(nx.i);$('goNew').onclick=()=>slot(true);return}
+  const start=Date.parse(f.startedAt),brs=Array.isArray(f.breaks)?f.breaks:[],open=brs.find(x=>!x.end);
+  const used=usedOf(f), b=+f.budget||0, r=b?used/b:0, left=b-used, tone=r<1?'var(--ok)':r<=1.5?'var(--amber)':'var(--acc)';
+  const nx=nextPlan();
+  el.innerHTML='<p class="lab">Focus <span class="pill '+(open?'':'active')+'">'+esc(open?(open.kind==='lunch'?'Lunch':'Paused')+' since '+london(Date.parse(open.start)):'Active')+'</span></p>'+
+    '<p class="ftext">'+esc(f.focus)+'</p><p style="margin:0"><span class="big">'+used+'</span><span class="of">'+(b?'of '+b+' min':'min')+'</span></p>'+
+    (b?'<div class="bar"><div class="fill" style="width:'+Math.min(100,Math.round(r*100))+'%;background:'+tone+'"></div></div>':'')+
+    '<p class="meta">Started '+(isNaN(start)?'?':london(start))+(b?' · '+(left>=0?left+' min left':(-left)+' min over'):'')+'</p>'+
+    '<div class="ext">'+(open?'<button type="button" data-b="resume">Resume</button>':'<button type="button" data-b="pause">Pause</button><button type="button" data-b="lunch">Lunch</button>')+'<button type="button" data-x="15">Extend +15 min</button><button type="button" class="go-next" id="fNext" title="'+esc(nx?'Next: '+nx.text:'Pick what to do next')+'">Next focus</button></div>'+(nx?'<p class="meta" style="margin-top:6px">Up next: '+esc(nx.text)+'</p>':'');
+  el.querySelectorAll('[data-x]').forEach(bt=>bt.onclick=()=>extend(f,+bt.dataset.x,bt));
+  el.querySelectorAll('[data-b]').forEach(bt=>bt.onclick=async()=>{bt.disabled=true;const now=new Date().toISOString(),k=bt.dataset.b;
+    const nb=k==='resume'?brs.map(x=>x.end?x:{...x,end:now}):[...brs,{kind:k,start:now,end:null}];
+    try{await db.doc('owl/'+f.id).update({breaks:nb});$('status').textContent=k==='resume'?'Focus resumed.':(k==='lunch'?'Lunch started: the focus clock has stopped.':'Paused: the focus clock has stopped.')}
+    catch(e){$('status').textContent='Couldn\'t save: '+e.message}bt.disabled=false});
+  const run=fn=>async e=>{e.target.disabled=true;try{await fn()}catch(err){$('status').textContent='Couldn\'t save: '+err.message}e.target.disabled=false};
+  $('fNext').onclick=run(async()=>{await closeFocus(f,'done');if(nx)await startPlan(nx.i,true);else{$('status').textContent='Done: '+f.focus;slot(true)}});
+}
+async function startPlan(i,closed){const t=todayDoc(),p=t&&t.plan[i];if(!p)return;
+  await startFocus({closed,text:p.text,budget:minsBetween(p.start,p.end)>0?minsBetween(p.start,p.end):30,planIdx:i,ticketId:p.ticketId||null})}
+async function extend(f,m,bt){
+  bt.disabled=true;
+  try{await db.doc('owl/'+f.id).update({budget:(+f.budget||0)+m});$('status').textContent='Focus extended by '+m+' min.'}
+  catch(e){$('status').textContent='Couldn\'t extend: '+e.message}
+  bt.disabled=false;
+}
+function renderToday(){
+  const t=todayDoc(), td=todayStr(), rows=[], act=activeFocus();
+  const fl=focusDocs().filter(d=>fkey(d)[0]===td);
+  if(t){
+    (t.meetings||[]).forEach(m=>rows.push([m.start,1,'<li class="meet"><span class="t">'+esc(m.start)+'–'+esc(m.end)+'</span><span class="w">'+esc(m.subject)+'</span></li>']));
+    (t.free||[]).forEach(m=>rows.push([m.start,0,'<li class="free"><span class="t">Free</span><span class="w">'+esc(m.start)+'–'+esc(m.end)+'</span></li>']));
+    (t.plan||[]).forEach((p,i)=>{if(p.removed)return;const isNow=act&&act.planIdx===i;const linked=fl.filter(f=>f.planIdx===i);
+      if(linked.length&&!isNow&&!p.done)return; // shown by its focus record
+      if(isNow)return;
+      if(p.done&&linked.length)return;
+      rows.push([p.start||'99',2,'<li class="'+(p.done?'done':'')+'"><span class="t">'+(p.start?esc(p.start)+'–'+esc(p.end):'Any time')+'</span><span class="w"'+(p.done?'':' data-slot="'+i+'" role="button" tabindex="0" style="cursor:pointer" title="Change time or remove"')+'>'+(p.done?'✓ ':'')+esc(p.text)+'</span>'+(p.done?'':'<button type="button" class="go" data-plan="'+i+'">Start</button>')+'</li>'])});
+  }
+  fl.forEach(f=>{const st=String(f.status||'').toLowerCase(),s=Date.parse(f.startedAt),isNow=st==='active';
+    const end=f.checkedAt?hm(Date.parse(f.checkedAt)):'';
+    rows.push([hm(s),3,'<li class="'+(isNow?'now':st==='done'?'done':'past')+'"><span class="t">'+hm(s)+(isNow?' – now':'–'+end)+'</span><span class="w">'+(st==='done'?'✓ ':'')+esc(f.focus)+'</span><span class="pill">'+(isNow?'Now · '+usedOf(f)+' of '+esc(f.budget)+' min':esc(st)+' · '+usedOf(f)+' min')+'</span></li>'])});
+  rows.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]);
+  $('today').innerHTML=rows.length?rows.map(r=>r[2]).join(''):'<li><span class="t"></span><span>No plan for today</span></li>';
+  $('today').querySelectorAll('[data-slot]').forEach(w=>{w.onclick=()=>slot(false,'',null,+w.dataset.slot);w.onkeydown=e=>{if(e.key==='Enter')w.onclick()}});
+  $('today').querySelectorAll('[data-plan]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await startPlan(+b.dataset.plan)}catch(e){$('status').textContent='Couldn\'t start: '+e.message}});
+}
+let slotTicket=null, slotEdit=null;
+const openItems=()=>S.tickets.filter(t=>!['done','wont_do'].includes(t.state)).sort((a,b)=>((PR[a.priority]??3)-(PR[b.priority]??3))||(a.num-b.num));
+const epicName=id=>(S.epics.find(e=>e.id===id)||{name:'No epic'}).name;
+function picker(inp,res,onPick,exclude){
+  const show=()=>{const q=$(inp).value.trim().toLowerCase().replace(/^#/,'');
+    const list=openItems().filter(t=>t.id!==(exclude&&exclude())&&(!q||String(t.num)===q||(t.title+' '+epicName(t.epicId)).toLowerCase().includes(q))).slice(0,8);
+    $(res).innerHTML=list.map(t=>'<li data-id="'+esc(t.id)+'">'+esc(tag(t))+' '+esc(t.title)+'<span class="e">'+esc(epicName(t.epicId))+'</span></li>').join('')||'<li class="none">No match</li>';
+    $(res).classList.toggle('on',!!q||document.activeElement===$(inp));
+    $(res).querySelectorAll('[data-id]').forEach(li=>li.onmousedown=e=>{e.preventDefault();$(res).classList.remove('on');onPick(S.tickets.find(t=>t.id===li.dataset.id))})};
+  $(inp).addEventListener('input',show);$(inp).addEventListener('focus',show);
+  $(inp).addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$(inp))$(res).classList.remove('on')},150));
+  $(inp).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const f=$(res).querySelector('[data-id]');if(f)f.dispatchEvent(new Event('mousedown'))}});
+}
+function fillItems(sel){$('sFind').value='';const t=S.tickets.find(x=>x.id===sel);$('sPicked').textContent=t?'Linked to '+ref(t):''}
+picker('sFind','sRes',t=>{slotTicket=t.id;$('sText').value=ref(t);$('sFind').value='';$('sPicked').textContent='Linked to '+ref(t)});
+picker('mFind','mRes',t=>mergeInto(t),()=>editing&&editing.id);
+async function mergeInto(target){const src=editing;if(!src||!target)return;
+  const prevT={description:target.description||''},add='\n\nMerged from '+ref(src)+(src.description&&src.description!==src.title?': '+src.description:'');
+  try{await db.doc('tickets/'+target.id).update({description:(target.description||'')+add,priority:[target.priority,src.priority].filter(Boolean).sort()[0]||null,updatedAt:new Date().toISOString()});
+    await db.doc('tickets/'+src.id).update({state:'wont_do',mergedInto:target.id,updatedAt:new Date().toISOString()});
+    $('dlg').close();
+    toast('Merged '+ref(src)+' into '+(tag(target)||target.title),async()=>{await db.doc('tickets/'+target.id).update({...prevT,priority:target.priority||null});await db.doc('tickets/'+src.id).update({state:src.state,mergedInto:null})});
+  }catch(e){$('dlgMsg').textContent='Couldn\'t merge: '+e.message}}
+function slot(startNow,text,ticketId,editIdx){slotTicket=ticketId||null;slotEdit=Number.isInteger(editIdx)?editIdx:null;
+  const p=slotEdit!=null?(todayDoc()||{plan:[]}).plan[slotEdit]:null;
+  if(p)slotTicket=p.ticketId||null;
+  fillItems(slotTicket);
+  $('sText').value=p?p.text:(text||'');$('sStart').value=p?(p.start||''):(startNow?hm(Date.now()):'');$('sEnd').value=p?(p.end||''):'';
+  $('sMins').value=p&&p.start&&p.end?minsBetween(p.start,p.end):30;$('sMsg').textContent='';
+  $('sTitle').textContent=p?'Change slot':(startNow?'Start a focus':'Add to today');
+  $('sAdd').textContent=p?'Save':'Add to today';$('sDel').hidden=!p;$('sdlg').showModal();$('sText').focus()}
+async function slotSave(go){const text=$('sText').value.trim();if(!text){$('sMsg').textContent='Say what it is.';return}
+  let st=$('sStart').value||null,en=$('sEnd').value||null,m=+$('sMins').value||30;
+  if(st&&!en){const [h,mm]=st.split(':').map(Number),x=h*60+mm+m;en=String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')}
+  if(st&&en&&minsBetween(st,en)>0)m=minsBetween(st,en);
+  const item={text,skill:'',start:st,end:en,done:false,ticketId:slotTicket};
+  try{let i;
+    if(slotEdit!=null){const t=todayDoc();const plan=t.plan.map((p,k)=>k===slotEdit?{...p,...item,done:p.done}:p);await db.doc('owl/today').update({plan});i=slotEdit}
+    else i=await addPlan(item);
+    if(go)await startFocus({text,budget:m,planIdx:i,ticketId:slotTicket});$('sdlg').close()}catch(e){$('sMsg').textContent='Couldn\'t save: '+e.message}}
+$('sDel').onclick=async()=>{const t=todayDoc();if(!t||slotEdit==null)return;
+  try{const plan=t.plan.map((p,k)=>k===slotEdit?{...p,removed:true}:p);await db.doc('owl/today').update({plan});$('sdlg').close()}catch(e){$('sMsg').textContent='Couldn\'t remove: '+e.message}};
+$('addSlot').onclick=()=>slot(false);
+$('sCancel').onclick=()=>$('sdlg').close();
+$('sAdd').onclick=()=>slotSave(false);
+$('sform').addEventListener('submit',e=>{e.preventDefault();slotSave(true)});
+const todaySlot=id=>{const t=todayDoc();if(!t)return '';const p=(t.plan||[]).find(p=>p.ticketId===id&&!p.done&&!p.removed);return p?(p.start||'any time'):''};
+const openState={};
+function renderEpics(){
+  const q=$('q').value.trim().toLowerCase(), ideas=$('showIdeas').checked, done=$('showDone').checked;
+  const vis=S.tickets.filter(t=>(done||!['done','wont_do'].includes(t.state))&&(ideas||t.state!=='backlog')&&(!q||(t.title+' '+t.description+' '+tag(t)).toLowerCase().includes(q)));
+  const epics=[...S.epics].sort((a,b)=>(a.order??99)-(b.order??99)||a.name.localeCompare(b.name));
+  const groups=epics.map(e=>({e,items:vis.filter(t=>t.epicId===e.id)}));
+  const none=vis.filter(t=>!t.epicId||!S.epics.some(e=>e.id===t.epicId));
+  if(none.length||!epics.length)groups.push({e:{id:'',name:'No epic'},items:none});
+  const best=g=>Math.min(9,...g.items.filter(t=>t.state!=='backlog').map(t=>PR[t.priority]??3));
+  groups.sort((a,b)=>best(a)-best(b));
+  $('epics').innerHTML=groups.map(g=>{
+    const items=g.items.sort((a,b)=>(ORDER[a.state]-ORDER[b.state])||((PR[a.priority]??3)-(PR[b.priority]??3))||String(b.created).localeCompare(String(a.created)));
+    const open=g.e.id in openState?openState[g.e.id]:(best(g)===0||!!q);
+    const openN=g.items.filter(t=>!['done','wont_do','backlog'].includes(t.state)).length;
+    return '<details class="epic" data-e="'+esc(g.e.id)+'"'+(open?' open':'')+'><summary>'+esc(g.e.name)+' <span class="cnt">'+openN+' open'+(g.items.length>openN?' · '+(g.items.length-openN)+' more':'')+'</span><button type="button" class="add" data-add="'+esc(g.e.id)+'">Add</button></summary>'+
+      (items.length?'<ul class="items">'+items.map(t=>'<li class="it '+esc(t.state)+(['done','wont_do'].includes(t.state)?' isdone':'')+'" data-t="'+esc(t.id)+'" tabindex="0" draggable="true"><button type="button" class="tick" data-tick="'+esc(t.id)+'" aria-label="'+(t.state==='done'?'Mark not done':'Mark done')+' '+esc(tag(t))+'">✓</button><span class="num">'+esc(tag(t))+'</span><span class="tt">'+esc(t.title)+'</span><span class="right">'+(t.priority?'<span class="p '+esc(t.priority)+'">'+esc(t.priority)+'</span>':'')+(t.state!=='todo'?'<span class="st">'+esc(SNAME[t.state]||t.state)+'</span>':'')+(todaySlot(t.id)?'<span class="due" style="color:var(--ok)">Today '+esc(todaySlot(t.id))+'</span>':'')+(t.due?'<span class="due'+(t.due<todayStr()&&!['done','wont_do'].includes(t.state)?' late':'')+'">Due '+esc(day(t.due))+'</span>':'')+'</span>'+(t.description&&t.description!==t.title?'<span class="ds">'+esc(t.description)+'</span>':'')+'</li>').join('')+'</ul>':'<p class="empty">Nothing here yet</p>')+'</details>';
+  }).join('');
+  $('epics').querySelectorAll('details.epic').forEach(d=>d.addEventListener('toggle',()=>{openState[d.dataset.e]=d.open}));
+  $('epics').querySelectorAll('[data-t]').forEach(li=>{li.onclick=()=>edit(S.tickets.find(t=>t.id===li.dataset.t));li.onkeydown=e=>{if(e.key==='Enter')li.onclick()}});
+  $('epics').querySelectorAll('[data-tick]').forEach(b=>b.onclick=e=>{e.stopPropagation();const t=S.tickets.find(x=>x.id===b.dataset.tick);if(t)setState(t,t.state==='done'?'todo':'done')});
+  $('epics').querySelectorAll('.it').forEach(li=>{
+    li.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',li.dataset.t);e.dataTransfer.effectAllowed='move';li.classList.add('drag');$('drop').classList.add('on')});
+    li.addEventListener('dragend',()=>{li.classList.remove('drag');$('drop').classList.remove('on','over');document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'))});
+  });
+  $('epics').querySelectorAll('details.epic').forEach(d=>{
+    d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('over')});
+    d.addEventListener('dragleave',e=>{if(!d.contains(e.relatedTarget))d.classList.remove('over')});
+    d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('over');const t=S.tickets.find(x=>x.id===e.dataTransfer.getData('text/plain'));
+      if(t&&(t.epicId||'')!==d.dataset.e)moveEpic(t,d.dataset.e||null)});
+  });
+  $('epics').querySelectorAll('[data-add]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();edit(null,b.dataset.add)});
+}
+function renderLog(){
+  const n=S.inbox.map(x=>({...x,day:x.day||x.at||''})).sort((a,b)=>String(b.day).localeCompare(String(a.day)));
+  $('logCnt').textContent=n.length;
+  $('log').innerHTML=n.slice(0,60).map(x=>'<li><span class="k">'+esc(day(x.day))+' · '+esc(x.kind||x.status||'')+'</span>'+esc(x.text)+'</li>').join('')+(n.length>60?'<li class="empty">and '+(n.length-60)+' older</li>':'');
+}
+let undoT=null,undoFn=null;
+function toast(msg,undo){$('toastMsg').textContent=msg;undoFn=undo;$('toast').classList.add('on');clearTimeout(undoT);undoT=setTimeout(()=>$('toast').classList.remove('on'),7000)}
+$('undoBtn').onclick=async()=>{$('toast').classList.remove('on');if(undoFn){const f=undoFn;undoFn=null;try{await f()}catch(e){$('status').textContent='Couldn\'t undo: '+e.message}}};
+async function setState(t,state){
+  const prev={state:t.state,doneAt:t.doneAt||null};
+  try{await db.doc('tickets/'+t.id).update({state,doneAt:state==='done'?new Date().toISOString():null,updatedAt:new Date().toISOString()});
+    toast((state==='done'?'Done: ':'Back to do: ')+ref(t),()=>db.doc('tickets/'+t.id).update({...prev,updatedAt:new Date().toISOString()}))}
+  catch(e){$('status').textContent='Couldn\'t save: '+e.message}
+}
+async function moveEpic(t,epicId){
+  const prev=t.epicId||null, name=(S.epics.find(e=>e.id===epicId)||{name:'No epic'}).name;
+  try{await db.doc('tickets/'+t.id).update({epicId,updatedAt:new Date().toISOString()});
+    toast('Moved '+ref(t)+' to '+name,()=>db.doc('tickets/'+t.id).update({epicId:prev,updatedAt:new Date().toISOString()}))}
+  catch(e){$('status').textContent='Couldn\'t move: '+e.message}
+}
+const dz=$('drop');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over')});
+dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over','on');const t=S.tickets.find(x=>x.id===e.dataTransfer.getData('text/plain'));if(t&&t.state!=='done')setState(t,'done')});
+function render(){renderFocus();renderToday();renderEpics();renderLog()}
+function fillEpics(sel){$('fEpic').innerHTML='<option value="">No epic</option>'+[...S.epics].sort((a,b)=>a.name.localeCompare(b.name)).map(e=>'<option value="'+esc(e.id)+'">'+esc(e.name)+'</option>').join('');$('fEpic').value=sel||''}
+function edit(t,epicId){
+  editing=t; $('dlgMsg').textContent='';
+  $('dlgTitle').textContent=t?('Item '+tag(t)).trim():'New item';
+  $('fTitle').value=t?t.title:''; $('fDesc').value=t?(t.description||''):''; $('fPrio').value=t?(t.priority||''):'';
+  fillEpics(t?t.epicId:epicId); $('fState').value=t?t.state:'todo'; $('fDue').value=t?(t.due||''):''; $('doneBtn').hidden=!t; $('mergeBox').hidden=!t; $('mergeBox').open=false; $('mFind').value=''; $('focusBtn').hidden=!t; $('planBtn').hidden=!t;
+  $('dlg').showModal(); $('fTitle').focus();
+}
+async function save(extra){
+  const data={title:$('fTitle').value.trim(),description:$('fDesc').value.trim(),priority:$('fPrio').value||null,epicId:$('fEpic').value||null,state:$('fState').value,due:$('fDue').value||null,updatedAt:new Date().toISOString(),...(extra||{})};
+  if(!data.title){$('dlgMsg').textContent='Give it a title.';return}
+  $('saveBtn').disabled=true;
+  try{
+    if(editing){await db.doc('tickets/'+editing.id).update(data)}
+    else{
+      const c=await db.doc('meta/counters').get(); const cur=c.exists?c.data():null; const num=cur?cur.nextTicket:(Math.max(0,...S.tickets.map(t=>+t.num||0))+1);
+      if(cur)await db.doc('meta/counters').update({nextTicket:num+1});else await db.doc('meta/counters').set({nextTicket:num+1});
+      await db.doc('tickets/t-'+num).set({...data,num,created:todayStr(),source:'board'});
+    }
+    $('dlg').close();
+  }catch(e){$('dlgMsg').textContent='Couldn\'t save: '+e.message}
+  $('saveBtn').disabled=false;
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();save()});
+$('doneBtn').onclick=()=>{$('fState').value='done';save({doneAt:new Date().toISOString()})};
+$('cancelBtn').onclick=()=>$('dlg').close();
+$('focusBtn').onclick=()=>{const t=editing;$('dlg').close();if(t)slot(true,ref(t),t.id)};
+$('planBtn').onclick=()=>{const t=editing;$('dlg').close();if(t)slot(false,ref(t),t.id)};
+$('newBtn').onclick=()=>edit(null,'');
+$('epicBtn').onclick=()=>{$('eName').value='';$('eMsg').textContent='';$('edlg').showModal()};
+$('eCancel').onclick=()=>$('edlg').close();
+$('eform').addEventListener('submit',async e=>{e.preventDefault();const name=$('eName').value.trim();if(!name)return;
+  const id=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  if(S.epics.some(x=>x.id===id)){$('eMsg').textContent='That epic already exists.';return}
+  try{await db.doc('epics/'+id).set({name,order:S.epics.length+1});$('edlg').close()}catch(err){$('eMsg').textContent='Couldn\'t add: '+err.message}});
+['q','showIdeas','showDone'].forEach(id=>$(id).addEventListener('input',renderEpics));
+try{const v=JSON.parse(localStorage.getItem('glue-work-view')||'{}');if('ideas' in v)$('showIdeas').checked=v.ideas;if('done' in v)$('showDone').checked=v.done}catch(e){}
+['showIdeas','showDone'].forEach(id=>$(id).addEventListener('change',()=>{try{localStorage.setItem('glue-work-view',JSON.stringify({ideas:$('showIdeas').checked,done:$('showDone').checked}))}catch(e){}}));
+setInterval(()=>{renderFocus();renderToday()},60000);
+(async()=>{
+  const to=setTimeout(()=>{$('status').textContent='Couldn\'t load Glue. Reload the page to try again.'},10000);
+  db=await claude.use('db');
+  if(!db){clearTimeout(to);$('status').textContent='Couldn\'t load Glue: sign in to see the board.';return}
+  const sub=(name,key)=>db.collection(name).onSnapshot(snap=>{clearTimeout(to);$('status').textContent='';S[key]=snap.docs.map(d=>({id:d.id,...d.data()})).map(x=>key==='tickets'?norm(x):x);render()},err=>{clearTimeout(to);$('status').textContent='Couldn\'t load Glue: '+err.message});
+  sub('tickets','tickets');sub('epics','epics');sub('inbox','inbox');sub('owl','owl');
+})();
+}
+</script>
+</body>
+</html>

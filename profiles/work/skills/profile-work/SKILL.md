@@ -5,9 +5,11 @@ description: Work profile for Glue. Says where Glue lives, where docs are publis
 
 
 ## Glue
-board: none
+board: 3d712498-0bf9-4bc9-b5fe-ada5baaa1a99
+board.url: https://claude.ai/artifact/8b44KrKXiaSCBX2jAqhzpG
+# folder: telemetry, journal, hand-offs and the local Glue files
 folder: ~/glue/
-repos:
+repos: yousuf-mj/glue-harness
 missed-updates: collection://4294a75a-2adc-8142-9701-000bfe9fc089
 missed-updates.url: https://app.notion.com/p/4294a75a2adc8117a209d24eb5afa4ef
 
