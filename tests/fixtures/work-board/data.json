@@ -1,0 +1,515 @@
+{
+ "tickets": [
+  {
+   "id": "t-1",
+   "num": 1,
+   "title": "Draft AI usage policy, guidelines and shared core skills",
+   "description": "Draft AI usage policy, guidelines and shared core skills",
+   "epicId": "ai-usage",
+   "state": "todo",
+   "priority": "P1",
+   "created": "2026-12-02"
+  },
+  {
+   "id": "t-2",
+   "num": 2,
+   "title": "Interview remote engineers on AI usage",
+   "description": "Interview remote engineers on AI usage",
+   "epicId": "ai-usage",
+   "state": "todo",
+   "priority": "P2",
+   "created": "2026-12-03",
+   "due": "2026-12-18"
+  },
+  {
+   "id": "t-3",
+   "num": 3,
+   "title": "Set up a monthly AI sharing session",
+   "description": "Set up a monthly AI sharing session: longer context written by Owl, with links and a next step so the line wraps over two rows in the list view",
+   "epicId": "ai-usage",
+   "state": "todo",
+   "priority": "P3",
+   "created": "2026-12-04"
+  },
+  {
+   "id": "t-4",
+   "num": 4,
+   "title": "Progression framework",
+   "description": "Progression framework",
+   "epicId": "career",
+   "state": "todo",
+   "priority": "P1",
+   "created": "2026-12-05"
+  },
+  {
+   "id": "t-5",
+   "num": 5,
+   "title": "Catch-up prep for the HR process",
+   "description": "Catch-up prep for the HR process",
+   "epicId": "career",
+   "state": "in_progress",
+   "priority": "P1",
+   "created": "2026-12-06"
+  },
+  {
+   "id": "t-6",
+   "num": 6,
+   "title": "New doc with suggested improvements to the framework sheet",
+   "description": "New doc with suggested improvements to the framework sheet: longer context written by Owl, with links and a next step so the line wraps over two rows in the list view",
+   "epicId": "career",
+   "state": "todo",
+   "priority": "P2",
+   "created": "2026-12-07",
+   "due": "2026-12-10"
+  },
+  {
+   "id": "t-7",
+   "num": 7,
+   "title": "Define teams properly for the dashboard, then replace the provisional picker",
+   "description": "Define teams properly for the dashboard, then replace the provisional picker",
+   "epicId": "eng-health",
+   "state": "backlog",
+   "priority": null,
+   "created": "2026-12-08"
+  },
+  {
+   "id": "t-8",
+   "num": 8,
+   "title": "AI measure only counts commit trailers",
+   "description": "AI measure only counts commit trailers",
+   "epicId": "eng-health",
+   "state": "backlog",
+   "priority": null,
+   "created": "2026-12-09"
+  },
+  {
+   "id": "t-9",
+   "num": 9,
+   "title": "Baseline velocity per team and the trend over time",
+   "description": "Baseline velocity per team and the trend over time: longer context written by Owl, with links and a next step so the line wraps over two rows in the list view",
+   "epicId": "eng-health",
+   "state": "backlog",
+   "priority": null,
+   "created": "2026-12-10"
+  },
+  {
+   "id": "t-10",
+   "num": 10,
+   "title": "Speed up Glue reads and decisions",
+   "description": "Speed up Glue reads and decisions",
+   "epicId": "glue",
+   "state": "todo",
+   "priority": "P3",
+   "created": "2026-12-11"
+  },
+  {
+   "id": "t-11",
+   "num": 11,
+   "title": "Standalone diagnose skill",
+   "description": "Standalone diagnose skill",
+   "epicId": "glue",
+   "state": "todo",
+   "priority": "P3",
+   "created": "2026-12-12"
+  },
+  {
+   "id": "t-12",
+   "num": 12,
+   "title": "Owl writes one journal line per focus change",
+   "description": "Owl writes one journal line per focus change: longer context written by Owl, with links and a next step so the line wraps over two rows in the list view",
+   "epicId": "glue",
+   "state": "todo",
+   "priority": "P3",
+   "created": "2026-12-13"
+  },
+  {
+   "id": "t-13",
+   "num": 13,
+   "title": "Review all chats so far, find patterns, make an action plan",
+   "description": "Review all chats so far, find patterns, make an action plan",
+   "epicId": "glue",
+   "state": "todo",
+   "priority": "P3",
+   "created": "2026-12-14"
+  },
+  {
+   "id": "t-14",
+   "num": 14,
+   "title": "Learn the product: go through the in-house docs and workflow links",
+   "description": "Learn the product: go through the in-house docs and workflow links",
+   "epicId": "learn",
+   "state": "todo",
+   "priority": "P2",
+   "created": "2026-12-01"
+  },
+  {
+   "id": "t-15",
+   "num": 15,
+   "title": "Direct-reports handover",
+   "description": "Direct-reports handover: longer context written by Owl, with links and a next step so the line wraps over two rows in the list view",
+   "epicId": "people",
+   "state": "todo",
+   "priority": "P2",
+   "created": "2026-12-02"
+  },
+  {
+   "id": "t-16",
+   "num": 16,
+   "title": "Team structure options",
+   "description": "Team structure options",
+   "epicId": "people",
+   "state": "todo",
+   "priority": "P3",
+   "created": "2026-12-03"
+  },
+  {
+   "id": "t-17",
+   "num": 17,
+   "title": "Discuss licence savings",
+   "description": "Discuss licence savings",
+   "epicId": "tooling",
+   "state": "todo",
+   "priority": "P3",
+   "created": "2026-12-04"
+  },
+  {
+   "id": "t-18",
+   "num": 18,
+   "title": "Waiting on the shared logins and tools list",
+   "description": "Waiting on the shared logins and tools list: longer context written by Owl, with links and a next step so the line wraps over two rows in the list view",
+   "epicId": "tooling",
+   "state": "todo",
+   "priority": "P2",
+   "created": "2026-12-05"
+  },
+  {
+   "id": "t-19",
+   "num": 19,
+   "title": "Drop the wiki for Notion",
+   "description": "Drop the wiki for Notion",
+   "epicId": "tooling",
+   "state": "todo",
+   "priority": "P3",
+   "created": "2026-12-06"
+  },
+  {
+   "id": "t-20",
+   "num": 20,
+   "title": "Fix the AI review processes page",
+   "description": "Fix the AI review processes page",
+   "epicId": "ai-usage",
+   "state": "todo",
+   "priority": "P2",
+   "created": "2026-12-07"
+  },
+  {
+   "id": "t-21",
+   "num": 21,
+   "title": "Switch work profile to this board",
+   "description": "Switch work profile to this board: longer context written by Owl, with links and a next step so the line wraps over two rows in the list view",
+   "epicId": "glue",
+   "state": "done",
+   "priority": "P1",
+   "created": "2026-12-08"
+  },
+  {
+   "id": "t-22",
+   "num": 22,
+   "title": "Glue board v2",
+   "description": "Glue board v2",
+   "epicId": "glue",
+   "state": "todo",
+   "priority": "P2",
+   "created": "2026-12-09"
+  },
+  {
+   "id": "t-23",
+   "num": 23,
+   "title": "Owl command to extend the current focus by x minutes",
+   "description": "Owl command to extend the current focus by x minutes",
+   "epicId": "glue",
+   "state": "backlog",
+   "priority": null,
+   "created": "2026-12-10"
+  },
+  {
+   "id": "t-24",
+   "num": 24,
+   "title": "Leaders forum: clocks change",
+   "description": "Leaders forum: clocks change: longer context written by Owl, with links and a next step so the line wraps over two rows in the list view",
+   "epicId": null,
+   "state": "todo",
+   "priority": "P3",
+   "created": "2026-12-11"
+  },
+  {
+   "id": "glue-x1",
+   "title": "PR merged: glue-033",
+   "desc": "Written by add-to-glue with the board schema",
+   "epicId": "glue",
+   "state": "todo",
+   "projectId": "work"
+  }
+ ],
+ "epics": [
+  {
+   "id": "ai-usage",
+   "name": "AI project usage",
+   "order": 1
+  },
+  {
+   "id": "career",
+   "name": "Career framework",
+   "order": 2
+  },
+  {
+   "id": "eng-health",
+   "name": "Engineering health",
+   "order": 3
+  },
+  {
+   "id": "glue",
+   "name": "Glue",
+   "order": 4
+  },
+  {
+   "id": "learn",
+   "name": "Learn the products",
+   "order": 5
+  },
+  {
+   "id": "people",
+   "name": "Talks with people",
+   "order": 6
+  },
+  {
+   "id": "tooling",
+   "name": "Tooling",
+   "order": 7
+  }
+ ],
+ "owl": [
+  {
+   "id": "focus-2026-12-15-1",
+   "date": "2026-12-15",
+   "focus": "AI project usage: tooling review",
+   "budget": 60,
+   "startedAt": "2026-12-15T09:00:00Z",
+   "checkedAt": "2026-12-15T09:40:00Z",
+   "status": "done"
+  },
+  {
+   "id": "focus-2026-12-15-2",
+   "date": "2026-12-15",
+   "focus": "Career framework: catch-up prep",
+   "budget": 60,
+   "startedAt": "2026-12-15T11:05:00Z",
+   "checkedAt": null,
+   "status": "active",
+   "planIdx": 1,
+   "ticketId": "t-5",
+   "breaks": []
+  },
+  {
+   "id": "today",
+   "date": "2026-12-15",
+   "meetings": [
+    {
+     "start": "15:00",
+     "end": "15:30",
+     "subject": "1:1 catch-up"
+    }
+   ],
+   "free": [
+    {
+     "start": "12:00",
+     "end": "15:00"
+    },
+    {
+     "start": "15:30",
+     "end": "18:00"
+    }
+   ],
+   "plan": [
+    {
+     "text": "Growth block: Glue board",
+     "start": "10:00",
+     "end": "11:00",
+     "done": true
+    },
+    {
+     "text": "Career framework: catch-up prep",
+     "start": "11:00",
+     "end": "12:00",
+     "done": false,
+     "ticketId": "t-5"
+    },
+    {
+     "text": "#2 Interview remote engineers on AI usage",
+     "start": "13:00",
+     "end": "14:00",
+     "done": false,
+     "ticketId": "t-2"
+    },
+    {
+     "text": "AI project usage: tooling review",
+     "start": null,
+     "end": null,
+     "done": false
+    }
+   ]
+  }
+ ],
+ "inbox": [
+  {
+   "id": "n1",
+   "day": "2026-12-02",
+   "kind": "note",
+   "text": "Glue log line 1: something that happened"
+  },
+  {
+   "id": "n2",
+   "day": "2026-12-03",
+   "kind": "note",
+   "text": "Glue log line 2: something that happened"
+  },
+  {
+   "id": "n3",
+   "day": "2026-12-04",
+   "kind": "note",
+   "text": "Glue log line 3: something that happened"
+  },
+  {
+   "id": "n4",
+   "day": "2026-12-05",
+   "kind": "note",
+   "text": "Glue log line 4: something that happened"
+  },
+  {
+   "id": "n5",
+   "day": "2026-12-06",
+   "kind": "note",
+   "text": "Glue log line 5: something that happened"
+  },
+  {
+   "id": "n6",
+   "day": "2026-12-07",
+   "kind": "note",
+   "text": "Glue log line 6: something that happened"
+  },
+  {
+   "id": "n7",
+   "day": "2026-12-08",
+   "kind": "note",
+   "text": "Glue log line 7: something that happened"
+  },
+  {
+   "id": "n8",
+   "day": "2026-12-09",
+   "kind": "note",
+   "text": "Glue log line 8: something that happened"
+  },
+  {
+   "id": "n9",
+   "day": "2026-12-10",
+   "kind": "note",
+   "text": "Glue log line 9: something that happened"
+  },
+  {
+   "id": "n10",
+   "day": "2026-12-11",
+   "kind": "note",
+   "text": "Glue log line 10: something that happened"
+  },
+  {
+   "id": "n11",
+   "day": "2026-12-12",
+   "kind": "note",
+   "text": "Glue log line 11: something that happened"
+  },
+  {
+   "id": "n12",
+   "day": "2026-12-13",
+   "kind": "note",
+   "text": "Glue log line 12: something that happened"
+  },
+  {
+   "id": "n13",
+   "day": "2026-12-14",
+   "kind": "note",
+   "text": "Glue log line 13: something that happened"
+  },
+  {
+   "id": "n14",
+   "day": "2026-12-01",
+   "kind": "note",
+   "text": "Glue log line 14: something that happened"
+  },
+  {
+   "id": "n15",
+   "day": "2026-12-02",
+   "kind": "note",
+   "text": "Glue log line 15: something that happened"
+  },
+  {
+   "id": "n16",
+   "day": "2026-12-03",
+   "kind": "note",
+   "text": "Glue log line 16: something that happened"
+  },
+  {
+   "id": "n17",
+   "day": "2026-12-04",
+   "kind": "note",
+   "text": "Glue log line 17: something that happened"
+  },
+  {
+   "id": "n18",
+   "day": "2026-12-05",
+   "kind": "note",
+   "text": "Glue log line 18: something that happened"
+  },
+  {
+   "id": "n19",
+   "day": "2026-12-06",
+   "kind": "note",
+   "text": "Glue log line 19: something that happened"
+  },
+  {
+   "id": "n20",
+   "day": "2026-12-07",
+   "kind": "note",
+   "text": "Glue log line 20: something that happened"
+  },
+  {
+   "id": "n21",
+   "day": "2026-12-08",
+   "kind": "note",
+   "text": "Glue log line 21: something that happened"
+  },
+  {
+   "id": "n22",
+   "day": "2026-12-09",
+   "kind": "note",
+   "text": "Glue log line 22: something that happened"
+  },
+  {
+   "id": "n23",
+   "day": "2026-12-10",
+   "kind": "note",
+   "text": "Glue log line 23: something that happened"
+  },
+  {
+   "id": "n24",
+   "day": "2026-12-11",
+   "kind": "note",
+   "text": "Glue log line 24: something that happened"
+  }
+ ],
+ "meta": [
+  {
+   "id": "counters",
+   "nextTicket": 25
+  }
+ ]
+}
