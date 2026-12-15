@@ -21,7 +21,7 @@ Before the first question, read `docs/decisions/<slug>.md` and apply its standin
 
 Say which size you chose in one line. The user can overrule it.
 
-State a time budget for the stage in agent minutes, as an estimate. Show time used against it as the `me` skill's time rule says, at sign-off and at each hand-off.
+State a time budget for the stage in agent minutes, as an estimate. Base it, and the estimate for each batch, on measured times from this project's retros, hand-offs and sign-offs: earlier batches of this stage first, then earlier design stages. If there are none, say the estimate is a guess. When `mark.py` can't run, time each request from the user's message to the publish, leave out waits for the user, and call the result a lower bound. Show time used against it as the `me` skill's time rule says, at sign-off and at each hand-off.
 
 ## 0. Start from the shaping
 - If `docs/designs/<slug>-shape/pitch.md` exists, read it fully, plus anything in `docs/designs/<slug>-discovery/`. Design the detailed flows for the chosen option only, within its appetite and no-gos. Don't re-open the options; if the pitch looks wrong, raise it with the user and update the pitch first.
@@ -73,6 +73,7 @@ Save answers to `brief.md`. Mark anything not backed by the user or evidence as 
 ## 5. Wireframes and states
 - A screen list with each screen's single purpose and primary action.
 - Greyscale wireframes of the key screens at laptop and phone widths, as one self-contained HTML file, with realistic content.
+- **Keep typed notes.** When the wireframes are on a page the user types notes or picks into, follow the "Keep typed notes" rule in `ui-design`'s "Test pages for picks".
 - A state inventory for every screen: loading, empty first use, empty no results, partial data, error, offline, permission denied, success.
 - Interaction details: what gives feedback within 0.1s, what shows progress past 1s, what lets the user leave and come back for anything longer.
 - **Start from the built screen.** For a screen marked (changed), start from today's built screen: its image in the repo's current designs folder and its code. Draw it as it is and mark only what changes. Never redraw a built screen from the flow notes.
