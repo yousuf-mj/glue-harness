@@ -17,7 +17,7 @@ except Exception as e:  # Reported by main(), so a missing copy still exits 0 wi
     gs, GS_ERROR = None, e
 
 FOLD_SHOW = 30
-DATED_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})\s*(?:·\s*)?(.*)$")
+DATED_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})(?!\d)\s*(?:·\s*)?(.*)$")
 PRIO_RE = re.compile(r"^P([1-3])$")
 EPIC_RE = re.compile(r"^epic:\s*(.+)$", re.I)
 TAG_RE = re.compile(r"^\(([a-z][a-z-]*)\)\s*")
@@ -78,7 +78,7 @@ def parse_line(line, index):
     if category is None:
         category = "from journal" if FROM_JOURNAL_RE.search(text) else "other"
     tags = set(re.findall(r"\(([a-z][a-z-]*)\)", text))
-    bare = next((seg for seg in kept if TAG_RE.match(seg)), kept[0] if kept else "")
+    bare = kept[0] if kept else ""  # the text after the date and P segment
     while TAG_RE.match(bare):
         bare = TAG_RE.sub("", bare, count=1)
     if prio is not None or ("todo" in tags and not GLUE_TEXT_RE.match(bare)):
@@ -208,7 +208,7 @@ def focus_log(glue, day, now):
     if not recs:
         return '<p class="empty">No focus yet today</p>'
     rows = []
-    for f in sorted(recs, key=lambda d: str(d.get("startedAt") or "")):
+    for f in sorted(recs, key=lambda d: parse_time(d.get("startedAt")) or datetime.max.replace(tzinfo=timezone.utc)):
         status = str(f.get("status") or "unknown").lower()
         start, checked = parse_time(f.get("startedAt")), parse_time(f.get("checkedAt"))
         end = now if status == "active" or checked is None else checked
@@ -353,7 +353,7 @@ FILTER = """
 (function(){
   var bar=document.querySelector('.filters'); if(!bar) return;
   var KEY='glue-board-unticked', boxes=[].slice.call(bar.querySelectorAll('input[data-cat]'));
-  var off=[]; try{off=JSON.parse(localStorage.getItem(KEY)||'[]')||[];}catch(e){off=[];}
+  var off=[]; try{off=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){} if(!Array.isArray(off)) off=[];
   boxes.forEach(function(b){b.checked=off.indexOf(b.getAttribute('data-cat'))<0;});
   function on(cat){for(var i=0;i<boxes.length;i++){if(boxes[i].getAttribute('data-cat')===cat)return boxes[i].checked;}return true;}
   function apply(){
