@@ -1,6 +1,6 @@
 # 033: to-dos, epics and a Today strip on the laptop board
 
-Status: approved
+Status: in-progress
 Approved: 2026-12-15 (owner, with the "Decisions (Claude)" list, the done change and category filters)
 Route: feature
 Estimate: 7–15 min agent time, first to last build commit (estimate, like 031 (7 min, 8 ACs, real run) and 032 (10 min, 7 ACs, real run))
