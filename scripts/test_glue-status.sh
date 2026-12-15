@@ -14,7 +14,7 @@ section(){ printf '%s\n' "$1" | awk -v h="$2" 'index($0,h)==1{on=1} on&&/^## /&&
 before="$(sum "$fx")"
 
 # T1 -> AC-28.1, AC-30.7: version line, runs under python3 -I -S (stdlib only)
-check "T1 line 2 is the version line" "$(sed -n 2p "$s" 2>/dev/null)" "# glue-scripts-version: 0.4.0"
+check "T1 line 2 is the version line" "$(sed -n 2p "$s" 2>/dev/null)" "# glue-scripts-version: 0.4.1"
 out="$(run "$fx" --today 2026-12-10)"; rc=$?
 check "T1 python3 -I -S run exits 0" "$rc" "0"
 check "T1 first line" "$(printf '%s\n' "$out" | head -1)" "Glue status · 2026-12-10 · $fx"
@@ -121,7 +121,7 @@ ver="$(sed -n 2p "$s" 2>/dev/null)"
 check "T8 me names glue_status.py" "$(grep -c 'glue_status.py' "$me")" "1"
 check "T8 me covers pick up handoff" "$(grep -ci 'pick up handoff' "$me")" "1"
 check "T8 me carries the exact version string" "$(grep -cF "$ver" "$me")" "1"
-check "T8 me version string is the spec's" "$ver" "# glue-scripts-version: 0.4.0"
+check "T8 me version string is the spec's" "$ver" "# glue-scripts-version: 0.4.1"
 # The me shell line itself: copies once, runs, and creates nothing when the folder is missing
 line="$(grep -F 'S="$D/glue_status.py"' "$me" | sed 's/^ *//')"
 r="$(mktemp -d)"; G="$r/g"; mkdir "$G"; D="$G/.glue"; C="$root/core"

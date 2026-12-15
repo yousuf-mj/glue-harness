@@ -15,7 +15,7 @@ Restart Claude Code. Every session start checks for updates; new versions load n
 ## Claude app (main route)
 Customize → Plugins → Personal plugins → + → Add marketplace → from a repository → `yousuf-mj/glue-harness`. Install `glue-core` and one profile (`glue-work` at work, `glue-personal` at home), and turn on **Sync automatically** so every push arrives on its own. Connect `~/glue/` as a folder. Plugins added here also sync to Claude Code, so you may not need the Claude Code install below.
 
-The app doesn't run hooks, so core skills load `me` and `profile-work` as their first step. Chat requests are timed from the first to the last tool call (a lower bound), by `mark.py` installed into `~/glue/.glue/telemetry/`. `glue_status.py` is copied there too and reads inbox, journal, Owl focus and the latest hand-off in one call. `glue_board.py` writes `~/glue/board.html`: open it in a browser to see the focus, next step and to-dos.
+The app doesn't run hooks, so core skills load `me` and `profile-work` as their first step. Chat requests are timed from the first to the last tool call (a lower bound), by `mark.py` installed into `~/glue/.glue/telemetry/`. `glue_status.py` is copied there too and reads inbox, journal, Owl focus and the latest hand-off in one call. `glue_board.py` writes `~/glue/board.html`: open it in a browser to see the focus, next step, today's calendar and plan, and to-dos. Tell Owl 'P1, epic Redline' or 'done' for a line to set its priority and epic or tick it off; the board groups to-dos by epic.
 
 ## Rules
 - Nothing naming a company, person, system or customer goes in this repo (see docs/adr/0001).
