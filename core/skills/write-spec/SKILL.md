@@ -32,7 +32,7 @@ Use the spec folder and numbering the repo already has. Otherwise create `specs/
 - The `sign-off` layout across the whole set: a summary at the top, then decisions and your actions at the end
 
 **One file per slice**, with these sections:
-1. Header: `Status: draft` (draft -> approved -> done; use the repo's names if it has them, such as `ready`), design link, depends on. If a step only the owner can do must happen before build or merge (a real-device test, a bucket, an account), add `needs_owner_before: <build|merge|release> · <the step> · <fails closed | not safe>`. "Fails closed" means that a failure only refuses or hides the feature and harms nothing else
+1. Header: `Status: draft` (draft -> approved -> done; use the repo's names if it has them, such as `ready`), design link, depends on. If a step only the owner can do must happen before build, merge or release (a real-device test, a bucket, an account), add `needs_owner_before: <build|merge|release> · <the step> · <fails closed | not safe>`. "Fails closed" means that a failure only refuses or hides the feature and harms nothing else
 2. Scope: what this slice delivers, in one or two sentences
 3. Out of scope: what it explicitly does not do
 4. Behaviour: scenarios in Given / When / Then form, using glossary terms
@@ -60,7 +60,7 @@ Rules:
 - Every string a person reads has a wording row, including error, review, offline and email text. Each wording row handed to a later spec appears in that spec's Behaviour. `effort:` holds the raw estimate and both results, local and cloud.
 - Keep each spec small enough to build in one session. Aim for under 300 lines, and split it if it's longer.
 - Be exact about behaviour and contracts between slices, and leave the rest to the builder. Name files, not line numbers. Don't name CSS classes, helpers or private types unless another slice depends on them.
-- A line on storage, caching, streaming or limits names the code that will serve it, checked to be able to (for example, a whole-body image cache can't serve range requests).
+- A line on storage, caching, streaming or limits names the code that will serve it, and checks that the code can (for example, a whole-body image cache can't serve range requests).
 - For UI, the spec covers laptop and phone, and links the screens that show both. Linked screens, PNGs and briefs must be files in the repo, not chat attachments.
 
 ## 3. Land the drafts on main
