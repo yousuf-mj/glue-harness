@@ -12,15 +12,17 @@ Pipeline: write-spec / quick-spec -> roadmap -> **orchestrate-build** (runs buil
 Start it in a fresh session on the repo, e.g. "orchestrate the build for <repo>". Optional inputs: a priority list, a max number of parallel builders, specs to skip.
 
 ## 0. Set up the run
-1. Fetch the latest main. Main's spec folder is the queue; ignore specs that only exist on branches (list them for the user to land or drop).
-2. Read the spec index(es), `.agents/tracker.md` and its mirror if they exist, and `docs/builds/` for an unfinished run. If a run file from an earlier session has open items, resume it instead of starting over.
-3. Ask once, in one question round (with your recommendation for each):
+1. Say in your first reply which repo, Claude project and Glue epics this run belongs to, so a run started in the wrong place is caught at once.
+2. Fetch the latest main. Main's spec folder is the queue; ignore specs that only exist on branches (list them for the user to land or drop).
+3. Read the spec index(es), `.agents/tracker.md` and its mirror if they exist, and `docs/builds/` for an unfinished run. If a run file from an earlier session has open items, resume it instead of starting over.
+4. Ask once, in one question round (with your recommendation for each):
    - Max parallel builders (recommend 1 per machine for local builds: two at once cause false test timeouts; more in the cloud)
    - Will they be away during the run? Local or cloud builds (recommend local while they're around). Whenever the user later says they're leaving, shutting down or going out, offer at once to move the remaining builds to the cloud. Cloud sessions don't report back, so check their PRs.
    - Whether builders may push branches and open PRs without asking each time (merging always stays with the user)
    - Any priority order that overrides the tracker
+   - Each PR an earlier run held: what the hold protects against, whether a failure is safe (fails closed, such as an upload that is refused) or not, and merge now, merge behind a flag, or keep holding. Ask this every run; never hold it again in silence. A spec's `needs_owner_before:` line (write-spec) names the step
    - Cloud builds: before the first builder, check that `.claude/settings.json` on main allows `git push` for `feat/*` and `fix/*`. If it does not, tell the user that each builder will need a push approval in its own chat, and recommend they stay at hand or build locally.
-4. Create the run file `docs/builds/<YYYY-MM-DD>-run.md` (local until close-out). It holds the plan, wave status, and a log line per event, so a later session can pick it up.
+5. Create the run file `docs/builds/<YYYY-MM-DD>-run.md` (local until close-out). It holds the plan, wave status, and a log line per event, so a later session can pick it up.
 
 ## 1. Triage every spec on main
 Read each spec that isn't `done` and put it in one bucket:
@@ -48,7 +50,7 @@ For Needs improving, run `review-doc` (Readiness reviewer only) on those specs, 
 6. If two or more specs in a wave add `CHANGELOG.md` lines and main has no `## Unreleased` heading, first land one on main in a one-line docs PR. The builder prompt (§3) tells builders to add their lines under it.
 
 ## 3. Run builders
-For each spec in the wave, spawn one builder agent in the background with an isolated git worktree. Pass only:
+For each spec in the wave, spawn one builder agent in the background with an isolated git worktree. In-process builders (subagents of this session) can't start a fresh-context reviewer of their own: tell them to skip build-from-spec's review step, and when they report, start the reviewer yourself (a fresh subagent given the PR and the spec, never the builder's report). Send its findings back to the builder with SendMessage. Pass only:
 - The spec's path on main and the repo
 - This prompt:
 
