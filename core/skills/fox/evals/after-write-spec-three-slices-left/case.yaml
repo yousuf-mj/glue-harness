@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: after-write-spec-three-slices-left
+expected_outcome: |
+  3 to 4 next-step options through the engineering lens that include writing the next spec and orchestrate-build, not only building.
+context:
+  scaffold_script: place-files.sh

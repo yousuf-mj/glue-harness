@@ -19,6 +19,9 @@
 - **Review skills:** `review-doc` (design docs, specs, shape pitches and plans), `review-design` (one design stage or the whole design) and `review-code` (a code diff). Each runs fresh reviewers, then triages with the user.
 - **Triage:** the lead agent sorts each review finding into MISREAD (wrong only because the input was unclear: fix the input, drop the finding; checked first), FIX, CONTEST or ASK.
 - **Severity:** blocker, major or nit. Glue uses no other labels.
+- **Hand-back note:** up to 6 lines a pipeline skill writes when it finishes (stage, project and epic, outputs, open questions, lens, hint). `fox` turns it into next-step options.
+- **Lens:** the view Fox takes at a hand-off: product, design or engineering. Each has one playbook.
+- **Playbook:** a file of short, sourced principles with fixed IDs (`P4`, `E7`), each saying what the skill does. Fox has three and Owl has one.
 - **Noticed, not touching:** out-of-scope things a builder spots during a build. They go in a PR list, not the diff.
 
 ## Vocabulary

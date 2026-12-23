@@ -13,7 +13,7 @@ Two modes:
 - **plan**: design the experience before building
 - **audit**: test the real thing as a newcomer and compare against the plan
 
-Pipeline: discover -> shape -> ux-design -> **devex-design** -> review-design -> plan -> write-spec -> roadmap -> build-from-spec -> devex-design audit -> retro.
+**First, read Fox's engineering playbook** (`../fox/references/playbook-engineering.md`) and apply the entries that fit this stage.
 
 Output goes in `docs/designs/<slug>-devex/`.
 
@@ -60,7 +60,10 @@ Run after the build, against the real thing.
 1. Spawn a fresh subagent with only the public docs and access to the sandbox or local environment. No repo internals, no conversation.
 2. Task it: "Starting from zero, complete the quickstart and each task. Log every step, every error message you hit, every time you had to guess, and the elapsed time."
 3. Compare its log against the plan's targets (time to first success, steps, concepts).
-4. Report the gaps, most severe first: broken docs, unhelpful errors, missing defaults, confusing names. Triage with the user and route fixes through write-spec and build-from-spec.
+4. Report the gaps, most severe first: broken docs, unhelpful errors, missing defaults, confusing names. Triage with the user. Fixes are built only from an approved spec.
+
+## Hand back (both modes)
+Write the hand-back note (`fox` section 1, `lens: engineering`) and run `sign-off` with it. Sign-off shows the summary and asks which of Fox's next steps to take. Don't name the next skill yourself. In `hint:`, name the mode, and after an audit the number of gaps to fix. When this skill ran as a step inside another skill, skip this: the outer skill hands back.
 
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.

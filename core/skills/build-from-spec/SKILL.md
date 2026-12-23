@@ -7,9 +7,7 @@ description: "Build one approved spec file test-first, tracing every test to its
 
 The spec is the only source of truth. Build exactly what it says: nothing missing, nothing extra. For full-pipeline specs, run in a fresh session given only the spec path, so the build depends on the spec and not on planning chatter. Specs marked `Route: feature` can be built in the same session.
 
-Pipeline: plan -> review-doc (design) -> write-spec -> review-doc (spec) -> **build-from-spec**.
-
-Short route: quick-spec -> **build-from-spec**.
+**First, read Fox's engineering playbook** (`../fox/references/playbook-engineering.md`) and apply the entries that fit this stage.
 
 ## 0. Gate
 - Input: a path to one spec file, in `specs/<feature>/` or the spec folder the repo uses.
@@ -72,6 +70,9 @@ For `Route: feature` specs, and builds run by `orchestrate-build`, the review is
   - **Noticed, not touching**: the list from §1, or `None`
   - **Steps**: a table of step | estimate | actual | why it differed (agent time). Above it, one line: `Spec estimate <time> · actual <time> (first to last build commit, from commit times)`, using the spec's `Estimate:` line, or `no estimate in the spec` if it has none
 - Commit everything the build changed (spec, index, review log, evidence) before calling `open-pr`, so the tree is clean. Then open the PR with `open-pr`, using the body above in place of its default body. It pushes, opens and merges only through its gate. The §4 review stands in for its review only if it found no blocker or major and nothing but the spec, index, review log and evidence changed after it; otherwise `open-pr` runs its one fresh review. Any major left in Review notes means the PR waits for the owner. A builder run by `orchestrate-build` commits, then follows that skill's push instruction instead of running `open-pr`.
+
+## 6. Hand back
+Write the hand-back note (`fox` section 1, `lens: engineering`) and run `sign-off` with it. Sign-off shows the summary and asks which of Fox's next steps to take. Don't name the next skill yourself. In `hint:`, say whether the PR is merged or waiting, and how many approved specs are left. When this skill ran as a step inside another skill, skip this: the outer skill hands back. A builder run by `orchestrate-build` skips it too: its report goes to the build manager.
 
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.

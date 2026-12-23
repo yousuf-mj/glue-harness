@@ -17,7 +17,8 @@ Every core skill that reads or writes the board, creates or moves tickets, write
    - Never fall back to any board or Notion database.
 3. **`board: none`.** Call no board tool. Call Notion only as step 6 and section 0b say, and only when `missed-updates` is set. Check the folder can be reached (step 6) before writing. If it can and `missed-updates` is set, catch up first (section 0b, "Under `board: none`"). Append one line to `<folder>/inbox.md`, creating the file if it's missing:
    `- YYYY-MM-DD · <event>: <ticket id or epic slug> · <links> (from add-to-glue)`
-   For example: `- 2026-12-02 · PR merged: glue-007 · https://github.com/<owner>/<repo>/pull/12 (from add-to-glue)`. Use the event names from section 2, `Idea` for a parked idea, and `none` when there is no key. Then rewrite the board page in the same shell call: `python3 -I -S "$D/glue_board.py" "$G"` (the copy `me`'s "Glue state in one call" keeps in `$D/`), and pass on its line only if it starts `Board not written`. Then skip to `## 5. Hand to owl`.
+   For example: `- 2026-12-02 · PR merged: glue-007 · https://github.com/<owner>/<repo>/pull/12 (from add-to-glue)`. Use the event names from section 2, `Idea` for a parked idea, and `none` when there is no key. Then rewrite the board page in the same shell call: `python3 -I -S "$D/glue_board.py" "$G"` (the copy `me`'s "Glue state in one call" keeps in `$D/`), and pass on its line only if it starts `Board not written`. Then skip to `## 5. Completeness check, then owl`.
+   - **Next step:** a finished stage's line also carries the step picked from Fox's options, before the ending: ` · next: <step>`, or ` · next: not picked`.
    - **To-dos:** a line for something the user has to do gets `(todo)` after the date, plus a `P1`–`P3` segment and an `epic: <Name>` segment when the user gave them, as owl's "Priority, epic and done" writes them. For example: `- 2026-12-15 · P2 · (todo) Reply to Ryan about Adam · epic: Redline (from add-to-glue)`.
    - **No tickets without a board:** create no ticket, move no ticket, and write no `Glue ticket:` or `glue:<id>` line. Leave existing lines alone.
 4. **`board: <slug>`.** Use that slug with the board tools (section 0). The board's link is `board.url`. With `notes: notion`, a parked idea is the exception: it becomes an Inbox row through the Notes rule, using the step 3 line with the `Idea` event, and makes no board write unless Notion can't be reached.
@@ -110,6 +111,10 @@ With a board set only; under `board: none` the board rule, step 3, applies.
 
 Stage names in `stageHistory`: discover, shape, ux-design, ui-design (also for devex-design), write-spec, build-plan, build. `build-plan` is the one build plan doc that `me`'s lead mode writes in place of plan and write-spec. A `build-plan` step counts in place of design and spec when the "Stage finished" row picks the next unfinished stage, so `stage` moves to build. A stage counts only when its final doc exists: decision.md, pitch.md, flows.md, design-system.md or the devex contract, a spec file, the build plan doc. write-spec counts only when every spec ticket has `readyFor: build`, or is `in_progress`, `ready_to_release` or `done`.
 
+**The picked next step.** `fox` offers the options and the user picks. Record the pick with the stage as a `Next: <step>` note in the epic's `notes`, in the same form as the **Note** row, or in the ticket's when the stage has no epic. Replace that epic's or ticket's earlier `Next:` note, so older notes such as `Lead mode: on` aren't pushed out. When the stage sends its own Note, add it to that text. With no pick (unattended), write `Next: not picked`. Never choose one here.
+
+**Not approved yet.** When the stage's status is still `Waiting for your sign-off` (the pick was marked `doesn't approve <output>`, or nobody was there to pick), send a **Note** with the `Next:` text instead of **Stage finished**, and set no `readyFor`. The stage counts as finished only once its output is approved.
+
 ## 3. Rules for moving tickets
 - Event key: `open:<pr url>`, `merged:<pr url>`, `deployed:<pr url>`. If it is already in the ticket's `applied`, do nothing (an Undo sticks). Otherwise append it (keep the last 40).
 - Forward only: `backlog` < `todo` < `in_progress` < `ready_to_release` < `done`. Never touch a `wont_do` ticket.
@@ -119,8 +124,23 @@ Stage names in `stageHistory`: discover, shape, ux-design, ui-design (also for d
 ## 4. write-spec: one ticket per spec
 With a board set only (board rule, step 3). For each spec file, link an existing ticket in the epic or create one `{title, projectId, epicId, state: 'todo', assigneeIds: [], due: null, size, desc, docs: [], readyFor: null, pending: false, createdAt, updatedAt}`, then write `Glue ticket: <id>` on the spec's first lines. When the spec is approved, set the ticket's `readyFor` to `build` (state stays `todo`; a `backlog` ticket moves forward to `todo`). build-from-spec puts `glue:<id>` in the PR body.
 
-## 5. Hand to owl
-After writing to the board, or the `inbox.md` line from the board rule's step 3, run the **owl** skill's hand-off check (its section 2) for the stage that just finished, plus its time check (section 3). Skip it for `Idea` events (parked ideas) and when owl's hand-off called this skill. If owl isn't available, say so in one line and carry on.
+## 5. Completeness check, then owl
+After writing to the board, or the `inbox.md` line from the board rule's step 3, run the checklist for the stage that just finished. Skip this whole section for `Idea` events (parked ideas). Fix what can be fixed safely (Glue fields and ticket notes, board only). For anything else, list it for the user.
+
+**Under `board: none`**, keep every row but skip, with no ❌, the parts that need the board: "epic in Glue with a stage step", "Glue stage step", "every idea in the doc is a `backlog` ticket", "one Glue ticket per spec, `Glue ticket:` on the spec", "ticket moved", "post-deploy steps written as a ticket note", "or left as a ticket", and fixing Glue fields. Post-deploy steps and retro leftovers go to `inbox.md` instead: append each as the board rule's step 3 says, without running this check again.
+
+| Stage | Check |
+|---|---|
+| every pipeline stage that hands back | Fox offered next steps, and the picked one (or `not picked`) is recorded |
+| discover, shape, research, audits | Doc saved in the project or repo with a `**Status:**` line · epic in Glue with a stage step · every idea in the doc is a `backlog` ticket or explicitly ruled out |
+| ux-design, ui-design, quick-design | design-sync landed the chosen design in `docs/designs/current/` · register updated · Glue stage step |
+| write-spec, quick-spec | spec on main with `status: ready` (or `approved`) · one Glue ticket per spec with `readyFor: build`, and its key on the spec (see owl's Keys) · "Design impact" line · "Docs and guides to update" section · no leftover `docs/spec-*` branch |
+| build-from-spec, orchestrate-build | PR merged and ticket at `ready_to_release` · post-deploy steps written as a ticket note (e.g. card refresh) · docs and guides from the spec updated · design-sync build check · leftover branches listed |
+| retro | each agreed edit applied to its skill or file, or left as a ticket |
+
+Reply in a ✅ / ❌ list, at most 6 lines. Each ❌ names who does it and how long it takes.
+
+Then run the **owl** skill's time check (its section 3). If owl isn't available, say so in one line and carry on.
 
 ## 6. Handover docs are thrown away once picked up
 A handover (`handover-*.md`, in the claude.ai Project or the repo) only carries work to the next session. Once that work is on `main` and in Glue, it is a stale copy that search will still find.
@@ -133,4 +153,4 @@ A handover (`handover-*.md`, in the claude.ai Project or the repo) only carries 
 - Unattended or unsure the work has landed: leave it and say so in the reply.
 
 ## 7. Reply
-One line: what changed on the board (epic or ticket, from → to), the inbox item left for a founder to pick, or the line added to `inbox.md`. Add one more line if updates were parked in Notion (with the error) or caught up from it (how many, and any rows left Waiting, by name). Under `board: none` with the folder unreachable, the reply is only the one line from section 0a. Add a line naming any handover deleted (section 6).
+The section 5 list, then one line: what changed on the board (epic or ticket, from → to), the inbox item left for a founder to pick, or the line added to `inbox.md`. Add one more line if updates were parked in Notion (with the error) or caught up from it (how many, and any rows left Waiting, by name). Under `board: none` with the folder unreachable, the reply is only the one line from section 0a. Add a line naming any handover deleted (section 6).

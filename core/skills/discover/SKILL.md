@@ -7,7 +7,7 @@ description: "Frame a product idea before any design: problem and evidence, mark
 
 The first stage. It answers "is this worth building, and which idea?" by researching the space and generating genuinely different concepts. It stops at choosing a concept; `shape` then works out how that concept should work.
 
-Pipeline: **discover** -> shape -> ux-design -> ui-design / devex-design -> review-design -> plan -> write-spec -> roadmap -> build-from-spec -> retro.
+**First, read Fox's product playbook** (`../fox/references/playbook-product.md`) and apply the entries that fit this stage.
 
 Skip it for changes to an existing, well-understood feature; say so and start at `shape`.
 
@@ -48,10 +48,10 @@ Each returns 2-3 concepts with: a one-line pitch, the core experience in 3-5 ste
 - Keep the bolder version of the chosen concept in `decision.md` as a later ambition, not deleted.
 - Don't scope it or design how it works yet; that is `shape`'s job.
 
-## 5. Review and hand off
+## 5. Review and hand back
 - Run `review-doc` on `decision.md` with `research.md`. Ask the Critic: "Is this differentiated enough, and what obvious opportunity is missing?"
 - Triage with the user.
-- Hand off to `shape`, which reads this folder.
+- Write the hand-back note (`fox` section 1, `lens: product`) and run `sign-off` with it. Sign-off shows the summary and asks which of Fox's next steps to take. Don't name the next skill yourself. When this skill ran as a step inside another skill, skip this: the outer skill hands back.
 
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.

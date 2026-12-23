@@ -9,7 +9,7 @@ Specs are the contract for building. Code is written only from an approved spec,
 
 Specs live on main. Main's spec folder is the queue of work: every draft and every approved spec that isn't done is there, so nothing waits on a branch or in a chat where it can be lost.
 
-Pipeline: plan -> review-doc (design) -> **write-spec** -> review-doc (spec) -> build-from-spec.
+**First, read Fox's engineering playbook** (`../fox/references/playbook-engineering.md`) and apply the entries that fit this stage.
 
 ## 0. Preconditions
 - Input: a design doc path. Read it, the files it links to, `GLOSSARY.md` and relevant ADRs.
@@ -74,7 +74,7 @@ As soon as the specs are numbered, before review:
 ## 4. Review and approve
 - Run `review-doc` on each spec (the Readiness reviewer matters most here: could a fresh session build it in one pass?).
 - Triage with the user and apply approved fixes.
-- Run `sign-off` across the specs: one summary of the whole set, wording rows still open, decisions, and your actions. Ask for approval for each spec or for the whole set. Never mark a spec approved without an explicit yes.
+- Run `sign-off` across the specs, with the hand-back note from step 6, so approval and the next step are one question: one summary of the whole set, wording rows still open, decisions, and your actions. Ask for approval for each spec or for the whole set. Never mark a spec approved without an explicit yes.
 - The user's approval of a spec also approves landing it on main.
 
 ## 5. Land the approval on main
@@ -83,10 +83,12 @@ Do this the moment the user approves, before any build starts.
 2. Commit the review fixes, `Status: approved` (or the repo's `ready`) on each approved spec, the updated index rows, the review notes and the decision log entry.
 3. Push, open a docs-only PR titled `specs: <feature> ready (NN–MM)`, merge it and delete the branch.
 
-The spec is approved only once main says so. If landing fails, say so; don't hand off.
+The spec is approved only once main says so. If landing fails, say so; don't start the picked step.
 
-## 6. Hand off
-Tell the user which specs are approved on main, with their paths and numbers, and that `build-from-spec` builds them in dependency order from main. If `.agents/tracker.md` exists, run `roadmap` plan mode next.
+## 6. Hand back
+Write the hand-back note (`fox` section 1, `lens: engineering`) for the `sign-off` in step 4, which asks which of Fox's next steps to take. It runs once: don't run it again here. Don't name the next skill yourself. In `hint:`, give the slices still to spec, the specs ready to build, and whether `.agents/tracker.md` exists. When this skill ran as a step inside another skill, skip this: the outer skill hands back.
+
+Once the approval is on main, tell the user which specs are approved, with their paths and numbers in dependency order, and repeat the step they picked. Only then do `sign-off` section 7 for that step.
 
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.

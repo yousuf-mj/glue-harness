@@ -9,7 +9,7 @@ One skill for the visual design stage: research, explore, decide, systematise, c
 
 The goal is a product people think looks good. A correct screen that reads as plain forms and lists has not met the bar.
 
-Pipeline: discover -> shape -> ux-design -> **ui-design** -> review-design -> plan -> write-spec -> roadmap -> build-from-spec -> retro.
+**First, read Fox's design playbook** (`../fox/references/playbook-design.md`) and apply the entries that fit this stage.
 
 Skip it for a change that reuses existing screens and the existing design system with no new visual decisions; say so. For a new feature in an existing product, reuse the design system and only add new components and states.
 
@@ -138,8 +138,10 @@ Before acting on a comment on the canvas or a screen:
 - Show the user the screenshots. Their reaction comes first.
 - Run `review-design` on this folder (stage mode), with the screenshots. Triage and apply fixes.
 
-## 9. Hand off
-When all design stages are done, run `review-design` in design mode across all design folders. Then `plan` links `docs/designs/<slug>-ui/` (and `-ux/`), and `write-spec` turns each screen state into Given/When/Then scenarios and acceptance criteria, including contrast and focus requirements.
+## 9. Hand back
+When all design stages are done, run `review-design` in design mode across all design folders. Any design doc made from this links `docs/designs/<slug>-ui/` (and `-ux/`), and its specs turn each screen state into Given/When/Then scenarios and acceptance criteria, including contrast and focus requirements.
+
+Write the hand-back note (`fox` section 1, `lens: design`) and run `sign-off` with it. Sign-off shows the summary and asks which of Fox's next steps to take. Don't name the next skill yourself. When this skill ran as a step inside another skill, skip this: the outer skill hands back.
 
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.

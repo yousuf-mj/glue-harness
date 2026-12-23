@@ -5,13 +5,14 @@ description: "Close every pipeline stage the same way: a plain summary at the to
 
 # Sign-off
 
-Every pipeline stage ends here before it hands off. It does four things:
+Every pipeline stage ends here before it hands off. It does five things:
 1. Makes the stage's output quick to read: a summary at the top, and decisions and actions at the end.
 2. Puts every word real users will see in front of the user as a choice, using industry-standard terms.
 3. Waits for an explicit approval before the next stage starts.
-4. Records what was decided and what the user corrected, so later stages and retros learn from it.
+4. Asks `fox` for the next steps, so approval and the next step are one question.
+5. Records what was decided and what the user corrected, so later stages and retros learn from it.
 
-Called by: discover, shape, ux-design, ui-design, devex-design, quick-design, `plan`, write-spec, quick-spec, roadmap (plan mode), review-doc, review-design and review-code (triage), build-from-spec (spec changes), orchestrate-build (answers to blocked builders), retro.
+Called by: discover, shape, ux-design, ui-design, devex-design, quick-design, `plan`, write-spec, quick-spec, roadmap (plan mode), review-doc, review-design and review-code (triage), build-from-spec (spec changes, and its hand-back), orchestrate-build (answers to blocked builders, and its hand-back), retro.
 
 **Approval tiers.** Most decisions don't need a person. Sort every decision and finding into one tier:
 - **Stop and ask (high).** Two fixed gates: the shape verdict, and spec approval before build. Also stop for: an ETH finding; a WCAG blocker; a destructive or irreversible action; payment, pricing, consent or legal text; AI disclosure on Code of Conduct or safeguarding content; breaking a standing rule; a new conflict between sources; a change to appetite or scope.
@@ -126,14 +127,27 @@ In the chat, show in this order:
 
 Then add **Decided for you**: one line per medium-tier decision, each with its reason, so it can be overruled later.
 
-If anything is in the **stop and ask** tier, or this is a fixed gate, ask with the multiple-choice question tool: **Approve and move to `<next skill>`** (recommended only if nothing is open) / **Approve with changes** / **Not yet**. Ask only about the stop items, and say who needs to answer.
+**Get the next steps.** Pass the stage's hand-back note and the summary to `fox`, which returns 3 or 4 options with one recommended. Show them in full, above the question.
 
-If nothing is in the stop tier, set the status to `Signed off by tier rules YYYY-MM-DD`, log the entry, and hand off. An overrule of a "Decided for you" line, at any later point, is logged as a correction.
+If anything is in the **stop and ask** tier, or this is a fixed gate, ask with the multiple-choice question tool: **"Approve, and next:"** with Fox's options. If anything is still open, the recommended option is the one that closes it. End the question with: `Or answer "Approve and park", "Approve with changes" or "Not yet", or add anything else.` Ask only about the stop items, and say who needs to answer.
+- Picking an option approves the stage and sets the next step.
+- The exception is an option marked `doesn't approve <output>`, which includes "Park here": the status stays `Waiting for your sign-off`, and nothing that approval would trigger happens.
+- "Approve with changes" and "Not yet" set no next step. Make the changes, then ask again.
+
+If nothing is in the stop tier, ask only **"Next:"** with Fox's options. After the pick, set the status to `Signed off by tier rules YYYY-MM-DD` and log the entry. When the picked option is marked `doesn't approve <output>`, or the output is a draft still waiting for its review, leave it at `Waiting for your sign-off` instead.
+
+**No hand-back note** (a review's triage, a spec change during a build, an answer to a blocked builder): don't call Fox. For a stop item, ask **Approve** / **Approve with changes** / **Not yet**, then go back to the skill that called.
+
+**A review that was itself the picked step** has no caller to go back to. Once its triage is done, run this section again with the hand-back note of the stage that was reviewed, saying the output is now reviewed. The pick then approves the output as usual: set the doc's own status too (a design doc's `Status: approved`), and run `add-to-glue` for the stage event that was held back.
+
+**Lead mode** (`me`): below a gate, don't ask. Fox's recommended option is taken and logged. At a gate or a stop item, show the step Claude would take and ask only **Approve** / **Approve with changes** / **Not yet**.
+
+An overrule of a "Decided for you" line, at any later point, is logged as a correction.
 
 Rules:
 - Never pass a fixed gate or a stop-tier item without an explicit yes in this conversation.
 - Approving part of the work doesn't approve all of it. If the yes was only about one part, confirm the rest.
-- **Unattended** (a scheduled run, a builder agent, or the question goes unanswered): never approve on the user's behalf. Finish the docs, set the status to `Waiting for your sign-off`, write the actions list, add the log entry, and stop.
+- **Unattended** (a scheduled run, a builder agent, or the question goes unanswered): never approve on the user's behalf. Finish the docs, set the status to `Waiting for your sign-off`, write the actions list, add the log entry with `Next: not picked`, have Fox write its options into the hand-off file, and stop.
 
 ## 5. Record the decision log
 Append to `docs/decisions/<slug>.md`. Never rewrite past entries. Create the file with this skeleton the first time:
@@ -157,6 +171,7 @@ Decisions:
 Corrections:
 - Agent proposed: <what>. You changed it to: <what>. Why: <your reason in your words, or "no reason given">. Type: rule | one-off
 Wording: rows <n-m> chosen (<link>)
+Next: <the picked step, or not picked> (by you | Claude, lead mode)
 Still open: <items, or none>
 ```
 
@@ -174,8 +189,8 @@ Check each standing rule that applies to this stage was followed. If one wasn't,
 ## 7. Hand-off: land everywhere, then a new chat
 Every stage, from discover onwards, ends the same way:
 1. **Repo and Project, both.** Write the stage's docs to `docs/designs/<slug>-<stage>/` on main (docs-only) and the same files to the Project (`research/<slug>-<stage>/`). Reviews, notes, options and raw concepts go too: history is kept, never trimmed.
-2. **`status.md` in the stage folder.** Where things stand: what's decided (one line each, who decided), what's open and who must answer, which copy is current (repo, Project, canvas), and the next stage. Update it at every sign-off.
-3. **New chat for the next stage.** Don't run the next stage in this chat. Write a hand-off as `add-to-glue` section 6 says, start the next stage in a new session from it and the stage's docs (a scheduled task is fine), and post the direct link to that session in this chat, above the closing line. Long chats get compacted and lose detail. End the reply with exactly `🧠 Hand-off saved to <path>. Start a fresh chat with: <product> - <theme> - handoff`.
+2. **`status.md` in the stage folder.** Where things stand: what's decided (one line each, who decided), what's open and who must answer, which copy is current (repo, Project, canvas), and the picked next step. Update it at every sign-off.
+3. **New chat for the picked step.** Don't run it in this chat, unless the hand-back note says it can run here and the user wants that. For "park here", write the hand-off and start nothing. When the picked step is a review, copy the hand-back note into the hand-off with the line `After the triage: run sign-off with this note`, because review skills don't hand back themselves. Otherwise write a hand-off as `add-to-glue` section 6 says, start the picked step in a new session from it and the stage's docs (a scheduled task is fine), and post the direct link to that session in this chat, above the closing line. Long chats get compacted and lose detail. End the reply with exactly `🧠 Hand-off saved to <path>. Start a fresh chat with: <product> - <theme> - handoff`.
 
 ## What retro does with this
 `retro` reads every decision log for the round. It groups corrections by stage and by kind, asks why the agent got it wrong, and turns repeated corrections into edits to the skills themselves. A rule that holds across projects moves out of the logs and into the skill that kept getting it wrong. Retro also reviews the tiers: a kind of decision moves down a tier after a round with no corrections to it, and up a tier after two corrections.

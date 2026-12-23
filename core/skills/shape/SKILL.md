@@ -7,7 +7,7 @@ description: "Between discover and design: grill the idea adversarially (value, 
 
 Discover decided *which* idea is worth pursuing. Shape decides whether it's truly worth building, how it could fail, and *how it should work* at the level of a rough sketch, before anyone spends time on detailed design.
 
-Pipeline: discover -> **shape** -> ux-design -> ui-design / devex-design -> review-design -> plan -> write-spec -> roadmap -> build-from-spec -> retro.
+**First, read Fox's product playbook** (`../fox/references/playbook-product.md`) and apply the entries that fit this stage.
 
 Stay at the right altitude: concrete enough to see how it works, rough enough that design still has room. No colours, no pixel layouts, no code. Write in plain language so a non-technical teammate can lead this stage; bring in engineering only for feasibility.
 
@@ -95,10 +95,10 @@ Write `docs/designs/<slug>-shape/pitch.md`:
 9. Success measure
 10. Verdict and open questions
 
-## 10. Review and hand off
+## 10. Review and hand back
 - Run `review-doc` on `pitch.md`. Ask the Critic: "What failure mode is missing, is there a simpler option, and is the value case honest?"
 - Triage with the user.
-- On go or go smaller, hand off to `ux-design`, which designs the detailed flows for the chosen option only.
+- Write the hand-back note (`fox` section 1, `lens: product`) and run `sign-off` with it. Sign-off shows the summary and asks which of Fox's next steps to take. Don't name the next skill yourself. Put the verdict in `hint:`, with the chosen option, so the next stage works on that option only. When this skill ran as a step inside another skill, skip this: the outer skill hands back.
 
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.

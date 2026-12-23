@@ -7,7 +7,7 @@ description: "Design how a product works for its users before any visuals: users
 
 UX decides how the product behaves across a user's whole task; UI decides how it looks. This skill does the first and stops before colour, type or polish. Wireframes stay greyscale.
 
-Pipeline: discover -> shape -> **ux-design** -> ui-design (if there's a UI) / devex-design (if there's a developer surface) -> review-design -> plan -> write-spec -> roadmap -> build-from-spec -> retro.
+**First, read Fox's design playbook** (`../fox/references/playbook-design.md`) and apply the entries that fit this stage.
 
 Skip it when the change reuses an existing flow unchanged; say so.
 
@@ -92,8 +92,8 @@ UX is for understanding what the design needs, not for polishing it. The output 
 - Triage with the user and apply approved fixes.
 - For full-size work, write a short usability test plan: 3-5 tasks to try with 3-5 real users.
 
-## 8. Sign off and hand off
-Run `sign-off`: the summary, decisions, and your actions. Then wait for an explicit approval and log the decisions and any corrections. Only then tell the user the UX is ready. `ui-design` takes the screens and states from here, adds the visual design, and makes the wording table. `plan` links `docs/designs/<slug>-ux/` and the shape pitch.
+## 8. Sign off and hand back
+Write the hand-back note (`fox` section 1, `lens: design`) and run `sign-off` with it. Sign-off shows the summary and asks which of Fox's next steps to take. Don't name the next skill yourself. Wait for an explicit approval, and log the decisions and any corrections. Only then tell the user the UX is ready. In `hint:`, say whether there is a UI, a developer surface or both, and that the wording table isn't made yet. When this skill ran as a step inside another skill, skip this: the outer skill hands back.
 
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
