@@ -1,13 +1,13 @@
 ---
 name: "quick-spec"
-description: "Write a one-page spec for a small, reversible change that fits in one slice, then hand it to build-from-spec. Use instead of plan and write-spec for adjustments and small features."
+description: "Write a one-page spec for a small, reversible change that fits in one slice, ready to build from. Use instead of plan and write-spec for adjustments and small features."
 ---
 
 # Quick Spec
 
 The short route from idea to ship. Code is still built only from an approved spec, but the spec is one page and there is no design doc, doc review or schedule.
 
-Route: **quick-spec** -> land on main -> build-from-spec -> PR.
+**First, read Fox's engineering playbook** (`../fox/references/playbook-engineering.md`) and apply the entries that fit this stage.
 
 Aim for about 10 minutes and one approval from the user.
 
@@ -19,7 +19,7 @@ Read the request and the code near the change, then choose:
   - It fits one slice, about 2 days or less
   - It is easy to reverse
   - It follows existing patterns and flows
-- **Project:** anything else. Stop and recommend the full pipeline, naming the skill to run next.
+- **Project:** anything else. Stop, say it is too big for this skill, and hand back (step 5) with that as the `hint:`.
 
 These always go to Project, however small the change:
 - Payments or money movement
@@ -36,7 +36,7 @@ Read the code before asking, so you don't ask what you can see. If you are in a 
 
 If the change has a visible UI decision, run `quick-design` first, save the chosen PNG in the repo's designs folder, and link it.
 
-If you still can't make the behaviour exact after that round, it isn't a Feature. Say so and move it to Project.
+If you still can't make the behaviour exact after that round, it isn't a Feature. Say so and stop as a Project (step 5).
 
 ## 3. Write the spec
 Use the repo's spec folder and numbering, taking the next free number from the latest main (fetch it first). Otherwise write `specs/<slug>/001-<slug>.md`. If the spec folder's README sets its own rule for how specs reach main, follow it.
@@ -62,7 +62,7 @@ Rules:
 - Use `GLOSSARY.md` terms when the repo has one, but don't add ADRs or new glossary entries.
 
 ## 4. Approve and land on main
-Show the user the scope, out of scope and acceptance criteria. If the spec moves behaviour from one skill to another, name the move on its own line, even when the user approved the batch up front. One yes approves the spec and approves landing it on main.
+Show the user the scope, out of scope and acceptance criteria. If the spec moves behaviour from one skill to another, name the move on its own line, even when the user approved the batch up front. Ask through `sign-off`, with the hand-back note from step 5, so approval and the next step are one question. One yes approves the spec and approves landing it on main.
 
 Then, before any code:
 1. Fetch main and branch `docs/spec-<NN>-ready` from it. If another PR took the number, renumber.
@@ -73,14 +73,16 @@ If the user stops before approving, still land the draft on main with `Status: d
 
 The spec is approved only once main says so.
 
-## 5. Track and hand off
-If `.agents/tracker.md` exists, create one Notion ticket with Name, Status, Owner and Spec (the spec's path on main), following the token rules in `roadmap`. Skip estimates, dates and milestones.
+## 5. Track and hand back
+Once the approval is on main, and if `.agents/tracker.md` exists, create one Notion ticket with Name, Status, Owner and Spec (the spec's path on main), following the token rules in `roadmap`. Skip estimates, dates and milestones.
 
-Then run `build-from-spec` on the spec's path on main. It can run in this session, on a fresh branch from main.
+Write the hand-back note (`fox` section 1, `lens: engineering`) for the `sign-off` in step 4, which asks which of Fox's next steps to take. It runs once: don't run it again here. Don't name the next skill yourself. In `hint:`, say that a build of this spec can run in this session, on a fresh branch from main. Start the picked step only once the approval is on main. When this skill ran as a step inside another skill, skip this: the outer skill hands back.
+
+**Stopped as a Project** (step 1 or 2): there is no spec, so nothing is approved or ticketed. Run `sign-off` with a note that has `outputs: none` and only `too big for quick-spec: <why>` as the hint. It asks "Next:" and sets no status, and Glue gets a **Note** with the `Next:` text instead of a finished stage.
 
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
 
 - When the draft lands on main (with a board set): create or link one ticket for the spec, state `todo`, and write `Glue ticket: <id>` on the spec's first lines.
-- When the approval lands on main (with a board set): the ticket stays `todo` and gets `readyFor: build`, with the spec's path on main in its `docs`. Do this before handing to `build-from-spec`.
+- When the approval lands on main (with a board set): the ticket stays `todo` and gets `readyFor: build`, with the spec's path on main in its `docs`. Do this before starting the picked step.
 - **No board:** follow `add-to-glue`'s board rule. Under `board: none`, create, move and key nothing: no ticket, no `Glue ticket:` or `glue:<id>` line (existing lines stay). `add-to-glue` writes the event to `inbox.md` instead. With the profile missing, ask which profile applies, or unattended write nothing and report `Glue not updated: no profile`.

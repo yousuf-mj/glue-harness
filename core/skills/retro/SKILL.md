@@ -7,7 +7,7 @@ description: "After a round of work ships, compare plan vs reality (estimates, r
 
 Closes the loop. Each round should make the next one go better, by changing the skills themselves rather than just noting lessons. Run it after every round, not only after a big launch, and aim for about 20 minutes. A retro covering one round is far cheaper than one covering everything.
 
-Pipeline: discover -> shape -> ux-design -> ui-design / devex-design -> review-design -> plan -> write-spec -> roadmap -> build-from-spec -> **retro**.
+**First, read Fox's engineering playbook** (`../fox/references/playbook-engineering.md`) and apply the entries that fit this stage.
 
 ## 1. Gather evidence (read, don't ask yet)
 - `docs/reviews/` for this round, plus `docs/reviews/code-review-log.md` if it exists
@@ -55,6 +55,9 @@ Never edit a skill from learnings automatically. Apply a learning edit only afte
 
 ## 5. Record
 Append a short summary to `docs/retros/<YYYY-MM-DD>-<round>.md`: what went well, gaps, root causes, and the changes applied. Land it on main in one PR, with any approved learning edits.
+
+## 6. Hand back
+Write the hand-back note (`fox` section 1, `lens: engineering`) and run `sign-off` with it. Sign-off shows the summary and asks which of Fox's next steps to take. Don't name the next skill yourself. In `hint:`, give the edits approved but not applied yet. When this skill ran as a step inside another skill, skip this: the outer skill hands back.
 
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.

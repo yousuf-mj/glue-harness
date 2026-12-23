@@ -7,7 +7,7 @@ description: "Run a repo's spec queue as a build manager: triage drafts and read
 
 This session is the manager, not a builder. It reads the spec queue, decides what gets worked on and in what order, runs builder agents in parallel where it is safe, and closes each spec with a Glue update and a short debrief. It writes no product code itself.
 
-Pipeline: write-spec / quick-spec -> roadmap -> **orchestrate-build** (runs build-from-spec per spec) -> retro.
+**First, read Fox's engineering playbook** (`../fox/references/playbook-engineering.md`) and apply the entries that fit this stage.
 
 Start it in a fresh session on the repo, e.g. "orchestrate the build for <repo>". Optional inputs: a priority list, a max number of parallel builders, specs to skip.
 
@@ -100,7 +100,7 @@ When the queue is empty, blocked, or the user stops:
 2. Add an **Improvement plan**: group the debriefs' improvement candidates by skill, count how often each came up, and list the top 3–5 with the evidence. This is input for `retro`; don't edit skills here.
 3. Land `docs/builds/` (run file and debriefs) on main in one docs-only PR, the way `write-spec` lands docs.
 4. If `.agents/tracker.md` exists, run `roadmap` status mode so the tracker matches main.
-5. Recommend the next step: `retro` once a round has shipped, or the `write-spec` / `quick-spec` runs the drafts need.
+5. Hand back. Write the hand-back note (`fox` section 1, `lens: engineering`) and run `sign-off` with it. Sign-off shows the summary and asks which of Fox's next steps to take. Don't name the next skill yourself. In `hint:`, say whether a round has shipped and how many drafts still need writing. When this skill ran as a step inside another skill, skip this: the outer skill hands back.
 
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. A finished run that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on. Follow `add-to-glue`'s board rule: under `board: none` it writes to `inbox.md`, and with the profile missing it asks which profile applies.

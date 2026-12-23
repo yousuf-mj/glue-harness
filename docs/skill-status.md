@@ -10,7 +10,8 @@ Every skill is in `core/skills/` and loads as-is. Port each one in turn: add a s
 | review-design | 1 | copied | Spec 016: stage and design modes |
 | review-code | 1 | copied | Spec 016: code mode; bug mode moved to diagnose (spec 029) |
 | sign-off | 1 | copied | Split: reading rules now in the `me` skill; Christine/Playground parts move to personal profile |
-| owl | 1 | copied | Glue checks need the files adapter; uses the calendar from `## Connectors` (spec 004); logs focus changes to the journal; shows the top 3 inbox to-dos with slots (spec 027) |
+| fox | 1 | done | New: offers the next step at every hand-off through a product, design or engineering playbook; turns a source into playbook entries |
+| owl | 1 | copied | Glue checks need the files adapter; uses the calendar from `## Connectors` (spec 004); logs focus changes to the journal; shows the top 3 inbox to-dos with slots (spec 027); reads its own playbook at named moments; hand-off checklist moved to add-to-glue |
 | me | 1 | done | Replaces core/me.md so the Claude app gets it too |
 | owl | 1 | copied | Glue checks need the files adapter; uses the calendar from `## Connectors` (spec 004) |
 | me | 1 | done | Replaces core/me.md so the Claude app gets it too. Spec 028: Glue state in one call |

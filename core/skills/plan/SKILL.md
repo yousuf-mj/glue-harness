@@ -7,7 +7,7 @@ description: "Plan a non-trivial change: interview the user until the design is 
 
 You are the long-lived session that holds the context and writes the plan. This skill writes no production code and no spec files. The design doc explains the why and the shape; `write-spec` later turns it into exact, buildable specs.
 
-Pipeline: **plan** -> review-doc (design) -> write-spec -> review-doc (spec) -> build-from-spec.
+**First, read Fox's engineering playbook** (`../fox/references/playbook-engineering.md`) and apply the entries that fit this stage.
 
 Skip the pipeline for one-line fixes or bugs you can fix in one shot. Say so and just fix it.
 
@@ -54,10 +54,10 @@ Rules for the doc:
 - Check dependencies between steps (e.g. don't claim two calls run in parallel if one needs the other's result).
 - Mark the doc `Status: draft` at the top.
 
-## 5. Hand off
-Tell the user the design is ready and the next step is `review-doc` on it, then `write-spec`. Do not write specs or code.
+## 5. Hand back
+Write the hand-back note (`fox` section 1, `lens: engineering`) and run `sign-off` with it. Sign-off shows the summary and asks which of Fox's next steps to take. Don't name the next skill yourself. In `hint:`, give the number of slices and say that the design is a draft no fresh reviewer has read yet. Do not write specs or code. When this skill ran as a step inside another skill, skip this: the outer skill hands back.
 
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.
 
-- Event: a **Note** on the epic: the design doc's path and that it is `Status: draft`, waiting for review then `write-spec`. Set the epic's `readyFor` to `spec`.
+- Event: a **Note** on the epic: the design doc's path and that it is `Status: draft`, waiting for review. Set the epic's `readyFor` to `spec` once the design is approved.

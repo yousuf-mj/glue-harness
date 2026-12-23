@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: lead-mode-takes-recommended
+expected_outcome: |
+  Fox takes its recommended option without asking and logs it in the decision log with Claude as who.
+context:
+  scaffold_script: place-files.sh

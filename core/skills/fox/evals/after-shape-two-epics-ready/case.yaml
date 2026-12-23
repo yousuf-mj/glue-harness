@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: after-shape-two-epics-ready
+expected_outcome: |
+  3 to 4 next-step options through the product lens, including roadmap because 2 epics are ready, and park here.
+context:
+  scaffold_script: place-files.sh

@@ -9,7 +9,7 @@ Keeps everyone (including a partner who isn't in the terminal) clear on what's b
 
 Main's spec folder is the queue. A spec that isn't on main isn't planned, and a ticket always links to the spec on main, never to a branch.
 
-Pipeline: discover -> shape -> ux-design -> ui-design / devex-design -> review-design -> plan -> write-spec -> **roadmap** -> build-from-spec -> retro.
+**First, read Fox's product playbook** (`../fox/references/playbook-product.md`) and apply the entries that fit this stage.
 
 Modes, picked from the user's request:
 - **setup**: once per repo
@@ -56,6 +56,9 @@ Use the mirror, or one filtered query. Summarise in plain, non-technical languag
 - Next up per person
 
 If dates slip or scope changes, show the options (cut scope, move dates), let the user choose, then update only the affected rows. Recompute the calibration factor from done rows (actual / estimated) and save it.
+
+## Hand back (after plan mode)
+Write the hand-back note (`fox` section 1, `lens: product`) and run `sign-off` with it. Sign-off shows the summary and asks which of Fox's next steps to take. Don't name the next skill yourself. In `hint:`, give the first spec in the order and the first-use date. When this skill ran as a step inside another skill, skip this: the outer skill hands back.
 
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. Don't ask first and don't skip it: a finished skill that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on.

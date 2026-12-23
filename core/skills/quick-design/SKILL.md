@@ -7,11 +7,13 @@ description: "Spend a few minutes on rough PNG designs instead of a full design 
 
 Rough PNGs that help the user decide quickly. Seeing something and reacting to it is the point, so nothing here needs to be polished or final.
 
+**First, read Fox's design playbook** (`../fox/references/playbook-design.md`) and apply the entries that fit this stage.
+
 Aim for a few minutes per round. Don't build an editable artifact, because artifacts take much longer. Build one only after a concept has been chosen, and only if the user wants to refine it there.
 
 ## 1. Pick the mode
-- **Small piece:** a UI decision inside an existing product. Goes on to `quick-spec`.
-- **Pre-work:** finding a direction before a large design. Goes on to `ui-design`.
+- **Small piece:** a UI decision inside an existing product.
+- **Pre-work:** finding a direction before a large design.
 
 Say which mode you chose in one line.
 
@@ -43,11 +45,12 @@ Build each concept as quick throwaway HTML, then screenshot it to PNG. Use reali
 
 Label each image so the user can refer to it by name. Show the PNGs in the conversation and ask for reactions in plain words. Save them in `docs/designs/<slug>-quick/`.
 
-## 4. Record and hand off
+## 4. Record and hand back
 Save `chosen.png` and a `notes.md` of up to 10 lines: what was chosen, why, and what the user disliked.
 
-- **Small piece:** hand off to `quick-spec`, which links `chosen.png`. If this is a new kind of flow rather than a visual choice, say so, because it belongs in `ux-design`.
-- **Pre-work:** hand off to `ui-design`, which takes the chosen concept as its direction.
+Write the hand-back note (`fox` section 1, `lens: design`) and run `sign-off` with it. Sign-off shows the summary and asks which of Fox's next steps to take. Don't name the next skill yourself. When this skill ran as a step inside another skill, skip this: the outer skill hands back. In `hint:`, give:
+- **Small piece:** that the spec links `chosen.png`. If this is a new kind of flow rather than a visual choice, say that instead.
+- **Pre-work:** that the chosen concept is the direction for the full design.
 
 No `review-design` runs here. The user's reaction is the review.
 
