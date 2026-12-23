@@ -204,5 +204,5 @@
 - profile-work: `board: 3d712498-0bf9-4bc9-b5fe-ada5baaa1a99` with its `board.url`, in place of `board: none`; `repos: yousuf-mj/glue-harness`; `folder:` stays for telemetry, the journal and hand-offs
 - New `fox` skill: at every pipeline hand-off it offers 3 or 4 next steps with one recommended, through a product, design or engineering lens, each with its own playbook. 13 pipeline skills hand back to it and no longer name a fixed next skill or carry a pipeline line. sign-off asks "Approve, and next:" with Fox's options, add-to-glue records the picked step and runs the completeness check (moved from Owl section 2), and Owl keeps the time check and gains its own playbook. "fox, learn from this" turns a transcript into playbook entries, each approved first
 
-## Unreleased
+## glue-core 0.4.16 (2026-12-23)
 - design-sync reads Fox's design playbook at its start, as the playbook says, and uses it only for what it points out: statuses, files and approvals still follow its own modes
