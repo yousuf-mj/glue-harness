@@ -9,6 +9,8 @@ Designs go out of date because nothing forces an update, and the folder only eve
 
 The code is the source of truth for what is built. A design is only "live" if it matches the app.
 
+**First, read Fox's design playbook** (`../fox/references/playbook-design.md`), unless the skill that called this one already read it, and apply the entries that fit this mode. They shape what you point out in the reply, for example a built screen with a new pattern the design system doesn't cover (`D3`). They never change a status, a file or what needs a yes: the modes and rules below decide those.
+
 ## The layout it keeps
 ```
 docs/designs/

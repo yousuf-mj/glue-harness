@@ -37,6 +37,9 @@ done; }
 hb product discover shape roadmap
 hb design ux-design ui-design quick-design
 hb engineering plan write-spec quick-spec build-from-spec orchestrate-build devex-design retro
+# design-sync runs inside other skills, so it reads the playbook but doesn't hand back itself.
+check "design-sync reads the design playbook" "$(grep -c '^\*\*First, read Fox.s design playbook\*\* (`../fox/references/playbook-design.md`)' $s/design-sync/SKILL.md)" 1
+check "design-sync reads no other lens" "$(grep -c 'fox/references/playbook-' $s/design-sync/SKILL.md)" 1
 check "no fixed hand-off left in a pipeline skill" "$(cd $s && grep -niE 'hand off to `|then run `|next step is `|goes on to `|move to `<next' \
   {discover,shape,roadmap,ux-design,ui-design,quick-design,plan,write-spec,quick-spec,build-from-spec,orchestrate-build,devex-design,retro,sign-off}/SKILL.md)" ""
 
