@@ -206,3 +206,7 @@
 
 ## glue-core 0.4.16 (2026-12-23)
 - design-sync reads Fox's design playbook at its start, as the playbook says, and uses it only for what it points out: statuses, files and approvals still follow its own modes
+
+## Unreleased
+- `glue_board.py` saves the category filters only when you change one. It used to save on every load, so when Chrome read a `file://` page's storage as empty after a reload, the choice was overwritten. Chrome can still lose the choice by itself now and then. `glue_board.py`, `glue_status.py` and `me` move to `glue-scripts-version: 0.4.2`, so existing copies are replaced
+- `test_glue-board.sh` no longer fails now and then: it opens the board over local HTTP, where Chrome keeps storage reliably, and checks that opening the page saves nothing

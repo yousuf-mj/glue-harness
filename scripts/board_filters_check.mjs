@@ -5,11 +5,17 @@ import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, existsSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { createServer } from "node:http";
 
 const board = resolve(process.argv[2] || "");
 const chrome = process.env.CHROME_BIN || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 if (!existsSync(chrome)) { console.log("error=no Chrome at " + chrome); process.exit(0); }
+
+// Serve the page over local HTTP: headless Chrome sometimes reads localStorage as empty after a reload of a file:// page
+// (about 1 reload in 9, measured), which made this check fail now and then. Over HTTP it kept it 200 times out of 200.
+const server = createServer((req, res) => { res.setHeader("content-type", "text/html; charset=utf-8"); res.end(req.url === "/board.html" ? readFileSync(board) : ""); });
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const boardUrl = `http://127.0.0.1:${server.address().port}/board.html`;
 
 const profile = mkdtempSync(join(tmpdir(), "board-cdp-"));
 const proc = spawn(chrome, ["--headless=new", "--remote-debugging-port=0", "--no-first-run",
@@ -37,14 +43,17 @@ try {
   const send = (method, params = {}) => new Promise((r) => { const n = ++id; waiting.set(n, r); ws.send(JSON.stringify({ id: n, method, params })); });
   const loaded = async (action) => {
     events.length = 0; await action();
-    for (let i = 0; i < 100 && !events.includes("Page.loadEventFired"); i++) await sleep(50);
+    for (let i = 0; i < 300 && !events.includes("Page.loadEventFired"); i++) await sleep(50);
+    if (!events.includes("Page.loadEventFired")) throw new Error("page did not load in 15 s");
   };
   const js = async (expr) => (await send("Runtime.evaluate", { expression: expr, returnByValue: true })).result.result.value;
   const visible = `[...document.querySelectorAll('li[data-cat]')].filter(r=>!r.hidden).map(r=>r.getAttribute('data-cat')).sort().join(',')`;
   const header = (sel) => `(document.querySelector('${sel}')||{}).textContent`;
 
   await send("Page.enable");
-  await loaded(() => send("Page.navigate", { url: pathToFileURL(board).href }));
+  await loaded(() => send("Page.navigate", { url: boardUrl }));
+  const saved = `String(localStorage.getItem('glue-board-unticked'))`;
+  console.log("saved_on_load=" + await js(saved));
   console.log("all_ticked=" + await js(`[...document.querySelectorAll('.filters input')].every(c=>c.checked)`));
   console.log("boxes=" + await js(`document.querySelectorAll('.filters input').length`));
   await js(`document.querySelector('.filters input[data-cat="build"]').click()`);
