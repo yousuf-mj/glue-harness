@@ -17,7 +17,7 @@ g="$(copy)"; out="$(run "$g")"; rc=$?
 check "T1 exit 0" "$rc" "0"
 check "T1 stdout line" "$out" "Board written: $g/board.html"
 check "T1 board.html exists" "$([ -f "$g/board.html" ] && echo yes || echo no)" "yes"
-check "T1 line 2 is the version line" "$(sed -n 2p "$s" 2>/dev/null)" "# glue-scripts-version: 0.4.1"
+check "T1 line 2 is the version line" "$(sed -n 2p "$s" 2>/dev/null)" "# glue-scripts-version: 0.4.2"
 
 # T2 -> AC-31.2: missing folder: one line, nothing created, exit 0
 r="$(mktemp -d)"; out="$(run "$r/missing")"; rc=$?
@@ -156,6 +156,7 @@ f="$(copy33)"; run "$f" >/dev/null
 facts="$(node "$root/scripts/board_filters_check.mjs" "$f/board.html" 2>&1)"
 fact(){ printf '%s\n' "$facts" | sed -n "s/^$1=//p"; }
 check "33 T6 browser ran" "$(fact error)" ""
+check "33 T6 opening the page saves nothing" "$(fact saved_on_load)" "null"
 check "33 T6 all ticked at first" "$(fact all_ticked)" "true"
 check "33 T6 one box per category" "$(fact boxes)" "4"
 check "33 T6 unticking build hides build lines" "$(fact build_hidden)" "true"

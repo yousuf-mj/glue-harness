@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# glue-scripts-version: 0.4.1
+# glue-scripts-version: 0.4.2
 """Write <glue-folder>/board.html: Owl's latest focus, the next step, a Today strip, and the open
 inbox lines as to-dos by epic and priority, ideas and the Glue log (specs 031, 033).
 
@@ -371,12 +371,16 @@ FILTER = """
       var n=d.querySelector('summary.count'); if(n) n.textContent=n.getAttribute('data-title')+' \\u00b7 '+shown;
       var m=d.querySelector('.more'); if(m){m.hidden=over<1;m.textContent='and '+over+' more in inbox.md';}
     });
+  }
+  // Save only when the user changes a filter: Chrome can read a file:// page's storage as empty after a reload, and saving on load would then wipe the choice.
+  function changed(){
+    apply();
     off=boxes.filter(function(b){return !b.checked;}).map(function(b){return b.getAttribute('data-cat');});
     try{localStorage.setItem(KEY,JSON.stringify(off));}catch(e){}
   }
-  boxes.forEach(function(b){b.addEventListener('change',apply);});
+  boxes.forEach(function(b){b.addEventListener('change',changed);});
   [].forEach.call(bar.querySelectorAll('button[data-set]'),function(btn){
-    btn.addEventListener('click',function(){var all=btn.getAttribute('data-set')==='all';boxes.forEach(function(b){b.checked=all;});apply();});
+    btn.addEventListener('click',function(){var all=btn.getAttribute('data-set')==='all';boxes.forEach(function(b){b.checked=all;});changed();});
   });
   apply();
 })();
