@@ -18,6 +18,7 @@ Start it in a fresh session on the repo, e.g. "orchestrate the build for <repo>"
 4. Ask once, in one question round (with your recommendation for each):
    - Max parallel builders (recommend 1 per machine for local builds: two at once cause false test timeouts; more in the cloud)
    - Will they be away during the run? Local or cloud builds (recommend local while they're around). Whenever the user later says they're leaving, shutting down or going out, offer at once to move the remaining builds to the cloud. Cloud sessions don't report back, so check their PRs.
+   - Effort: compare this session's effort with the highest `build_effort` in the queue. If it is lower, ask the user to raise it before the first build
    - Whether builders may push branches and open PRs without asking each time (merging always stays with the user)
    - Any priority order that overrides the tracker
    - Each PR an earlier run held: what the hold protects against, whether a failure is safe (fails closed, such as an upload that is refused) or not, and merge now, merge behind a flag, or keep holding. Ask this every run; never hold it again in silence. A spec's `needs_owner_before:` line (write-spec) names the owner's step and whether a failure is safe
@@ -36,6 +37,8 @@ Read each spec that isn't `done` and put it in one bucket:
 | **In flight** | `in-progress` | Check for an open branch/PR; resume or flag it as stale |
 
 For Needs improving, run `review-doc` (Readiness reviewer only) on those specs, in parallel with the first wave. Spec approval is always the user's call: present fixes, apply only what they approve, and land them on main the way `write-spec` step 5 does. Then the spec moves to Build now or Waiting.
+
+For a spec that waited behind others, recheck its `Touches` and its named sizes and statuses against main before starting it. Fix what is out of date the same way: the user approves, then it lands on main.
 
 ## 2. Plan the waves
 1. Priority order: the user's stated order, then the tracker's order, then the index's dependency order, then spec number.
@@ -64,6 +67,7 @@ Don't pass conversation history or your view of the spec: the build should depen
 
 While builders run:
 - Don't poll. React when a builder reports back.
+- Before a call that may need an approval (such as raising a builder's effort), say so in chat and make it the last call of the turn. Never leave a builder waiting behind it.
 - Ask the user in plain text, not only in a dialog.
 - `PUSH REFUSED`: tell the user at once, with a link to that builder's chat.
 - `BLOCKED`: if the question is a small detail the spec left open, answer it and continue that builder with SendMessage. If it changes behaviour or scope, take it to the user, with the builder's recommendation. A BLOCKED naming the verify lock needs no answer: move on to the next spec and retry this one when the lock is free.
