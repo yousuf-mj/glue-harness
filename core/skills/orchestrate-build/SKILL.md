@@ -18,7 +18,7 @@ Start it in a fresh session on the repo, e.g. "orchestrate the build for <repo>"
 4. Ask once, in one question round (with your recommendation for each):
    - Max parallel builders (recommend 1 per machine for local builds: two at once cause false test timeouts; more in the cloud)
    - Will they be away during the run? Local or cloud builds (recommend local while they're around). Whenever the user later says they're leaving, shutting down or going out, offer at once to move the remaining builds to the cloud. Cloud sessions don't report back, so check their PRs.
-   - Effort: read `build_effort` from the queue's specs and compare the highest with this session's effort. If this session's is lower, ask the user to raise it before the first build. Skip this if no spec names one
+   - Effort: read `build_effort` from the queue's specs and compare the highest with this session's effort. If this session's is lower, ask the user to raise it before the first build. If you can't tell this session's, state the highest and ask them to check. Skip this if no spec names one
    - Whether builders may push branches and open PRs without asking each time (merging always stays with the user)
    - Any priority order that overrides the tracker
    - Each PR an earlier run held: what the hold protects against, whether a failure is safe (fails closed, such as an upload that is refused) or not, and merge now, merge behind a flag, or keep holding. Ask this every run; never hold it again in silence. A spec's `needs_owner_before:` line (write-spec) names the owner's step and whether a failure is safe
@@ -51,6 +51,8 @@ For Needs improving, run `review-doc` (Readiness reviewer only) on those specs, 
 6. If two or more specs in a wave add `CHANGELOG.md` lines and main has no `## Unreleased` heading, first land one on main in a one-line docs PR. The builder prompt (§3) tells builders to add their lines under it.
 
 ## 3. Run builders
+Before starting any spec that waited behind others, recheck its list of files (`Files likely to change`, or `Touches` in some repos) and the sizes and statuses it names against main. Anything out of date is a spec fix the user approves (§1). If they're away, park it and start the next unblocked spec.
+
 For each spec in the wave, spawn one builder agent in the background with an isolated git worktree. In-process builders (subagents of this session) can't start a fresh-context reviewer of their own: pick the second review option in the prompt below, and when they report, start the reviewer yourself (a fresh subagent given the branch diff or PR, the spec, and the builder's screenshots with their approved pictures if there are any, never the builder's report). Send its findings back to the builder with SendMessage. Pass only:
 - The spec's path on main and the repo
 - This prompt:
@@ -61,7 +63,7 @@ For each spec in the wave, spawn one builder agent in the background with an iso
 
 Start each builder on the model and effort the spec's `build_model` / `build_effort` fields name; if they're missing, use the session default.
 
-Before any call that may need an approval, such as raising a builder's effort, say in chat that an approval may appear. Answer waiting builders and start the others first, so none waits behind it.
+Before any call that may need an approval, such as raising a builder's effort, say in chat that an approval may appear. Answer waiting builders and start the others first. If the user is away, skip the call, log it in the run file and start that builder at the effort you can.
 
 Don't pass conversation history or your view of the spec: the build should depend on the spec alone.
 
@@ -72,7 +74,7 @@ While builders run:
 - `BLOCKED`: if the question is a small detail the spec left open, answer it and continue that builder with SendMessage. If it changes behaviour or scope, take it to the user, with the builder's recommendation. A BLOCKED naming the verify lock needs no answer: move on to the next spec and retry this one when the lock is free.
 - `READY_FOR_PR`: batch these and ask the user once for the set.
 - `FAILED`: read the report, decide retry (once), send back to `quick-spec`/`write-spec`, or park. Say which.
-- When a builder's slot frees up, start the next unblocked spec from the plan; don't wait for the whole wave. If that spec waited behind others, first recheck its list of files (`Files likely to change`, or `Touches` in some repos) and the sizes and statuses it names against main. Anything out of date is a spec fix the user approves (§1). If they're away, park it and start the next unblocked spec.
+- When a builder's slot frees up, start the next unblocked spec from the plan; don't wait for the whole wave.
 - When a PR is open and green, ask the user to merge it (or merge it if they say so). Merging is what unblocks dependents.
 - When main moves, check `git diff --name-only` before sending a builder back to rerun: docs-only moves don't need one, unless the repo's tests read those docs.
 - Don't land your own process or tooling PRs while builders are in their test phase; each one forces reruns.

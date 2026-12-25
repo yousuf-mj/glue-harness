@@ -71,7 +71,7 @@ Lenses:
     - Message Chains: long `a.b().c().d()` navigation the caller shouldn't depend on
     - Middle Man: a class or function that mostly passes calls on
     - Refused Bequest: a subclass that ignores or overrides most of what it inherits
-- **Spec**: given the diff and the spec file. Does it meet every acceptance criterion, with a test for each? Flag anything missing, and anything built that the spec didn't ask for.
+- **Spec**: given the diff and the spec file, plus the built screenshots and their approved pictures when the build has them. Does it meet every acceptance criterion, with a test for each? Flag anything missing, and anything built that the spec didn't ask for. With pictures, compare each pair part by part and flag every difference the PR doesn't list.
 - **Security** (when the diff touches auth, input handling, secrets, permissions, payments, personal data or LLM features): first list the trust boundaries the diff touches, then check each with STRIDE (spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege). Cover injection, authz gaps, secret handling, unsafe defaults and data exposure. When the diff touches LLM features, also check:
   - model output is treated as untrusted input
   - the prompt is not used as a permission boundary
