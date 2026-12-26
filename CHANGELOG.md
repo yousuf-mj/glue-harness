@@ -213,3 +213,7 @@
 
 ## glue-core 0.4.18 (2026-12-25)
 - Retro (playground local build run and deploy, 24 Dec): orchestrate-build compares its own effort with the queue's highest `build_effort` before the first build, says so before any call that may need an approval, and rechecks a spec that waited behind others against main; build-from-spec compares each built screenshot with its approved picture, part by part, before the review, and review-code's Spec reviewer gets both
+
+## glue-core 0.5.0, glue-starter 0.1.0, glue-personal 0.3.1, glue-work 0.2.2 (2026-12-26)
+- Spec 034: `me`, `owl`, `brain-dump` and `writing` name no person, place or product. They read `## Person`, `## Reading` and `## Voice` from the active profile: a private Notion page (`notes.profile`) for personal, the profile skill for work. `check-names.sh` now guards those four skills
+- Spec 035: new `glue-starter` profile for anyone new to Glue. First use starts a short setup that creates a private `Glue profile` page and a task list in their Notion (or a folder). `tasks: notion` makes `add-to-glue` keep tasks as Notion rows, and `mode: light` gives Owl and brain dump a short form and turns the other skills off

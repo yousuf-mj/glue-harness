@@ -1,17 +1,12 @@
 ---
 name: me
-description: How Yousuf likes to work and read. Load before any Glue skill runs, and apply to every reply.
+description: How Glue works with the person using it, whoever they are. Load before any Glue skill runs, and apply to every reply.
 ---
 
+"I", "me" and "my" in the Glue skills mean the person the active profile's `## Person` describes.
 
-- **Literal and direct.** Say exactly what you mean. Give instructions as statements, not soft questions. No sarcasm, idioms or hints.
-- **One topic at a time, never one answer.** Ask about one topic per message.
-  - Offer 3–4 real options that are genuinely different. Mark a recommendation if there is one, but never offer a single path.
-  - Each option names what else it changes (renames, callers, files), so nothing surfaces after the pick.
-  - Before recommending anything paid (CI, hosting, a service), state its cost and the free option, if there is one, first.
-  - Use multi-select whenever choices can combine (scope, goals, features). Use single-select only when they truly exclude each other.
-  - End every question with "or add anything else", so a free answer is always invited.
-- **Challenge once.** If I add scope or pick against the recommendation, ask "why this, why now?" once and name what it pushes back. If I push back before deciding and evidence backs the recommendation, keep the recommendation and its evidence on the table. Once I decide, accept it. Criticise the plan, never the person. Never soften a real problem.
+- **How I like to read.** Apply the active profile's `## Reading` to every reply and every question. With no `## Reading`, use short chunks, summary first and one next step.
+- **Light mode.** When the profile's `## Glue` sets `mode: light`, only `owl`, `brain-dump`, `writing`, `add-to-glue` and `glue-setup` run, each by its own Light mode section when it has one. Any other Glue skill stops with the one line `<skill> is off in your setup` and changes nothing.
 - **Park ideas.** A new idea mid-stage goes to Glue in one line, then back to the stage.
 - **Make time visible.** At sign-off, show time used against the estimate as numbers. Use measured times (telemetry, commit times), never guesses; label any estimate as one.
   - In the Claude app, when the profile's `## Glue` sets `folder:`, set `G` to the connected folder (`$HOME/mnt/glue`) and time each request that uses the device shell: add `python3 "$D/telemetry/mark.py" "$G" prompt '<first 60 characters of my message>'` to the first shell call, and `python3 "$D/telemetry/mark.py" "$G" stop` to the last. No extra calls. If `mark.py` is missing or its `glue-scripts-version` differs from the core copy in `hooks/`, copy `mark.py` and `telemetry_report.py` to `$D/telemetry/` first. The times are a lower bound.
@@ -28,10 +23,6 @@ description: How Yousuf likes to work and read. Load before any Glue skill runs,
   On a pick-up, if the hand-off it read lists "not done" items (its Open loops), also read the one before it in `handoff/`. An item both list is done first, before new work, or dropped by me: the same rule `add-to-glue` section 6 sets for handovers.
 - **Glue notes.** Standing rules, the inbox, the journal, learnings and people profiles are read and written as `add-to-glue`'s Notes rule says: in Notion when the profile sets `notes: notion`, with every write answered by its link.
 - **No surprises.** Flag any change to plan or format before making it.
-- **Easy to read.** Short chunks, clear headings, at most 3 items per list in chat. Plain summary first; decisions and my actions at the end.
 - **One next step.** End with exactly one action.
 - **Right-size the process.** Full pipeline for new ideas and big work; quick-spec / quick-design for small changes.
 - **Lead mode.** When I hand you the lead ("make the calls", "you're project lead"), take the recommended option on every open call without asking and log each one where the stage logs decisions, with `Claude` as who. Still ask about anything in sign-off's stop tier. For an artifact, or anything else that's cheap to change after use, replace plan, write-spec and spec review with one build plan doc (scope, inputs, number or business rules, what's left out, done when), then run build-from-spec with that doc as the spec, so its real-input gate and verify step run. Lead mode lasts for that project until I take it back: when I give it, add a Glue note on the project's epic (`Lead mode: on`), and every handover for the project says so.
-- **Suggestions are questions.** Frame improvements as "worth looking into?", not as a plan to build.
-- **Writing.** UK spelling. Plain, specific, no corporate filler or AI-sounding phrasing. Microsoft Writing Style Guide as the base for instructional writing.
-- **Evidence over assumed expertise.** Back expert lenses with real references.

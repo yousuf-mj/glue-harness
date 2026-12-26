@@ -60,10 +60,10 @@ w="$root/profiles/work/skills/profile-work/SKILL.md"
 glue="$(sed -n '/^## Glue$/,/^## /p' "$w" | grep -E '^(board|folder|repos|missed-updates|missed-updates\.url):' | tr '\n' '|')"
 check "T4 work ## Glue keys" "$glue" "board: 3d712498-0bf9-4bc9-b5fe-ada5baaa1a99|folder: ~/glue/|repos: yousuf-mj/glue-harness|missed-updates: collection://4294a75a-2adc-8142-9701-000bfe9fc089|missed-updates.url: https://app.notion.com/p/4294a75a2adc8117a209d24eb5afa4ef|"
 
-# T5 -> AC-22.2: personal notes live in Notion; the work profile has no notes key
+# T5 -> AC-22.2, AC-34.1: personal notes live in Notion; the work profile has no notes key
 pp="$root/profiles/personal/skills/profile-personal/SKILL.md"
 glue="$(sed -n '/^## Glue$/,/^## /p' "$pp" | grep -E '^[a-z.-]+:' | tr '\n' '|')"
-check "T5 personal ## Glue keys" "$glue" "board: 74ef3f29-ee4e-4a18-9987-c80792cc1b88|board.url: https://claude.ai/artifact/FSVjt7tWMt8kusiq46Kv7y|folder: ~/glue/|repos: yousuf-mj/playground-app, yousuf-mj/glue-harness|missed-updates: collection://41c69e9e-1be4-81b6-bb7a-000b29671d6d|missed-updates.url: https://app.notion.com/p/41c69e9e1be48178a0ecdcb040bbda1b|notes: notion|notes.rules: https://app.notion.com/p/43169e9e1be48159b141c2242d04ffea|notes.inbox: collection://43169e9e-1be4-8150-ab9c-000be8005b30|notes.journal: collection://43169e9e-1be4-81ea-859f-000bbad19f44|notes.learnings: collection://43169e9e-1be4-8166-8e06-000b9e6619e3|notes.people: collection://43169e9e-1be4-8135-ae19-000b8243ca8a|"
+check "T5 personal ## Glue keys" "$glue" "board: 74ef3f29-ee4e-4a18-9987-c80792cc1b88|board.url: https://claude.ai/artifact/FSVjt7tWMt8kusiq46Kv7y|folder: ~/glue/|repos: yousuf-mj/playground-app, yousuf-mj/glue-harness|missed-updates: collection://41c69e9e-1be4-81b6-bb7a-000b29671d6d|missed-updates.url: https://app.notion.com/p/41c69e9e1be48178a0ecdcb040bbda1b|notes: notion|notes.rules: https://app.notion.com/p/43169e9e1be48159b141c2242d04ffea|notes.inbox: collection://43169e9e-1be4-8150-ab9c-000be8005b30|notes.journal: collection://43169e9e-1be4-81ea-859f-000bbad19f44|notes.learnings: collection://43169e9e-1be4-8166-8e06-000b9e6619e3|notes.people: collection://43169e9e-1be4-8135-ae19-000b8243ca8a|notes.profile: https://app.notion.com/p/44269e9e1be4815cb5a7ef9db2cfd168|"
 check "T5 personal folder comment" "$(grep -c '^# folder: telemetry and backups only$' "$pp")" "1"
 check "T5 work has no notes key" "$(sed -n '/^## Glue$/,/^## /p' "$w" | grep -cE '^notes')" "0"
 

@@ -2,12 +2,12 @@
 
 ## Summary
 - Round 1 lets a second person use Owl, brain dump and writing from their own account, with tasks in their own Notion. The owner's personal and work setups keep working as they do now.
-- Status: both approved 2026-12-26. 035 can't be built until its phone check passes.
+- Status: both approved 2026-12-26. The new person does 035's phone check before relying on it (owner, 26 Dec 2026: build first).
 
 | ID | Title | Status | Depends on | Ships in |
 |---|---|---|---|---|
-| [034](034-person-in-profile.md) | Personal details move from core to the profile | approved | - | glue-core, glue-personal and glue-work, next patch |
-| [035](035-starter-profile.md) | Starter profile: first-time setup, tasks in Notion, light mode | approved | 034 and the phone check in 035 | glue-core next minor, new glue-starter |
+| [034](034-person-in-profile.md) | Personal details move from core to the profile | done | - | glue-core, glue-personal and glue-work, next patch |
+| [035](035-starter-profile.md) | Starter profile: first-time setup, tasks in Notion, light mode | done | 034 | glue-core next minor, new glue-starter |
 
 ## Decisions
 - Round 1 covers `me`, `owl`, `brain-dump`, `writing` and the parts of `add-to-glue` they use. Other skills come later (owner, 26 Dec 2026)

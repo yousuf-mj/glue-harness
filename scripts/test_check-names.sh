@@ -22,7 +22,7 @@ done
 
 # AC-22.10: every notes.* ID in the personal profile is a hit in core/
 ids="$(sed -n '/^## Glue$/,/^## /p' "$here/../profiles/personal/skills/profile-personal/SKILL.md" | sed -nE 's#^notes\.[a-z]+: (collection://|https://app\.notion\.com/p/)([0-9a-f-]+).*#\2#p')"
-check "AC-22.10 personal profile has five notes.* IDs" "$(printf '%s\n' "$ids" | grep -c .)" "5"
+check "AC-22.10, AC-34.1 personal profile has six notes.* IDs" "$(printf '%s\n' "$ids" | grep -c .)" "6"
 for needle in $ids; do
   printf 'x %s y\n' "$needle" > "$t/core/skills/x/SKILL.md"
   (cd "$t" && bash "$here/check-names.sh" core >/dev/null); rc=$?
@@ -116,6 +116,21 @@ check "T1 --words with a path" "$rc:$out" "1:core/skills/x/SKILL.md:1: x saga"
 (cd "$t" && bash "$here/check-names.sh" --words nope >/dev/null 2>&1); rc=$?
 check "T1 --words missing path exits 2" "$rc" "2"
 printf 'clean\n' > "$t/core/skills/x/SKILL.md"
+
+# T4 -> AC-34.8: people, places and products are hits in the skills any user can run, and only there
+: > "$t/scripts/check-names.allow"
+for w in Yousuf Christine Playground London; do
+  for k in me owl brain-dump writing; do
+    mkdir -p "$t/core/skills/$k"; printf 'ask %s\n' "$w" > "$t/core/skills/$k/SKILL.md"
+    out="$(cd "$t" && bash "$here/check-names.sh")"; rc=$?
+    check "T4 $w in $k is a hit" "$rc:$out" "1:core/skills/$k/SKILL.md:1: ask $w"
+    rm -rf "$t/core/skills/$k"
+  done
+done
+printf 'ask Yousuf\n' > "$t/core/skills/x/SKILL.md"
+out="$(cd "$t" && bash "$here/check-names.sh")"; rc=$?
+check "T4 a skill outside round 1 is not checked" "$rc:$out" "0:check-names: ok"
+check "T4 this repo passes" "$(cd "$here/.." && bash scripts/check-names.sh)" "check-names: ok"
 
 rm -rf "$t"
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

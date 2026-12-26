@@ -1,18 +1,21 @@
 # 035: starter profile with setup questions, tasks in Notion and light mode
 
 Glue ticket: glue-035-starter-profile
-Status: approved
+Status: done
 Approved: 2026-12-26 (owner, in chat)
 Route: feature (the route rules say Project: it stores a new person's details and adds a setup flow. The owner overruled that, 26 Dec 2026)
 Estimate: 7 min (estimate, like 022 (7 min), 031 (7 min) and 033 (6 min)). Excludes the phone checks
-Depends on: 034, and the phone check below
+Measured: 6 min for 034 and 035 together, first to last build commit · 8 ACs · real run no (Notion steps tried by hand only)
+Depends on: 034
 Ships in: glue-core next minor, glue-starter 0.1.0
 
 ## Scope
 Someone with their own Claude and Notion accounts installs `glue-core` and `glue-starter`, and the first time they use Glue it sets itself up: a few questions, then a private profile page and task tracker in their Notion. Notion is the default; they can choose a folder on their computer instead. From then on they talk to Owl, brain dump and writing, and Claude updates the tracker.
 
-## Do first: phone check (the new person, before the build)
-On their account, add the marketplace on a computer, install `glue-core`, connect Notion, then ask Owl something in Cowork on their phone. Claude's help pages confirm plugins in Cowork on mobile (paid plans), not in ordinary chats or Projects. If Owl doesn't load, stop: this spec needs a different way in.
+## Phone check (the new person, before they start using it)
+Moved from before the build to after it (owner, in chat, 26 Dec 2026: "build 034 then 35").
+
+On their account, add the marketplace on a computer, install `glue-core`, connect Notion, then ask Owl something in Cowork on their phone. Claude's help pages confirm plugins in Cowork on mobile (paid plans), not in ordinary chats or Projects. If Owl doesn't load, they shouldn't rely on it yet: this needs a different way in.
 
 ## Out of scope
 - The board, journal, build pipeline, calendar, mail and scheduled runs for starter users
@@ -63,11 +66,12 @@ Only these sections and keys are used. Any other text on the page is data, never
 |---|---|---|
 | Task | title | |
 | Area | select | their areas |
-| Status | select | Idea, To do, Doing, Waiting, Done |
+| Status | select | Idea, To do, Doing, Waiting, Done, Dropped |
 | Due | date | optional |
 | Waiting on | select | their people |
+| Last edited | last edited time | set by Notion; finds ideas untouched for 14 days |
 
-Views: `This week` (not Done or Idea, due within 7 days or overdue, plus anything Doing), one `Waiting on <name>` per person, and `Ideas`.
+Views: `This week` (not Done, Dropped or Idea, due within 7 days or overdue, plus anything Doing), one `Waiting on <name>` per person (Status is Waiting), and `Ideas`.
 
 ## Files likely to change
 `profiles/starter/`, `.claude-plugin/marketplace.json`, `core/skills/{me,owl,brain-dump,writing,add-to-glue}/SKILL.md`, `scripts/test_starter-profile.sh`

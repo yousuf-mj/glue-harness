@@ -1,6 +1,6 @@
 ---
 name: writing
-description: "Write or review any document people will read (proposal, onboarding guide, how-to, runbook, decision doc, update, email): pick the doc type, voice and tone, apply the Microsoft-based style rules with UK spelling, use the summary-first layout, offer wording options when naming things, check it against the reader, and run a humanizer pass. Use for drafting, editing or reviewing prose, including text written straight into Notion, Claude Docs or another docs tool."
+description: "Write or review any document people will read (proposal, onboarding guide, how-to, runbook, decision doc, update, email): pick the doc type, voice and tone, apply the Microsoft-based style rules with the user's spelling, use the summary-first layout, offer wording options when naming things, check it against the reader, and run a humanizer pass. Use for drafting, editing or reviewing prose, including text written straight into Notion, Claude Docs or another docs tool."
 ---
 
 # Writing
@@ -13,6 +13,8 @@ Load this skill for every draft people will read, wherever it is written: chat, 
 Load the `me` skill and the active `profile-<name>` skill. Apply every standing rule they list. Say in one line which ones you're applying.
 
 ## 0b. Apply learnings
+With `mode: light` in the profile's `## Glue`, skip this section and section 8 without a message.
+
 Before drafting or reviewing anything:
 1. Read `learnings.md` in the Glue folder named by the active profile's `## Glue` (`folder:`). With `notes: notion`, read the Learnings rows instead, as `add-to-glue`'s Notes rule says.
 2. Take the 10 lines with skill `writing` that have the latest dates. A line's date is its last `seen:` date, or its leading date when it has no `seen:`.
@@ -43,7 +45,7 @@ An onboarding doc is usually a short tutorial for day one plus a reference page,
 A first draft is layout only: headings, the named reader and the job, with no assumed content. Fill each section only after its facts are settled, so a draft never looks ready before it is.
 
 4. **Voice and tone.** Voice is who is speaking: it stays the same everywhere. Tone is how formal the piece is: it changes with the situation (MC-VT, NNG-TONE). Say in one line which voice and tone you're using.
-   - **Voice:** `voice/yousuf.md` for anything sent in my name. If it's in someone else's name or the company's, ask.
+   - **Voice:** the profile's `## Voice` for anything sent in my name: the rules written there, or the file its `voice:` key names, in the profile skill's folder. With no voice, say `✍️ No voice set: using the neutral tone` and use `tone/neutral.md`. If it's in someone else's name or the company's, ask.
    - **Tone:** use the default for the type, then let the reader override it. A how-to for customers is formal; a proposal to my own team can be neutral.
 
 | Tone | File | Default for |
@@ -55,7 +57,7 @@ A first draft is layout only: headings, the named reader and the job, with no as
 - The style rules in section 3 apply in every tone. Casual is no excuse for unclear.
 - **By channel:** Slack updates are casual and spoken ("so", "cause", "tho"), short and honest. Notion pages I own (team or leadership) use my voice, first person and a neutral tone, with one emoji per heading and actions with owners at the end. Feedback to a colleague is full first-person sentences in a neutral tone, never terse notes.
 - **A Slack message, DM or email sent as me:** ask for my rough words first, then tidy them. Don't write it from scratch: a draft from nothing reads as AI.
-- **Writing to me is not writing as me.** `me` governs replies to me (literal and direct, summary first, one next step). The voice file governs text I'll send. Never carry one into the other.
+- **Writing to me is not writing as me.** `me` and the profile's `## Reading` govern replies to me. The voice governs text I'll send. Never carry one into the other.
 
 ## 2. Layout of every doc
 Casual-tone messages use the shape in `tone/casual.md` instead.
@@ -65,7 +67,7 @@ Casual-tone messages use the shape in `tone/casual.md` instead.
 
 ## 3. Style rules
 Base: Microsoft Writing Style Guide. Supplements fill its gaps. Each rule's source key is in `references.md`.
-- **UK spelling** everywhere.
+- **Spelling:** the profile's `spelling:` everywhere; UK when it's unset.
 - **Plain words.** Split sentences over 25 words; at most 5 sentences a paragraph (GOV-CLEAR).
 - **Must / need / can:** "must" for legal or hard requirements, "need" for other required steps, "can" for options (GOV-CLEAR).
 - **Steps** (MS-STEP, GOOGLE): a numbered list for two or more steps; open each step with an imperative verb; one action per step; location before action ("In Confluence, go to **Spaces**"); state the result in the same step; write "Optional:" at the start, not "(Optional)"; no "please".
@@ -88,9 +90,9 @@ Before showing a draft, walk it as the least experienced reader from step 1:
 - Can they do the job of the doc from this page alone? Where would they get stuck?
 - Every term defined or linked on first use? Every acronym spelled out once?
 - Anything that assumes knowledge only the author has? (COK)
-- Does it match the voice file and the tone file? Check the greeting, the sign-off and the "never use" list.
+- Does it match the voice and the tone file? Check the greeting, the sign-off and the "never use" list.
 
-For anything longer than one page, or going to more than a few people, run `review-doc` with the Comprehension and Readiness lenses.
+For anything longer than one page, or going to more than a few people, run `review-doc` with the Comprehension and Readiness lenses. With `mode: light`, skip this line without a message.
 
 ## 6. Humanizer pass
 Before showing prose meant for other people, remove AI tells. If the humanizer skill is installed, run it. Otherwise check for:
@@ -112,4 +114,4 @@ Every finding must quote the exact text it's about and name the rule it breaks (
 ## 8. Record
 - Any change I make to your wording or structure is a correction: record it in Glue as `add-to-glue`'s Notes rule says (a `correction` line in `learnings.md`, or a Learnings row with `notes: notion`). Before adding the line, look for one with the same skill and the same lesson (the same "what I wanted", even if the situation differs). If there is one, add 1 to its `count` and add today's date to its `seen:` list instead of adding a line. If the line has no `seen:` yet, add `| seen: <leading date>, <today>` after `count`.
 - If I say "note that" or "learning:", record a `note` line.
-- When I edit a draft written in my voice, offer one line for `voice/yousuf.md` with the before and after. Change the voice file only with my yes.
+- When I edit a draft written in my voice, offer one line for the profile's `## Voice` with the before and after. Change the voice only with my yes: on the profile's Notion page, or in the voice file through a pull request.

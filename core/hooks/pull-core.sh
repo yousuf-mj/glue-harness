@@ -6,6 +6,7 @@
   claude plugin update glue-core@glue >/dev/null 2>&1
   claude plugin update glue-work@glue >/dev/null 2>&1
   claude plugin update glue-personal@glue >/dev/null 2>&1
+  claude plugin update glue-starter@glue >/dev/null 2>&1
 } || true
 echo "glue: checked for updates (new versions load next session)"
 exit 0

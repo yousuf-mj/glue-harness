@@ -2,6 +2,17 @@
 
 My shared AI skills: shaping, planning, fresh-context reviews, docs, learning loop, fox and owl. One core, small profiles per setup.
 
+## New to Glue
+You need a Claude account and a Notion account. Phone use needs a paid Claude plan.
+
+1. On a computer, open Claude and go to Customize → Plugins → Personal plugins → + → Add marketplace. Enter `yousuf-mj/glue-harness`.
+2. Install `glue-core` and `glue-starter`, and turn on **Sync automatically**.
+3. Connect Notion: Settings → Connectors → Notion.
+4. Start a chat and say "Owl". Glue asks a few questions, then creates a private profile page and a task list in your Notion.
+5. **Check your phone:** open Cowork in the Claude app and say "Owl, what should I do next?". Claude's help pages confirm plugins in Cowork on phones, not in ordinary chats.
+
+You can keep your things in a folder on your computer instead of Notion, but that doesn't work on a phone. Say "change my Glue setup" to change any answer.
+
 ## Claude Code (only if the app sync doesn't cover it)
 ```
 claude plugin marketplace add yousuf-mj/glue-harness
@@ -28,7 +39,7 @@ The app doesn't run hooks, so core skills load `me` and `profile-work` as their 
 - Core skills never name a mail or calendar provider or tool. They read `## Connectors` from the active profile.
 
 ## Profiles
-One core, many profiles. Each profile is `profiles/<name>/` with one skill, `profile-<name>`, plus a hook that loads it in Claude Code. Install core plus exactly one profile per setup. On a personal laptop install `glue-personal` (`profiles/personal`) instead of `glue-work`.
+One core, many profiles. Each profile is `profiles/<name>/` with one skill, `profile-<name>`, plus a hook that loads it in Claude Code. Install core plus exactly one profile per setup. Anyone new installs `glue-starter`, which reads their own profile from their Notion. On a personal laptop install `glue-personal` (`profiles/personal`) instead of `glue-work`.
 
 ### Glue
 Each profile skill has a `## Glue` section that says where Glue lives. One `key: value` line per key; a missing key counts as unset. Core skills read these keys and never name a board, Notion database or repo themselves (`bash scripts/check-names.sh` checks `core/` for them, and `core/` and `profiles/` for old game words).
@@ -42,9 +53,22 @@ Each profile skill has a `## Glue` section that says where Glue lives. One `key:
 | `missed-updates` | Notion data source for parked updates (board writes, or inbox lines when the folder can't be reached), or `none` |
 | `missed-updates.url` | The Notion page link (only when `missed-updates` is set) |
 | `notes` | `notion` to keep standing rules, inbox, journal, learnings and people in Notion; unset keeps them in `<folder>` (`add-to-glue`'s Notes rule) |
+| `tasks`, `tasks.tracker` | `notion`, and the Notion data source that holds the task list (`add-to-glue`'s Tasks rule). Unset: tasks live on the board or in the folder |
+| `mode` | `light` runs only `owl`, `brain-dump`, `writing`, `add-to-glue` and `glue-setup`, in their short form. Unset: everything runs |
+| `owner`, `setup` | On a `Glue profile` page only: whose profile it is, and whether first-time setup is `started` or `done` |
+| `notes.profile` | The Notion page that holds `## Person`, `## Reading` and `## Voice`, when they aren't in the profile skill itself |
 | `notes.rules`, `notes.inbox`, `notes.journal`, `notes.learnings`, `notes.people` | The Standing rules page link and the four Notion data sources (only when `notes: notion`) |
 
 With no profile, or two, a skill asks which profile applies; unattended, it writes nothing and reports `Glue not updated: no profile`. The full rule is in `add-to-glue`.
+
+### Person, Reading and Voice
+Core skills never name a person, a place or a preference. They read these three sections from the active profile: on the Notion page `notes.profile` for personal, in the profile skill for work.
+
+| Section | Holds |
+|---|---|
+| `## Person` | `name`, `id` (a short slug for records), `timezone` (IANA name), `spelling`, `people` (who they share work with), `epics` (Owl's epic names). A missing key counts as unset |
+| `## Reading` | How they like replies. With none, `me` uses short chunks, summary first and one next step |
+| `## Voice` | Rules for text sent in their name, or `voice: <file>` for a file in the profile skill's folder |
 
 ### Connectors
 Each profile skill has a `## Connectors` section that names the mail and calendar tools for that setup. One `key: value` line per key; the value is the tool name, with any call notes in brackets.
