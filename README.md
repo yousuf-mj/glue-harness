@@ -14,7 +14,7 @@ You need a Claude account and a Notion account. A phone or tablet is enough.
 4. **Use it.** Start a new chat and say one of these:
    - "Brain dump", then everything on your mind
    - "Owl, what should I do next?"
-   - "Owl, I've finished <task>"
+   - "Owl, I've finished booking the dentist"
 
 You can keep your things in a folder on your computer instead of Notion, but that doesn't work on a phone. Say "change my Glue setup" to change any answer.
 

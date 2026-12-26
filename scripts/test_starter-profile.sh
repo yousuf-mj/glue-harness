@@ -74,6 +74,8 @@ has "T2 writing skips review-doc" $wr 'With `mode: light`, skip this line withou
 
 # Ordinary chats skip plugin start-up hooks, so Owl loads the profile itself
 insec "T2 owl loads the profile first" $owl 'Load first' 'Load the `me` skill and the active `profile-<name>` skill'
+insec "T2 owl does the profile first step" $owl 'Load first' 'Then do what the profile says to do first'
+has "T2 setup stops when Notion fails" $gs "**Notion can't be reached:** say so with the error, and stop."
 has "T2 setup looks for a profile first" $gs 'load it and do its "Find the profile" first'
 has "T2 owl answers to its name" $owl "Use on 'Owl'"
 

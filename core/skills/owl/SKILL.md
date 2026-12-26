@@ -17,7 +17,7 @@ Owl recommends and records. It never builds, merges, deploys or deletes anything
 
 ## Load first
 
-Load the `me` skill and the active `profile-<name>` skill, and do what the profile says to do first, unless both are already in this chat. Ordinary chats skip the start-up step that loads them elsewhere. Only then decide whether Light mode applies.
+Load the `me` skill and the active `profile-<name>` skill, unless they're already in this chat. Then do what the profile says to do first, if that hasn't been done in this chat. Ordinary chats skip the start-up step that loads them elsewhere. Only then decide whether Light mode applies.
 
 ## Light mode
 With `mode: light` in the profile's `## Glue`, follow only this section and "The person" under "Where things live". Skip the rest of this skill: no budgets, calendar, buckets, epics, playbook, records or chat renaming.
