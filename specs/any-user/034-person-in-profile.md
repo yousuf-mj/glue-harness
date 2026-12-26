@@ -32,7 +32,7 @@ None (no UI).
 - T2 same file: each bullet of a saved copy of today's `me` is found word for word in the new `me` or in both profiles' `## Reading` (AC-34.2)
 - T3 same file: grep checks for the no-voice line, `spelling:`, `timezone:`, `epics:`, `id:` and brain-dump's load step (AC-34.3 to 34.7)
 - T4 `scripts/test_check-names.sh`: a listed name in an in-scope skill fails, and the repo passes (AC-34.6, 34.8)
-- Existing: `test_profile-hooks.sh`, `test_glue-board.sh`, `test_glue-status.sh`, `test_core-rename.sh` and `test_owl-journal.sh` pass. Only an assertion that quotes a moved or renamed phrase may change, and the PR lists each one.
+- Existing: `test_profile-hooks.sh`, `test_glue-board.sh`, `test_glue-status.sh` and `test_owl-journal.sh` pass. `test_core-rename.sh` already has 2 failures on main (26 Dec 2026, in a cloud session): no new ones. Only an assertion that quotes a moved or renamed phrase may change, and the PR lists each one.
 
 ## Contracts
 New profile sections, one `key: value` per line. A missing key counts as unset.
