@@ -7,6 +7,10 @@ description: "Turn a long, rambling verbal brain dump into plain-language notes,
 
 Use this when the user pastes or dictates a long, messy, stream-of-consciousness note (often voice-transcribed) and wants it made manageable. The goal is to make a big project feel smaller: simplify it, reflect it back so they can confirm it, challenge it, and turn it into a list they can act on.
 
+## Load first
+
+Load the `me` skill and the active `profile-<name>` skill. The profile's `## Person` says who the user is and, in `people:`, who they share work with. With no profile, carry on without it.
+
 ## Tone
 
 - Light, warm and a bit cheeky or sassy. Aim for the user to smile, not to feel the deadline breathing down their neck.
@@ -45,8 +49,8 @@ Bullets of things the context suggests they've forgotten: dates, prerequisites, 
 
 ### 5. To-do list
 Split into one table per work type. Default split, unless told otherwise:
-- **Technical:** owned by the developer named in context (for Playground, Yousuf).
-- **Non-technical:** split between named people (for Playground, Christine and Yousuf). Suggest an owner per task; the user confirms.
+- **Technical:** owned by the developer named in the dump or its context.
+- **Non-technical:** split between the people named in the dump, else the user and the profile's `people:`. Suggest an owner per task; the user confirms.
 
 Columns: Priority | Task | Notes or owner. Priorities:
 - **Today / Tomorrow:** anything time-bound or that stops ongoing damage

@@ -2,6 +2,7 @@
 # Check that core holds no personal board, Notion or repo names (specs 007, 014, 022),
 # and that core and profiles hold no old game words (spec 012) or the retired
 # goldfish and elephant metaphor (spec 016).
+# Also that me, owl, brain-dump and writing name no person, product or place (spec 034).
 # Usage, from the repo root:
 #   bash scripts/check-names.sh [path ...]          both checks on the paths
 #                                                   (default: literal names in core/, words in core/ and profiles/)
@@ -12,6 +13,8 @@
 # The word check is case-insensitive and whole-word, and ignores json.dumps. "harness" is not checked.
 set -u
 allow="scripts/check-names.allow"
+people='yousuf|christine|playground|london'   # spec 034: not in the skills any user can run
+people_files='(^|/)core/skills/(me|owl|brain-dump|writing)/'
 words='realms?|sagas?|quests?|rumour|onquest|campfires?|dumps|scrolls|heroIds|heroName|forge|goldfish|elephant'
 
 literal=1
@@ -47,6 +50,7 @@ report(){
       # json.dumps is Python, not a game word: drop it and look again.
       printf '%s\n' "${text//json.dumps/}" | grep -qiwE -e "$words" || continue
     fi
+    if [ "$kind" = people ]; then printf '%s\n' "$file" | grep -qE -e "$people_files" || continue; fi
     if [ -f "$allow" ] && grep -qxF -e "$file" -e "$file:$text" "$allow"; then continue; fi
     echo "$file:$line: $text"
     fail=1
@@ -54,7 +58,8 @@ report(){
 }
 
 if [ "$literal" -eq 1 ]; then
-  report literal < <(grep -rnIH --null -F -e '74ef3f29' -e 'FSVjt7tWMt8kusiq46Kv7y' -e '41c69e9e' -e '4294a75a' -e '43169e9e' -e 'yousuf-mj/' -- "${lit_paths[@]}")
+  report literal < <(grep -rnIH --null -F -e '74ef3f29' -e 'FSVjt7tWMt8kusiq46Kv7y' -e '41c69e9e' -e '4294a75a' -e '43169e9e' -e '44269e9e' -e 'yousuf-mj/' -- "${lit_paths[@]}")
+  report people < <(grep -rnIH --null -iwE -e "$people" -- "${lit_paths[@]}")
 fi
 report words < <(grep -rnIH --null -iwE -e "$words" -- "${word_paths[@]}")
 

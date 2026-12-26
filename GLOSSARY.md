@@ -9,7 +9,7 @@
 - **Standing rule:** a learning that repeated and was approved. It applies to every future run of that setup.
 - **Promotion:** moving a learning up a level: learning → standing rule (local) or skill edit (through retro, in its PR), or standing rule → core change (GitHub, with a scrub check). Each needs the user's yes.
 - **Boundary rule:** something may go to GitHub only if it would make sense at any company.
-- **`me` (skill):** how I like to work and read, shared by every profile.
+- **`me` (skill):** how Glue works with whoever is using it. Their own preferences are in the profile's `## Reading`.
 - **Verify skill:** a repo's own skill at `.claude/skills/verify-<app>/`, written by `make-verify`, that says how to launch, health-check, drive and tear down the app and what counts as proof.
 - **Feature map:** the `features/` folder of a verify skill: one file per user-facing feature, saying how to reach it, how to drive it and what proves it works.
 - **Doctor:** a verify skill's read-only check that a running instance is worth driving.

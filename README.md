@@ -42,9 +42,19 @@ Each profile skill has a `## Glue` section that says where Glue lives. One `key:
 | `missed-updates` | Notion data source for parked updates (board writes, or inbox lines when the folder can't be reached), or `none` |
 | `missed-updates.url` | The Notion page link (only when `missed-updates` is set) |
 | `notes` | `notion` to keep standing rules, inbox, journal, learnings and people in Notion; unset keeps them in `<folder>` (`add-to-glue`'s Notes rule) |
+| `notes.profile` | The Notion page that holds `## Person`, `## Reading` and `## Voice`, when they aren't in the profile skill itself |
 | `notes.rules`, `notes.inbox`, `notes.journal`, `notes.learnings`, `notes.people` | The Standing rules page link and the four Notion data sources (only when `notes: notion`) |
 
 With no profile, or two, a skill asks which profile applies; unattended, it writes nothing and reports `Glue not updated: no profile`. The full rule is in `add-to-glue`.
+
+### Person, Reading and Voice
+Core skills never name a person, a place or a preference. They read these three sections from the active profile: on the Notion page `notes.profile` for personal, in the profile skill for work.
+
+| Section | Holds |
+|---|---|
+| `## Person` | `name`, `id` (a short slug for records), `timezone` (IANA name), `spelling`, `people` (who they share work with), `epics` (Owl's epic names). A missing key counts as unset |
+| `## Reading` | How they like replies. With none, `me` uses short chunks, summary first and one next step |
+| `## Voice` | Rules for text sent in their name, or `voice: <file>` for a file in the profile skill's folder |
 
 ### Connectors
 Each profile skill has a `## Connectors` section that names the mail and calendar tools for that setup. One `key: value` line per key; the value is the tool name, with any call notes in brackets.

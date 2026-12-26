@@ -213,3 +213,6 @@
 
 ## glue-core 0.4.18 (2026-12-25)
 - Retro (playground local build run and deploy, 24 Dec): orchestrate-build compares its own effort with the queue's highest `build_effort` before the first build, says so before any call that may need an approval, and rechecks a spec that waited behind others against main; build-from-spec compares each built screenshot with its approved picture, part by part, before the review, and review-code's Spec reviewer gets both
+
+## Unreleased
+- Spec 034: `me`, `owl`, `brain-dump` and `writing` name no person, place or product. They read `## Person`, `## Reading` and `## Voice` from the active profile: a private Notion page (`notes.profile`) for personal, the profile skill for work. `check-names.sh` now guards those four skills

@@ -1,7 +1,7 @@
 # 034: personal details move from core to the profile
 
 Glue ticket: glue-034-person-in-profile
-Status: approved
+Status: in-progress
 Approved: 2026-12-26 (owner, in chat)
 Route: feature
 Estimate: 5 min (estimate, like 022 (7 min), 030 (5 min) and 026 (4 min))

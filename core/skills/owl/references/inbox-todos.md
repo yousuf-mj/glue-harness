@@ -5,7 +5,7 @@ Owl's section 1 reads these rules in the Claude app, where `scripts/inbox_todos.
 ## Which lines are to-dos
 A to-do is a line in `inbox.md` that:
 - matches `- YYYY-MM-DD · <text>` or `- YYYY-MM-DD · P<n> · <text>`, where `<n>` is 1, 2 or 3
-- is dated today or earlier (London time). A future-dated line is a reminder for that date: skip it until then
+- is dated today or earlier (the user's time zone). A future-dated line is a reminder for that date: skip it until then
 - has text that doesn't start with `Idea:`, `Stage finished:`, `PR opened:`, `PR merged:`, `Deploy succeeded:` or `Note:`
 - has text that doesn't contain `(handoff)`
 

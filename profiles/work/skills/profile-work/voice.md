@@ -45,8 +45,3 @@ Sources: a voice interview (2026-11-26) and my edits to meeting-invite drafts. E
 - Corporate: circle back, touch base, leverage, synergy, bandwidth
 - Over-formal: Kind regards, Please find attached, I hope this email finds you well
 - Filler and hedges: just wanted to, sorry to bother you, I was wondering if maybe
-
-## Evidence from my edits
-- Called this "way too formal" for a first catch-up invite: "I'm Yousuf, and I joined the team this week as the new Engineering Manager. I'd love to have an online coffee chat with you so we can get to know each other."
-- Cut "There's no agenda and nothing to prepare" and "I'll share a bit about myself too" from an invite, and kept them out when offered again. Short beats reassuring.
-- "policy doc says look in contract" was too casual for a feedback email to Amanda (CPO). Preferred: "I was able to find this in my contract, which the HR policy directed me to." A full neutral rewrite of the same email was too stiff; full first-person sentences with the detail kept was right.
