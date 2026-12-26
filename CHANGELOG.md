@@ -217,3 +217,7 @@
 ## glue-core 0.5.0, glue-starter 0.1.0, glue-personal 0.3.1, glue-work 0.2.2 (2026-12-26)
 - Spec 034: `me`, `owl`, `brain-dump` and `writing` name no person, place or product. They read `## Person`, `## Reading` and `## Voice` from the active profile: a private Notion page (`notes.profile`) for personal, the profile skill for work. `check-names.sh` now guards those four skills
 - Spec 035: new `glue-starter` profile for anyone new to Glue. First use starts a short setup that creates a private `Glue profile` page and a task list in their Notion (or a folder). `tasks: notion` makes `add-to-glue` keep tasks as Notion rows, and `mode: light` gives Owl and brain dump a short form and turns the other skills off
+
+## glue-core 0.5.1, glue-starter 0.1.1 (2026-12-26)
+- `owl` loads `me` and the active profile itself, and `glue-setup` looks for a profile first, because ordinary chats skip the start-up step that loads them. Saying "Owl" is enough
+- README: "New to Glue" installs from a chat, on a phone or tablet

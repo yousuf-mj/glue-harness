@@ -3,13 +3,18 @@
 My shared AI skills: shaping, planning, fresh-context reviews, docs, learning loop, fox and owl. One core, small profiles per setup.
 
 ## New to Glue
-You need a Claude account and a Notion account. Phone use needs a paid Claude plan.
+You need a Claude account and a Notion account. A phone or tablet is enough.
 
-1. On a computer, open Claude and go to Customize → Plugins → Personal plugins → + → Add marketplace. Enter `yousuf-mj/glue-harness`.
-2. Install `glue-core` and `glue-starter`, and turn on **Sync automatically**.
-3. Connect Notion: Settings → Connectors → Notion.
-4. Start a chat and say "Owl". Glue asks a few questions, then creates a private profile page and a task list in your Notion.
-5. **Check your phone:** open Cowork in the Claude app and say "Owl, what should I do next?". Claude's help pages confirm plugins in Cowork on phones, not in ordinary chats.
+1. **Install Glue.** Open the Claude app, start a new chat and paste this:
+   > Install Glue from https://github.com/yousuf-mj/glue-harness. Add it as a plugin marketplace, then install only these two plugins: glue-core and glue-starter.
+
+   Approve what Claude asks, then ask "Are glue-core and glue-starter both installed?". If Claude can't install them from the chat, go to claude.ai/plugins in a browser, add the marketplace `yousuf-mj/glue-harness` there and install the same two.
+2. **Connect Notion.** In the Claude app: Settings → Connectors → Notion.
+3. **Set up.** Start a new chat and say "Set up Glue". Answer the questions, or say "skip". Claude creates a private profile page and a task list in your Notion.
+4. **Use it.** Start a new chat and say one of these:
+   - "Brain dump", then everything on your mind
+   - "Owl, what should I do next?"
+   - "Owl, I've finished booking the dentist"
 
 You can keep your things in a folder on your computer instead of Notion, but that doesn't work on a phone. Say "change my Glue setup" to change any answer.
 
