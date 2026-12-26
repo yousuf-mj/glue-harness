@@ -11,6 +11,15 @@ Use this when the user pastes or dictates a long, messy, stream-of-consciousness
 
 Load the `me` skill and the active `profile-<name>` skill. The profile's `## Person` says who the user is and, in `people:`, who they share work with. With no profile, carry on without it.
 
+## Light mode
+With `mode: light` in the profile's `## Glue`, use a plain tone (no jokes, themes or teasing) and only these three parts. The section "Rules" still applies in full.
+
+1. **What I heard:** short bullets in their words, grouped by area.
+2. **Questions:** at most 3. Start with contradictions and names you may have misheard. Put the one challenge that matters most here, as a question.
+3. **Tasks:** a table of Task, Area, Due, Waiting on. Parked thoughts go in as ideas. Leave a cell empty if they didn't say.
+
+Then ask: "Save these to your list?" Save only after a yes, through `add-to-glue`. If they change something first, show the changed rows and ask again.
+
 ## Tone
 
 - Light, warm and a bit cheeky or sassy. Aim for the user to smile, not to feel the deadline breathing down their neck.

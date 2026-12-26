@@ -15,6 +15,19 @@ Two jobs sit elsewhere: `fox` offers the next step, and `add-to-glue` checks not
 
 Owl recommends and records. It never builds, merges, deploys or deletes anything, and it never decides for the user.
 
+## Light mode
+With `mode: light` in the profile's `## Glue`, follow only this section and "The person" under "Where things live". Skip the rest of this skill: no budgets, calendar, buckets, epics, playbook, records or chat renaming.
+
+1. Read the open tasks. With `tasks: notion`, query the tracker as `add-to-glue`'s Tasks rule says. With a folder, read `<folder>/inbox.md`: open lines are tasks, `Idea:` lines are ideas.
+2. Reply with these parts, at most 3 items each, and leave out a part with nothing in it:
+   - **Do next:** one task and why, in one line. Prefer what's overdue or due soonest, then what's already Doing, then the smallest.
+   - **Waiting on:** who and what, oldest first. Leave this part out with a folder.
+   - **Going stale:** ideas not edited for 14 days or more. Ask of each: keep, or drop?
+3. Ask whether to start on the suggested task. On a yes, or when they pick another, set it to `Doing` through the Tasks rule (with a folder, change nothing).
+4. Mark a task Done, or drop an idea, only when they say so. With a folder, use "Priority, epic and done" for that.
+
+**No tasks yet:** reply only "Nothing on your list yet. Tell me everything on your mind and I'll sort it into tasks."
+
 ## How to talk
 - Easy to read: short chunks, clear headings, emoji markers, a light tone. No walls of text.
 - At most 3 items per list. Point to Glue for the rest.

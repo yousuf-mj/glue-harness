@@ -43,7 +43,7 @@ check "T2 people scripts keep people-scripts-version" "$(cd "$root" && grep -l '
 check "T2 no script path under .harness/ in the folder users" "$(cd "$root" && grep -nE '\.harness/(telemetry|people)|harness-scripts-version' core/skills/me/SKILL.md core/skills/journal/SKILL.md core/skills/people/SKILL.md core/hooks/mark.py core/hooks/telemetry_report.py | grep -c .)" "0"
 check "T2 folder users read folder: from ## Glue" "$(cd "$root" && grep -l 'folder:' core/skills/me/SKILL.md core/skills/journal/SKILL.md core/skills/people/SKILL.md | wc -l | tr -d ' ')" "3"
 
-# T3 -> AC-12.6: plugin names, versions and the marketplace name
+# T3 -> AC-12.6, AC-35.1 (marketplace list): plugin names, versions and the marketplace name
 name_ver(){ python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d["name"]+" "+d["version"])' "$1"; }
 core_nv="$(name_ver "$root/core/.claude-plugin/plugin.json")"
 # 0.2.0 or later: later specs bump glue-core past the rename release
@@ -53,7 +53,7 @@ personal_nv="$(name_ver "$root/profiles/personal/.claude-plugin/plugin.json")"
 check "T3 personal plugin (glue-personal, 0.2.0 or later)" "$(echo "$personal_nv" | awk '{split($2,v,"."); print ($1=="glue-personal" && (v[1]>0 || v[2]>=2)) ? "ok" : $0}')" "ok"
 check "T3 work plugin" "$(name_ver "$root/profiles/work/.claude-plugin/plugin.json")" "glue-work 0.2.0"
 market="$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d["name"]+": "+", ".join(p["name"]+"="+p["source"] for p in d["plugins"]))' "$root/.claude-plugin/marketplace.json")"
-check "T3 marketplace" "$market" "glue: glue-core=./core, glue-work=./profiles/work, glue-personal=./profiles/personal, token-meter=./mods/token-meter"
+check "T3 marketplace" "$market" "glue: glue-core=./core, glue-work=./profiles/work, glue-personal=./profiles/personal, token-meter=./mods/token-meter, glue-starter=./profiles/starter"
 check "T3 update command renamed" "$( [ -f "$root/core/commands/update-glue.md" ] && [ ! -e "$root/core/commands/update-harness.md" ] && echo yes)" "yes"
 check "T3 pull-core.sh and update-glue.md use only glue names" "$(cd "$root" && grep -n 'harness' core/hooks/pull-core.sh core/commands/update-glue.md | grep -c .)" "0"
 check "T3 pull-core.sh updates all three plugins" "$(grep -cE 'claude plugin update glue-(core|work|personal)@glue' "$root/core/hooks/pull-core.sh")" "3"

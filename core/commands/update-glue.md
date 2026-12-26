@@ -9,6 +9,7 @@ Run these, one after another, and report each result in one line:
 2. `claude plugin update glue-core@glue`
 3. `claude plugin update glue-work@glue`
 4. `claude plugin update glue-personal@glue`
+5. `claude plugin update glue-starter@glue`
 
 A plugin that isn't installed fails: report it as "not installed" and carry on.
 

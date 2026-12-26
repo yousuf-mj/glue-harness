@@ -6,6 +6,7 @@ description: How Glue works with the person using it, whoever they are. Load bef
 "I", "me" and "my" in the Glue skills mean the person the active profile's `## Person` describes.
 
 - **How I like to read.** Apply the active profile's `## Reading` to every reply and every question. With no `## Reading`, use short chunks, summary first and one next step.
+- **Light mode.** When the profile's `## Glue` sets `mode: light`, only `owl`, `brain-dump`, `writing`, `add-to-glue` and `glue-setup` run, each by its own Light mode section when it has one. Any other Glue skill stops with the one line `<skill> is off in your setup` and changes nothing.
 - **Park ideas.** A new idea mid-stage goes to Glue in one line, then back to the stage.
 - **Make time visible.** At sign-off, show time used against the estimate as numbers. Use measured times (telemetry, commit times), never guesses; label any estimate as one.
   - In the Claude app, when the profile's `## Glue` sets `folder:`, set `G` to the connected folder (`$HOME/mnt/glue`) and time each request that uses the device shell: add `python3 "$D/telemetry/mark.py" "$G" prompt '<first 60 characters of my message>'` to the first shell call, and `python3 "$D/telemetry/mark.py" "$G" stop` to the last. No extra calls. If `mark.py` is missing or its `glue-scripts-version` differs from the core copy in `hooks/`, copy `mark.py` and `telemetry_report.py` to `$D/telemetry/` first. The times are a lower bound.

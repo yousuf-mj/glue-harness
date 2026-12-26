@@ -13,6 +13,8 @@ Load this skill for every draft people will read, wherever it is written: chat, 
 Load the `me` skill and the active `profile-<name>` skill. Apply every standing rule they list. Say in one line which ones you're applying.
 
 ## 0b. Apply learnings
+With `mode: light` in the profile's `## Glue`, skip this section and section 8 without a message.
+
 Before drafting or reviewing anything:
 1. Read `learnings.md` in the Glue folder named by the active profile's `## Glue` (`folder:`). With `notes: notion`, read the Learnings rows instead, as `add-to-glue`'s Notes rule says.
 2. Take the 10 lines with skill `writing` that have the latest dates. A line's date is its last `seen:` date, or its leading date when it has no `seen:`.
