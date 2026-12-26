@@ -5,7 +5,7 @@
 - **Folder:** the private local Glue folder, `~/glue/`, named by the profile's `folder:`. Script copies live in `~/glue/.glue/`.
 - **Core:** the shared skills and files in `glue-core` that know nothing about where they run or which company they're used at.
 - **Profile:** a small plugin (`glue-personal` or `glue-work`) whose skill `profile-<name>` tells the core where the board and folder are, where docs are published and who signs off. One per setup.
-- **Starter profile:** `glue-starter`, the profile plugin for anyone new. It holds no personal details: it finds the person's `Glue profile` page in their own Notion, and runs first-time setup when there isn't one.
+- **Lite profile:** `glue-lite`, the profile plugin for anyone new. It holds no personal details: it finds the person's `Glue profile` page in their own Notion, and runs first-time setup when there isn't one.
 - **Light mode:** `mode: light` in a profile. Only Owl, brain dump, writing and the skills they need run, in a short form.
 - **Tracker:** the Notion task list named by `tasks.tracker`, one row per task. It replaces the board and `inbox.md` for people who use `tasks: notion`.
 - **Learning:** one line in `learnings.md` recording a correction, a note or an estimate against its actual.

@@ -25,8 +25,8 @@
       "description": "Mod: thin bar above the prompt with 5-hour and weekly usage rings and a keep-warm toggle."
     },
     {
-      "name": "glue-starter",
-      "source": "./profiles/starter",
+      "name": "glue-lite",
+      "source": "./profiles/lite",
       "description": "Profile for anyone new to Glue: sets itself up on first use and keeps your profile and tasks in your own Notion."
     }
   ]

@@ -1,5 +1,5 @@
 ---
-name: profile-starter
+name: profile-lite
 description: "Glue profile for anyone new to Glue. Finds the person's own profile in their Notion, and starts first-time setup when there isn't one. Load before any Glue skill runs."
 ---
 

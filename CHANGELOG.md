@@ -221,3 +221,6 @@
 ## glue-core 0.5.1, glue-starter 0.1.1 (2026-12-26)
 - `owl` loads `me` and the active profile itself, and `glue-setup` looks for a profile first, because ordinary chats skip the start-up step that loads them. Saying "Owl" is enough
 - README: "New to Glue" installs from a chat, on a phone or tablet
+
+## glue-core 0.5.2, glue-lite 0.1.2 (2026-12-26)
+- `glue-starter` is now `glue-lite`, and its skill `profile-starter` is `profile-lite`. Nothing else changes. If you installed `glue-starter`, remove it and install `glue-lite`

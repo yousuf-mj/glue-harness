@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/skills/profile-starter/SKILL.md\""
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/skills/profile-lite/SKILL.md\""
           }
         ]
       }

@@ -6,9 +6,9 @@ My shared AI skills: shaping, planning, fresh-context reviews, docs, learning lo
 You need a Claude account and a Notion account. A phone or tablet is enough.
 
 1. **Install Glue.** Open the Claude app, start a new chat and paste this:
-   > Install Glue from https://github.com/yousuf-mj/glue-harness. Add it as a plugin marketplace, then install only these two plugins: glue-core and glue-starter.
+   > Install Glue from https://github.com/yousuf-mj/glue-harness. Add it as a plugin marketplace, then install only these two plugins: glue-core and glue-lite.
 
-   Approve what Claude asks, then ask "Are glue-core and glue-starter both installed?". If Claude can't install them from the chat, go to claude.ai/plugins in a browser, add the marketplace `yousuf-mj/glue-harness` there and install the same two.
+   Approve what Claude asks, then ask "Are glue-core and glue-lite both installed?". If Claude can't install them from the chat, go to claude.ai/plugins in a browser, add the marketplace `yousuf-mj/glue-harness` there and install the same two.
 2. **Connect Notion.** In the Claude app: Settings → Connectors → Notion.
 3. **Set up.** Start a new chat and say "Set up Glue". Answer the questions, or say "skip". Claude creates a private profile page and a task list in your Notion.
 4. **Use it.** Start a new chat and say one of these:
@@ -44,7 +44,7 @@ The app doesn't run hooks, so core skills load `me` and `profile-work` as their 
 - Core skills never name a mail or calendar provider or tool. They read `## Connectors` from the active profile.
 
 ## Profiles
-One core, many profiles. Each profile is `profiles/<name>/` with one skill, `profile-<name>`, plus a hook that loads it in Claude Code. Install core plus exactly one profile per setup. Anyone new installs `glue-starter`, which reads their own profile from their Notion. On a personal laptop install `glue-personal` (`profiles/personal`) instead of `glue-work`.
+One core, many profiles. Each profile is `profiles/<name>/` with one skill, `profile-<name>`, plus a hook that loads it in Claude Code. Install core plus exactly one profile per setup. Anyone new installs `glue-lite`, which reads their own profile from their Notion. On a personal laptop install `glue-personal` (`profiles/personal`) instead of `glue-work`.
 
 ### Glue
 Each profile skill has a `## Glue` section that says where Glue lives. One `key: value` line per key; a missing key counts as unset. Core skills read these keys and never name a board, Notion database or repo themselves (`bash scripts/check-names.sh` checks `core/` for them, and `core/` and `profiles/` for old game words).

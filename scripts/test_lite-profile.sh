@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
-# Tests for spec 035 (starter profile, first-time setup, tasks in Notion, light mode). Run: bash scripts/test_starter-profile.sh
+# Tests for spec 035 (lite profile, first-time setup, tasks in Notion, light mode). Run: bash scripts/test_lite-profile.sh
 set -u
 cd "$(dirname "$0")/.." || exit 2
 fails=0
 check(){ if [ "$2" = "$3" ]; then echo "ok   - $1"; else echo "FAIL - $1 (want [$3] got [$2])"; fails=$((fails+1)); fi; }
 has(){ check "$1" "$(grep -qF -- "$3" "$2" && echo yes || echo no)" yes; }
-s=profiles/starter; ps=$s/skills/profile-starter/SKILL.md; gs=$s/skills/glue-setup/SKILL.md
+s=profiles/lite; ps=$s/skills/profile-lite/SKILL.md; gs=$s/skills/glue-setup/SKILL.md
 me=core/skills/me/SKILL.md; owl=core/skills/owl/SKILL.md; bd=core/skills/brain-dump/SKILL.md; wr=core/skills/writing/SKILL.md; atg=core/skills/add-to-glue/SKILL.md
 section(){ awk -v h="## $2" '$0==h{f=1;next} /^## /{f=0} f' "$1"; }
 insec(){ check "$1" "$(section "$2" "$3" | grep -qF -- "$4" && echo yes || echo no)" yes; }
 
 # T1 -> AC-35.1
 check "T1 frontmatter and JSON are valid" "$(python3 scripts/check-frontmatter.py)" "check-frontmatter: ok"
-check "T1 plugin name" "$(python3 -c 'import json;print(json.load(open("profiles/starter/.claude-plugin/plugin.json"))["name"])')" glue-starter
-cmd="$(python3 -c 'import json;print(json.load(open("profiles/starter/hooks/hooks.json"))["hooks"]["SessionStart"][0]["hooks"][0]["command"])')"
+check "T1 plugin name" "$(python3 -c 'import json;print(json.load(open("profiles/lite/.claude-plugin/plugin.json"))["name"])')" glue-lite
+cmd="$(python3 -c 'import json;print(json.load(open("profiles/lite/hooks/hooks.json"))["hooks"]["SessionStart"][0]["hooks"][0]["command"])')"
 check "T1 hook prints the profile" "$(CLAUDE_PLUGIN_ROOT="$PWD/$s" bash -c "$cmd")" "$(cat $ps)"
 check "T1 no personal details" "$(grep -rniwE 'yousuf|christine|playground|london|44269e9e|43169e9e|yousuf-mj' $s | grep -c .)" 0
 
