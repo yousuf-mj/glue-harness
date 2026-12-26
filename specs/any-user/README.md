@@ -6,8 +6,8 @@
 
 | ID | Title | Status | Depends on | Ships in |
 |---|---|---|---|---|
-| [034](034-person-in-profile.md) | Personal details move from core to the profile | approved | - | glue-core, glue-personal and glue-work, next patch |
-| [035](035-starter-profile.md) | Starter profile: first-time setup, tasks in Notion, light mode | approved | 034 | glue-core next minor, new glue-starter |
+| [034](034-person-in-profile.md) | Personal details move from core to the profile | done | - | glue-core, glue-personal and glue-work, next patch |
+| [035](035-starter-profile.md) | Starter profile: first-time setup, tasks in Notion, light mode | done | 034 | glue-core next minor, new glue-starter |
 
 ## Decisions
 - Round 1 covers `me`, `owl`, `brain-dump`, `writing` and the parts of `add-to-glue` they use. Other skills come later (owner, 26 Dec 2026)

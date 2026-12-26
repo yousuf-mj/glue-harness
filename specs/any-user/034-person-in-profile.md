@@ -1,10 +1,11 @@
 # 034: personal details move from core to the profile
 
 Glue ticket: glue-034-person-in-profile
-Status: in-progress
+Status: done
 Approved: 2026-12-26 (owner, in chat)
 Route: feature
 Estimate: 5 min (estimate, like 022 (7 min), 030 (5 min) and 026 (4 min))
+Measured: 6 min for 034 and 035 together, first to last build commit (034 is one commit) · 8 ACs · real run no
 Ships in: glue-core, glue-personal and glue-work, next patch releases
 
 ## Scope

@@ -1,10 +1,11 @@
 # 035: starter profile with setup questions, tasks in Notion and light mode
 
 Glue ticket: glue-035-starter-profile
-Status: in-progress
+Status: done
 Approved: 2026-12-26 (owner, in chat)
 Route: feature (the route rules say Project: it stores a new person's details and adds a setup flow. The owner overruled that, 26 Dec 2026)
 Estimate: 7 min (estimate, like 022 (7 min), 031 (7 min) and 033 (6 min)). Excludes the phone checks
+Measured: 6 min for 034 and 035 together, first to last build commit · 8 ACs · real run no (Notion steps tried by hand only)
 Depends on: 034
 Ships in: glue-core next minor, glue-starter 0.1.0
 
