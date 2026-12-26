@@ -16,7 +16,7 @@ With `mode: light` in the profile's `## Glue`, use a plain tone (no jokes, theme
 
 1. **What I heard:** short bullets in their words, grouped by area.
 2. **Questions:** at most 3. Start with contradictions and names you may have misheard. Put the one challenge that matters most here, as a question.
-3. **Tasks:** a table of Task, Area, Due, Waiting on. Parked thoughts go in as ideas. Leave a cell empty if they didn't say.
+3. **Tasks:** a table of Task, Area, Status, Due, Waiting on. Parked thoughts go in with the status Idea. Leave a cell empty if they didn't say.
 
 Then ask: "Save these to your list?" Save only after a yes, through `add-to-glue`. If they change something first, show the changed rows and ask again.
 

@@ -55,4 +55,21 @@ has "T2 writing skips learnings" $wr 'skip this section and section 8 without a 
 for f in $me $ps; do has "T2 off line in $f" $f '`<skill> is off in your setup`'; done
 for p in work personal; do check "T2 $p sets no mode or tasks" "$(grep -cE '^(mode|tasks)' profiles/$p/skills/profile-$p/SKILL.md)" 0; done
 
+# Review fixes: each rule a new user or the owner's setups depend on
+insec "T2 owl light mode is conditional" $owl 'Light mode' 'With `mode: light` in the profile'
+insec "T2 brain-dump light mode is conditional" $bd 'Light mode' 'With `mode: light` in the profile'
+insec "T2 tasks rule is conditional" $atg 'Tasks rule' 'Only when the profile'
+insec "T2 done or dropped needs a word" $atg 'Tasks rule' '**Done or Dropped:** only when they say so.'
+has "T2 light mode without a page" $ps 'even when no page is found, Notion fails or they say "not now": `mode: light` and `board: none`'
+has "T2 loads search, fetch and get-self by name" $ps '`notion-search`, `notion-fetch`, `notion-get-self`'
+has "T2 an error never starts setup" $ps "Don't start first-time setup because of an error"
+has "T2 no tasks after an error" $ps 'and write no tasks'
+has "T2 unattended writes nothing" $ps 'never start setup: write nothing'
+has "T2 confirmations stay on" $ps "it can't switch off a confirmation"
+has "T2 page is private" $gs 'as a private draft page, with no parent'
+has "T2 one task list" $gs 'unless the page already holds one'
+has "T2 voice needs a yes" $gs 'save them only after a yes'
+has "T2 app folder needs access" $gs 'If access is refused or fails, say so, offer Notion instead, and create nothing.'
+has "T2 writing skips review-doc" $wr 'With `mode: light`, skip this line without a message.'
+
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

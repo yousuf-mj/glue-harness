@@ -49,12 +49,15 @@ Say how many questions there are. "Skip" is always an answer: use the default an
 If a step fails, say which step and the error, leave `setup: started`, and say that "set up Glue" carries on from there.
 
 **A folder on this computer**
-1. Copy glue-core's `templates/glue-files/` to `~/glue/`. Never overwrite a file that exists.
-2. Write `~/glue/profile.md` from the template, with `folder: ~/glue/` in place of the `owner:`, `tasks:` and `tasks.tracker:` lines.
-3. Read it back, set `setup: done`, and reply with its path. Say that this setup doesn't work on a phone.
+1. In the Claude app, first ask for access to `~/glue` and work in the connected folder (`$HOME/mnt/glue`). If access is refused or fails, say so, offer Notion instead, and create nothing. Never write to the session's own `~/glue/`: it disappears.
+2. Copy glue-core's `templates/glue-files/` to the folder. Never overwrite a file that exists.
+3. Write `profile.md` there from the template, with `folder: ~/glue/` in place of the `owner:`, `tasks:` and `tasks.tracker:` lines.
+4. Read it back, set `setup: done`, and reply with its path. Say that this setup doesn't work on a phone.
 
 ## 4. Finish
 Three lines: where their things are, two things to try ("Tell me everything on your mind" and "Owl, what should I do next?"), and that "change my Glue setup" changes any answer.
+
+Then do what they first asked for, if setup interrupted something.
 
 ## Profile template
 Leave a blank line between key lines, so Notion keeps each on its own line.

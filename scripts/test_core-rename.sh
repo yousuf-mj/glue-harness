@@ -56,8 +56,8 @@ market="$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d["
 check "T3 marketplace" "$market" "glue: glue-core=./core, glue-work=./profiles/work, glue-personal=./profiles/personal, token-meter=./mods/token-meter, glue-starter=./profiles/starter"
 check "T3 update command renamed" "$( [ -f "$root/core/commands/update-glue.md" ] && [ ! -e "$root/core/commands/update-harness.md" ] && echo yes)" "yes"
 check "T3 pull-core.sh and update-glue.md use only glue names" "$(cd "$root" && grep -n 'harness' core/hooks/pull-core.sh core/commands/update-glue.md | grep -c .)" "0"
-check "T3 pull-core.sh updates all three plugins" "$(grep -cE 'claude plugin update glue-(core|work|personal)@glue' "$root/core/hooks/pull-core.sh")" "3"
-check "T3 update-glue.md updates all three plugins" "$(grep -cE 'claude plugin update glue-(core|work|personal)@glue' "$root/core/commands/update-glue.md")" "3"
+check "T3 pull-core.sh updates all four plugins" "$(grep -cE 'claude plugin update glue-(core|work|personal|starter)@glue' "$root/core/hooks/pull-core.sh")" "4"
+check "T3 update-glue.md updates all four plugins" "$(grep -cE 'claude plugin update glue-(core|work|personal|starter)@glue' "$root/core/commands/update-glue.md")" "4"
 
 # T1 -> AC-12.1, AC-12.2, AC-12.7: the real tree passes; add-to-glue replaces add-to-quest
 check "T1 check-names passes on the repo" "$(cd "$root" && bash scripts/check-names.sh)" "check-names: ok"

@@ -22,9 +22,9 @@ With `mode: light` in the profile's `## Glue`, follow only this section and "The
 2. Reply with these parts, at most 3 items each, and leave out a part with nothing in it:
    - **Do next:** one task and why, in one line. Prefer what's overdue or due soonest, then what's already Doing, then the smallest.
    - **Waiting on:** who and what, oldest first. Leave this part out with a folder.
-   - **Going stale:** ideas not edited for 14 days or more. Ask of each: keep, or drop?
+   - **Going stale:** ideas not edited for 14 days or more. Ask of each: keep, or drop? On keep, add the line `Kept <YYYY-MM-DD>` to the row's page, so it doesn't come back for 14 days (with a folder, change nothing).
 3. Ask whether to start on the suggested task. On a yes, or when they pick another, set it to `Doing` through the Tasks rule (with a folder, change nothing).
-4. Mark a task Done, or drop an idea, only when they say so. With a folder, use "Priority, epic and done" for that.
+4. Mark a task Done, or drop an idea, only when they say so. With a folder, a done task follows "Priority, epic and done"; a dropped idea becomes `- [x] …` with ` Dropped YYYY-MM-DD` at the end.
 
 **No tasks yet:** reply only "Nothing on your list yet. Tell me everything on your mind and I'll sort it into tasks."
 
