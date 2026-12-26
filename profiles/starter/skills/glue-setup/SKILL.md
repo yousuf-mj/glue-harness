@@ -8,6 +8,7 @@ description: "First-time setup for Glue, and changes to it later: asks a few que
 For someone who may not be technical. Use plain words, one question per message, and no tool names. Offer choices to tap when the question tool is available.
 
 ## 1. Check what's there
+If `profile-starter` hasn't looked for a profile in this chat yet, load it and do its "Find the profile" first.
 Use the page or file that `profile-starter` found.
 - **Nothing:** go to section 2.
 - **`setup: started`:** say "Your setup wasn't finished, so I'll pick it up." Keep every answer already on the page and ask only what's missing. Then finish section 3.
