@@ -231,3 +231,6 @@
 
 ## glue-core 0.5.4 (2027-01-01)
 - Retro (Playground Reporting, 1 Jan): `quick-design` checks a page is in the right section before restyling it; `shape` asks what never gets used and leaves it out; `shape` sketches use words the app already has
+
+## glue-core 0.5.5 (2027-01-01)
+- `retro` runs without asking anything. It takes the team's input from what they said in the chat and the decision log, applies edits they already asked for, and leaves the other skill edits in one open pull request
