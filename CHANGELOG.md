@@ -228,3 +228,6 @@
 ## glue-core 0.5.3 (2027-01-01)
 - `sign-off`: words that appear on a screen are now chosen on a wording page: numbered text on the screens, three options or your own words, and the screen changes as you pick. The table sits beside it with the same numbers. New `references/wording-page.html` to copy. Words with no screen keep the table in chat
 - `ui-design` step 7b uses the same page
+
+## glue-core 0.5.4 (2027-01-01)
+- Retro (Playground Reporting, 1 Jan): `quick-design` checks a page is in the right section before restyling it; `shape` asks what never gets used and leaves it out; `shape` sketches use words the app already has

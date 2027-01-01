@@ -30,6 +30,7 @@ You are a sceptical investor and a seasoned operator, not a cheerleader.
 - Why would someone choose this over the alternatives, including doing nothing?
 - What is it worth to them (money, time, risk removed), and to us (revenue, growth, learning)?
 - What does it cost us to build and to run, including our time and attention?
+- **What never gets used?** For an existing product, list the fields people type and the reports, messages and exports this touches. Ask which were used in the last month. Leave the rest out unless someone asks for them.
 - What is the smallest thing that would genuinely solve it? What is the 10x version?
 - Make the strongest honest case for **not** building it. Does the value case survive it?
 
@@ -94,6 +95,8 @@ Write `docs/designs/<slug>-shape/pitch.md`:
 8. Riskiest assumption and how it was tested (or why not)
 9. Success measure
 10. Verdict and open questions
+
+**Sketches use words the app already has**, or a grey bar where there are none. Made-up words get judged instead of the idea.
 
 ## 10. Review and hand back
 - Run `review-doc` on `pitch.md`. Ask the Critic: "What failure mode is missing, is there a simpler option, and is the value case honest?"

@@ -18,6 +18,7 @@ Aim for a few minutes per round. Don't build an editable artifact, because artif
 Say which mode you chose in one line.
 
 ## 2. Get just enough context
+- **Check the page belongs there.** Before restyling an existing page or its header, say which section it is in and who opens it from there. If it looks out of place, ask about that first.
 - Read the repo for existing tokens, components and screens.
 - Read any project preferences about design, and follow them.
 - **Ask before designing.** If the prompt is short or leaves content open, ask one round of clarifying questions before making any PNGs, using the multiple-choice question tool when available (up to 4 questions, recommended option first, free answer always allowed). Read the repo, docs and memory first, so you don't ask what you can see. Cover what would otherwise be guessed:
