@@ -24,6 +24,23 @@ Start it in a fresh session on the repo, e.g. "orchestrate the build for <repo>"
    - Each PR an earlier run held: what the hold protects against, whether a failure is safe (fails closed, such as an upload that is refused) or not, and merge now, merge behind a flag, or keep holding. Ask this every run; never hold it again in silence. A spec's `needs_owner_before:` line (write-spec) names the owner's step and whether a failure is safe
    - Cloud builds: before the first builder, check that `.claude/settings.json` on main allows `git push` for `feat/*` and `fix/*`. If it does not, tell the user that each builder will need a push approval in its own chat, and recommend they stay at hand or build locally.
 5. Create the run file `docs/builds/<YYYY-MM-DD>-run.md` (local until close-out). It holds the plan, wave status, and a log line per event, so a later session can pick it up.
+6. Create the status update beside it, `docs/builds/<YYYY-MM-DD>-status-update.md`, and keep it as the next section says.
+
+## Status update: the record that survives a shortened chat
+A long run fills the context window, the chat gets summarised, and detail is lost. The status update keeps it for the retro. The run file holds times and results; this file holds what was decided and found.
+
+- **What goes in it:**
+  - Where things stand, with the time, rewritten at each update
+  - What the user asked for and decided, in their own words, with the time and what it changed
+  - Questions asked, when they were answered, and the work that waited
+  - Decisions you made, why, and whether the user was told
+  - Every review: counts, each finding in one line, and whether it was fixed, left or passed to the user
+  - Problems in how the run went, your own slips included
+  - What is open for the user, and ideas for the retro
+- **When:** after every event, in the same step as the run file's log line: a user message, a hand-back, a review, a merge. Don't wait for the window to fill, because you can't count on a warning. If you do see it filling up, bring the file up to date before anything else.
+- **After a summary:** read this file and the run file before the next step. If something is missing and the full transcript is on disk, fill the gap from it. Otherwise write "not known". Never fill a gap from memory.
+- **Save it off the machine:** in the cloud, commit and push both files to this session's own branch at each merge and before every pause, because the container can be lost.
+- No passwords, keys, or personal details about students or staff.
 
 ## 1. Triage every spec on main
 Read each spec that isn't `done` and put it in one bucket:
@@ -103,9 +120,10 @@ Keep the user's view short: one line per event (started, blocked, PR ready, merg
 When the queue is empty, blocked, or the user stops:
 1. Finish the run file: what was built, PRs, what's blocked and on what, what still needs writing or improving, and which builder chats were archived or are still open (with the reason, e.g. PR not merged yet).
 2. Add an **Improvement plan**: group the debriefs' improvement candidates by skill, count how often each came up, and list the top 3–5 with the evidence. This is input for `retro`; don't edit skills here.
-3. Land `docs/builds/` (run file and debriefs) on main in one docs-only PR, the way `write-spec` lands docs.
+3. Bring the status update up to date, then land `docs/builds/` (run file, status update and debriefs) on main in one docs-only PR, the way `write-spec` lands docs.
 4. If `.agents/tracker.md` exists, run `roadmap` status mode so the tracker matches main.
-5. Hand back. Write the hand-back note (`fox` section 1, `lens: engineering`) and run `sign-off` with it. Sign-off shows the summary and asks which of Fox's next steps to take. Don't name the next skill yourself. In `hint:`, say whether a round has shipped and how many drafts still need writing. When this skill ran as a step inside another skill, skip this: the outer skill hands back.
+5. When the whole queue is finished, run `retro` on the round. It reads the status update, and deletes it in its own PR. If the run only stopped or is blocked, skip this and keep the file for the next session.
+6. Hand back. Write the hand-back note (`fox` section 1, `lens: engineering`) and run `sign-off` with it. Sign-off shows the summary and asks which of Fox's next steps to take. Don't name the next skill yourself. In `hint:`, say whether a round has shipped and how many drafts still need writing. When this skill ran as a step inside another skill, skip this: the outer skill hands back.
 
 ## Tell Glue (last step, every time)
 When this skill finishes, before the final reply, run `add-to-glue` so Glue shows what happened. A finished run that Glue hasn't heard about counts as unfinished. If Glue can't be reached, say so in one line and carry on. Follow `add-to-glue`'s board rule: under `board: none` it writes to `inbox.md`, and with the profile missing it asks which profile applies.

@@ -234,3 +234,7 @@
 
 ## glue-core 0.5.5 (2027-01-01)
 - `retro` runs without asking anything. It takes the team's input from what they said in the chat and the decision log, applies edits they already asked for, and leaves the other skill edits in one open pull request
+
+## glue-core 0.5.6 (2027-01-01)
+- `orchestrate-build` keeps a status update during a run: what was decided, asked and found, written after every event so a shortened chat loses nothing. When the queue is finished it runs `retro`
+- `retro` reads the status update first and deletes it in its own PR once the retro is written

@@ -10,6 +10,7 @@ Closes the loop. Each round should make the next one go better, by changing the 
 **First, read Fox's engineering playbook** (`../fox/references/playbook-engineering.md`) and apply the entries that fit this stage.
 
 ## 1. Gather evidence (read, don't ask yet)
+- The round's status update, `docs/builds/<YYYY-MM-DD>-status-update.md`, if there is one. Read it first: `orchestrate-build` writes it during the run, so it holds what a shortened chat has lost. Where it and the chat disagree, check the PRs, the reviews and the git history
 - `docs/reviews/` for this round, plus `docs/reviews/code-review-log.md` if it exists
 - The ticket mirror named in `.agents/tracker.md`: estimated vs actual
 - The git history and PRs: rework commits, spec departures, reverted changes
@@ -25,7 +26,7 @@ Closes the loop. Each round should make the next one go better, by changing the 
 - Repeated learnings: read `learnings.md` in the Glue folder named by the active profile's `## Glue` (`folder:`). List each line with `count` of 2 or more and no `promoted:`. Then group every line with a `Wanted` (the part after `→`) and no `promoted:` into themes. A theme is lines of one skill whose `Wanted` differs but which share one topic you can name in 2 to 4 words (for example, Slack tone). Don't group by skill or kind alone. A line belongs to at most one theme; if unsure, leave it out. A theme with 3 or more lines counts as repeated, even when each line has a count of 1. A line in a theme is proposed through its theme, not on its own. If the folder can't be reached, the file is missing or nothing qualifies, say so in one line and carry on. With `notes: notion`, read the Learnings rows instead, as `add-to-glue`'s Notes rule says.
 
 ## 2. Take the team's input from the chat
-**Ask nothing.** A retro runs from start to finish without a question (Yousuf, 1 Jan 2027). What the team said while the work was going on is their input. Read the chat history first (re-read earlier turns if it was compacted) and the round's decision log, then answer these yourself:
+**Ask nothing.** A retro runs from start to finish without a question (Yousuf, 1 Jan 2027). What the team said while the work was going on is their input. Read the chat history first (re-read earlier turns if it was compacted), the round's status update and its decision log, then answer these yourself:
 1. **Thrown away:** what got designed or built and then dropped? Which should an earlier stage have caught, and which was fine to learn late?
 2. **Repeated or corrected:** where did they correct you, tell you something twice, or ask for something you hadn't offered?
 3. **Unused:** which docs or screens did nobody mention or open?
@@ -55,6 +56,8 @@ Never edit a skill from learnings automatically. Apply a learning edit only afte
 
 ## 5. Record
 Append a short summary to `docs/retros/<YYYY-MM-DD>-<round>.md`: what went well, gaps, root causes, and the changes applied. Land it on main in one PR, with any approved learning edits.
+
+If the round had a status update, delete it in that same PR, and only once the retro file holds everything worth keeping: each decision and open item for the user, and the evidence behind each gap. Open items also go to Glue first. The run file and debriefs stay, and git history keeps the deleted file. Remove links to it from files that stay.
 
 ## 6. Hand back
 Write the hand-back note (`fox` section 1, `lens: engineering`) and run `sign-off` with it. Treat it as unattended: log the entry and show Fox's recommended step as the one next step, without a question. Don't name the next skill yourself. In `hint:`, give the edits approved but not applied yet. When this skill ran as a step inside another skill, skip this: the outer skill hands back.
