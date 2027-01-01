@@ -58,7 +58,7 @@ h1{font-size:clamp(28px,6vw,38px);line-height:1.1;font-weight:800;margin:0 0 6px
 .fx{border:1px solid var(--m);border-radius:99px;padding:4px 10px;font-size:14px;margin-left:6px}
 .note{font-size:14px;color:var(--soft);max-width:400px;margin:10px auto 0}
 </style>
-<div><div class="phone" id="phone"></div><p class="note">The <b>night, names and figures</b> are made up. Text without a number is either an example or already agreed.</p></div>
+<div><div class="phone" id="phone"></div><p class="note">The <b>names and figures</b> are made up. Text without a number is either an example or already agreed.</p></div>
 <div>
 <style>
 #ed{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:18px}
@@ -96,8 +96,8 @@ h2.t{font-size:21px;margin:0 0 8px}
 </main>
 <script>
 {
-/* R: one entry per wording row, numbered 1, 2, 3… in the order people meet them.
-   w = what the text is for. o = [words, why] for A, B and C; A is the recommendation.
+/* R: one entry per wording row. n is its number in the wording table; numbers may start anywhere.
+   w = what the text is for. o = [words, why] for A, B and C, as in the table. rec = the recommended one: 0, 1 or 2 (0 when left out).
    {n} in the words is replaced by each figure's own number. */
 const R=[
 {n:1,w:"Title of the screen",o:[["Bookings","Calendly and Square use it."],["Your bookings","Plainer."],["What's booked","Chattier."]]},
@@ -105,10 +105,10 @@ const R=[
 {n:3,w:"Button to change a booking",o:[["Edit","The usual word."],["Change","Plainer."],["Update","Also common."]]}];
 /* S: the screens. t = its name, r = the row numbers on it, in order. */
 const S=[{t:"Bookings",r:[1,2,3]}];
-const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),by=n=>R[n-1];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),by=n=>R.find(q=>q.n===n),rec=n=>by(n).rec||0,cur=n=>A.c[n]??rec(n);
 let A={c:{},t:{},sentAt:null},s=0,sel=0,db=null,ready=false,busy=false,again=false,timer;
-const raw=n=>A.c[n]===-1?(A.t[n]||"").trim()||by(n).o[0][0]:by(n).o[A.c[n]||0][0];
-const changed=n=>A.c[n]>0||(A.c[n]===-1&&(A.t[n]||"").trim());
+const raw=n=>cur(n)===-1?(A.t[n]||"").trim()||by(n).o[rec(n)][0]:by(n).o[cur(n)][0];
+const changed=n=>cur(n)===-1?!!(A.t[n]||"").trim():cur(n)!==rec(n);
 const W=(n,num,tail="",cls="")=>{let x=raw(n);if(num!=null)x=by(n).o[0][0].includes("{n}")?(x.includes("{n}")?x.replace("{n}",num):x.replace(/£?\d+/,num)):x.replace(/\d+/,num);return `<button type="button" class="w ${cls} ${sel===n?"sel":""} ${changed(n)?"ch2":""}" data-n="${n}" aria-label="${n}: ${esc(x)}">${esc(x)}${tail}</button>`};
 const ro=(a,b)=>`<div class="ro"><span>${a}</span><span>${b}</span></div>`,bar=x=>`<div class="bar"><span aria-hidden="true">‹</span><span>${x}</span><span aria-hidden="true">›</span></div>`;
 /* V: one function per screen in S, returning its HTML. W(row) draws the numbered words;
@@ -116,20 +116,20 @@ const ro=(a,b)=>`<div class="ro"><span>${a}</span><span>${b}</span></div>`,bar=x
 const V=[()=>`<h2>${W(1)}</h2>${bar("Tue 5 Jan")}<div class="small">${W(2,"5")}</div><div class="list">${ro("Sam",W(3,null,"","fx"))}${ro("Priya",W(3,null,"","fx"))}</div>`];
 const shown=n=>raw(n).replace("{n}","5");
 function draw(){
-  $("pick").innerHTML=S.map((x,i)=>`<button type="button" id="s${i}" data-s="${i}" aria-pressed="${i===s}">${x.t}</button>`).join("");
+  $("pick").innerHTML=S.map((x,i)=>`<button type="button" id="s${i}" data-s="${i}" aria-pressed="${i===s}">${esc(x.t)}</button>`).join("");
   $("phone").innerHTML=V[s]();
   $("tt").textContent="Wording table: "+S[s].t;
-  $("rows").innerHTML=S[s].r.map(n=>`<tr class="${changed(n)?"c":""}"><td><button type="button" data-n="${n}" aria-label="Change number ${n}">${n}</button></td><td><button type="button" data-n="${n}" tabindex="-1">${by(n).w}</button></td><td><button type="button" data-n="${n}" tabindex="-1">${esc(shown(n))}</button></td></tr>`).join("");
+  $("rows").innerHTML=S[s].r.map(n=>`<tr class="${changed(n)?"c":""}"><td><button type="button" data-n="${n}" aria-label="Change number ${n}">${n}</button></td><td><button type="button" data-n="${n}" tabindex="-1">${esc(by(n).w)}</button></td><td><button type="button" data-n="${n}" tabindex="-1">${esc(shown(n))}</button></td></tr>`).join("");
 }
 function edit(){
   const e=$("ed");document.querySelector("main").classList.toggle("open",!!sel);e.hidden=!sel;if(!sel)return;
-  const q=by(sel),c=A.c[sel]??0;
-  e.innerHTML=`<button id="x" type="button" aria-label="Close">×</button><h2>${sel}. ${q.w}</h2><p>Pick one, or type your own.</p>${q.o.map((o,i)=>`<label class="o"><input type="radio" name="o" id="o${i}" value="${i}" ${c===i?"checked":""}><span><b>${esc(o[0].replace("{n}","5"))}</b><small>${i?"":"<em>Recommended.</em> "}${esc(o[1])}</small></span></label>`).join("")}<input id="own" aria-label="Your own words" placeholder="Or type your own words" maxlength="60" value="${esc(A.t[sel]||"")}"><div class="nav"><button class="b" type="button" id="pv">Back</button><button class="b main" type="button" id="nx">Next number</button></div>`;
+  const q=by(sel),c=cur(sel);
+  e.innerHTML=`<button id="x" type="button" aria-label="Close">×</button><h2>${sel}. ${esc(q.w)}</h2><p>Pick one, or type your own.</p>${q.o.map((o,i)=>`<label class="o"><input type="radio" name="o" id="o${i}" value="${i}" ${c===i?"checked":""}><span><b>${esc(o[0].replace("{n}","5"))}</b><small>${i===rec(sel)?"<em>Recommended.</em> ":""}${esc(o[1])}</small></span></label>`).join("")}<input id="own" aria-label="Your own words" placeholder="Or type your own words" maxlength="300" value="${esc(A.t[sel]||"")}"><div class="nav"><button class="b" type="button" id="pv">Back</button><button class="b main" type="button" id="nx">Next number</button></div>`;
   e.scrollTop=0;
 }
 function see(){const b=$("phone").querySelector(`.w[data-n="${sel}"]`);if(!b)return;const r=b.getBoundingClientRect(),small=innerWidth<860,lim=small?innerHeight*.42:innerHeight-60;if(r.top<20||r.bottom>lim)scrollBy({top:r.top-(small?innerHeight*.18:innerHeight*.35),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
 function choose(n){sel=n;edit();draw();see()}
-function step(d){const l=S[s].r,i=l.indexOf(sel)+d;if(i<0)return;if(i>=l.length){if(s<S.length-1){s++;choose(S[s].r.find(n=>!S[s-1].r.includes(n)))}else{sel=0;edit();draw();$("done").scrollIntoView({block:"center"});$("done").focus()}return}choose(l[i])}
+function step(d){const l=S[s].r,i=l.indexOf(sel)+d;if(i<0)return;if(i>=l.length){if(s<S.length-1){s++;choose(S[s].r.find(n=>!S.slice(0,s).some(x=>x.r.includes(n)))??S[s].r[0])}else{sel=0;edit();draw();$("done").scrollIntoView({block:"center"});$("done").focus()}return}choose(l[i])}
 function out(){return document.title+"\n"+R.map(q=>`${q.n}. ${q.w}: ${shown(q.n)}${changed(q.n)?"  (changed)":""}`).join("\n")}
 async function save(){if(!db||!ready)return;if(busy){again=true;return}busy=true;try{await db.doc("picks/wording").set(JSON.parse(JSON.stringify(A)));$("msg").textContent=A.sentAt?"Saved. Go back to the chat and say “done”.":"Saved"}catch(e){$("msg").textContent="Not saved. Use Copy all and paste it in the chat."}busy=false;if(again){again=false;save()}}
 function touch(w){A.sentAt=null;clearTimeout(timer);$("msg").textContent="";timer=setTimeout(save,w?700:0)}
@@ -141,8 +141,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   if(b.id==="done"){A.sentAt=new Date().toISOString();clearTimeout(timer);if(db&&ready)save();else{$("all").hidden=false;$("all").value=out();$("msg").textContent="Copy the words below and paste them in the chat."}}
   if(b.id==="copy"){$("all").value=out();navigator.clipboard.writeText(out()).then(()=>$("msg").textContent="Copied",()=>{$("all").hidden=false;$("all").select();$("msg").textContent="Select and copy the words below"})}
 });
-document.addEventListener("change",e=>{if(e.target.name==="o"){A.c[sel]=+e.target.value;draw();touch()}});
-document.addEventListener("input",e=>{if(e.target.id==="own"){A.t[sel]=e.target.value;if(e.target.value.trim()){A.c[sel]=-1;document.querySelectorAll("[name=o]").forEach(r=>r.checked=false)}else{A.c[sel]=0;$("o0").checked=true}draw();touch(1)}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&timer){clearTimeout(timer);save()}});
+document.addEventListener("change",e=>{if(e.target.id==="own")touch();if(e.target.name==="o"){A.c[sel]=+e.target.value;draw();touch()}});
+document.addEventListener("input",e=>{if(e.target.id==="own"){A.t[sel]=e.target.value;if(e.target.value.trim()){A.c[sel]=-1;document.querySelectorAll("[name=o]").forEach(r=>r.checked=false)}else{delete A.c[sel];$("o"+rec(sel)).checked=true}draw();touch(1)}});
 draw();
 (async()=>{db=await window.claude?.use?.("db")||null;if(!db){$("msg").textContent="Your picks can't be saved here. Use Copy all at the end.";return}
   try{const d=await db.doc("picks/wording").get(),v=d.exists?d.data():{},mine=A;A={c:{...v.c,...mine.c},t:{...v.t,...mine.t},sentAt:null};ready=true;draw();if(sel&&document.activeElement?.id!=="own")edit();if(Object.keys(mine.c).length)save()}

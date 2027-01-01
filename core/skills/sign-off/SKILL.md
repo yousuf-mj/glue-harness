@@ -118,12 +118,12 @@ If `docs/review-packs/usability/` exists, option A must also pass its `checklist
 ### Showing it
 **Words on a screen are chosen on the screen.** A table alone hides how the words read in place, and people agree to ones they wouldn't have (Yousuf, 1 Jan 2027). For any wording that appears in a UI, make a wording page:
 1. Copy `references/wording-page.html`. Draw the real screens in it, or a plain sketch when there are none yet. Put each row's number beside its text, and use the same number in the table.
-2. Each row offers A, B and C with a one-line reason, A recommended, plus a box for the user's own words. Picking changes the screen straight away. An untouched row keeps A.
+2. Each row offers A, B and C with a one-line reason, plus a box for the user's own words. Set `rec` when the recommended option isn't A. Picking changes the screen straight away. An untouched row keeps the recommended words.
 3. Look at it at phone and laptop width, then publish it as a private artifact that declares `db`. Give the link and say "pick, press **I'm happy with the words**, then say done here".
-4. On "done", read `picks/wording`. In `c`, 0, 1 and 2 mean A, B and C; -1 means the words in `t`; a missing row means A. Trim what was typed.
+4. On "done", read `picks/wording`. If it's missing or `sentAt` is null, the button wasn't pressed or the save failed: ask them to press it, or to paste **Copy all**. In `c`, 0, 1 and 2 mean A, B and C; -1 means the words in `t`, trimmed; a missing row means the recommended option. Ignore `t` for any row where `c` isn't -1: it can hold old text.
 5. Write the table to `docs/designs/<slug>-wording.md`, and save a picture of each screen with the chosen words beside it. Say what else the picks change, such as the same word on another screen.
 
-Split by screen, not by 15 rows. Keep the page to about 30 rows; more than that is a second page. If a page can't be published, send the numbered pictures with the table.
+Split by screen, not by 15 rows. Keep the page to about 30 rows; more than that is a second page, whose numbers carry on. If a page can't be published, send the numbered pictures with the table.
 
 **Words with no screen** (emails, CLI output, API errors, document names): use the table in chat, up to 15 rows at a time, recommended option marked, so the user can answer "all recommended except 4 = B and 9 = C".
 

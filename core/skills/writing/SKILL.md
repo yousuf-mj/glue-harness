@@ -78,7 +78,7 @@ Base: Microsoft Writing Style Guide. Supplements fill its gaps. Each rule's sour
 - **Same word for the same thing** everywhere. Use Glue's words: project, epic, ticket.
 
 ## 4. Naming things: the wording table
-When the doc names something people will use (a process, a channel, a ticket type, a label, a button), give options instead of choosing alone:
+When the doc names something people will use (a process, a channel, a ticket type, a label, a button), give options instead of choosing alone. Words that appear on a screen use the wording page in `sign-off` step 3. For anything else:
 
 | # | Where | Job of the text | A: Industry standard | B: Plainer | C: House voice | Who uses A | Recommended |
 |---|---|---|---|---|---|---|---|
