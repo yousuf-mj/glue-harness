@@ -224,3 +224,7 @@
 
 ## glue-core 0.5.2, glue-lite 0.1.2 (2026-12-26)
 - `glue-starter` is now `glue-lite`, and its skill `profile-starter` is `profile-lite`. Nothing else changes. If you installed `glue-starter`, remove it and install `glue-lite`
+
+## glue-core 0.5.3 (2027-01-01)
+- `sign-off`: words that appear on a screen are now chosen on a wording page: numbered text on the screens, three options or your own words, and the screen changes as you pick. The table sits beside it with the same numbers. New `references/wording-page.html` to copy. Words with no screen keep the table in chat
+- `ui-design` step 7b uses the same page
