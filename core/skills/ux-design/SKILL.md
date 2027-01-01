@@ -88,6 +88,7 @@ UX is for understanding what the design needs, not for polishing it. The output 
 ## 7. Critique
 - Self-check against usability heuristics: visibility of status, match to the user's language, control and undo, consistency, error prevention, recognition over recall, minimal cognitive load, helpful errors. Also keyboard and screen-reader order.
 - Check the design still fits the pitch's appetite and no-gos.
+- **Check each rule against the code.** For every "first do X", "only if Y" and answer that hides or removes something, find the code that decides it. Check the step can be done, and that there is a way back. Note the file beside the rule.
 - Run `review-design` on this folder (stage mode): a fresh reviewer walks each task as a first-time user and says where they'd get stuck.
 - Triage with the user and apply approved fixes.
 - For full-size work, write a short usability test plan: 3-5 tasks to try with 3-5 real users.

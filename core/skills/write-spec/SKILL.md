@@ -57,6 +57,7 @@ Rules:
 - No scope-guard ACs (repo files outside this change are untouched versus main). Tests that a run leaves its own fixtures unchanged are fine. They become tests that fail on every later branch. Put the limits in Out of scope; the build checks them in the PR diff.
 - No "should probably", "etc.", "handle errors appropriately" or TBD. If you can't make it exact, it's an open question; ask the user.
 - Every behaviour in the design that falls in this slice appears as an AC. Nothing in the spec contradicts the design; if the design was wrong, fix the design first and say so.
+- A step for the owner is something the build, merge or release can't do without. Telling people about a change is never a step or a blocker unless the user asked for it.
 - Every string a person reads has a wording row, including error, review, offline and email text. Each wording row handed to a later spec appears in that spec's Behaviour. `effort:` holds the raw estimate and both results, local and cloud.
 - Keep each spec small enough to build in one session. Aim for under 300 lines, and split it if it's longer.
 - Be exact about behaviour and contracts between slices, and leave the rest to the builder. Name files, not line numbers. Don't name CSS classes, helpers or private types unless another slice depends on them.

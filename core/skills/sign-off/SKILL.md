@@ -108,6 +108,8 @@ If `docs/review-packs/usability/` exists, option A must also pass its `checklist
 ### Rules for every option
 - Buttons are verbs that say what happens ("Save changes", not "OK").
 - Use the same word for the same thing everywhere.
+- **Recommend the shortest option that still makes sense in its place**, when the options mean the same. One or two words for a label or button: the heading and the numbers around it already give the context.
+- A label for a measurement says what it measures in the "Job of the text" column. If the app doesn't have that figure today, say so there.
 - Errors say what happened and how to fix it. They never blame the user.
 - Use sentence case unless the product already uses something else.
 - Ask once whether to use UK or US spelling, and record the answer as a standing rule.
@@ -193,7 +195,7 @@ Rules:
 - Land the log on main with the stage's docs, in the same docs-only PR. If the stage has no PR, open a docs-only one for the log.
 
 ## 6. Before showing anything
-Check each standing rule that applies to this stage was followed. If one wasn't, fix it first and don't show the slip. This is how a correction made once stays made.
+If a review raised blockers, the reviewer that raised them has to have checked the fixes. If it hasn't, run it again now, or make "fixes not reviewed again" the first line of the summary. Check each standing rule that applies to this stage was followed. If one wasn't, fix it first and don't show the slip. This is how a correction made once stays made.
 
 ## 7. Hand-off: land everywhere, then a new chat
 Every stage, from discover onwards, ends the same way:

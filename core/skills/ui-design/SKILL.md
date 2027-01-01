@@ -135,8 +135,10 @@ Before acting on a comment on the canvas or a screen:
 - Check each screen against "The bar for every screen". Fix anything that looks plain before showing it.
 - Check the basics: one clear primary action per screen and it is filled, not an outline; busy buttons show a loading state; contrast table passes; every state designed; long content tested; generic AI tells avoided (default purple gradients, everything in centred cards, emoji as icons, identical stat tiles, decorative blobs).
 - Check for patterns the research is against: navigation hidden behind a menu when it would fit, placeholder text used as a label, errors shown in a toast, carousels and sideways-scrolling rows of tabs or filters, a sheet opened from a sheet. Each one needs a stated reason or a fix.
-- Show the user the screenshots. Their reaction comes first.
-- Run `review-design` on this folder (stage mode), with the screenshots. Triage and apply fixes.
+- **Check every number against the code.** All sample figures come from one made-up set that adds up across every screen. For each figure or label that measures something, write in `screens.md` what it counts, from when to when, and the table or field it comes from. Drop any figure the app can't know.
+- Run `review-design` on this folder (stage mode), with the screenshots, before the user sees them. Use two reviewers when the session has both models: Opus at high effort and Fable at low effort. Triage and apply fixes.
+- Show the user the screenshots. Put any sample of a live screen they may not have seen next to its new version.
+- **Say what isn't drawn.** Before asking the user to confirm a design, list every screen and state in scope as drawn in the chosen look or not drawn yet. Never ask for a yes while that list is missing.
 
 ## 9. Hand back
 When all design stages are done, run `review-design` in design mode across all design folders. Any design doc made from this links `docs/designs/<slug>-ui/` (and `-ux/`), and its specs turn each screen state into Given/When/Then scenarios and acceptance criteria, including contrast and focus requirements.
