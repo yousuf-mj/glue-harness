@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Glue wording page (sign-off step 3). To use: copy, then change the title, this description, the .phone colours and fonts, and the three lists R, S and V in the script. Leave the rest. -->
+<title>Wording</title>
+<meta name="claude:search" content="A wording review page. App screens show every piece of text with a number beside it. Tap a number to compare three wordings or type your own, and the screen changes straight away. A wording table lists every row.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Figtree:wght@500;600;700&family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd84d,#17150c);--ink:light-dark(#17150c,#fff6d6);--card:light-dark(#fff,#26221a);--soft:light-dark(#57502f,#c9bf9a);--line:light-dark(#17150c,#6d6440);--on:light-dark(#17150c,#ffd84d);--onink:light-dark(#fff,#17150c);--rec:light-dark(#0b6b4f,#7fe0bd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:1080px;margin:0 auto;padding:18px 16px 24px}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.1;font-weight:800;margin:0 0 6px}
+.lead{margin:0 0 14px;max-width:62ch}
+.pick{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.pick button,.b{min-height:44px;border:2px solid var(--line);border-radius:12px;background:none;padding:6px 14px;font-weight:600}
+.pick [aria-pressed=true],.b.main{background:var(--on);color:var(--onink);border-color:var(--on)}
+.grid{display:grid;gap:22px}
+</style>
+<main>
+<h1>Wording</h1>
+<p class="lead">Tap a number on the screen, then pick the words you like. The screen changes as you pick. Leave a row alone to keep the recommended words.</p>
+<div class="pick" id="pick" role="group" aria-label="Screen"></div>
+<div class="grid">
+<style>
+.phone{--b:#120b24;--s:#211645;--l:#3b2d6b;--t:#f7f3ff;--m:#b9add6;--v:#a78bfa;background:var(--b);color:var(--t);border-radius:26px;padding:20px 16px 24px;width:100%;max-width:400px;margin:0 auto;font:500 16px/1.35 Figtree,system-ui,sans-serif;display:grid;gap:14px;align-content:start}
+.phone h2{font:800 24px/1.15 "Bricolage Grotesque",Figtree,sans-serif;margin:0}
+.phone h3{font-size:16px;font-weight:700;margin:6px 0 -6px}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--l);font-weight:600;color:var(--m)}
+.tabs>*{padding-bottom:9px}.tabs .on{color:var(--t);border-bottom:3px solid var(--v);margin-bottom:-1px}
+.bar{display:flex;justify-content:space-between;align-items:center;background:var(--s);border-radius:12px;min-height:48px;padding:6px 16px;font-weight:700}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.st div{background:var(--s);border-radius:12px;padding:10px 9px;font-size:14px;color:var(--m);overflow-wrap:anywhere}
+.st b{display:block;font-size:25px;line-height:1.2;color:var(--t);margin:2px 0}
+.ro{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--l)}
+.ro>span:last-child{text-align:right;flex:none;max-width:62%}
+.list{display:grid}
+.small{font-size:14px;color:var(--m)}
+.ch{height:96px;display:flex;align-items:flex-end;gap:7px;border-bottom:2px solid var(--l)}
+.ch i{flex:1;background:#5b46a0;border-radius:4px 4px 0 0}.ch i:last-child{background:var(--v)}
+.w{all:unset;box-sizing:border-box;cursor:pointer;border-radius:6px;min-height:28px}
+.w::before{content:attr(data-n);display:inline-block;min-width:22px;height:22px;border-radius:11px;background:#ffd84d;color:#17150c;font:700 13px/22px "Schibsted Grotesk",sans-serif;text-align:center;padding:0 5px;margin-right:6px;vertical-align:1px}
+.w:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+.w.sel{box-shadow:0 0 0 2px #ffd84d;background:#ffd84d22}
+.w.ch2::before{background:#7fe0bd}
+.fx{border:1px solid var(--m);border-radius:99px;padding:4px 10px;font-size:14px;margin-left:6px}
+.note{font-size:14px;color:var(--soft);max-width:400px;margin:10px auto 0}
+</style>
+<div><div class="phone" id="phone"></div><p class="note">The <b>night, names and figures</b> are made up. Text without a number is either an example or already agreed.</p></div>
+<div>
+<style>
+#ed{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:18px}
+#ed h2{font-size:18px;line-height:1.3;margin:0 0 2px}#ed p{margin:0 0 10px;font-size:15px;color:var(--soft)}
+.o{display:flex;gap:12px;align-items:flex-start;padding:9px 10px;border:2px solid transparent;border-radius:12px;cursor:pointer}
+.o:has(:checked){border-color:var(--ink)}
+.o input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--on)}
+.o b{display:block;font-weight:600}.o small{display:block;font-size:14px;color:var(--soft)}.o em{font-style:normal;color:var(--rec);font-weight:600}
+#own{width:100%;min-height:44px;font-size:16px;border:2px solid var(--line);border-radius:10px;background:none;padding:8px 12px;margin-top:6px}
+.nav{display:flex;gap:8px;margin-top:12px}.nav .main{flex:1}
+@media(min-width:860px){.grid{grid-template-columns:400px minmax(0,1fr)}.phone{margin:0}.note{margin-left:0}}
+@media(max-width:859px){#ed{position:fixed;inset:auto 0 0;margin:0;border-radius:18px 18px 0 0;border-width:2px 0 0;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));max-height:56vh;overflow:auto;z-index:5}main.open{padding-bottom:58vh}}
+#x{float:right;min-height:40px;min-width:44px;border:0;background:none;font-size:22px;line-height:1}
+@media(min-width:860px){#x{display:none}}
+</style>
+<section id="ed" aria-label="Choose the words" hidden></section>
+<style>
+.tb{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+.tb th{font-size:14px;text-align:left;color:var(--soft);padding:10px}
+.tb td{padding:0;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);vertical-align:top}
+.tb button{all:unset;box-sizing:border-box;display:block;width:100%;padding:11px 10px;cursor:pointer;overflow-wrap:anywhere}
+.tb button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.tb td:first-child{width:46px;font-weight:800}.tb td:nth-child(2){font-size:14px;color:var(--soft);width:42%}.tb td:nth-child(3){font-weight:600}
+.tb tr.c td:first-child{color:var(--rec)}
+h2.t{font-size:21px;margin:0 0 8px}
+.end{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#all{width:100%;min-height:150px;font:14px/1.5 ui-monospace,monospace;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px}
+</style>
+<h2 class="t" id="tt"></h2>
+<table class="tb"><thead><tr><th>No.</th><th>What it is</th><th>Words now</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="end"><button class="b main" id="done" type="button">I'm happy with the words</button><button class="b" id="copy" type="button">Copy all</button><span id="msg" role="status"></span></div>
+<textarea id="all" readonly hidden aria-label="All the words"></textarea>
+</div>
+</div>
+</main>
+<script>
+{
+/* R: one entry per wording row, numbered 1, 2, 3… in the order people meet them.
+   w = what the text is for. o = [words, why] for A, B and C; A is the recommendation.
+   {n} in the words is replaced by each figure's own number. */
+const R=[
+{n:1,w:"Title of the screen",o:[["Bookings","Calendly and Square use it."],["Your bookings","Plainer."],["What's booked","Chattier."]]},
+{n:2,w:"Compared with last week",o:[["+{n} on last week","Short and common."],["{n} more than last week","A full phrase."],["Up {n}","Shortest."]]},
+{n:3,w:"Button to change a booking",o:[["Edit","The usual word."],["Change","Plainer."],["Update","Also common."]]}];
+/* S: the screens. t = its name, r = the row numbers on it, in order. */
+const S=[{t:"Bookings",r:[1,2,3]}];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),by=n=>R[n-1];
+let A={c:{},t:{},sentAt:null},s=0,sel=0,db=null,ready=false,busy=false,again=false,timer;
+const raw=n=>A.c[n]===-1?(A.t[n]||"").trim()||by(n).o[0][0]:by(n).o[A.c[n]||0][0];
+const changed=n=>A.c[n]>0||(A.c[n]===-1&&(A.t[n]||"").trim());
+const W=(n,num,tail="",cls="")=>{let x=raw(n);if(num!=null)x=by(n).o[0][0].includes("{n}")?(x.includes("{n}")?x.replace("{n}",num):x.replace(/£?\d+/,num)):x.replace(/\d+/,num);return `<button type="button" class="w ${cls} ${sel===n?"sel":""} ${changed(n)?"ch2":""}" data-n="${n}" aria-label="${n}: ${esc(x)}">${esc(x)}${tail}</button>`};
+const ro=(a,b)=>`<div class="ro"><span>${a}</span><span>${b}</span></div>`,bar=x=>`<div class="bar"><span aria-hidden="true">‹</span><span>${x}</span><span aria-hidden="true">›</span></div>`;
+/* V: one function per screen in S, returning its HTML. W(row) draws the numbered words;
+   W(row, "5") fills in a number. ro(left, right) is a list row. Made-up names and figures only. */
+const V=[()=>`<h2>${W(1)}</h2>${bar("Tue 5 Jan")}<div class="small">${W(2,"5")}</div><div class="list">${ro("Sam",W(3,null,"","fx"))}${ro("Priya",W(3,null,"","fx"))}</div>`];
+const shown=n=>raw(n).replace("{n}","5");
+function draw(){
+  $("pick").innerHTML=S.map((x,i)=>`<button type="button" id="s${i}" data-s="${i}" aria-pressed="${i===s}">${x.t}</button>`).join("");
+  $("phone").innerHTML=V[s]();
+  $("tt").textContent="Wording table: "+S[s].t;
+  $("rows").innerHTML=S[s].r.map(n=>`<tr class="${changed(n)?"c":""}"><td><button type="button" data-n="${n}" aria-label="Change number ${n}">${n}</button></td><td><button type="button" data-n="${n}" tabindex="-1">${by(n).w}</button></td><td><button type="button" data-n="${n}" tabindex="-1">${esc(shown(n))}</button></td></tr>`).join("");
+}
+function edit(){
+  const e=$("ed");document.querySelector("main").classList.toggle("open",!!sel);e.hidden=!sel;if(!sel)return;
+  const q=by(sel),c=A.c[sel]??0;
+  e.innerHTML=`<button id="x" type="button" aria-label="Close">×</button><h2>${sel}. ${q.w}</h2><p>Pick one, or type your own.</p>${q.o.map((o,i)=>`<label class="o"><input type="radio" name="o" id="o${i}" value="${i}" ${c===i?"checked":""}><span><b>${esc(o[0].replace("{n}","5"))}</b><small>${i?"":"<em>Recommended.</em> "}${esc(o[1])}</small></span></label>`).join("")}<input id="own" aria-label="Your own words" placeholder="Or type your own words" maxlength="60" value="${esc(A.t[sel]||"")}"><div class="nav"><button class="b" type="button" id="pv">Back</button><button class="b main" type="button" id="nx">Next number</button></div>`;
+  e.scrollTop=0;
+}
+function see(){const b=$("phone").querySelector(`.w[data-n="${sel}"]`);if(!b)return;const r=b.getBoundingClientRect(),small=innerWidth<860,lim=small?innerHeight*.42:innerHeight-60;if(r.top<20||r.bottom>lim)scrollBy({top:r.top-(small?innerHeight*.18:innerHeight*.35),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+function choose(n){sel=n;edit();draw();see()}
+function step(d){const l=S[s].r,i=l.indexOf(sel)+d;if(i<0)return;if(i>=l.length){if(s<S.length-1){s++;choose(S[s].r.find(n=>!S[s-1].r.includes(n)))}else{sel=0;edit();draw();$("done").scrollIntoView({block:"center"});$("done").focus()}return}choose(l[i])}
+function out(){return document.title+"\n"+R.map(q=>`${q.n}. ${q.w}: ${shown(q.n)}${changed(q.n)?"  (changed)":""}`).join("\n")}
+async function save(){if(!db||!ready)return;if(busy){again=true;return}busy=true;try{await db.doc("picks/wording").set(JSON.parse(JSON.stringify(A)));$("msg").textContent=A.sentAt?"Saved. Go back to the chat and say “done”.":"Saved"}catch(e){$("msg").textContent="Not saved. Use Copy all and paste it in the chat."}busy=false;if(again){again=false;save()}}
+function touch(w){A.sentAt=null;clearTimeout(timer);$("msg").textContent="";timer=setTimeout(save,w?700:0)}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.s!=null){s=+b.dataset.s;sel=0;edit();draw();return}
+  if(b.dataset.n)return choose(+b.dataset.n);
+  if(b.id==="x"){const n=sel;sel=0;edit();draw();$("phone").querySelector(`.w[data-n="${n}"]`)?.focus()}
+  if(b.id==="pv")step(-1);if(b.id==="nx")step(1);
+  if(b.id==="done"){A.sentAt=new Date().toISOString();clearTimeout(timer);if(db&&ready)save();else{$("all").hidden=false;$("all").value=out();$("msg").textContent="Copy the words below and paste them in the chat."}}
+  if(b.id==="copy"){$("all").value=out();navigator.clipboard.writeText(out()).then(()=>$("msg").textContent="Copied",()=>{$("all").hidden=false;$("all").select();$("msg").textContent="Select and copy the words below"})}
+});
+document.addEventListener("change",e=>{if(e.target.name==="o"){A.c[sel]=+e.target.value;draw();touch()}});
+document.addEventListener("input",e=>{if(e.target.id==="own"){A.t[sel]=e.target.value;if(e.target.value.trim()){A.c[sel]=-1;document.querySelectorAll("[name=o]").forEach(r=>r.checked=false)}else{A.c[sel]=0;$("o0").checked=true}draw();touch(1)}});
+draw();
+(async()=>{db=await window.claude?.use?.("db")||null;if(!db){$("msg").textContent="Your picks can't be saved here. Use Copy all at the end.";return}
+  try{const d=await db.doc("picks/wording").get(),v=d.exists?d.data():{},mine=A;A={c:{...v.c,...mine.c},t:{...v.t,...mine.t},sentAt:null};ready=true;draw();if(sel&&document.activeElement?.id!=="own")edit();if(Object.keys(mine.c).length)save()}
+  catch(e){$("msg").textContent="Saved picks didn't load. Close the page and open it again."}})();
+}
+</script>
+</body>
+</html>

@@ -116,12 +116,21 @@ If `docs/review-packs/usability/` exists, option A must also pass its `checklist
 `proposed` -> `chosen` -> `changed`. A change records why it changed. Wireframes, screens and specs use only `chosen` wording. A spec with a row that isn't `chosen` can't be approved, and `build-from-spec` uses chosen wording word for word.
 
 ### Showing it
-Show up to 15 rows at a time, recommended option marked, so the user can answer in one line, e.g. "all recommended except 4 = B and 9 = C". Show more than 15 rows in batches, most visible first.
+**Words on a screen are chosen on the screen.** A table alone hides how the words read in place, and people agree to ones they wouldn't have (Yousuf, 1 Jan 2027). For any wording that appears in a UI, make a wording page:
+1. Copy `references/wording-page.html`. Draw the real screens in it, or a plain sketch when there are none yet. Put each row's number beside its text, and use the same number in the table.
+2. Each row offers A, B and C with a one-line reason, A recommended, plus a box for the user's own words. Picking changes the screen straight away. An untouched row keeps A.
+3. Look at it at phone and laptop width, then publish it as a private artifact that declares `db`. Give the link and say "pick, press **I'm happy with the words**, then say done here".
+4. On "done", read `picks/wording`. In `c`, 0, 1 and 2 mean A, B and C; -1 means the words in `t`; a missing row means A. Trim what was typed.
+5. Write the table to `docs/designs/<slug>-wording.md`, and save a picture of each screen with the chosen words beside it. Say what else the picks change, such as the same word on another screen.
+
+Split by screen, not by 15 rows. Keep the page to about 30 rows; more than that is a second page. If a page can't be published, send the numbered pictures with the table.
+
+**Words with no screen** (emails, CLI output, API errors, document names): use the table in chat, up to 15 rows at a time, recommended option marked, so the user can answer "all recommended except 4 = B and 9 = C".
 
 ## 4. Ask for sign-off
 In the chat, show in this order:
 1. The summary (5 lines)
-2. Wording rows that need a choice, inline if there are 15 or fewer, otherwise linked with a count
+2. Wording rows that need a choice: the link to the wording page, or the table when the words have no screen
 3. Decisions
 4. Your actions
 

@@ -120,7 +120,7 @@ Write `screens.md`: for every screen and state from the UX inventory (or your ow
 
 ## 7b. Wording, once
 When the key screens have settled (the user has reacted to them and the layout is stable), make the one wording table: `docs/designs/<slug>-wording.md`, following `sign-off` step 3. List every word that carries the flow: navigation, titles, labels, buttons (verbs), empty states, errors (what happened, how to fix), confirmations, notifications and emails.
-- Show it once, in batches of 15, and get it signed off in one pass. Add rows later only for words that new screens need.
+- Show it once, as the wording page in `sign-off` step 3 (numbers on the screens, words that change as the user picks), and get it signed off in one pass. Add rows later only for words that new screens need.
 - If `docs/review-packs/usability/` exists, every row passes its `checklist.md` and `house-rules.md`. Tone follows the moment: no playfulness in errors, payments or anything about harm.
 - Then apply the chosen words to every screen and say which screens changed.
 
