@@ -234,3 +234,6 @@
 
 ## glue-core 0.5.5 (2027-01-01)
 - `retro` runs without asking anything. It takes the team's input from what they said in the chat and the decision log, applies edits they already asked for, and leaves the other skill edits in one open pull request
+
+## glue-core 0.5.6 (2027-01-01)
+- Retro (Playground Reporting screens, words and specs, 1 Jan): `ui-design` checks every figure against the code, has designs reviewed before the user sees them, and lists undrawn screens before asking for a yes; `ux-design` checks each rule against the code; `sign-off` recommends the shortest wording that works and says when blocker fixes weren't reviewed again; `write-spec` never adds "tell someone" steps
