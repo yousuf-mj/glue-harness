@@ -57,12 +57,12 @@ Each profile skill has a `## Glue` section that says where Glue lives. One `key:
 | `repos` | Comma-separated `owner/name` repos whose events may reach the board; may be empty |
 | `missed-updates` | Notion data source for parked updates (board writes, or inbox lines when the folder can't be reached), or `none` |
 | `missed-updates.url` | The Notion page link (only when `missed-updates` is set) |
-| `notes` | `notion` to keep standing rules, inbox, journal, learnings and people in Notion; unset keeps them in `<folder>` (`add-to-glue`'s Notes rule) |
+| `notes` | `notion` to keep standing rules, inbox, journal, learnings, people and the process log in Notion; unset keeps them in `<folder>` (`add-to-glue`'s Notes rule) |
 | `tasks`, `tasks.tracker` | `notion`, and the Notion data source that holds the task list (`add-to-glue`'s Tasks rule). Unset: tasks live on the board or in the folder |
 | `mode` | `light` runs only `owl`, `brain-dump`, `writing`, `add-to-glue` and `glue-setup`, in their short form. Unset: everything runs |
 | `owner`, `setup` | On a `Glue profile` page only: whose profile it is, and whether first-time setup is `started` or `done` |
 | `notes.profile` | The Notion page that holds `## Person`, `## Reading` and `## Voice`, when they aren't in the profile skill itself |
-| `notes.rules`, `notes.inbox`, `notes.journal`, `notes.learnings`, `notes.people` | The Standing rules page link and the four Notion data sources (only when `notes: notion`) |
+| `notes.rules`, `notes.inbox`, `notes.journal`, `notes.learnings`, `notes.people`, `notes.process` | The Standing rules page link and the five Notion data sources (only when `notes: notion`) |
 
 With no profile, or two, a skill asks which profile applies; unattended, it writes nothing and reports `Glue not updated: no profile`. The full rule is in `add-to-glue`.
 

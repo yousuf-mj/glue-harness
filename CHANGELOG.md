@@ -238,3 +238,8 @@
 ## glue-core 0.5.6 (2027-01-01)
 - `orchestrate-build` keeps a status update during a run: what was decided, asked and found, written after every event so a shortened chat loses nothing. When the queue is finished it runs `retro`
 - `retro` reads the status update first and deletes it in its own PR once the retro is written
+
+## glue-core 0.5.7, glue-personal 0.3.2 (2027-01-02)
+- New process log: one page per epic that tells how the work got made, from discover to ready for build. It's in Notion with `notes: notion` (new key `notes.process`), else in `<folder>/process/`
+- `sign-off` finishes the stage's entry before a stage is signed off
+- `retro` has a design retro: it runs from the process log once every spec is ready, before any building

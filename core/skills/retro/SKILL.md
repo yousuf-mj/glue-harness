@@ -9,7 +9,15 @@ Closes the loop. Each round should make the next one go better, by changing the 
 
 **First, read Fox's engineering playbook** (`../fox/references/playbook-engineering.md`) and apply the entries that fit this stage.
 
+## Design retro
+Run this when every spec of an epic is ready and nothing is built yet, or when asked for a "design retro". It covers discover to write-spec.
+- **Main source:** the epic's process log (`add-to-glue`'s Notes rule), then its decision log, reviews and `status.md` files. Don't rely on the chat alone.
+- **Sections 1 to 6 apply,** without the parts that need a build: PRs, bugs, estimates per spec and real use.
+- **Also answer:** did the process log hold what you needed? Name what was missing, and what nobody used.
+- **Then close the page:** set its `Status` to Closed and link the retro. The build keeps its own run file, debriefs, status update and retro.
+
 ## 1. Gather evidence (read, don't ask yet)
+- The epic's process log, if there is one: how discover to specs went
 - The round's status update, `docs/builds/<YYYY-MM-DD>-status-update.md`, if there is one. Read it first: `orchestrate-build` writes it during the run, so it holds what a shortened chat has lost. Where it and the chat disagree, check the PRs, the reviews and the git history
 - `docs/reviews/` for this round, plus `docs/reviews/code-review-log.md` if it exists
 - The ticket mirror named in `.agents/tracker.md`: estimated vs actual

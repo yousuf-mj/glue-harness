@@ -9,6 +9,7 @@
 - **Light mode:** `mode: light` in a profile. Only Owl, brain dump, writing and the skills they need run, in a short form.
 - **Tracker:** the Notion task list named by `tasks.tracker`, one row per task. It replaces the board and `inbox.md` for people who use `tasks: notion`.
 - **Learning:** one line in `learnings.md` recording a correction, a note or an estimate against its actual.
+- **Process log:** one page per epic that tells how the work got made, from discover to ready for build. The design retro reads it.
 - **Standing rule:** a learning that repeated and was approved. It applies to every future run of that setup.
 - **Promotion:** moving a learning up a level: learning → standing rule (local) or skill edit (through retro, in its PR), or standing rule → core change (GitHub, with a scrub check). Each needs the user's yes.
 - **Boundary rule:** something may go to GitHub only if it would make sense at any company.
