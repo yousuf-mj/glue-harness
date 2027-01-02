@@ -17,6 +17,7 @@ notes.inbox: collection://43169e9e-1be4-8150-ab9c-000be8005b30
 notes.journal: collection://43169e9e-1be4-81ea-859f-000bbad19f44
 notes.learnings: collection://43169e9e-1be4-8166-8e06-000b9e6619e3
 notes.people: collection://43169e9e-1be4-8135-ae19-000b8243ca8a
+notes.process: collection://44969e9e-1be4-810e-a275-000b84950e1d
 notes.profile: https://app.notion.com/p/44269e9e1be4815cb5a7ef9db2cfd168
 
 ## Publish

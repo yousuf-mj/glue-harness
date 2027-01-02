@@ -22,7 +22,7 @@ done
 
 # AC-22.10: every notes.* ID in the personal profile is a hit in core/
 ids="$(sed -n '/^## Glue$/,/^## /p' "$here/../profiles/personal/skills/profile-personal/SKILL.md" | sed -nE 's#^notes\.[a-z]+: (collection://|https://app\.notion\.com/p/)([0-9a-f-]+).*#\2#p')"
-check "AC-22.10, AC-34.1 personal profile has six notes.* IDs" "$(printf '%s\n' "$ids" | grep -c .)" "6"
+check "AC-22.10, AC-34.1, AC-36.6 personal profile has seven notes.* IDs" "$(printf '%s\n' "$ids" | grep -c .)" "7"
 for needle in $ids; do
   printf 'x %s y\n' "$needle" > "$t/core/skills/x/SKILL.md"
   (cd "$t" && bash "$here/check-names.sh" core >/dev/null); rc=$?

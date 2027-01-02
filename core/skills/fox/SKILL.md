@@ -59,6 +59,7 @@ Return 3 or 4 options, one marked **Recommended**, in this shape:
 - Offer only what can start now. If the best step is blocked, say what blocks it and offer the step that unblocks it.
 - While the output needs approval, an option that reopens it (a review of it, a missing answer, a wider version, sharing it for feedback) and Park here end their Changes line with `doesn't approve <output>`, so picking one is never read as sign-off.
 - **An output no fresh reviewer has read yet** (the note says so): recommend its review, and don't offer a step that builds on it until that is done.
+- **After an epic's last spec, or an approved build plan,** when the epic has an open process log: recommend the design retro (`retro`, "Design retro") before any building.
 - **After write-spec with slices left**, writing the next spec and `orchestrate-build` come before building one spec (`E7`).
 - **Entries from another lens** that belong to a hand-off this lens covers, so no second playbook is needed: once a build is released, offer "check the success measure" (`P5`) and say `No launch step` (`P9`); after roadmap, prefer giving work to the team that owns the area (`E4`).
 - End the question with "or add anything else".
