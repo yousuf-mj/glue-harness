@@ -10,11 +10,11 @@ Closes the loop. Each round should make the next one go better, by changing the 
 **First, read Fox's engineering playbook** (`../fox/references/playbook-engineering.md`) and apply the entries that fit this stage.
 
 ## Design retro
-Run this when every spec of an epic is ready and nothing is built yet, or when asked for a "design retro". It covers discover to write-spec.
+Run this when every spec of an epic is ready, or its build plan is approved, and nothing is built yet, or when asked for a "design retro". It covers discover to write-spec.
 - **Main source:** the epic's process log (`add-to-glue`'s Notes rule), then its decision log, reviews and `status.md` files. Don't rely on the chat alone.
 - **Sections 1 to 6 apply,** without the parts that need a build: PRs, bugs, estimates per spec and real use.
 - **Also answer:** did the process log hold what you needed? Name what was missing, and what nobody used.
-- **Then close the page:** set its `Status` to Closed and link the retro. The build keeps its own run file, debriefs, status update and retro.
+- **Then close the page,** if there is one: set its `Status` to Closed and link the retro. The build keeps its own run file, debriefs, status update and retro.
 
 ## 1. Gather evidence (read, don't ask yet)
 - The epic's process log, if there is one: how discover to specs went

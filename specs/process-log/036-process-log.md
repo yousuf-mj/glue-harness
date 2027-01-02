@@ -17,7 +17,7 @@ Long chats get shortened and the story is lost: where ideas came from, what was 
 ## Acceptance criteria
 - AC-36.1 `add-to-glue`'s Notes rule names the process log's target, its entry format, who writes it and when
 - AC-36.2 With `notes: notion` and no `notes.process`, a stage says `Process log not set up` once and carries on
-- AC-36.3 `sign-off` writes the stage's entry before it signs a stage off, and recommends the design retro after an epic's last spec
+- AC-36.3 `sign-off` writes the stage's entry before it signs off a stage from discover to write-spec, and `fox` recommends the design retro after an epic's last spec or an approved build plan
 - AC-36.4 `retro` has a design retro that reads the process log first, needs no build, and closes the page
 - AC-36.5 Quick work is skipped unless its epic already has a page
 - AC-36.6 The personal profile names the Notion data source

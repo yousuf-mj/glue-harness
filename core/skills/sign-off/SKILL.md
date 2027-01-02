@@ -193,9 +193,11 @@ Rules:
 - Land the log on main with the stage's docs, in the same docs-only PR. If the stage has no PR, open a docs-only one for the log.
 
 ## 5b. Bring the process log up to date
-Write or finish this stage's entry in the process log, as `add-to-glue`'s Notes rule says. The decision log holds what was decided; the process log tells how the work got there. A stage isn't signed off until its entry is written, unless the log isn't set up or can't be reached: then say so in one line.
+Only for stages from discover to write-spec, and `me`'s lead mode build plan. Skip this section for quick work the Notes rule skips, for build stages and retro, and when the epic's page is Closed.
 
-When write-spec signs off the last spec of an epic, the epic is ready for build. Set the page's `Stage` to `ready for build`, and recommend the design retro (`retro`, "Design retro") before any building.
+Write or finish this stage's entry in the process log, as `add-to-glue`'s Notes rule says, before section 4 asks for approval. The decision log holds what was decided; the process log tells how the work got there. A stage isn't signed off until its entry is written, unless the log isn't set up or can't be reached: then say so in one line.
+
+When write-spec signs off an epic's last spec, or a build plan is approved, set the page's `Stage` to `ready for build`. `fox` then recommends the design retro.
 
 ## 6. Before showing anything
 Check each standing rule that applies to this stage was followed. If one wasn't, fix it first and don't show the slip. This is how a correction made once stays made.
